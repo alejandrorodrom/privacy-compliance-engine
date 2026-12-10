@@ -1,0 +1,6 @@
+{
+  "name": "global-privacy-compliance-auditor",
+  "version": "0.1.0",
+  "description": "Portable Agent Skill for privacy compliance investigation: jurisdictional modules, international standards baseline, read-only evidence collection, and full audit-run artifacts. Not a legal opinion or certification.",
+  "skills": ["skills/global-privacy-compliance-auditor"]
+}

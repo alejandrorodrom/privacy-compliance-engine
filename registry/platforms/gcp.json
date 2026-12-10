@@ -1,0 +1,42 @@
+{
+  "id": "gcp",
+  "display_name": "Google Cloud",
+  "priority": "high",
+  "reference_skills": [
+    {
+      "name": "google-cloud-waf-security",
+      "url": "https://github.com/google/skills"
+    }
+  ],
+  "access_profile": {
+    "user_setup_hint_en": "Authenticate locally so `gcloud auth list` works. Do not paste secrets into chat.",
+    "user_setup_hint_es": "Autentícate en tu entorno para que `gcloud auth list` funcione. No pegues secretos en el chat.",
+    "probe": "gcloud auth list"
+  },
+  "checks": [
+    {
+      "id": "gcp-access-review",
+      "title": "Google Cloud access / IAM posture (read-only)",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented"
+    },
+    {
+      "id": "gcp-encryption-logging",
+      "title": "Google Cloud encryption / logging signals",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented"
+    }
+  ]
+}

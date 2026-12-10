@@ -1,0 +1,55 @@
+{
+  "id": "cloudflare",
+  "display_name": "Cloudflare",
+  "priority": "high",
+  "reference_skills": [
+    {
+      "name": "cloudflare-one",
+      "url": "https://developers.cloudflare.com/"
+    }
+  ],
+  "access_profile": {
+    "user_setup_hint_en": "Authenticate locally so `npx wrangler whoami` works. Do not paste secrets into chat.",
+    "user_setup_hint_es": "Autentícate en tu entorno para que `npx wrangler whoami` funcione. No pegues secretos en el chat.",
+    "probe": "npx wrangler whoami"
+  },
+  "checks": [
+    {
+      "id": "cloudflare-access-review",
+      "title": "Cloudflare access / IAM posture (read-only)",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented"
+    },
+    {
+      "id": "cloudflare-encryption-logging",
+      "title": "Cloudflare encryption / logging signals",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented"
+    },
+    {
+      "id": "cloudflare-waf-dlp",
+      "title": "Cloudflare WAF / Access / DLP readiness",
+      "control_ids": [
+        "csa-ccm:iam",
+        "asvs:v5-auth"
+      ],
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "collector_status": "implemented"
+    }
+  ]
+}

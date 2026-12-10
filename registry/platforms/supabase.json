@@ -1,0 +1,55 @@
+{
+  "id": "supabase",
+  "display_name": "Supabase",
+  "priority": "high",
+  "reference_skills": [
+    {
+      "name": "supabase",
+      "url": "https://github.com/supabase/agent-skills"
+    }
+  ],
+  "access_profile": {
+    "user_setup_hint_en": "Authenticate locally so `supabase projects list` works. Do not paste secrets into chat.",
+    "user_setup_hint_es": "Autentícate en tu entorno para que `supabase projects list` funcione. No pegues secretos en el chat.",
+    "probe": "supabase projects list"
+  },
+  "checks": [
+    {
+      "id": "supabase-access-review",
+      "title": "Supabase access / IAM posture (read-only)",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented"
+    },
+    {
+      "id": "supabase-encryption-logging",
+      "title": "Supabase encryption / logging signals",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented"
+    },
+    {
+      "id": "supabase-rls",
+      "title": "Supabase RLS / key exposure checklist",
+      "control_ids": [
+        "asvs:v5-data-protection",
+        "iso27701:pii-controllers"
+      ],
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "collector_status": "implemented"
+    }
+  ]
+}

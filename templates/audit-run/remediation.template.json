@@ -1,0 +1,9 @@
+{
+  "id": "rem-<slug>",
+  "finding_id": "finding-<slug>",
+  "title": "",
+  "priority": "medium",
+  "steps": [],
+  "control_ids": [],
+  "obligation_ids": []
+}

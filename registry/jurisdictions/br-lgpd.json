@@ -1,0 +1,177 @@
+{
+  "id": "br-lgpd",
+  "display_name": "Brasil — LGPD",
+  "jurisdiction": "BR",
+  "type": "binding",
+  "canonical_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+  "citation": "Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+  "effective_dates": {},
+  "applicability": "See official source for territorial and material scope. Unverified stub.",
+  "review_status": "unverified",
+  "redistribution": "link_only",
+  "update_policy": "latest",
+  "source_language": "pt",
+  "version": "research-stub",
+  "version_check_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+  "requirements_status": "populated",
+  "obligations": [
+    {
+      "id": "lawful_basis",
+      "topic": "lawful_basis",
+      "summary": "Identify and document lawful basis / consent or other grounds for processing.",
+      "citation": "see official text",
+      "evidence_kinds": [
+        "process",
+        "code"
+      ]
+    },
+    {
+      "id": "transparency",
+      "topic": "transparency",
+      "summary": "Provide privacy notice / transparency to data subjects.",
+      "citation": "see official text",
+      "evidence_kinds": [
+        "process",
+        "application"
+      ]
+    },
+    {
+      "id": "rights",
+      "topic": "rights",
+      "summary": "Enable data subject rights workflows (access, deletion, etc. as applicable).",
+      "citation": "see official text",
+      "evidence_kinds": [
+        "process",
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "security",
+      "topic": "security",
+      "summary": "Implement appropriate security measures for personal data.",
+      "citation": "see official text",
+      "evidence_kinds": [
+        "infrastructure",
+        "code",
+        "application"
+      ]
+    },
+    {
+      "id": "retention",
+      "topic": "retention",
+      "summary": "Define and enforce retention / deletion limits.",
+      "citation": "see official text",
+      "evidence_kinds": [
+        "process",
+        "infrastructure",
+        "code"
+      ]
+    },
+    {
+      "id": "transfers",
+      "topic": "transfers",
+      "summary": "Assess cross-border transfers and safeguards if applicable.",
+      "citation": "see official text",
+      "evidence_kinds": [
+        "infrastructure",
+        "process"
+      ]
+    }
+  ],
+  "intake_prompts": [
+    {
+      "id": "project_name",
+      "question_en": "What is the project or product name?",
+      "question_es": "¿Cómo se llama el proyecto o producto?",
+      "why_en": "We need a clear scope label for the audit run artifacts.",
+      "why_es": "Necesitamos un nombre claro de alcance para los artefactos del run.",
+      "allow_unknown": false
+    },
+    {
+      "id": "stack",
+      "question_en": "What technologies and stack do you use (languages, frameworks, mobile/web/API)?",
+      "question_es": "¿Qué tecnologías y stack usas (lenguajes, frameworks, mobile/web/API)?",
+      "why_en": "Technical stack drives which code and platform checks apply.",
+      "why_es": "El stack define qué checks de código y plataforma aplican.",
+      "allow_unknown": true
+    },
+    {
+      "id": "infrastructure",
+      "question_en": "Which infrastructure/platforms host the system (AWS, Cloudflare, VPS, Supabase, etc.)?",
+      "question_es": "¿En qué infraestructura/plataformas corre el sistema (AWS, Cloudflare, VPS, Supabase, etc.)?",
+      "why_en": "Platform collectors only run for declared environments.",
+      "why_es": "Los collectors de plataforma solo corren en lo que declares.",
+      "allow_unknown": true
+    },
+    {
+      "id": "data_categories",
+      "question_en": "What categories of personal data are stored or processed (not the actual values)?",
+      "question_es": "¿Qué categorías de datos personales se almacenan o tratan (no los valores reales)?",
+      "why_en": "Data categories inform applicable obligations without collecting PII samples.",
+      "why_es": "Las categorías informan obligaciones sin recolectar PII real.",
+      "allow_unknown": true
+    },
+    {
+      "id": "data_subjects",
+      "question_en": "Who are the data subjects (customers, employees, minors, etc.)?",
+      "question_es": "¿Quiénes son los titulares (clientes, empleados, menores, etc.)?",
+      "why_en": "Subject type affects special protections (e.g., children).",
+      "why_es": "El tipo de titular afecta protecciones especiales (p. ej. menores).",
+      "allow_unknown": true
+    }
+  ],
+  "control_mappings": [
+    {
+      "obligation_id": "lawful_basis",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "transparency",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "iso27001:access-control",
+        "nist-pf:protect",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "rights",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "iso27001:access-control",
+        "nist-pf:protect",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "security",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "retention",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "iso27001:access-control"
+      ]
+    },
+    {
+      "obligation_id": "transfers",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "iso27001:access-control",
+        "nist-pf:protect",
+        "asvs:v5-data-protection"
+      ]
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+}

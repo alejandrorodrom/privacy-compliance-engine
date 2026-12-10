@@ -1,0 +1,24 @@
+{
+  "id": "iso29134",
+  "display_name": "ISO/IEC 29134",
+  "user_label_es": "ISO/IEC 29134 — evaluaciones de impacto en privacidad (PIA/DPIA)",
+  "user_label_en": "ISO/IEC 29134 — privacy impact assessment",
+  "type": "guidance",
+  "canonical_url": "https://www.iso.org/standard/77302.html",
+  "citation": "ISO/IEC 29134",
+  "review_status": "unverified",
+  "redistribution": "link_only",
+  "update_policy": "latest",
+  "source": "standards_body",
+  "baseline": false,
+  "version": "link-only",
+  "version_check_url": "https://www.iso.org/standard/77302.html",
+  "controls": [
+    {
+      "id": "iso29134:pia",
+      "title": "PIA process",
+      "summary": "Privacy impact assessment process (stub)."
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+}

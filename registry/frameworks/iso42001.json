@@ -1,0 +1,24 @@
+{
+  "id": "iso42001",
+  "display_name": "ISO/IEC 42001",
+  "user_label_es": "ISO/IEC 42001 — gestión de IA",
+  "user_label_en": "ISO/IEC 42001 — AI management",
+  "type": "guidance",
+  "canonical_url": "https://www.iso.org/standard/81230.html",
+  "citation": "ISO/IEC 42001",
+  "review_status": "unverified",
+  "redistribution": "link_only",
+  "update_policy": "latest",
+  "source": "standards_body",
+  "baseline": false,
+  "version": "link-only",
+  "version_check_url": "https://www.iso.org/standard/81230.html",
+  "controls": [
+    {
+      "id": "iso42001:ai-governance",
+      "title": "AI governance",
+      "summary": "AI management system governance (stub)."
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+}

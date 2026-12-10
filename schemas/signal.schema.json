@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://privacy-compliance-engine.local/schemas/signal.schema.json",
+  "title": "PrivacySignal",
+  "type": "object",
+  "required": ["path", "line", "category", "identifier"],
+  "properties": {
+    "path": { "type": "string" },
+    "line": { "type": "integer", "minimum": 1 },
+    "category": {
+      "type": "string",
+      "enum": [
+        "pii_field",
+        "auth",
+        "tracking",
+        "storage",
+        "transfer",
+        "consent",
+        "logging",
+        "crypto",
+        "other"
+      ]
+    },
+    "identifier": { "type": "string" },
+    "note": { "type": "string" }
+  },
+  "additionalProperties": false
+}

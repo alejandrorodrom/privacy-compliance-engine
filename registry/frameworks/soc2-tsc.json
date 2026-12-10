@@ -1,0 +1,24 @@
+{
+  "id": "soc2-tsc",
+  "display_name": "SOC 2 Trust Services Criteria (AICPA)",
+  "user_label_es": "SOC 2 (Trust Services Criteria / AICPA) — guidance; no es un informe SOC firmado",
+  "user_label_en": "SOC 2 Trust Services Criteria (AICPA) — guidance; not a signed SOC report",
+  "type": "guidance",
+  "canonical_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+  "citation": "AICPA Trust Services Criteria",
+  "review_status": "unverified",
+  "redistribution": "link_only",
+  "update_policy": "latest",
+  "source": "standards_body",
+  "baseline": false,
+  "version": "link-only",
+  "version_check_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+  "controls": [
+    {
+      "id": "soc2:cc6",
+      "title": "Logical access",
+      "summary": "TSC logical access related criteria (stub)."
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only. Does not produce SOC 2 Type I/II attestation."
+}

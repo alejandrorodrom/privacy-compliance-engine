@@ -1,0 +1,29 @@
+{
+  "id": "asvs",
+  "display_name": "OWASP ASVS",
+  "user_label_es": "OWASP ASVS — verificación de seguridad de aplicaciones",
+  "user_label_en": "OWASP ASVS — application security verification",
+  "type": "guidance",
+  "canonical_url": "https://github.com/OWASP/ASVS",
+  "citation": "OWASP Application Security Verification Standard",
+  "review_status": "unverified",
+  "redistribution": "mirror_ok",
+  "update_policy": "latest",
+  "source": "owasp_official_skill",
+  "baseline": true,
+  "version": "check-remote",
+  "version_check_url": "https://api.github.com/repos/OWASP/ASVS/releases/latest",
+  "controls": [
+    {
+      "id": "asvs:v5-data-protection",
+      "title": "Data protection",
+      "summary": "ASVS data protection related requirements (stub)."
+    },
+    {
+      "id": "asvs:v5-auth",
+      "title": "Authentication",
+      "summary": "ASVS authentication requirements (stub)."
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+}

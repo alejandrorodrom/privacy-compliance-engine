@@ -1,0 +1,29 @@
+{
+  "id": "csa-ccm",
+  "display_name": "CSA Cloud Controls Matrix",
+  "user_label_es": "CSA CCM — controles de seguridad y privacidad en la nube",
+  "user_label_en": "CSA CCM — cloud security and privacy controls",
+  "type": "guidance",
+  "canonical_url": "https://cloudsecurityalliance.org/research/cloud-controls-matrix",
+  "citation": "CSA CCM",
+  "review_status": "unverified",
+  "redistribution": "link_only",
+  "update_policy": "latest",
+  "source": "standards_body",
+  "baseline": false,
+  "version": "link-only",
+  "version_check_url": "https://cloudsecurityalliance.org/research/cloud-controls-matrix",
+  "controls": [
+    {
+      "id": "csa-ccm:iam",
+      "title": "IAM domain",
+      "summary": "Identity and access management domain (stub)."
+    },
+    {
+      "id": "csa-ccm:cek",
+      "title": "CEK domain",
+      "summary": "Encryption and key management domain (stub)."
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only. Does not issue CSA STAR."
+}

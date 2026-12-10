@@ -1,0 +1,11 @@
+{
+  "run_id": "<timestamp-uuid>",
+  "created_at": "<iso8601>",
+  "mode": "combined",
+  "modules": [],
+  "frameworks": ["iso27701", "iso27001", "nist-pf", "asvs"],
+  "work_scope": "read_audit",
+  "environment": "dev",
+  "platforms": [],
+  "disclaimer": "Investigation artifact only. Not legal advice. Not certification."
+}

@@ -1,0 +1,42 @@
+{
+  "id": "render",
+  "display_name": "Render",
+  "priority": "medium",
+  "reference_skills": [
+    {
+      "name": "render-monitor",
+      "url": "https://github.com/render-oss/skills"
+    }
+  ],
+  "access_profile": {
+    "user_setup_hint_en": "Authenticate locally so `render whoami` works. Do not paste secrets into chat.",
+    "user_setup_hint_es": "Autentícate en tu entorno para que `render whoami` funcione. No pegues secretos en el chat.",
+    "probe": "render whoami"
+  },
+  "checks": [
+    {
+      "id": "render-access-review",
+      "title": "Render access / IAM posture (read-only)",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "stub"
+    },
+    {
+      "id": "render-encryption-logging",
+      "title": "Render encryption / logging signals",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "stub"
+    }
+  ]
+}

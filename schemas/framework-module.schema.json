@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://privacy-compliance-engine.local/schemas/framework-module.schema.json",
+  "title": "FrameworkModule",
+  "type": "object",
+  "required": [
+    "id",
+    "display_name",
+    "type",
+    "canonical_url",
+    "citation",
+    "review_status",
+    "redistribution",
+    "update_policy",
+    "source",
+    "baseline",
+    "controls",
+    "disclaimer"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "display_name": { "type": "string" },
+    "user_label_es": { "type": "string" },
+    "user_label_en": { "type": "string" },
+    "type": { "const": "guidance" },
+    "canonical_url": { "type": "string" },
+    "citation": { "type": "string" },
+    "review_status": { "type": "string", "enum": ["unverified", "verified", "backlog"] },
+    "redistribution": { "type": "string", "enum": ["mirror_ok", "link_only"] },
+    "update_policy": { "const": "latest" },
+    "source": {
+      "type": "string",
+      "enum": ["standards_body", "owasp_official_skill", "community"]
+    },
+    "baseline": { "type": "boolean" },
+    "version": { "type": "string" },
+    "version_check_url": { "type": "string" },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "summary"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "disclaimer": { "type": "string" }
+  }
+}

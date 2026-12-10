@@ -1,0 +1,10 @@
+{
+  "id": "jurisdiction-research",
+  "name": "Jurisdiction Research",
+  "responsibilities": [
+    "Load selected jurisdiction and framework modules from registry",
+    "Map obligations to shared controls (ISO/NIST/ASVS/etc.)",
+    "Keep review_status unverified until human promotion"
+  ],
+  "tools": ["list_catalog", "retrieve_module"]
+}

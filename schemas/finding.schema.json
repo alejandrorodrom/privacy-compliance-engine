@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://privacy-compliance-engine.local/schemas/finding.schema.json",
+  "title": "Finding",
+  "type": "object",
+  "required": ["id", "status", "title", "summary", "jurisdiction_ids", "control_ids"],
+  "properties": {
+    "id": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "gap",
+        "not_collected",
+        "not_applicable",
+        "suggested",
+        "applied",
+        "rejected_by_user"
+      ]
+    },
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "risk": { "type": "string" },
+    "jurisdiction_ids": { "type": "array", "items": { "type": "string" } },
+    "obligation_ids": { "type": "array", "items": { "type": "string" } },
+    "control_ids": { "type": "array", "items": { "type": "string" } },
+    "evidence_refs": { "type": "array", "items": { "type": "string" } },
+    "remediation_id": { "type": "string" }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "firebase",
+  "display_name": "Firebase",
+  "priority": "high",
+  "reference_skills": [
+    {
+      "name": "firebase-security-rules-auditor",
+      "url": "https://github.com/firebase/agent-skills"
+    }
+  ],
+  "access_profile": {
+    "user_setup_hint_en": "Authenticate locally so `firebase projects:list` works. Do not paste secrets into chat.",
+    "user_setup_hint_es": "Autentícate en tu entorno para que `firebase projects:list` funcione. No pegues secretos en el chat.",
+    "probe": "firebase projects:list"
+  },
+  "checks": [
+    {
+      "id": "firebase-access-review",
+      "title": "Firebase access / IAM posture (read-only)",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented"
+    },
+    {
+      "id": "firebase-encryption-logging",
+      "title": "Firebase encryption / logging signals",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented"
+    }
+  ]
+}

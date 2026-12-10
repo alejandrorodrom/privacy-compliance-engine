@@ -1,0 +1,42 @@
+{
+  "id": "digitalocean",
+  "display_name": "DigitalOcean",
+  "priority": "medium",
+  "reference_skills": [
+    {
+      "name": "app-platform-router",
+      "url": "https://github.com/digitalocean-labs/do-app-platform-skills"
+    }
+  ],
+  "access_profile": {
+    "user_setup_hint_en": "Authenticate locally so `doctl account get` works. Do not paste secrets into chat.",
+    "user_setup_hint_es": "Autentícate en tu entorno para que `doctl account get` funcione. No pegues secretos en el chat.",
+    "probe": "doctl account get"
+  },
+  "checks": [
+    {
+      "id": "digitalocean-access-review",
+      "title": "DigitalOcean access / IAM posture (read-only)",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented"
+    },
+    {
+      "id": "digitalocean-encryption-logging",
+      "title": "DigitalOcean encryption / logging signals",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented"
+    }
+  ]
+}

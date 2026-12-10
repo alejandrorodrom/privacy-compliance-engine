@@ -1,0 +1,73 @@
+{
+  "id": "privacy-audit-central",
+  "version": "0.1.0",
+  "description": "Central workflow specification (no autonomous runtime in this starter).",
+  "runtime": "pending",
+  "phases": [
+    {
+      "id": "mode_selection",
+      "role": "orchestrator",
+      "required": true,
+      "asks": ["evaluation_mode"],
+      "modes": ["jurisdiction", "global_standards", "combined"]
+    },
+    {
+      "id": "module_selection",
+      "role": "orchestrator",
+      "required": true,
+      "asks": ["jurisdiction_modules", "optional_frameworks"],
+      "onMissingJurisdiction": ["github_suggest_link", "offer_global_standards"]
+    },
+    {
+      "id": "intake",
+      "role": "orchestrator",
+      "required": true,
+      "loads": "intake_prompts from selected modules",
+      "persist": "audit-runs/<run_id>/intake/"
+    },
+    {
+      "id": "access_scope",
+      "role": "orchestrator",
+      "required": true,
+      "asks": ["work_scope", "environment", "platforms"],
+      "scopes": ["read_audit", "suggest_remediation", "apply_changes"]
+    },
+    {
+      "id": "inventory",
+      "role": "inventory",
+      "tools": ["scan_repository_privacy_signals"],
+      "persist": "audit-runs/<run_id>/code/"
+    },
+    {
+      "id": "platform_collect",
+      "role": "inventory",
+      "tools": ["retrieve_platform_checks", "collectors"],
+      "onNoAccess": ["ask_renew", "continue_with_gap"]
+    },
+    {
+      "id": "map_obligations",
+      "role": "jurisdiction-research",
+      "inputs": ["selected_modules", "intake", "signals", "platform_evidence"]
+    },
+    {
+      "id": "evidence_review",
+      "role": "evidence-review",
+      "outputs": ["findings", "risks", "remediations"]
+    },
+    {
+      "id": "human_gates",
+      "role": "orchestrator",
+      "forProductionChanges": "confirm_each_change"
+    },
+    {
+      "id": "report",
+      "role": "report",
+      "required": true,
+      "outputs": [
+        "report/compliance-report.md",
+        "report/compliance-report.json",
+        "integrity/checksums.sha256"
+      ]
+    }
+  ]
+}

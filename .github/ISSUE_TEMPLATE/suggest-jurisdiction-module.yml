@@ -1,0 +1,52 @@
+name: Suggest jurisdiction module
+description: Propose a missing privacy law / jurisdiction module for the catalog
+title: "[module] Suggest jurisdiction: "
+labels: ["catalog", "jurisdiction", "unverified"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. New modules stay `review_status: unverified` until human review.
+        This is **not** legal advice and does **not** certify compliance.
+  - type: input
+    id: country
+    attributes:
+      label: Country / region (human name)
+      placeholder: e.g. Japan
+    validations:
+      required: true
+  - type: input
+    id: law_name
+    attributes:
+      label: Law / regime name
+      placeholder: e.g. Act on the Protection of Personal Information (APPI)
+    validations:
+      required: true
+  - type: input
+    id: proposed_id
+    attributes:
+      label: Proposed module id (kebab-case)
+      placeholder: e.g. jp-appi
+  - type: input
+    id: canonical_url
+    attributes:
+      label: Official / canonical source URL
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this module is needed
+      description: Project context (no personal data of data subjects).
+    validations:
+      required: true
+  - type: dropdown
+    id: redistribution
+    attributes:
+      label: Expected redistribution
+      options:
+        - link_only
+        - mirror_ok
+        - unknown
+    validations:
+      required: true

@@ -1,0 +1,42 @@
+{
+  "id": "aws",
+  "display_name": "AWS",
+  "priority": "high",
+  "reference_skills": [
+    {
+      "name": "aws-security",
+      "url": "https://github.com/aws/agent-toolkit-for-aws"
+    }
+  ],
+  "access_profile": {
+    "user_setup_hint_en": "Authenticate locally so `aws sts get-caller-identity` works. Do not paste secrets into chat.",
+    "user_setup_hint_es": "Autentícate en tu entorno para que `aws sts get-caller-identity` funcione. No pegues secretos en el chat.",
+    "probe": "aws sts get-caller-identity"
+  },
+  "checks": [
+    {
+      "id": "aws-access-review",
+      "title": "AWS access / IAM posture (read-only)",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented"
+    },
+    {
+      "id": "aws-encryption-logging",
+      "title": "AWS encryption / logging signals",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented"
+    }
+  ]
+}

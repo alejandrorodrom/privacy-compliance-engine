@@ -1,0 +1,10 @@
+{
+  "id": "inventory",
+  "name": "Inventory Specialist",
+  "responsibilities": [
+    "Run read-only code privacy signal scans",
+    "Run platform collectors when session access is available",
+    "Record not_collected gaps when access is denied"
+  ],
+  "tools": ["scan_repository_privacy_signals", "retrieve_platform_checks"]
+}

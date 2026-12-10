@@ -1,0 +1,29 @@
+{
+  "id": "nist-pf",
+  "display_name": "NIST Privacy Framework",
+  "user_label_es": "NIST Privacy Framework — gestión de riesgos de privacidad",
+  "user_label_en": "NIST Privacy Framework — privacy risk management",
+  "type": "guidance",
+  "canonical_url": "https://www.nist.gov/privacy-framework",
+  "citation": "NIST Privacy Framework",
+  "review_status": "unverified",
+  "redistribution": "mirror_ok",
+  "update_policy": "latest",
+  "source": "standards_body",
+  "baseline": true,
+  "version": "check-remote",
+  "version_check_url": "https://www.nist.gov/privacy-framework",
+  "controls": [
+    {
+      "id": "nist-pf:identify",
+      "title": "Identify-P",
+      "summary": "Inventory and privacy risk identification (stub)."
+    },
+    {
+      "id": "nist-pf:protect",
+      "title": "Protect-P",
+      "summary": "Protective privacy safeguards (stub)."
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+}

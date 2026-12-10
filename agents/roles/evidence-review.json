@@ -1,0 +1,9 @@
+{
+  "id": "evidence-review",
+  "name": "Evidence Review",
+  "responsibilities": [
+    "Compare signals and platform evidence to obligations/controls",
+    "Produce findings, risks, and remediations without claiming certified compliance",
+    "Distinguish signal_found, evidence_collected, not_collected, not_applicable"
+  ]
+}

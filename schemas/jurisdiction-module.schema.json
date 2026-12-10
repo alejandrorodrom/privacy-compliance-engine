@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://privacy-compliance-engine.local/schemas/jurisdiction-module.schema.json",
+  "title": "JurisdictionModule",
+  "type": "object",
+  "required": [
+    "id",
+    "display_name",
+    "type",
+    "canonical_url",
+    "citation",
+    "review_status",
+    "redistribution",
+    "update_policy",
+    "source_language",
+    "intake_prompts"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "display_name": { "type": "string" },
+    "jurisdiction": { "type": "string" },
+    "type": { "const": "binding" },
+    "canonical_url": { "type": "string" },
+    "citation": { "type": "string" },
+    "effective_dates": {
+      "type": "object",
+      "properties": {
+        "enacted": { "type": "string" },
+        "in_force": { "type": "string" }
+      }
+    },
+    "applicability": { "type": "string" },
+    "review_status": { "type": "string", "enum": ["unverified", "verified", "backlog"] },
+    "redistribution": { "type": "string", "enum": ["mirror_ok", "link_only"] },
+    "update_policy": { "type": "string", "enum": ["latest", "pinned"] },
+    "source_language": { "type": "string" },
+    "version": { "type": "string" },
+    "version_check_url": { "type": "string" },
+    "requirements_status": { "type": "string", "enum": ["populated", "backlog"] },
+    "obligations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/obligation" }
+    },
+    "intake_prompts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/intake_prompt" }
+    },
+    "control_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["obligation_id", "control_ids"],
+        "properties": {
+          "obligation_id": { "type": "string" },
+          "control_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "disclaimer": { "type": "string" }
+  },
+  "anyOf": [
+    { "required": ["obligations"] },
+    { "required": ["requirements_status"], "properties": { "requirements_status": { "const": "backlog" } } }
+  ],
+  "$defs": {
+    "obligation": {
+      "type": "object",
+      "required": ["id", "topic", "summary", "citation", "evidence_kinds"],
+      "properties": {
+        "id": { "type": "string" },
+        "topic": {
+          "type": "string",
+          "enum": [
+            "lawful_basis",
+            "rights",
+            "retention",
+            "transfers",
+            "security",
+            "transparency",
+            "children",
+            "processors",
+            "breach",
+            "other"
+          ]
+        },
+        "summary": { "type": "string" },
+        "citation": { "type": "string" },
+        "evidence_kinds": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["code", "application", "infrastructure", "process"] }
+        }
+      }
+    },
+    "intake_prompt": {
+      "type": "object",
+      "required": ["id", "question_en", "question_es", "why_en", "why_es"],
+      "properties": {
+        "id": { "type": "string" },
+        "question_en": { "type": "string" },
+        "question_es": { "type": "string" },
+        "why_en": { "type": "string" },
+        "why_es": { "type": "string" },
+        "allow_unknown": { "type": "boolean", "default": true }
+      }
+    }
+  }
+}

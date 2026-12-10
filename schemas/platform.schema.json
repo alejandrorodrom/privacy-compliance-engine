@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://privacy-compliance-engine.local/schemas/platform.schema.json",
+  "title": "PlatformProfile",
+  "type": "object",
+  "required": ["id", "display_name", "priority", "access_profile", "checks"],
+  "properties": {
+    "id": { "type": "string" },
+    "display_name": { "type": "string" },
+    "priority": { "type": "string", "enum": ["high", "medium", "low"] },
+    "reference_skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "url"],
+        "properties": {
+          "name": { "type": "string" },
+          "url": { "type": "string" }
+        }
+      }
+    },
+    "access_profile": {
+      "type": "object",
+      "required": ["user_setup_hint_en", "user_setup_hint_es", "probe"],
+      "properties": {
+        "user_setup_hint_en": { "type": "string" },
+        "user_setup_hint_es": { "type": "string" },
+        "probe": { "type": "string" }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "control_ids", "evidence_kinds", "collector_status"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "control_ids": { "type": "array", "items": { "type": "string" } },
+          "evidence_kinds": { "type": "array", "items": { "type": "string" } },
+          "collector_status": { "type": "string", "enum": ["implemented", "stub"] }
+        }
+      }
+    }
+  }
+}

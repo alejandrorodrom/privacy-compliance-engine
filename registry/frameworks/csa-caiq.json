@@ -1,0 +1,24 @@
+{
+  "id": "csa-caiq",
+  "display_name": "CSA CAIQ / STAR (reference)",
+  "user_label_es": "CSA CAIQ / STAR (referencia) — no emite STAR",
+  "user_label_en": "CSA CAIQ / STAR (reference) — does not issue STAR",
+  "type": "guidance",
+  "canonical_url": "https://cloudsecurityalliance.org/star",
+  "citation": "CSA CAIQ / STAR",
+  "review_status": "unverified",
+  "redistribution": "link_only",
+  "update_policy": "latest",
+  "source": "standards_body",
+  "baseline": false,
+  "version": "link-only",
+  "version_check_url": "https://cloudsecurityalliance.org/star",
+  "controls": [
+    {
+      "id": "csa-caiq:self-assessment",
+      "title": "Self-assessment reference",
+      "summary": "CAIQ self-assessment reference only."
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only. Not a STAR certification."
+}

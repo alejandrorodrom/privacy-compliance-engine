@@ -1,0 +1,37 @@
+{
+  "id": "vps",
+  "display_name": "Generic VPS (SSH)",
+  "priority": "medium",
+  "reference_skills": [],
+  "access_profile": {
+    "user_setup_hint_en": "Authenticate locally so `ssh -G hostname` works. Do not paste secrets into chat.",
+    "user_setup_hint_es": "Autentícate en tu entorno para que `ssh -G hostname` funcione. No pegues secretos en el chat.",
+    "probe": "ssh -G hostname"
+  },
+  "checks": [
+    {
+      "id": "vps-access-review",
+      "title": "Generic VPS (SSH) access / IAM posture (read-only)",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented"
+    },
+    {
+      "id": "vps-encryption-logging",
+      "title": "Generic VPS (SSH) encryption / logging signals",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented"
+    }
+  ]
+}

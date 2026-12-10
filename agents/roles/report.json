@@ -1,0 +1,10 @@
+{
+  "id": "report",
+  "name": "Report Author",
+  "responsibilities": [
+    "Always emit compliance-report.md and compliance-report.json at run end",
+    "Include findings, evidence, risks, remediations by jurisdiction when applicable",
+    "Include accepted/applied changes or an explicit none section",
+    "Write summary.es.md when the user operates in Spanish"
+  ]
+}

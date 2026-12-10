@@ -1,0 +1,24 @@
+{
+  "id": "oecd-privacy",
+  "display_name": "OECD Privacy Guidelines",
+  "user_label_es": "OECD Privacy Guidelines — principios de alto nivel",
+  "user_label_en": "OECD Privacy Guidelines — high-level privacy principles",
+  "type": "guidance",
+  "canonical_url": "https://www.oecd.org/digital/ieconomy/privacy-guidelines/",
+  "citation": "OECD Privacy Guidelines",
+  "review_status": "unverified",
+  "redistribution": "link_only",
+  "update_policy": "latest",
+  "source": "standards_body",
+  "baseline": false,
+  "version": "link-only",
+  "version_check_url": "https://www.oecd.org/digital/ieconomy/privacy-guidelines/",
+  "controls": [
+    {
+      "id": "oecd:collection-limitation",
+      "title": "Collection limitation",
+      "summary": "OECD collection limitation principle (stub)."
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+}

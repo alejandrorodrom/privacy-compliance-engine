@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-10T23:19:24.971619+00:00",
+  "results": [
+    {
+      "id": "nist-pf",
+      "url": "https://www.nist.gov/privacy-framework",
+      "redistribution": "mirror_ok",
+      "fetched_at": "2026-12-10T23:19:23.425257+00:00",
+      "status": "ok",
+      "sha256": "408af0108a7dfcbae1afc1e07b3f5307e0cc21c8566cacc965b0b21b08d1358d",
+      "status_code": 200
+    },
+    {
+      "id": "asvs",
+      "url": "https://github.com/OWASP/ASVS",
+      "redistribution": "mirror_ok",
+      "fetched_at": "2026-12-10T23:19:23.941948+00:00",
+      "status": "ok",
+      "sha256": "8fba32a5faf7216c4684f5c8d78b8513f13740c41600bd91b065221054cf39fd",
+      "status_code": 200
+    },
+    {
+      "id": "nist-csf",
+      "url": "https://www.nist.gov/cyberframework",
+      "redistribution": "mirror_ok",
+      "fetched_at": "2026-12-10T23:19:24.548095+00:00",
+      "status": "ok",
+      "sha256": "f785bba2484ff5a812afec906f137574eed6bf9176aaced29ca304223a2a6d30",
+      "status_code": 200
+    }
+  ]
+}

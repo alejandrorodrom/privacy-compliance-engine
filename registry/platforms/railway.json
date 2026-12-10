@@ -1,0 +1,42 @@
+{
+  "id": "railway",
+  "display_name": "Railway",
+  "priority": "medium",
+  "reference_skills": [
+    {
+      "name": "use-railway",
+      "url": "https://github.com/railwayapp/railway-skills"
+    }
+  ],
+  "access_profile": {
+    "user_setup_hint_en": "Authenticate locally so `railway whoami` works. Do not paste secrets into chat.",
+    "user_setup_hint_es": "Autentícate en tu entorno para que `railway whoami` funcione. No pegues secretos en el chat.",
+    "probe": "railway whoami"
+  },
+  "checks": [
+    {
+      "id": "railway-access-review",
+      "title": "Railway access / IAM posture (read-only)",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "stub"
+    },
+    {
+      "id": "railway-encryption-logging",
+      "title": "Railway encryption / logging signals",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "stub"
+    }
+  ]
+}

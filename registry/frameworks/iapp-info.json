@@ -1,0 +1,18 @@
+{
+  "id": "iapp-info",
+  "display_name": "IAPP certifications (informational)",
+  "user_label_es": "IAPP (CIPP/CIPM) — certificación profesional externa",
+  "user_label_en": "IAPP (CIPP/CIPM) — external professional certification",
+  "type": "guidance",
+  "canonical_url": "https://iapp.org/certify/",
+  "citation": "IAPP certification programs",
+  "review_status": "unverified",
+  "redistribution": "link_only",
+  "update_policy": "latest",
+  "source": "standards_body",
+  "baseline": false,
+  "version": "link-only",
+  "version_check_url": "https://iapp.org/certify/",
+  "controls": [],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only. Informational only; not an audit module."
+}

@@ -1,0 +1,42 @@
+{
+  "id": "netlify",
+  "display_name": "Netlify",
+  "priority": "medium",
+  "reference_skills": [
+    {
+      "name": "netlify-agent-runner",
+      "url": "https://github.com/netlify/context-and-tools"
+    }
+  ],
+  "access_profile": {
+    "user_setup_hint_en": "Authenticate locally so `netlify status` works. Do not paste secrets into chat.",
+    "user_setup_hint_es": "Autentícate en tu entorno para que `netlify status` funcione. No pegues secretos en el chat.",
+    "probe": "netlify status"
+  },
+  "checks": [
+    {
+      "id": "netlify-access-review",
+      "title": "Netlify access / IAM posture (read-only)",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "stub"
+    },
+    {
+      "id": "netlify-encryption-logging",
+      "title": "Netlify encryption / logging signals",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "stub"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "iso27001",
+  "display_name": "ISO/IEC 27001",
+  "user_label_es": "ISO/IEC 27001 — sistema de gestión de seguridad de la información",
+  "user_label_en": "ISO/IEC 27001 — information security management system",
+  "type": "guidance",
+  "canonical_url": "https://www.iso.org/standard/27001",
+  "citation": "ISO/IEC 27001",
+  "review_status": "unverified",
+  "redistribution": "link_only",
+  "update_policy": "latest",
+  "source": "standards_body",
+  "baseline": true,
+  "version": "link-only",
+  "version_check_url": "https://www.iso.org/standard/27001",
+  "controls": [
+    {
+      "id": "iso27001:access-control",
+      "title": "Access control",
+      "summary": "ISMS access control theme (stub)."
+    },
+    {
+      "id": "iso27001:cryptography",
+      "title": "Cryptography",
+      "summary": "Cryptographic controls theme (stub)."
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only. Paid ISO text is link_only."
+}

@@ -1,0 +1,9 @@
+{
+  "description": "Shared control ids used across jurisdiction stubs",
+  "controls": [
+    "iso27701:privacy-management",
+    "iso27001:access-control",
+    "nist-pf:protect",
+    "asvs:v5-data-protection"
+  ]
+}

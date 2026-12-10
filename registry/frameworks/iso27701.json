@@ -1,0 +1,29 @@
+{
+  "id": "iso27701",
+  "display_name": "ISO/IEC 27701",
+  "user_label_es": "ISO/IEC 27701 — sistema de gestión de información de privacidad",
+  "user_label_en": "ISO/IEC 27701 — privacy information management system",
+  "type": "guidance",
+  "canonical_url": "https://www.iso.org/standard/71670.html",
+  "citation": "ISO/IEC 27701",
+  "review_status": "unverified",
+  "redistribution": "link_only",
+  "update_policy": "latest",
+  "source": "standards_body",
+  "baseline": true,
+  "version": "link-only",
+  "version_check_url": "https://www.iso.org/standard/71670.html",
+  "controls": [
+    {
+      "id": "iso27701:privacy-management",
+      "title": "Privacy management",
+      "summary": "PIMS governance controls (stub)."
+    },
+    {
+      "id": "iso27701:pii-controllers",
+      "title": "PII controller guidance",
+      "summary": "Controller-oriented privacy controls (stub)."
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only. Paid ISO text is link_only."
+}

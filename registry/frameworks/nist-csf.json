@@ -1,0 +1,29 @@
+{
+  "id": "nist-csf",
+  "display_name": "NIST Cybersecurity Framework",
+  "user_label_es": "NIST CSF — gestión de riesgos de ciberseguridad",
+  "user_label_en": "NIST CSF — cybersecurity risk management",
+  "type": "guidance",
+  "canonical_url": "https://www.nist.gov/cyberframework",
+  "citation": "NIST CSF",
+  "review_status": "unverified",
+  "redistribution": "mirror_ok",
+  "update_policy": "latest",
+  "source": "standards_body",
+  "baseline": false,
+  "version": "check-remote",
+  "version_check_url": "https://www.nist.gov/cyberframework",
+  "controls": [
+    {
+      "id": "nist-csf:protect",
+      "title": "Protect",
+      "summary": "CSF Protect function (stub)."
+    },
+    {
+      "id": "nist-csf:detect",
+      "title": "Detect",
+      "summary": "CSF Detect function (stub)."
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+}

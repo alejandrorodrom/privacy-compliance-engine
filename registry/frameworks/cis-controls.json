@@ -1,0 +1,24 @@
+{
+  "id": "cis-controls",
+  "display_name": "CIS Controls",
+  "user_label_es": "CIS Controls — defensas técnicas prioritarias",
+  "user_label_en": "CIS Controls — prioritized technical defenses",
+  "type": "guidance",
+  "canonical_url": "https://www.cisecurity.org/controls",
+  "citation": "CIS Controls",
+  "review_status": "unverified",
+  "redistribution": "link_only",
+  "update_policy": "latest",
+  "source": "standards_body",
+  "baseline": false,
+  "version": "link-only",
+  "version_check_url": "https://www.cisecurity.org/controls",
+  "controls": [
+    {
+      "id": "cis:inventory",
+      "title": "Asset inventory",
+      "summary": "Hardware/software inventory controls (stub)."
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+}

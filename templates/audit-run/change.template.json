@@ -1,0 +1,11 @@
+{
+  "id": "change-<slug>",
+  "status": "applied",
+  "summary": "",
+  "resource": "",
+  "approved_by": "user",
+  "approved_at": "<iso8601>",
+  "before": {},
+  "after": {},
+  "environment": "dev"
+}

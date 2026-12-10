@@ -1,0 +1,42 @@
+{
+  "id": "fly",
+  "display_name": "Fly.io",
+  "priority": "medium",
+  "reference_skills": [
+    {
+      "name": "fly",
+      "url": "https://github.com/superfly/skills"
+    }
+  ],
+  "access_profile": {
+    "user_setup_hint_en": "Authenticate locally so `fly auth whoami` works. Do not paste secrets into chat.",
+    "user_setup_hint_es": "Autentícate en tu entorno para que `fly auth whoami` funcione. No pegues secretos en el chat.",
+    "probe": "fly auth whoami"
+  },
+  "checks": [
+    {
+      "id": "fly-access-review",
+      "title": "Fly.io access / IAM posture (read-only)",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "stub"
+    },
+    {
+      "id": "fly-encryption-logging",
+      "title": "Fly.io encryption / logging signals",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "stub"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://privacy-compliance-engine.local/schemas/compliance-report.schema.json",
+  "title": "ComplianceReport",
+  "type": "object",
+  "required": [
+    "run_id",
+    "mode",
+    "disclaimer",
+    "findings",
+    "evidence_summary",
+    "risks",
+    "remediations",
+    "changes",
+    "counts"
+  ],
+  "properties": {
+    "run_id": { "type": "string" },
+    "mode": { "type": "string", "enum": ["jurisdiction", "global_standards", "combined"] },
+    "modules": { "type": "array", "items": { "type": "string" } },
+    "frameworks": { "type": "array", "items": { "type": "string" } },
+    "disclaimer": { "type": "string" },
+    "findings": { "type": "array" },
+    "evidence_summary": { "type": "array" },
+    "risks": { "type": "array" },
+    "remediations": { "type": "array" },
+    "changes": { "type": "array" },
+    "counts": {
+      "type": "object",
+      "required": ["evaluated", "pass", "fail", "gap", "suggested", "applied", "rejected"],
+      "properties": {
+        "evaluated": { "type": "integer" },
+        "pass": { "type": "integer" },
+        "fail": { "type": "integer" },
+        "gap": { "type": "integer" },
+        "suggested": { "type": "integer" },
+        "applied": { "type": "integer" },
+        "rejected": { "type": "integer" }
+      }
+    }
+  }
+}

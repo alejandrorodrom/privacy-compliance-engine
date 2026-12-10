@@ -1,0 +1,27 @@
+# Runtime / local
+audit-runs/*
+!audit-runs/.gitkeep
+dist/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Normative cache (catalog stays in git; heavy mirrors do not)
+registry/sources/*
+!registry/sources/.gitkeep
+!registry/sources/manifest.json
+
+# Node / MCP
+mcp-server/node_modules/
+mcp-server/dist/
+node_modules/
+
+# Secrets / env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json

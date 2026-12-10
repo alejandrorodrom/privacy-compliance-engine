@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://privacy-compliance-engine.local/schemas/catalog-entry.schema.json",
+  "title": "CatalogEntry",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "display_name",
+    "type",
+    "canonical_url",
+    "review_status",
+    "redistribution",
+    "update_policy"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "kind": { "type": "string", "enum": ["jurisdiction", "framework", "platform", "professional_cert"] },
+    "display_name": { "type": "string" },
+    "user_label_es": { "type": "string" },
+    "user_label_en": { "type": "string" },
+    "type": { "type": "string", "enum": ["binding", "guidance", "professional_cert"] },
+    "jurisdiction": { "type": "string" },
+    "canonical_url": { "type": "string", "format": "uri" },
+    "version": { "type": "string" },
+    "version_check_url": { "type": "string", "format": "uri" },
+    "source_language": { "type": "string" },
+    "review_status": { "type": "string", "enum": ["unverified", "verified", "backlog"] },
+    "redistribution": { "type": "string", "enum": ["mirror_ok", "link_only"] },
+    "update_policy": { "type": "string", "enum": ["latest", "pinned"] },
+    "baseline": { "type": "boolean" },
+    "source": {
+      "type": "string",
+      "enum": ["standards_body", "official_legislation", "owasp_official_skill", "vendor_skill", "community"]
+    },
+    "citation": { "type": "string" },
+    "module_path": { "type": "string" }
+  },
+  "additionalProperties": true
+}

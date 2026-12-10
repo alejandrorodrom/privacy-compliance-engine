@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "privacy-compliance": {
+      "command": "node",
+      "args": ["/absolute/path/to/privacy-compliance-engine/mcp-server/dist/index.js"],
+      "cwd": "/absolute/path/to/privacy-compliance-engine",
+      "env": {}
+    }
+  }
+}

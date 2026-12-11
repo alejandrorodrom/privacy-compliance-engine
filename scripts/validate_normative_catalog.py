@@ -42,6 +42,11 @@ def validate_module(path: Path, kind: str) -> list[str]:
             errors.append("missing:obligations_or_backlog")
         if not data.get("source_language"):
             errors.append("missing:source_language")
+        for rem in data.get("out_of_scope_reminders") or []:
+            for key in ("id", "title_es", "summary_es", "citation"):
+                if not rem.get(key):
+                    errors.append(f"out_of_scope_reminder_missing:{rem.get('id', '?')}:{key}")
+                    break
     if kind == "framework":
         if data.get("type") != "guidance":
             errors.append("framework_must_be_guidance")

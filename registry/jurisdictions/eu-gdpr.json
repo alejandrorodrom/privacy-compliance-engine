@@ -4,206 +4,567 @@
   "jurisdiction": "EU",
   "type": "binding",
   "canonical_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
-  "citation": "Regulation (EU) 2016/679 (GDPR)",
-  "effective_dates": {},
-  "applicability": "See official source for territorial and material scope. Unverified stub.",
+  "citation": "Regulation (EU) 2016/679 (GDPR); EDPB guidelines — verify official current text",
+  "effective_dates": {
+    "in_force": "2018-05-25"
+  },
+  "applicability": "Alcance de este módulo (motor de auditoría técnica): sistemas digitales — código, APIs, aplicaciones, bases de datos, almacenamiento, logs, backups digitales, cloud/SaaS e integraciones bajo GDPR (ámbito territorial art. 3). Fuera de alcance: designación/gestión del DPO (arts. 37–39), DPIA documental (art. 35), registro de actividades RoPA como gobernanza (art. 30; sí se auditan señales técnicas de inventario), consultas previas (art. 36), trámites ante autoridades de control/EDPB, y controles físicos/papel. Stub de investigación: no es asesoría legal ni certificación.",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source_language": "en",
-  "version": "research-stub",
+  "version": "research-v3-tech-scope-gdpr-eu",
   "version_check_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
   "requirements_status": "populated",
   "obligations": [
     {
-      "id": "lawful_basis",
+      "id": "tech_pii_inventory",
+      "topic": "other",
+      "summary": "Inventariar en código/esquemas/config dónde viven datos personales y categorías especiales (tablas, buckets, logs, colas, analytics, backups) y qué sistemas los tratan.",
+      "citation": "GDPR Arts. 4, 5, 30, 32",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_lawful_basis_signals",
       "topic": "lawful_basis",
-      "summary": "Identify and document lawful basis / consent or other grounds for processing.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "code"
-      ]
+      "summary": "Modelar en producto la base jurídica del tratamiento (art. 6: consentimiento, contrato, obligación legal, interés vital, interés público, interés legítimo) y no capturar sin base aplicable.",
+      "citation": "GDPR Art. 6",
+      "evidence_kinds": ["code", "application"]
     },
     {
-      "id": "transparency",
+      "id": "tech_consent_capture",
+      "topic": "lawful_basis",
+      "summary": "Cuando aplique consentimiento: libre, específico, informado e inequívoco; acción afirmativa clara; granularidad por finalidades; carga de la prueba del responsable; persistir prueba.",
+      "citation": "GDPR Arts. 4(11), 7",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_consent_withdraw",
+      "topic": "lawful_basis",
+      "summary": "Retirada del consentimiento tan fácil como darlo; efecto en flags/jobs/downstream; no condicionar el servicio a consentimiento innecesario.",
+      "citation": "GDPR Art. 7(3)–(4)",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_special_categories",
+      "topic": "lawful_basis",
+      "summary": "Detectar categorías especiales (art. 9) y datos relativos a condenas/infracciones (art. 10); restringir a excepciones aplicables; acceso/cifrado reforzados.",
+      "citation": "GDPR Arts. 9–10",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_purpose_limitation",
+      "topic": "lawful_basis",
+      "summary": "Finalidades determinadas, explícitas y legítimas en código; no tratar de forma incompatible; nueva base/información si cambia la finalidad.",
+      "citation": "GDPR Arts. 5(1)(b), 6(4)",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_data_minimization",
+      "topic": "other",
+      "summary": "Adecuación, pertinencia y limitación a lo necesario; sin PII sobrante en logs/debug/telemetría.",
+      "citation": "GDPR Art. 5(1)(c)",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_accuracy",
+      "topic": "other",
+      "summary": "Exactitud y actualización; soporte técnico de rectificación de datos inexactos.",
+      "citation": "GDPR Arts. 5(1)(d), 16",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_transparency_notices",
       "topic": "transparency",
-      "summary": "Provide privacy notice / transparency to data subjects.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "application"
-      ]
+      "summary": "Información clara y accesible al interesado (arts. 12–14): identidad del responsable, finalidades, bases, destinatarios, transferencias, plazos, derechos, contacto DPO si aplica.",
+      "citation": "GDPR Arts. 12–14",
+      "evidence_kinds": ["application"]
     },
     {
-      "id": "rights",
+      "id": "tech_rights_access",
       "topic": "rights",
-      "summary": "Enable data subject rights workflows (access, deletion, etc. as applicable).",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "application",
-        "code"
-      ]
+      "summary": "Canal técnico para derecho de acceso (copia de datos y metadatos del art. 15).",
+      "citation": "GDPR Art. 15",
+      "evidence_kinds": ["application", "code"]
     },
     {
-      "id": "security",
-      "topic": "security",
-      "summary": "Implement appropriate security measures for personal data.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "infrastructure",
-        "code",
-        "application"
-      ]
+      "id": "tech_rights_rectify",
+      "topic": "rights",
+      "summary": "API/UI de rectificación; propagar correcciones a destinatarios cuando proceda (art. 19).",
+      "citation": "GDPR Arts. 16, 19",
+      "evidence_kinds": ["application", "code", "infrastructure"]
     },
     {
-      "id": "retention",
+      "id": "tech_rights_erasure",
+      "topic": "rights",
+      "summary": "Supresión («derecho al olvido») cuando procedan las causales del art. 17; borrado en stores/backups/downstream según diseño.",
+      "citation": "GDPR Art. 17",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_rights_restriction",
+      "topic": "rights",
+      "summary": "Restricción del tratamiento (art. 18): marcar/bloquear procesamiento mientras se resuelve contestación o reclamación.",
+      "citation": "GDPR Art. 18",
+      "evidence_kinds": ["application", "code", "infrastructure"]
+    },
+    {
+      "id": "tech_rights_portability",
+      "topic": "rights",
+      "summary": "Portabilidad en formato estructurado, de uso común y lectura mecánica; transmisión directa a otro responsable cuando sea técnicamente posible.",
+      "citation": "GDPR Art. 20",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_rights_object",
+      "topic": "rights",
+      "summary": "Oposición al tratamiento basado en interés legítimo/interés público y a marketing directo; efecto inmediato en flags/pipelines de marketing.",
+      "citation": "GDPR Art. 21",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_automated_decisions",
+      "topic": "rights",
+      "summary": "Si hay decisiones automatizadas/perfiles con efectos jurídicos o significativamente similares: salvaguardas, intervención humana, derecho a expresar punto de vista e impugnación.",
+      "citation": "GDPR Art. 22",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_rights_channel",
+      "topic": "rights",
+      "summary": "Medios electrónicos para ejercer derechos; facilitar el ejercicio (art. 12); autenticación razonable de identidad.",
+      "citation": "GDPR Art. 12",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_storage_limitation",
       "topic": "retention",
-      "summary": "Define and enforce retention / deletion limits.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "infrastructure",
-        "code"
-      ]
+      "summary": "Limitación del plazo de conservación; jobs de TTL/purga en stores, logs y backups digitales alineados a finalidad.",
+      "citation": "GDPR Art. 5(1)(e)",
+      "evidence_kinds": ["code", "application", "infrastructure"]
     },
     {
-      "id": "transfers",
+      "id": "tech_privacy_by_design_default",
+      "topic": "security",
+      "summary": "Protección de datos desde el diseño y por defecto: medidas técnicas que implementen principios (minimización, seudonimización) por defecto.",
+      "citation": "GDPR Art. 25",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_iam_authn_authz",
+      "topic": "security",
+      "summary": "Autenticación/autorización fuerte; control de acceso; separación de roles admin vs app.",
+      "citation": "GDPR Art. 32",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_security_of_processing",
+      "topic": "security",
+      "summary": "Medidas técnicas adecuadas al riesgo: confidencialidad, integridad, disponibilidad y resiliencia; seudonimización/cifrado; capacidad de restauración; evaluación regular de eficacia.",
+      "citation": "GDPR Art. 32",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_audit_logs",
+      "topic": "security",
+      "summary": "Logs de acceso/cambio a PII con retención controlada; sin volcar PII innecesaria; soporte a accountability y detección de incidentes.",
+      "citation": "GDPR Arts. 5(2), 32",
+      "evidence_kinds": ["code", "infrastructure"]
+    },
+    {
+      "id": "tech_anti_exfiltration",
+      "topic": "security",
+      "summary": "Controles técnicos contra acceso/revelación no autorizados (egress, secrets, least privilege en APIs y buckets).",
+      "citation": "GDPR Art. 32",
+      "evidence_kinds": ["code", "infrastructure"]
+    },
+    {
+      "id": "tech_encryption_transit_rest",
+      "topic": "security",
+      "summary": "Cifrado en tránsito y en reposo para almacenes/canales con datos personales, especialmente categorías especiales.",
+      "citation": "GDPR Art. 32(1)(a)",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_digital_backups",
+      "topic": "security",
+      "summary": "Backups digitales con controles de acceso, cifrado y alineación a retención/supresión; restauración de disponibilidad.",
+      "citation": "GDPR Art. 32(1)(c)",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_processor_bindings",
+      "topic": "processors",
+      "summary": "Encargados (processors) solo tratan bajo instrucciones documentadas; scope de integraciones SaaS/cloud; prohibir usos distintos; sub-encargados controlados.",
+      "citation": "GDPR Art. 28",
+      "evidence_kinds": ["application", "infrastructure", "code"]
+    },
+    {
+      "id": "tech_outsourced_platforms",
+      "topic": "processors",
+      "summary": "Inventariar plataformas externalizadas que tratan PII; bindings/permisos mínimos; señales de que el encargado ayuda en derechos e incidentes.",
+      "citation": "GDPR Arts. 28, 32",
+      "evidence_kinds": ["infrastructure", "application"]
+    },
+    {
+      "id": "tech_cross_border_transfer",
       "topic": "transfers",
-      "summary": "Assess cross-border transfers and safeguards if applicable.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "infrastructure",
-        "process"
-      ]
+      "summary": "Mapear transferencias fuera del EEE (regiones cloud, CDNs, vendors); señales de necesidad de mecanismo válido (adecuación, SCC, BCR, excepciones art. 49).",
+      "citation": "GDPR Arts. 44–49",
+      "evidence_kinds": ["infrastructure", "application", "code"]
     },
     {
-      "id": "dpia",
-      "topic": "other",
-      "summary": "Assess need for DPIA for high-risk processing.",
-      "citation": "GDPR Art. 35",
-      "evidence_kinds": [
-        "process"
-      ]
+      "id": "tech_children",
+      "topic": "children",
+      "summary": "Si hay servicios de la sociedad de la información a menores: verificar edad; consentimiento parental cuando aplique (umbral art. 8 / derecho del Estado miembro, típicamente 13–16).",
+      "citation": "GDPR Art. 8",
+      "evidence_kinds": ["application", "code"]
     },
     {
-      "id": "dpo",
-      "topic": "other",
-      "summary": "Determine DPO appointment requirements.",
-      "citation": "GDPR Arts. 37-39",
-      "evidence_kinds": [
-        "process"
-      ]
+      "id": "tech_incident_detect_escalate",
+      "topic": "breach",
+      "summary": "Detección/escalamiento técnico de violaciones de seguridad para habilitar notificación a la autoridad (≤72 h cuando proceda) y al interesado si hay alto riesgo.",
+      "citation": "GDPR Arts. 33–34",
+      "evidence_kinds": ["infrastructure", "code", "application"]
+    },
+    {
+      "id": "tech_db_storage_hardening",
+      "topic": "security",
+      "summary": "Endurecer DB/object storage: acceso restringido, cifrado, sin exposición pública de PII, segregación de entornos.",
+      "citation": "GDPR Art. 32",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_secrets_and_admin_separation",
+      "topic": "security",
+      "summary": "Secretos fuera del código; rotación; separación de privilegios admin; seudonimización donde reduzca riesgo de atribución.",
+      "citation": "GDPR Arts. 4(5), 25, 32",
+      "evidence_kinds": ["code", "infrastructure"]
+    },
+    {
+      "id": "tech_least_privilege_ops",
+      "topic": "security",
+      "summary": "Acceso operativo a PII con mínimo privilegio; just-in-time/admin break-glass documentado en config/IAM.",
+      "citation": "GDPR Art. 32",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_integrity_confidentiality",
+      "topic": "security",
+      "summary": "Integridad y confidencialidad en el ciclo de vida digital: controles contra alteración, pérdida y tratamiento no autorizado.",
+      "citation": "GDPR Art. 5(1)(f)",
+      "evidence_kinds": ["code", "application", "infrastructure"]
     }
   ],
   "intake_prompts": [
     {
-      "id": "project_name",
-      "question_en": "What is the project or product name?",
-      "question_es": "¿Cómo se llama el proyecto o producto?",
-      "why_en": "We need a clear scope label for the audit run artifacts.",
-      "why_es": "Necesitamos un nombre claro de alcance para los artefactos del run.",
-      "allow_unknown": false
-    },
-    {
-      "id": "stack",
-      "question_en": "What technologies and stack do you use (languages, frameworks, mobile/web/API)?",
-      "question_es": "¿Qué tecnologías y stack usas (lenguajes, frameworks, mobile/web/API)?",
-      "why_en": "Technical stack drives which code and platform checks apply.",
-      "why_es": "El stack define qué checks de código y plataforma aplican.",
+      "id": "system_purpose",
+      "question_en": "What is the system’s purpose and which personal-data processing does it perform for people in the EU/EEA (or under Art. 3 extraterritorial reach)?",
+      "question_es": "¿Cuál es el propósito del sistema y qué tratamientos de datos personales realiza respecto de personas en la UE/EEE (o bajo el alcance extraterritorial del art. 3)?",
+      "why_en": "Scopes GDPR Art. 3 applicability and purpose limitation.",
+      "why_es": "Delimita alcance GDPR art. 3 y limitación de finalidad.",
       "allow_unknown": true
     },
     {
-      "id": "infrastructure",
-      "question_en": "Which infrastructure/platforms host the system (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "question_es": "¿En qué infraestructura/plataformas corre el sistema (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "why_en": "Platform collectors only run for declared environments.",
-      "why_es": "Los collectors de plataforma solo corren en lo que declares.",
+      "id": "platforms",
+      "question_en": "Which infrastructure/platforms host the system and data (cloud regions, DB, CDN, email, AI APIs)?",
+      "question_es": "¿Qué infraestructura/plataformas alojan el sistema y los datos (regiones cloud, DB, CDN, email, APIs de IA)?",
+      "why_en": "Collectors and Chapter V transfer tech checks.",
+      "why_es": "Collectors y checks técnicos del Capítulo V (transferencias).",
+      "allow_unknown": true
+    },
+    {
+      "id": "data_stores",
+      "question_en": "Where is personal data stored (Postgres, D1, R2/S3, Redis, logs, analytics)? Do not paste real values.",
+      "question_es": "¿Dónde se almacenan datos personales (Postgres, D1, R2/S3, Redis, logs, analytics)? No pegues valores reales.",
+      "why_en": "Targets storage hardening, retention, and encryption.",
+      "why_es": "Apunta endurecimiento, retención y cifrado.",
       "allow_unknown": true
     },
     {
       "id": "data_categories",
-      "question_en": "What categories of personal data are stored or processed (not the actual values)?",
-      "question_es": "¿Qué categorías de datos personales se almacenan o tratan (no los valores reales)?",
-      "why_en": "Data categories inform applicable obligations without collecting PII samples.",
-      "why_es": "Las categorías informan obligaciones sin recolectar PII real.",
+      "question_en": "What field categories exist (personal, special categories Art. 9, criminal Art. 10, children)?",
+      "question_es": "¿Qué categorías de campos hay (personales, categorías especiales art. 9, condenas art. 10, menores)?",
+      "why_en": "Arts. 8–10 impose stricter technical constraints.",
+      "why_es": "Los arts. 8–10 imponen restricciones técnicas más estrictas.",
       "allow_unknown": true
     },
     {
       "id": "data_subjects",
-      "question_en": "Who are the data subjects (customers, employees, minors, etc.)?",
-      "question_es": "¿Quiénes son los titulares (clientes, empleados, menores, etc.)?",
-      "why_en": "Subject type affects special protections (e.g., children).",
-      "why_es": "El tipo de titular afecta protecciones especiales (p. ej. menores).",
+      "question_en": "Who are the data subjects (customers, employees, children using ISS)?",
+      "question_es": "¿Quiénes son los interesados (clientes, empleados, menores en servicios de la sociedad de la información)?",
+      "why_en": "Art. 8 parental-consent rules for information society services.",
+      "why_es": "El art. 8 regula consentimiento parental en servicios de la sociedad de la información.",
+      "allow_unknown": true
+    },
+    {
+      "id": "integrations_egress",
+      "question_en": "Which third parties receive personal data (processor vs controller/joint)? Any outside the EEA?",
+      "question_es": "¿Qué terceros reciben datos (encargado vs responsable/corresponsables)? ¿Alguno fuera del EEE?",
+      "why_en": "Maps Arts. 26–28 and Chapter V transfers.",
+      "why_es": "Mapea arts. 26–28 y transferencias Capítulo V.",
+      "allow_unknown": true
+    },
+    {
+      "id": "rights_tech_channel",
+      "question_en": "Is there a technical channel for access, rectification, erasure, restriction, portability, objection?",
+      "question_es": "¿Hay canal técnico para acceso, rectificación, supresión, limitación, portabilidad, oposición?",
+      "why_en": "Arts. 12–22 require operable rights within one month (extendable).",
+      "why_es": "Los arts. 12–22 exigen derechos operables en un mes (prorrogable).",
+      "allow_unknown": true
+    },
+    {
+      "id": "automated_profiling",
+      "question_en": "Do you use automated decision-making or profiling with legal/similarly significant effects?",
+      "question_es": "¿Usas decisiones automatizadas o perfiles con efectos jurídicos o significativamente similares?",
+      "why_en": "Art. 22 requires safeguards and human intervention.",
+      "why_es": "El art. 22 exige salvaguardas e intervención humana.",
+      "allow_unknown": true
+    },
+    {
+      "id": "retention_jobs",
+      "question_en": "Are there retention/TTL/purge jobs for personal data stores and logs?",
+      "question_es": "¿Hay jobs de retención/TTL/purga para almacenes de datos personales y logs?",
+      "why_en": "Art. 5(1)(e) storage limitation must be enforceable in systems.",
+      "why_es": "La limitación del plazo de conservación (art. 5(1)(e)) debe ser enforceable en sistemas.",
+      "allow_unknown": true
+    },
+    {
+      "id": "security_observability",
+      "question_en": "What auth, encryption, audit-log, and incident-alert stack do you use for PII systems?",
+      "question_es": "¿Qué stack de auth, cifrado, audit-log y alertas usas en sistemas con PII?",
+      "why_en": "Maps Art. 32 security and Arts. 33–34 breach detection.",
+      "why_es": "Mapea seguridad art. 32 y detección de violaciones arts. 33–34.",
+      "allow_unknown": true
+    },
+    {
+      "id": "lead_authority",
+      "question_en": "Do you have an EU/EEA establishment or representative, and which supervisory authority is most relevant?",
+      "question_es": "¿Tienes establecimiento o representante en la UE/EEE, y qué autoridad de control es la más relevante?",
+      "why_en": "Helps frame Art. 27 representative and one-stop-shop context (not a code check).",
+      "why_es": "Enmarca representante art. 27 y ventanilla única (no es check de código).",
       "allow_unknown": true
     }
   ],
   "control_mappings": [
     {
-      "obligation_id": "lawful_basis",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect"
-      ]
+      "obligation_id": "tech_pii_inventory",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "transparency",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_lawful_basis_signals",
+      "control_ids": ["iso27701:pii-controllers", "nist-pf:protect"]
     },
     {
-      "obligation_id": "rights",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_consent_capture",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "security",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect"
-      ]
+      "obligation_id": "tech_consent_withdraw",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "retention",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control"
-      ]
+      "obligation_id": "tech_special_categories",
+      "control_ids": ["iso27001:access-control", "asvs:v5-data-protection", "iso27701:privacy-management"]
     },
     {
-      "obligation_id": "transfers",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_purpose_limitation",
+      "control_ids": ["iso27701:pii-controllers", "nist-pf:protect"]
     },
     {
-      "obligation_id": "dpia",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control"
-      ]
+      "obligation_id": "tech_data_minimization",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "dpo",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control"
-      ]
+      "obligation_id": "tech_accuracy",
+      "control_ids": ["asvs:v5-data-protection", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_transparency_notices",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_rights_access",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_rectify",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_erasure",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_rights_restriction",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_portability",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_object",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_automated_decisions",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_channel",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_storage_limitation",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_privacy_by_design_default",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_iam_authn_authz",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_security_of_processing",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_audit_logs",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_anti_exfiltration",
+      "control_ids": ["iso27001:access-control", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_encryption_transit_rest",
+      "control_ids": ["iso27001:cryptography", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_digital_backups",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_processor_bindings",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control"]
+    },
+    {
+      "obligation_id": "tech_outsourced_platforms",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_cross_border_transfer",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_children",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_incident_detect_escalate",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_db_storage_hardening",
+      "control_ids": ["iso27001:access-control", "iso27001:cryptography", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_secrets_and_admin_separation",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_least_privilege_ops",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth"]
+    },
+    {
+      "obligation_id": "tech_integrity_confidentiality",
+      "control_ids": ["iso27001:access-control", "iso27001:cryptography", "nist-pf:protect"]
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_dpo",
+      "title_es": "Delegado de protección de datos (DPO)",
+      "title_en": "Data Protection Officer (DPO)",
+      "summary_es": "Valorar designación obligatoria (art. 37), publicar contacto y garantizar independencia — gestión, no escaneo de código.",
+      "summary_en": "Assess mandatory appointment (Art. 37), publish contact details and ensure independence — organizational, not a code scan.",
+      "citation": "GDPR Arts. 37–39"
+    },
+    {
+      "id": "remind_dpia",
+      "title_es": "Evaluación de impacto (DPIA) y consulta previa",
+      "title_en": "Data protection impact assessment (DPIA) and prior consultation",
+      "summary_es": "Realizar DPIA documental cuando el tratamiento entrañe alto riesgo (art. 35); consultar a la autoridad si el riesgo residual es alto (art. 36).",
+      "summary_en": "Perform a documented DPIA for high-risk processing (Art. 35); consult the authority if residual risk remains high (Art. 36).",
+      "citation": "GDPR Arts. 35–36; EDPB guidelines on DPIA"
+    },
+    {
+      "id": "remind_ropa",
+      "title_es": "Registro de actividades de tratamiento (RoPA)",
+      "title_en": "Records of processing activities (RoPA)",
+      "summary_es": "Mantener registro formal art. 30 (salvo excepciones de empresa pequeña) — más allá de señales en código.",
+      "summary_en": "Keep formal Art. 30 records (subject to SME exceptions) — beyond code signals.",
+      "citation": "GDPR Art. 30"
+    },
+    {
+      "id": "remind_breach_72h",
+      "title_es": "Notificación de violación a la autoridad (≤72 h) y al interesado",
+      "title_en": "Breach notice to the supervisory authority (≤72 h) and to the data subject",
+      "summary_es": "Además de detectar/escalar: procedimiento para notificar a la autoridad de control sin dilación indebida y, a ser posible, ≤72 h (art. 33); comunicar al interesado si hay alto riesgo (art. 34).",
+      "summary_en": "Beyond detect/escalate: procedures to notify the supervisory authority without undue delay and, where feasible, within 72 hours (Art. 33); communicate to the data subject if high risk (Art. 34).",
+      "citation": "GDPR Arts. 33–34"
+    },
+    {
+      "id": "remind_rights_sla",
+      "title_es": "Plazos de atención de derechos (~1 mes) y reclamación ante autoridad",
+      "title_en": "Rights attention SLAs (~1 month) and supervisory authority complaints",
+      "summary_es": "El módulo pide canal técnico; aparte: responder en un mes (prorrogable dos meses más con aviso) y vías de reclamación ante la autoridad de control.",
+      "summary_en": "The module requires a technical channel; separately respond within one month (extendable by two with notice) and support supervisory authority complaint paths.",
+      "citation": "GDPR Arts. 12, 77"
+    },
+    {
+      "id": "remind_intl_transfer_mechanisms",
+      "title_es": "Mecanismos de transferencia internacional (adecuación / SCC / BCR)",
+      "title_en": "International transfer mechanisms (adequacy / SCCs / BCRs)",
+      "summary_es": "Este run señala egress técnico; formalizar mecanismo Capítulo V (decisión de adecuación, SCC, BCR, códigos/certificación o excepciones art. 49) con legal; considerar TIA/transfer risk assessment según orientación EDPB.",
+      "summary_en": "This run flags technical egress; formalize a Chapter V mechanism (adequacy, SCCs, BCRs, codes/certification or Art. 49 derogations) with legal; consider TIA per EDPB guidance.",
+      "citation": "GDPR Arts. 44–49; EDPB Recommendations 01/2020"
+    },
+    {
+      "id": "remind_processor_contract",
+      "title_es": "Contrato / cláusulas con encargados del tratamiento",
+      "title_en": "Processor contracts / Art. 28 terms",
+      "summary_es": "Formalizar contrato art. 28 (instrucciones, confidencialidad, subencargados, asistencia en derechos/brechas, borrado/devolución) más allá de la config cloud.",
+      "summary_en": "Formalize an Art. 28 contract (instructions, confidentiality, sub-processors, assistance on rights/breaches, deletion/return) beyond cloud config.",
+      "citation": "GDPR Art. 28"
+    },
+    {
+      "id": "remind_representative",
+      "title_es": "Representante en la UE (art. 27) / ventanilla única",
+      "title_en": "EU representative (Art. 27) / one-stop-shop",
+      "summary_es": "Si no hay establecimiento en la UE pero aplica art. 3(2): designar representante; coordinar autoridad principal si hay establecimiento (one-stop-shop).",
+      "summary_en": "If no EU establishment but Art. 3(2) applies: appoint a representative; coordinate lead authority if established (one-stop-shop).",
+      "citation": "GDPR Arts. 27, 56"
+    },
+    {
+      "id": "remind_org_measures",
+      "title_es": "Medidas organizativas de seguridad y accountability",
+      "title_en": "Organizational security measures and accountability",
+      "summary_es": "Arts. 5(2) y 32 exigen también medidas organizativas y demostración de cumplimiento; este motor solo cubrió la capa técnica digital.",
+      "summary_en": "Arts. 5(2) and 32 also require organizational measures and demonstrable compliance; this engine only covered the digital technical layer.",
+      "citation": "GDPR Arts. 5(2), 24, 32"
+    },
+    {
+      "id": "remind_edpb_sa_cooperation",
+      "title_es": "Cooperación con autoridad de control / EDPB",
+      "title_en": "Supervisory authority / EDPB cooperation",
+      "summary_es": "Preparar respuesta a requerimientos, investigaciones y orientación EDPB — no cubierto por el escaneo técnico.",
+      "summary_en": "Prepare for supervisory authority requests, investigations and EDPB guidance — not covered by the technical scan.",
+      "citation": "GDPR Arts. 31, 51–59; EDPB"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Tech-scope investigation aids only — excludes physical/organizational obligations of the GDPR. Verify against official Regulation (EU) 2016/679 and EDPB guidance."
 }

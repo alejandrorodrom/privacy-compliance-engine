@@ -8,3 +8,14 @@
    - `report/compliance-report.es.md` (when user is Spanish)
    - `integrity/checksums.sha256`
 4. Summarize counts to the user in their language with the investigation disclaimer.
+5. Closing chat summary (didactic — always include):
+   - Scope line: module id + human name, obligation count evaluated vs module total, note if module is `research-stub` / partial coverage.
+   - Counts with **one-line gloss** (do not dump jargon alone):
+     - **pass** = hay evidencia razonable del control
+     - **gap** / **not_collected** = falta evidencia o no se recolectó (no es sanción)
+     - **fail** = evidencia en contra del control esperado
+     - **suggested** = remediación propuesta, aún no aplicada
+     - **applied** / **rejected** = cambio ejecutado o rechazado por el usuario
+   - Priority gaps in plain language; expand acronyms once (ARCO, DSAR, RNPDP, ANPD, EIPD, etc.).
+   - **Fuera de alcance (obligatorio si el módulo trae `out_of_scope_reminders`)**: listar al final como *recomendaciones de seguimiento*, no como findings. Dejar claro que no se evaluaron (gestión, físico, trámites ante la Autoridad, etc.) para que no se olviden.
+   - Reminder: investigation only — not legal advice / not certification.

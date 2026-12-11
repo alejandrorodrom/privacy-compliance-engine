@@ -1,56 +1,349 @@
 {
   "id": "uy-privacy",
-  "display_name": "Uruguay — protección de datos",
+  "display_name": "Uruguay — Ley 18.331 (protección de datos)",
   "jurisdiction": "UY",
   "type": "binding",
-  "canonical_url": "https://www.gub.uy/",
-  "citation": "Uruguay data protection module — verify official text",
-  "effective_dates": {},
-  "applicability": "See official source for territorial and material scope. Unverified stub.",
+  "canonical_url": "https://impo.com.uy/bases/leyes/18331-2008",
+  "citation": "Ley N° 18.331 (Protección de Datos Personales); Decreto N° 414/009; Resoluciones URCDP — verificar texto oficial vigente",
+  "effective_dates": {
+    "enacted": "2008-08-11",
+    "published": "2008-08-18"
+  },
+  "applicability": "Alcance de este módulo (motor de auditoría técnica): sistemas digitales — código, APIs, aplicaciones, bases de datos, almacenamiento, logs, backups digitales, cloud/SaaS e integraciones bajo la Ley 18.331. Fuera de alcance: inscripción en el Registro de Bases de Datos (art. 6), EIPD documental (art. 12 / 18-BIS), autorizaciones URCDP de transferencias, habeas data como trámite judicial, y controles físicos/papel. Stub de investigación: no es asesoría legal ni certificación.",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source_language": "es",
-  "version": "research-stub",
-  "version_check_url": "https://www.gub.uy/",
+  "version": "research-v3-tech-scope-ley-18331-uy",
+  "version_check_url": "https://www.gub.uy/unidad-reguladora-control-datos-personales/",
   "requirements_status": "populated",
   "obligations": [
     {
-      "id": "lawful_basis",
-      "topic": "lawful_basis",
-      "summary": "Identify and document lawful basis / consent or other grounds for processing.",
-      "citation": "see official text",
+      "id": "tech_pii_inventory",
+      "topic": "other",
+      "summary": "Inventariar en código/esquemas/config dónde viven datos personales y sensibles/biométricos (tablas, buckets, logs, analytics, backups) y qué sistemas los tratan.",
+      "citation": "Ley 18.331 arts. 4, 6, 10",
       "evidence_kinds": [
-        "process",
-        "code"
+        "code",
+        "application",
+        "infrastructure"
       ]
     },
     {
-      "id": "transparency",
-      "topic": "transparency",
-      "summary": "Provide privacy notice / transparency to data subjects.",
-      "citation": "see official text",
+      "id": "tech_lawful_basis_signals",
+      "topic": "lawful_basis",
+      "summary": "Modelar en producto la licitud del tratamiento (consentimiento art. 9 u excepciones: fuentes públicas, obligación legal, listados limitados, relación contractual, etc.) y no capturar sin base aplicable.",
+      "citation": "Ley 18.331 art. 9",
       "evidence_kinds": [
-        "process",
+        "code",
         "application"
       ]
     },
     {
-      "id": "rights",
-      "topic": "rights",
-      "summary": "Enable data subject rights workflows (access, deletion, etc. as applicable).",
-      "citation": "see official text",
+      "id": "tech_consent_capture",
+      "topic": "lawful_basis",
+      "summary": "Cuando aplique consentimiento: libre, previo, expreso e informado; documentado; destacado si va con otras declaraciones; tras información del art. 13.",
+      "citation": "Ley 18.331 arts. 4 C, 9, 13",
       "evidence_kinds": [
-        "process",
         "application",
         "code"
       ]
     },
     {
-      "id": "security",
+      "id": "tech_consent_revoke",
+      "topic": "lawful_basis",
+      "summary": "Revocación operable del consentimiento (incl. para comunicación de datos art. 17); efecto en flags/jobs/downstream.",
+      "citation": "Ley 18.331 arts. 9, 17",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_sensitive_data",
+      "topic": "lawful_basis",
+      "summary": "Detectar datos sensibles (art. 4 E / 18); no obligar a proveerlos; consentimiento expreso y escrito u otras hipótesis legales; acceso/cifrado reforzados; no formar bases que revelen sensibles salvo excepciones.",
+      "citation": "Ley 18.331 arts. 4 E, 18",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_biometric_dpi_signal",
+      "topic": "lawful_basis",
+      "summary": "Si hay biometría (art. 4 Ñ / 18-BIS): tratamiento solo en marco del art. 9 y con señales de que existe/evaluó impacto; controles reforzados de acceso y almacenamiento.",
+      "citation": "Ley 18.331 arts. 4 Ñ, 18-BIS",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_purpose_binding",
+      "topic": "lawful_basis",
+      "summary": "Finalidad determinada en código; no usar para fines distintos/incompatibles; no comunicar entre bases sin ley o consentimiento informado.",
+      "citation": "Ley 18.331 art. 8",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ]
+    },
+    {
+      "id": "tech_data_minimization",
+      "topic": "other",
+      "summary": "Datos adecuados, ecuánimes y no excesivos; sin PII sobrante en logs/debug/telemetría; recolección sin medios desleales/fraudulentos.",
+      "citation": "Ley 18.331 art. 7",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ]
+    },
+    {
+      "id": "tech_quality_accuracy",
+      "topic": "other",
+      "summary": "Exactitud y actualización; al detectar inexactitud: suprimir, sustituir o completar; eliminar datos caducados.",
+      "citation": "Ley 18.331 arts. 7, 15",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ]
+    },
+    {
+      "id": "tech_transparency_notice",
+      "topic": "transparency",
+      "summary": "Informar previamente de forma expresa, precisa e inequívoca: finalidad, destinatarios, existencia de la base, identidad/domicilio del responsable, carácter obligatorio/facultativo (esp. sensibles), consecuencias, derechos 14–16, transferencias internacionales, y si hay automatización art. 16: criterios/procesos/programa.",
+      "citation": "Ley 18.331 art. 13",
+      "evidence_kinds": [
+        "application"
+      ]
+    },
+    {
+      "id": "tech_intl_transfer_notice",
+      "topic": "transparency",
+      "summary": "Cuando haya transferencias internacionales: comunicar destino, rol del importador, plazo, base de legitimación y operaciones del importador (Res. URCDP / art. 13 F).",
+      "citation": "Ley 18.331 art. 13 F; Res. URCDP 70/023",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_rights_access",
+      "topic": "rights",
+      "summary": "Canal técnico de acceso a la información del titular (clara, sin revelar datos de terceros); almacenamiento que permita el ejercicio del acceso.",
+      "citation": "Ley 18.331 arts. 10, 14",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_rights_rectify_update",
+      "topic": "rights",
+      "summary": "API/UI de rectificación, actualización e inclusión; propagar al destinatario de comunicaciones dentro de plazos legales.",
+      "citation": "Ley 18.331 art. 15",
+      "evidence_kinds": [
+        "application",
+        "code",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_rights_erase",
+      "topic": "rights",
+      "summary": "Supresión/eliminación técnica cuando proceda (error, perjuicio, incumplimiento legal, o datos ya no necesarios art. 8); notificar a destinatarios de cesiones.",
+      "citation": "Ley 18.331 arts. 8, 15",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_rights_blocking_review",
+      "topic": "rights",
+      "summary": "Durante verificación/rectificación: marcar/constancia de que la información está en revisión ante consultas de terceros.",
+      "citation": "Ley 18.331 art. 15",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_automated_decisions",
+      "topic": "rights",
+      "summary": "Si hay decisiones con efectos jurídicos significativos basadas solo en tratamiento automatizado de personalidad: permitir impugnación e informar criterios de valoración y programa utilizado.",
+      "citation": "Ley 18.331 arts. 13 G, 16",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_rights_channel",
+      "topic": "rights",
+      "summary": "Medios electrónicos (u otros idóneos) para ejercer derechos; autenticación de identidad (documento/poder).",
+      "citation": "Ley 18.331 arts. 14–15",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_advertising_opt_out",
+      "topic": "rights",
+      "summary": "Si hay bases de publicidad/prospección/perfiles comerciales: permitir retiro o bloqueo de datos en cualquier momento; honorarlo en flags/pipelines.",
+      "citation": "Ley 18.331 art. 21",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_retention_purge",
+      "topic": "retention",
+      "summary": "Eliminar cuando dejen de ser necesarios/pertinentes; jobs de TTL/purga en stores, logs y backups digitales.",
+      "citation": "Ley 18.331 arts. 7–8",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_privacy_by_design_default",
       "topic": "security",
-      "summary": "Implement appropriate security measures for personal data.",
-      "citation": "see official text",
+      "summary": "Medidas técnicas de privacidad desde el diseño y por defecto (responsabilidad proactiva art. 12).",
+      "citation": "Ley 18.331 art. 12",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_iam_authn_authz",
+      "topic": "security",
+      "summary": "Autenticación/autorización fuerte; evitar consulta/tratamiento no autorizado.",
+      "citation": "Ley 18.331 arts. 10–11",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_security_controls",
+      "topic": "security",
+      "summary": "Medidas necesarias de seguridad y confidencialidad: evitar adulteración, pérdida, consulta o tratamiento no autorizado; detectar desviaciones; condiciones técnicas de integridad.",
+      "citation": "Ley 18.331 art. 10",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_audit_logs",
+      "topic": "security",
+      "summary": "Logs de acceso/cambio a PII con retención controlada; sin volcar PII innecesaria; soporte a detección de desviaciones.",
+      "citation": "Ley 18.331 art. 10",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_anti_exfiltration",
+      "topic": "security",
+      "summary": "Controles contra difusión/cesión no autorizada a terceros (egress, secrets, least privilege).",
+      "citation": "Ley 18.331 arts. 10–11, 17",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_encryption_transit_rest",
+      "topic": "security",
+      "summary": "Cifrado en tránsito y en reposo para almacenes/canales con datos personales, especialmente sensibles/biométricos.",
+      "citation": "Ley 18.331 arts. 10, 12, 18",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_digital_backups",
+      "topic": "security",
+      "summary": "Backups digitales con controles de acceso, cifrado y alineación a retención/supresión.",
+      "citation": "Ley 18.331 arts. 8, 10",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_processor_encargado",
+      "topic": "processors",
+      "summary": "Encargados (art. 4 H) tratan por cuenta del responsable; scope de integraciones SaaS/cloud; no usos distintos; señales de reserva/secreto profesional técnico.",
+      "citation": "Ley 18.331 arts. 4 H, 11–12",
+      "evidence_kinds": [
+        "application",
+        "infrastructure",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_outsourced_platforms",
+      "topic": "processors",
+      "summary": "Inventariar plataformas externalizadas que tratan PII; bindings/permisos mínimos; responsabilidad solidaria en comunicaciones.",
+      "citation": "Ley 18.331 arts. 12, 17",
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ]
+    },
+    {
+      "id": "tech_communication_cesion",
+      "topic": "transfers",
+      "summary": "Cesiones/comunicaciones solo con finalidad legítima y consentimiento informado (salvo excepciones art. 17); identificar destinatarios en producto.",
+      "citation": "Ley 18.331 art. 17",
+      "evidence_kinds": [
+        "application",
+        "code",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_cross_border_transfer",
+      "topic": "transfers",
+      "summary": "Mapear egress internacional; señales de país/organismo adecuado, excepción art. 23, o necesidad de autorización URCDP/garantías contractuales.",
+      "citation": "Ley 18.331 art. 23; Dec. 414/009 arts. 34–35; Res. URCDP",
+      "evidence_kinds": [
+        "infrastructure",
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_dissociation",
+      "topic": "other",
+      "summary": "Cuando se publiquen/estudien datos o se cedan con disociación: técnicas de disociación/anonimización efectivas en pipelines.",
+      "citation": "Ley 18.331 arts. 4 G, 17 C–D, 18",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ]
+    },
+    {
+      "id": "tech_incident_detect_escalate",
+      "topic": "breach",
+      "summary": "Detección/escalamiento técnico de adulteración, pérdida, acceso no autorizado o desviaciones de información.",
+      "citation": "Ley 18.331 art. 10",
       "evidence_kinds": [
         "infrastructure",
         "code",
@@ -58,120 +351,446 @@
       ]
     },
     {
-      "id": "retention",
-      "topic": "retention",
-      "summary": "Define and enforce retention / deletion limits.",
-      "citation": "see official text",
+      "id": "tech_db_storage_hardening",
+      "topic": "security",
+      "summary": "Endurecer DB/object storage: acceso restringido, cifrado, sin exposición pública de PII, integridad técnica.",
+      "citation": "Ley 18.331 art. 10",
       "evidence_kinds": [
-        "process",
         "infrastructure",
         "code"
       ]
     },
     {
-      "id": "transfers",
-      "topic": "transfers",
-      "summary": "Assess cross-border transfers and safeguards if applicable.",
-      "citation": "see official text",
+      "id": "tech_secrets_and_admin_separation",
+      "topic": "security",
+      "summary": "Secretos fuera del código; rotación; separación de privilegios admin; minimizar atribución en analytics.",
+      "citation": "Ley 18.331 arts. 10–12",
       "evidence_kinds": [
-        "infrastructure",
-        "process"
+        "code",
+        "infrastructure"
       ]
     }
   ],
   "intake_prompts": [
     {
-      "id": "project_name",
-      "question_en": "What is the project or product name?",
-      "question_es": "¿Cómo se llama el proyecto o producto?",
-      "why_en": "We need a clear scope label for the audit run artifacts.",
-      "why_es": "Necesitamos un nombre claro de alcance para los artefactos del run.",
-      "allow_unknown": false
-    },
-    {
-      "id": "stack",
-      "question_en": "What technologies and stack do you use (languages, frameworks, mobile/web/API)?",
-      "question_es": "¿Qué tecnologías y stack usas (lenguajes, frameworks, mobile/web/API)?",
-      "why_en": "Technical stack drives which code and platform checks apply.",
-      "why_es": "El stack define qué checks de código y plataforma aplican.",
+      "id": "system_purpose",
+      "question_en": "What is the system’s purpose and which personal-data processing involves people in Uruguay?",
+      "question_es": "¿Cuál es el propósito del sistema y qué tratamientos de datos personales involucran a personas en Uruguay?",
+      "why_en": "Scopes Ley 18.331 applicability and purpose limitation.",
+      "why_es": "Delimita alcance Ley 18.331 y finalidad.",
       "allow_unknown": true
     },
     {
-      "id": "infrastructure",
-      "question_en": "Which infrastructure/platforms host the system (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "question_es": "¿En qué infraestructura/plataformas corre el sistema (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "why_en": "Platform collectors only run for declared environments.",
-      "why_es": "Los collectors de plataforma solo corren en lo que declares.",
+      "id": "platforms",
+      "question_en": "Which infrastructure/platforms host the system and data (cloud, DB, CDN, email, AI APIs)?",
+      "question_es": "¿Qué infraestructura/plataformas alojan el sistema y los datos (cloud, DB, CDN, email, APIs de IA)?",
+      "why_en": "Collectors and international-transfer tech checks.",
+      "why_es": "Collectors y checks de transferencia internacional.",
+      "allow_unknown": true
+    },
+    {
+      "id": "data_stores",
+      "question_en": "Where is personal data stored (Postgres, D1, R2/S3, Redis, logs, analytics)? Do not paste real values.",
+      "question_es": "¿Dónde se almacenan datos personales (Postgres, D1, R2/S3, Redis, logs, analytics)? No pegues valores reales.",
+      "why_en": "Targets storage hardening, retention, and access rights.",
+      "why_es": "Apunta endurecimiento, retención y derecho de acceso.",
       "allow_unknown": true
     },
     {
       "id": "data_categories",
-      "question_en": "What categories of personal data are stored or processed (not the actual values)?",
-      "question_es": "¿Qué categorías de datos personales se almacenan o tratan (no los valores reales)?",
-      "why_en": "Data categories inform applicable obligations without collecting PII samples.",
-      "why_es": "Las categorías informan obligaciones sin recolectar PII real.",
+      "question_en": "What field categories exist (personal, sensitive, biometric, health, advertising profiles)?",
+      "question_es": "¿Qué categorías de campos hay (personales, sensibles, biométricos, salud, perfiles publicitarios)?",
+      "why_en": "Sensitive/biometric and advertising rules are stricter.",
+      "why_es": "Sensibles/biométricos y publicidad tienen reglas más estrictas.",
       "allow_unknown": true
     },
     {
       "id": "data_subjects",
-      "question_en": "Who are the data subjects (customers, employees, minors, etc.)?",
-      "question_es": "¿Quiénes son los titulares (clientes, empleados, menores, etc.)?",
-      "why_en": "Subject type affects special protections (e.g., children).",
-      "why_es": "El tipo de titular afecta protecciones especiales (p. ej. menores).",
+      "question_en": "Who are the data subjects (customers, employees, natural and/or legal persons)?",
+      "question_es": "¿Quiénes son los titulares (clientes, empleados, personas físicas y/o jurídicas)?",
+      "why_en": "Ley 18.331 extends protection to legal persons where applicable.",
+      "why_es": "La Ley 18.331 extiende protección a personas jurídicas en cuanto corresponda.",
+      "allow_unknown": true
+    },
+    {
+      "id": "integrations_egress",
+      "question_en": "Which third parties receive personal data (comunicación vs encargado)? Any outside Uruguay?",
+      "question_es": "¿Qué terceros reciben datos (comunicación vs encargado)? ¿Alguno fuera de Uruguay?",
+      "why_en": "Maps arts. 17 and 23 transfers/cesiones.",
+      "why_es": "Mapea arts. 17 y 23 (cesiones/transferencias).",
+      "allow_unknown": true
+    },
+    {
+      "id": "rights_tech_channel",
+      "question_en": "Is there a technical channel for access, rectification/update/inclusion, deletion, advertising opt-out, and automated-decision challenge?",
+      "question_es": "¿Hay canal técnico para acceso, rectificación/actualización/inclusión, supresión, opt-out publicitario e impugnación de decisiones automatizadas?",
+      "why_en": "Arts. 14–16 / 21 require operable rights (~5 business days).",
+      "why_es": "Los arts. 14–16 / 21 exigen derechos operables (~5 días hábiles).",
+      "allow_unknown": true
+    },
+    {
+      "id": "automated_profiling",
+      "question_en": "Do you use automated decision-making that evaluates personality aspects with significant legal effects?",
+      "question_es": "¿Usas decisiones automatizadas que evalúan aspectos de personalidad con efectos jurídicos significativos?",
+      "why_en": "Art. 16 grants challenge and transparency of criteria/program.",
+      "why_es": "El art. 16 otorga impugnación y transparencia de criterios/programa.",
+      "allow_unknown": true
+    },
+    {
+      "id": "retention_jobs",
+      "question_en": "Are there retention/TTL/purge jobs for personal data stores and logs?",
+      "question_es": "¿Hay jobs de retención/TTL/purga para almacenes de datos personales y logs?",
+      "why_en": "Arts. 7–8 require deletion when no longer necessary.",
+      "why_es": "Los arts. 7–8 exigen eliminación cuando ya no son necesarios.",
+      "allow_unknown": true
+    },
+    {
+      "id": "security_observability",
+      "question_en": "What auth, encryption, audit-log, and incident-alert stack do you use for PII systems?",
+      "question_es": "¿Qué stack de auth, cifrado, audit-log y alertas usas en sistemas con PII?",
+      "why_en": "Maps arts. 10 and 12 security / privacy by design.",
+      "why_es": "Mapea seguridad arts. 10 y 12 / privacy by design.",
+      "allow_unknown": true
+    },
+    {
+      "id": "db_registration",
+      "question_en": "Are the personal databases registered with URCDP (Registro de Bases de Datos)? Answer unknown if unsure.",
+      "question_es": "¿Las bases de datos personales están inscritas ante la URCDP (Registro de Bases de Datos)? Responde unknown si no sabes.",
+      "why_en": "Art. 6 legality principle — organizational, but scopes transfer readiness.",
+      "why_es": "Principio de legalidad art. 6 — organizativo, pero delimita readiness de transferencias.",
       "allow_unknown": true
     }
   ],
   "control_mappings": [
     {
-      "obligation_id": "lawful_basis",
+      "obligation_id": "tech_pii_inventory",
       "control_ids": [
         "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_lawful_basis_signals",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_consent_capture",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_consent_revoke",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_sensitive_data",
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-data-protection",
+        "iso27701:privacy-management"
+      ]
+    },
+    {
+      "obligation_id": "tech_biometric_dpi_signal",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_purpose_binding",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_data_minimization",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_quality_accuracy",
+      "control_ids": [
+        "asvs:v5-data-protection",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_transparency_notice",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_intl_transfer_notice",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_rights_access",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_rights_rectify_update",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_rights_erase",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_rights_blocking_review",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_automated_decisions",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_rights_channel",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_advertising_opt_out",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_retention_purge",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "iso27001:access-control",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_privacy_by_design_default",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_iam_authn_authz",
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-auth",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_security_controls",
+      "control_ids": [
         "iso27001:access-control",
         "nist-pf:protect"
       ]
     },
     {
-      "obligation_id": "transparency",
+      "obligation_id": "tech_audit_logs",
       "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
-    },
-    {
-      "obligation_id": "rights",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
-    },
-    {
-      "obligation_id": "security",
-      "control_ids": [
-        "iso27701:privacy-management",
         "iso27001:access-control",
         "nist-pf:protect"
       ]
     },
     {
-      "obligation_id": "retention",
+      "obligation_id": "tech_anti_exfiltration",
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_encryption_transit_rest",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_digital_backups",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_processor_encargado",
       "control_ids": [
         "iso27701:privacy-management",
         "iso27001:access-control"
       ]
     },
     {
-      "obligation_id": "transfers",
+      "obligation_id": "tech_outsourced_platforms",
       "control_ids": [
         "iso27701:privacy-management",
         "iso27001:access-control",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_communication_cesion",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_cross_border_transfer",
+      "control_ids": [
+        "iso27701:privacy-management",
         "nist-pf:protect",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_dissociation",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_incident_detect_escalate",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_db_storage_hardening",
+      "control_ids": [
+        "iso27001:access-control",
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_secrets_and_admin_separation",
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-auth",
         "asvs:v5-data-protection"
       ]
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_urcdp",
+      "title_es": "Unidad Reguladora y de Control de Datos Personales (URCDP)",
+      "title_en": "Personal Data Regulatory and Control Unit (URCDP)",
+      "summary_es": "Preparar respuesta a requerimientos, resoluciones y fiscalización de la URCDP — no cubierto por el escaneo técnico.",
+      "summary_en": "Prepare for URCDP requests, resolutions and supervision — not covered by the technical scan.",
+      "citation": "Ley 18.331 arts. 28 y ss.; URCDP"
+    },
+    {
+      "id": "remind_registro_bases",
+      "title_es": "Inscripción en el Registro de Bases de Datos",
+      "title_en": "Registration in the Personal Databases Registry",
+      "summary_es": "Inscribir/actualizar bases de datos ante la URCDP (art. 6 / Dec. 414/009) — condición de licitud; no evaluado aquí.",
+      "summary_en": "Register/update databases with URCDP (art. 6 / Dec. 414/009) — legality condition; not evaluated here.",
+      "citation": "Ley 18.331 art. 6; Dec. 414/009; Dec. 664/008"
+    },
+    {
+      "id": "remind_eipd",
+      "title_es": "Evaluación de impacto (EIPD) / privacidad desde el diseño documental",
+      "title_en": "Data-protection impact assessment / documented privacy by design",
+      "summary_es": "Adoptar medidas organizativas y EIPD cuando corresponda (art. 12; biometría 18-BIS) — aquí solo se miraron señales técnicas.",
+      "summary_en": "Adopt organizational measures and DPIA when required (art. 12; biometrics 18-BIS) — this run only reviewed technical signals.",
+      "citation": "Ley 18.331 arts. 12, 18-BIS; Dec. 64/020"
+    },
+    {
+      "id": "remind_transfer_authorization",
+      "title_es": "Transferencia internacional: adecuación / excepción / autorización URCDP",
+      "title_en": "International transfer: adequacy / exception / URCDP authorization",
+      "summary_es": "Este run señala egress técnico; formalizar país adecuado, excepción art. 23 o autorización URCDP con garantías/cláusulas; base inscrita previamente.",
+      "summary_en": "This run flags technical egress; formalize adequate country, art. 23 exception or URCDP authorization with safeguards/clauses; database registered first.",
+      "citation": "Ley 18.331 art. 23; Dec. 414/009 arts. 34–35; Res. URCDP"
+    },
+    {
+      "id": "remind_rights_sla_5_days",
+      "title_es": "Plazos de atención de derechos (~5 días hábiles) y habeas data",
+      "title_en": "Rights attention SLAs (~5 business days) and habeas data",
+      "summary_es": "El módulo pide canal técnico; aparte: responder acceso/rectificación/supresión en ≤5 días hábiles; habeas data si hay silencio/denegación injustificada.",
+      "summary_en": "The module requires a technical channel; separately answer access/rectification/deletion within ≤5 business days; habeas data if silence/unjustified denial.",
+      "citation": "Ley 18.331 arts. 14–15, 37 y ss."
+    },
+    {
+      "id": "remind_encargado_contract",
+      "title_es": "Contrato / instrucciones con encargado del tratamiento",
+      "title_en": "Processor (encargado) contract / instructions",
+      "summary_es": "Formalizar relación responsable–encargado y obligaciones de reserva más allá de la config cloud.",
+      "summary_en": "Formalize controller–processor relationship and confidentiality duties beyond cloud config.",
+      "citation": "Ley 18.331 arts. 4 H, 11–12"
+    },
+    {
+      "id": "remind_org_security",
+      "title_es": "Medidas organizativas de seguridad y responsabilidad proactiva",
+      "title_en": "Organizational security measures and proactive accountability",
+      "summary_es": "Arts. 10 y 12 exigen también medidas organizativas; este motor solo cubrió la capa técnica digital.",
+      "summary_en": "Arts. 10 and 12 also require organizational measures; this engine only covered the digital technical layer.",
+      "citation": "Ley 18.331 arts. 10, 12"
+    },
+    {
+      "id": "remind_sensitive_written_consent",
+      "title_es": "Consentimiento escrito para datos sensibles / mandato legal",
+      "title_en": "Written consent for sensitive data / legal mandate",
+      "summary_es": "Documentar consentimiento expreso y escrito u otra hipótesis del art. 18 con legal — más allá de flags en producto.",
+      "summary_en": "Document express written consent or another art. 18 hypothesis with legal — beyond product flags.",
+      "citation": "Ley 18.331 art. 18"
+    },
+    {
+      "id": "remind_codes_conduct",
+      "title_es": "Códigos de conducta / multinacionales (transferencias internas)",
+      "title_en": "Codes of conduct / multinationals (intra-group transfers)",
+      "summary_es": "Para transferencias intra-grupo vía códigos de conducta inscritos ante URCDP (Dec. 414/009) — gobernanza, no escaneo técnico.",
+      "summary_en": "For intra-group transfers via codes of conduct registered with URCDP (Dec. 414/009) — governance, not a technical scan.",
+      "citation": "Dec. 414/009 art. 35"
+    },
+    {
+      "id": "remind_telecom_sector",
+      "title_es": "Operadores de telecomunicaciones (art. 20) y normas sectoriales",
+      "title_en": "Telecom operators (art. 20) and sector rules",
+      "summary_es": "Si eres operador de red/servicios de comunicaciones electrónicas: deberes adicionales art. 20 y normativa sectorial — valorar aparte.",
+      "summary_en": "If you operate public networks/electronic communications services: additional art. 20 and sector duties — assess separately.",
+      "citation": "Ley 18.331 art. 20"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Tech-scope investigation aids only — excludes physical/organizational obligations of Uruguay Ley 18.331. Verify against official text, Dec. 414/009 and URCDP resolutions."
 }

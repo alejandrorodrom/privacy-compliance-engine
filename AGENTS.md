@@ -19,6 +19,7 @@ This repository is an engineering scaffold for a portable privacy-compliance aud
 - Code signals are investigation leads, not proof of personal-data processing. Missing evidence is not automatic non-compliance. Standards mode is not local-law compliance. This tool does **not** issue ISO/SOC/STAR/certificates.
 - Prefer progressive disclosure: load catalog stubs first; retrieve full modules/checks on demand.
 - Persist **every** evaluation into `audit-runs/<run_id>/`. Close every run with `report/compliance-report.md` + `.json`.
+- When a jurisdiction module defines `out_of_scope_reminders`, surface them at report close as follow-ups (not findings). Tech-scope modules (LATAM curated set + `eu-gdpr`, `us-ccpa-cpra`, `uk-gdpr`, `uy-privacy`, `ca-pipeda`, etc.) evaluate code/infra only.
 - User-facing questions: didactic, numbered options, human names (not internal ids), confirm before next step; answer in the user's chat language.
 
 ## Single skill

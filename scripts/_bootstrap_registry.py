@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""One-shot bootstrap for registry jurisdictions, frameworks, platforms, catalog."""
+"""One-shot bootstrap for registry jurisdictions, frameworks, platforms, catalog.
+
+Hand-authored tech-scope jurisdiction modules (see CURATED_TECH_SCOPE_MODULES) are
+never overwritten. Re-running this script keeps those JSON files intact and only
+refreshes catalog metadata from the on-disk module.
+"""
 
 from __future__ import annotations
 
@@ -10,6 +15,25 @@ ROOT = Path(__file__).resolve().parents[1]
 DISCLAIMER = (
     "Research backlog entry. Unverified. Not legal advice. Not a certification. "
     "Signals and mappings are investigation aids only."
+)
+
+# Curated modules with tech-scope obligations + out_of_scope_reminders.
+# Do not regenerate with COMMON_OBS stubs.
+CURATED_TECH_SCOPE_MODULES = frozenset(
+    {
+        "pe-lpdp",
+        "ar-pdpa",
+        "co-1581",
+        "mx-lfpdppp",
+        "ec-lopdp",
+        "br-lgpd",
+        "cl-privacy",
+        "eu-gdpr",
+        "us-ccpa-cpra",
+        "uk-gdpr",
+        "uy-privacy",
+        "ca-pipeda",
+    }
 )
 
 BASE_INTAKE = [
@@ -528,8 +552,31 @@ def main() -> None:
     ]
 
     catalog_entries = []
+    skipped_curated = []
     for j in jurisdictions:
-        write_json(ROOT / "registry" / "jurisdictions" / f"{j['id']}.json", j)
+        mod_path = ROOT / "registry" / "jurisdictions" / f"{j['id']}.json"
+        if j["id"] in CURATED_TECH_SCOPE_MODULES and mod_path.is_file():
+            # Preserve hand-authored tech-scope module; refresh catalog from disk.
+            existing = json.loads(mod_path.read_text(encoding="utf-8"))
+            skipped_curated.append(j["id"])
+            catalog_entries.append(
+                {
+                    "id": existing["id"],
+                    "kind": "jurisdiction",
+                    "display_name": existing["display_name"],
+                    "type": "binding",
+                    "jurisdiction": existing.get("jurisdiction", j["jurisdiction"]),
+                    "canonical_url": existing["canonical_url"],
+                    "review_status": existing.get("review_status", "unverified"),
+                    "redistribution": existing.get("redistribution", "link_only"),
+                    "update_policy": existing.get("update_policy", "latest"),
+                    "module_path": f"registry/jurisdictions/{existing['id']}.json",
+                    "source_language": existing.get("source_language", j["source_language"]),
+                    "citation": existing.get("citation", j["citation"]),
+                }
+            )
+            continue
+        write_json(mod_path, j)
         catalog_entries.append(
             {
                 "id": j["id"],
@@ -670,7 +717,10 @@ def main() -> None:
             ],
         },
     )
-    print(f"wrote {len(jurisdictions)} jurisdictions, {len(frameworks)} frameworks, {len(platform_defs)} platforms")
+    print(
+        f"wrote jurisdictions (skipped curated: {', '.join(skipped_curated) or 'none'}), "
+        f"{len(frameworks)} frameworks, {len(platform_defs)} platforms"
+    )
 
 
 if __name__ == "__main__":

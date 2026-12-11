@@ -4,192 +4,568 @@
   "jurisdiction": "US-CA",
   "type": "binding",
   "canonical_url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=",
-  "citation": "California Consumer Privacy Act / CPRA",
-  "effective_dates": {},
-  "applicability": "See official source for territorial and material scope. Unverified stub.",
+  "citation": "California Civil Code Title 1.81.5 (CCPA as amended by CPRA / Prop 24); CPPA regulations — verify official current text",
+  "effective_dates": {
+    "ccpa_operative": "2020-01-01",
+    "cpra_operative": "2023-01-01"
+  },
+  "applicability": "Alcance de este módulo (motor de auditoría técnica): sistemas digitales — código, APIs, aplicaciones, bases de datos, almacenamiento, cookies/SDK, logs, backups digitales, cloud/SaaS e integraciones bajo CCPA/CPRA respecto de consumidores de California (umbrales de «business» art. 1798.140). Fuera de alcance: análisis de umbrales de aplicabilidad/ingresos como proceso legal, contratos escritos con service providers como gobernanza (sí se auditan señales técnicas de bindings), políticas de no discriminación financiera documentales, trámites ante CPPA/AG, y controles físicos/papel. Stub de investigación: no es asesoría legal ni certificación.",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source_language": "en",
-  "version": "research-stub",
-  "version_check_url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=",
+  "version": "research-v3-tech-scope-ccpa-cpra-us-ca",
+  "version_check_url": "https://cppa.ca.gov/regulations/consumer_privacy_act.html",
   "requirements_status": "populated",
   "obligations": [
     {
-      "id": "lawful_basis",
-      "topic": "lawful_basis",
-      "summary": "Identify and document lawful basis / consent or other grounds for processing.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "code"
-      ]
-    },
-    {
-      "id": "transparency",
-      "topic": "transparency",
-      "summary": "Provide privacy notice / transparency to data subjects.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "application"
-      ]
-    },
-    {
-      "id": "rights",
-      "topic": "rights",
-      "summary": "Enable data subject rights workflows (access, deletion, etc. as applicable).",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "application",
-        "code"
-      ]
-    },
-    {
-      "id": "security",
-      "topic": "security",
-      "summary": "Implement appropriate security measures for personal data.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "infrastructure",
-        "code",
-        "application"
-      ]
-    },
-    {
-      "id": "retention",
-      "topic": "retention",
-      "summary": "Define and enforce retention / deletion limits.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "infrastructure",
-        "code"
-      ]
-    },
-    {
-      "id": "transfers",
-      "topic": "transfers",
-      "summary": "Assess cross-border transfers and safeguards if applicable.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "infrastructure",
-        "process"
-      ]
-    },
-    {
-      "id": "sale_share",
+      "id": "tech_pii_inventory",
       "topic": "other",
-      "summary": "Honor opt-out of sale/sharing where applicable.",
-      "citation": "CCPA/CPRA",
-      "evidence_kinds": [
-        "application",
-        "code",
-        "process"
-      ]
+      "summary": "Inventariar en código/esquemas/config/SDK dónde viven personal information y sensitive personal information (tablas, cookies, buckets, logs, analytics, backups) y qué sistemas las tratan o «venden»/«comparten».",
+      "citation": "Cal. Civ. Code §§ 1798.100, 1798.140",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_purpose_limitation",
+      "topic": "lawful_basis",
+      "summary": "No recolectar categorías adicionales ni usar PI para finalidades incompatibles con el notice at collection sin nuevo aviso; amarrar finalidades en producto/flags.",
+      "citation": "Cal. Civ. Code § 1798.100(a)–(b)",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_notice_at_collection",
+      "topic": "transparency",
+      "summary": "Al o antes del punto de recolección: categorías de PI (y SPI si aplica), finalidades, si se vende/comparte, y plazos/criterios de retención.",
+      "citation": "Cal. Civ. Code § 1798.100(a)",
+      "evidence_kinds": ["application"]
+    },
+    {
+      "id": "tech_privacy_policy_disclosures",
+      "topic": "transparency",
+      "summary": "Aviso/privacy policy con derechos del consumidor, categorías recolectadas/vendidas/compartidas, fuentes, finalidades de business purpose, y métodos para ejercer derechos (incl. links DNS/DNSH cuando apliquen).",
+      "citation": "Cal. Civ. Code §§ 1798.130, 1798.135",
+      "evidence_kinds": ["application"]
+    },
+    {
+      "id": "tech_sensitive_pi_controls",
+      "topic": "lawful_basis",
+      "summary": "Detectar sensitive personal information (SPI); restringir uso/disclosure a lo autorizado; acceso/cifrado reforzados; honrar «Limit the Use…».",
+      "citation": "Cal. Civ. Code §§ 1798.121, 1798.140(ae)",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_data_minimization",
+      "topic": "other",
+      "summary": "Recolectar, usar, retener y compartir PI de forma razonablemente necesaria y proporcional a la finalidad revelada; sin PI sobrante en logs/debug/telemetría.",
+      "citation": "Cal. Civ. Code § 1798.100(a)(3), (c)",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_rights_know_access",
+      "topic": "rights",
+      "summary": "Canal técnico para derecho a saber/acceder: categorías y piezas específicas de PI recolectada (directa o vía service provider/contractor).",
+      "citation": "Cal. Civ. Code §§ 1798.110, 1798.130",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_rights_know_sale_share",
+      "topic": "rights",
+      "summary": "Capacidad de informar categorías vendidas/compartidas y categorías de terceros destinatarios.",
+      "citation": "Cal. Civ. Code § 1798.115",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_rights_delete",
+      "topic": "rights",
+      "summary": "Borrado técnico ante verifiable consumer request; notificar a service providers/contractors y a terceros a quienes se vendió/compartió (salvo imposible/desproporcionado).",
+      "citation": "Cal. Civ. Code § 1798.105",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_rights_correct",
+      "topic": "rights",
+      "summary": "API/UI de corrección de PI inexacta y propagación a stores/downstream cuando proceda.",
+      "citation": "Cal. Civ. Code § 1798.106",
+      "evidence_kinds": ["application", "code", "infrastructure"]
+    },
+    {
+      "id": "tech_opt_out_sale_share",
+      "topic": "rights",
+      "summary": "Opt-out de sale y sharing (incl. cross-context behavioral advertising): flags/consent store, corte de pixels/SDK de venta/share, y efecto en partners.",
+      "citation": "Cal. Civ. Code § 1798.120",
+      "evidence_kinds": ["application", "code", "infrastructure"]
+    },
+    {
+      "id": "tech_dns_link",
+      "topic": "rights",
+      "summary": "Link claro y conspicuo «Do Not Sell or Share My Personal Information» (o mecanismo equivalente + opt-out preference signal) en homepage(s).",
+      "citation": "Cal. Civ. Code § 1798.135(a)–(b)",
+      "evidence_kinds": ["application"]
+    },
+    {
+      "id": "tech_limit_sensitive_pi",
+      "topic": "rights",
+      "summary": "Link/flujo «Limit the Use of My Sensitive Personal Information» (o link combinado / GPC) y enforcement técnico del límite de uso.",
+      "citation": "Cal. Civ. Code §§ 1798.121, 1798.135",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_gpc_opt_out_signal",
+      "topic": "rights",
+      "summary": "Honrar opt-out preference signals (p. ej. Global Privacy Control) según reglamentos CPPA cuando el negocio elige o debe responder a señales técnicas.",
+      "citation": "Cal. Civ. Code § 1798.135(b); CPPA regs (opt-out preference signals)",
+      "evidence_kinds": ["application", "code", "infrastructure"]
+    },
+    {
+      "id": "tech_rights_channel_verifiable",
+      "topic": "rights",
+      "summary": "Métodos designados para verifiable consumer requests (web form, email, toll-free si aplica); autenticación razonable sin fricción excesiva ni dark patterns.",
+      "citation": "Cal. Civ. Code § 1798.130; CPPA regs",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_no_dark_patterns_opt_out",
+      "topic": "rights",
+      "summary": "Flujos de opt-out/limitación simétricos y sin dark patterns: no exigir cuenta innecesaria ni más datos de los necesarios para procesar la solicitud.",
+      "citation": "Cal. Civ. Code § 1798.135(c); CPPA regs",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_opt_out_cooldown",
+      "topic": "rights",
+      "summary": "Tras opt-out (o denegación de consentimiento de menores): no volver a solicitar autorización de sale/share/uso SPI adicional por al menos 12 meses (salvo regs).",
+      "citation": "Cal. Civ. Code § 1798.135(c)(4)–(5)",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_retention_purge",
+      "topic": "retention",
+      "summary": "No retener PI/SPI más de lo razonablemente necesario para cada finalidad revelada; jobs de TTL/purga en stores, logs y backups digitales.",
+      "citation": "Cal. Civ. Code § 1798.100(a)(3)",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_reasonable_security",
+      "topic": "security",
+      "summary": "Procedimientos y prácticas de seguridad razonables adecuados a la naturaleza de la PI (acceso no autorizado, destrucción, uso, modificación o disclosure ilegal).",
+      "citation": "Cal. Civ. Code §§ 1798.100(e), 1798.81.5",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_iam_authn_authz",
+      "topic": "security",
+      "summary": "Autenticación/autorización fuerte; separación de roles admin vs app; acceso mínimo a PI.",
+      "citation": "Cal. Civ. Code §§ 1798.100(e), 1798.81.5",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_audit_logs",
+      "topic": "security",
+      "summary": "Logs de acceso/cambio a PI con retención controlada; sin volcar PI innecesaria; soporte a investigaciones y requests.",
+      "citation": "Cal. Civ. Code §§ 1798.100(e), 1798.81.5",
+      "evidence_kinds": ["code", "infrastructure"]
+    },
+    {
+      "id": "tech_anti_exfiltration",
+      "topic": "security",
+      "summary": "Controles técnicos contra exfiltración/sale-share no autorizados (egress, secrets, least privilege en APIs, buckets y pixels).",
+      "citation": "Cal. Civ. Code §§ 1798.100(e), 1798.120",
+      "evidence_kinds": ["code", "infrastructure"]
+    },
+    {
+      "id": "tech_encryption_transit_rest",
+      "topic": "security",
+      "summary": "Cifrado en tránsito y en reposo para almacenes/canales con PI, especialmente SPI.",
+      "citation": "Cal. Civ. Code §§ 1798.100(e), 1798.81.5",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_digital_backups",
+      "topic": "security",
+      "summary": "Backups digitales con controles de acceso, cifrado y alineación a retención/delete requests.",
+      "citation": "Cal. Civ. Code §§ 1798.100(e), 1798.105",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_service_provider_bindings",
+      "topic": "processors",
+      "summary": "Service providers/contractors: scope técnico limitado a business purpose; señales de que no venden/comparten ni usan fuera del encargo; soporte a delete/know.",
+      "citation": "Cal. Civ. Code §§ 1798.100(d), 1798.140",
+      "evidence_kinds": ["application", "infrastructure", "code"]
+    },
+    {
+      "id": "tech_outsourced_platforms",
+      "topic": "processors",
+      "summary": "Inventariar SaaS/cloud/ad-tech que reciben PI; clasificar sale vs share vs service provider; permisos mínimos y contractuales reflejados en config.",
+      "citation": "Cal. Civ. Code §§ 1798.100(d), 1798.140",
+      "evidence_kinds": ["infrastructure", "application"]
+    },
+    {
+      "id": "tech_adtech_sharing",
+      "topic": "transfers",
+      "summary": "Mapear pixels, SDKs y partners de advertising que implican «sharing» para cross-context behavioral advertising; cortar tras opt-out/GPC.",
+      "citation": "Cal. Civ. Code §§ 1798.120, 1798.140",
+      "evidence_kinds": ["application", "code", "infrastructure"]
+    },
+    {
+      "id": "tech_third_party_egress",
+      "topic": "transfers",
+      "summary": "Mapear disclosures a third parties (incl. fuera de CA/EE. UU.); honrar delete/opt-out hacia downstream cuando sea técnicamente factible.",
+      "citation": "Cal. Civ. Code §§ 1798.105, 1798.115, 1798.120",
+      "evidence_kinds": ["infrastructure", "application", "code"]
+    },
+    {
+      "id": "tech_minors_sale_share",
+      "topic": "children",
+      "summary": "No vender/compartir PI de menores de 16 sin opt-in afirmativo (13–16: del menor; <13: padre/tutor); age-gating y flags; no solicitar de nuevo antes de 12 meses si no consienten.",
+      "citation": "Cal. Civ. Code §§ 1798.120(c), 1798.135(c)(5)",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_financial_incentive_opt_in",
+      "topic": "lawful_basis",
+      "summary": "Si hay programa de incentivo financiero ligado a PI: opt-in previo claro y revocable en producto; no dark-pattern el consentimiento.",
+      "citation": "Cal. Civ. Code § 1798.125",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_incident_detect_escalate",
+      "topic": "breach",
+      "summary": "Detección/escalamiento técnico de accesos no autorizados a PI para habilitar respuesta de seguridad y obligaciones de breach notice aplicables (p. ej. 1798.82) cuando procedan.",
+      "citation": "Cal. Civ. Code §§ 1798.100(e), 1798.81.5, 1798.82",
+      "evidence_kinds": ["infrastructure", "code", "application"]
+    },
+    {
+      "id": "tech_db_storage_hardening",
+      "topic": "security",
+      "summary": "Endurecer DB/object storage: acceso restringido, cifrado, sin exposición pública de PI, segregación de entornos.",
+      "citation": "Cal. Civ. Code §§ 1798.100(e), 1798.81.5",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_secrets_and_admin_separation",
+      "topic": "security",
+      "summary": "Secretos fuera del código; rotación; separación de privilegios admin; minimizar atribución en analytics.",
+      "citation": "Cal. Civ. Code §§ 1798.100(e), 1798.81.5",
+      "evidence_kinds": ["code", "infrastructure"]
+    },
+    {
+      "id": "tech_authorized_agent_support",
+      "topic": "rights",
+      "summary": "Soporte técnico para solicitudes vía authorized agent (opt-out/limitación y, según regs, otros derechos) sin bloquear el flujo indebidamente.",
+      "citation": "Cal. Civ. Code § 1798.135(e); CPPA regs",
+      "evidence_kinds": ["application", "code"]
     }
   ],
   "intake_prompts": [
     {
-      "id": "project_name",
-      "question_en": "What is the project or product name?",
-      "question_es": "¿Cómo se llama el proyecto o producto?",
-      "why_en": "We need a clear scope label for the audit run artifacts.",
-      "why_es": "Necesitamos un nombre claro de alcance para los artefactos del run.",
-      "allow_unknown": false
-    },
-    {
-      "id": "stack",
-      "question_en": "What technologies and stack do you use (languages, frameworks, mobile/web/API)?",
-      "question_es": "¿Qué tecnologías y stack usas (lenguajes, frameworks, mobile/web/API)?",
-      "why_en": "Technical stack drives which code and platform checks apply.",
-      "why_es": "El stack define qué checks de código y plataforma aplican.",
+      "id": "system_purpose",
+      "question_en": "What is the system’s purpose and which personal information processing involves California consumers?",
+      "question_es": "¿Cuál es el propósito del sistema y qué tratamientos de personal information involucran a consumidores de California?",
+      "why_en": "Scopes CCPA/CPRA business applicability and purpose limitation.",
+      "why_es": "Delimita aplicabilidad CCPA/CPRA y limitación de finalidad.",
       "allow_unknown": true
     },
     {
-      "id": "infrastructure",
-      "question_en": "Which infrastructure/platforms host the system (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "question_es": "¿En qué infraestructura/plataformas corre el sistema (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "why_en": "Platform collectors only run for declared environments.",
-      "why_es": "Los collectors de plataforma solo corren en lo que declares.",
+      "id": "platforms",
+      "question_en": "Which infrastructure/platforms host the system and data (cloud, DB, CDN, email, ad/analytics SDKs, AI APIs)?",
+      "question_es": "¿Qué infraestructura/plataformas alojan el sistema y los datos (cloud, DB, CDN, email, SDKs de ads/analytics, APIs de IA)?",
+      "why_en": "Collectors and sale/share vs service-provider tech checks.",
+      "why_es": "Collectors y checks de sale/share vs service provider.",
+      "allow_unknown": true
+    },
+    {
+      "id": "data_stores",
+      "question_en": "Where is personal information stored (Postgres, D1, R2/S3, Redis, logs, analytics)? Do not paste real values.",
+      "question_es": "¿Dónde se almacena personal information (Postgres, D1, R2/S3, Redis, logs, analytics)? No pegues valores reales.",
+      "why_en": "Targets storage hardening, retention, and deletion.",
+      "why_es": "Apunta endurecimiento, retención y borrado.",
       "allow_unknown": true
     },
     {
       "id": "data_categories",
-      "question_en": "What categories of personal data are stored or processed (not the actual values)?",
-      "question_es": "¿Qué categorías de datos personales se almacenan o tratan (no los valores reales)?",
-      "why_en": "Data categories inform applicable obligations without collecting PII samples.",
-      "why_es": "Las categorías informan obligaciones sin recolectar PII real.",
+      "question_en": "What categories exist (PI, sensitive PI, geolocation, biometrics, minors)?",
+      "question_es": "¿Qué categorías hay (PI, sensitive PI, geolocalización, biometría, menores)?",
+      "why_en": "SPI and minors trigger Limit Use and opt-in-to-sell rules.",
+      "why_es": "SPI y menores activan Limit Use y opt-in para sale/share.",
       "allow_unknown": true
     },
     {
-      "id": "data_subjects",
-      "question_en": "Who are the data subjects (customers, employees, minors, etc.)?",
-      "question_es": "¿Quiénes son los titulares (clientes, empleados, menores, etc.)?",
-      "why_en": "Subject type affects special protections (e.g., children).",
-      "why_es": "El tipo de titular afecta protecciones especiales (p. ej. menores).",
+      "id": "sale_share_adtech",
+      "question_en": "Do you sell or share personal information, including via advertising/analytics pixels for cross-context behavioral advertising?",
+      "question_es": "¿Vendes o compartes personal information, incluso vía pixels de ads/analytics para publicidad conductual cross-context?",
+      "why_en": "Triggers §1798.120/135 DNS links, GPC, and partner cutoff.",
+      "why_es": "Activa §§1798.120/135 (DNS), GPC y corte a partners.",
+      "allow_unknown": true
+    },
+    {
+      "id": "integrations_egress",
+      "question_en": "Which third parties receive PI (service provider/contractor vs third party)? Any outside the US?",
+      "question_es": "¿Qué terceros reciben PI (service provider/contractor vs third party)? ¿Alguno fuera de EE. UU.?",
+      "why_en": "Maps §1798.100(d) contracts and sale/share disclosures.",
+      "why_es": "Mapea contratos §1798.100(d) y disclosures de sale/share.",
+      "allow_unknown": true
+    },
+    {
+      "id": "rights_tech_channel",
+      "question_en": "Is there a technical channel for know/access, delete, correct, opt-out of sale/share, and limit sensitive PI?",
+      "question_es": "¿Hay canal técnico para know/access, delete, correct, opt-out de sale/share y limitar sensitive PI?",
+      "why_en": "CCPA/CPRA rights must be operable via designated methods.",
+      "why_es": "Los derechos CCPA/CPRA deben ser operables por métodos designados.",
+      "allow_unknown": true
+    },
+    {
+      "id": "gpc_support",
+      "question_en": "Do you detect and honor Global Privacy Control / opt-out preference signals?",
+      "question_es": "¿Detectas y respetas Global Privacy Control / señales de preferencia de opt-out?",
+      "why_en": "§1798.135 and CPPA regs address opt-out preference signals.",
+      "why_es": "§1798.135 y reglamentos CPPA abordan señales de opt-out.",
+      "allow_unknown": true
+    },
+    {
+      "id": "retention_jobs",
+      "question_en": "Are there retention/TTL/purge jobs for PI stores and logs aligned to disclosed purposes?",
+      "question_es": "¿Hay jobs de retención/TTL/purga para almacenes de PI y logs alineados a finalidades reveladas?",
+      "why_en": "§1798.100(a)(3) limits retention to what is reasonably necessary.",
+      "why_es": "§1798.100(a)(3) limita la retención a lo razonablemente necesario.",
+      "allow_unknown": true
+    },
+    {
+      "id": "security_observability",
+      "question_en": "What auth, encryption, audit-log, and incident-alert stack do you use for PI systems?",
+      "question_es": "¿Qué stack de auth, cifrado, audit-log y alertas usas en sistemas con PI?",
+      "why_en": "Maps reasonable security §§1798.100(e)/1798.81.5.",
+      "why_es": "Mapea seguridad razonable §§1798.100(e)/1798.81.5.",
+      "allow_unknown": true
+    },
+    {
+      "id": "business_thresholds",
+      "question_en": "Do you believe CCPA «business» thresholds apply (revenue / PI volume / sale-share revenue)? Answer unknown if unsure — do not invent figures.",
+      "question_es": "¿Crees que aplican los umbrales de «business» CCPA (ingresos / volumen de PI / ingresos por sale-share)? Responde unknown si no sabes — no inventes cifras.",
+      "why_en": "Applicability is legal scoping; technical audit still useful as readiness.",
+      "why_es": "La aplicabilidad es scoping legal; la auditoría técnica igualmente sirve como readiness.",
       "allow_unknown": true
     }
   ],
   "control_mappings": [
     {
-      "obligation_id": "lawful_basis",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect"
-      ]
+      "obligation_id": "tech_pii_inventory",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "transparency",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_purpose_limitation",
+      "control_ids": ["iso27701:pii-controllers", "nist-pf:protect"]
     },
     {
-      "obligation_id": "rights",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_notice_at_collection",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect"]
     },
     {
-      "obligation_id": "security",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect"
-      ]
+      "obligation_id": "tech_privacy_policy_disclosures",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect"]
     },
     {
-      "obligation_id": "retention",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control"
-      ]
+      "obligation_id": "tech_sensitive_pi_controls",
+      "control_ids": ["iso27001:access-control", "asvs:v5-data-protection", "iso27701:privacy-management"]
     },
     {
-      "obligation_id": "transfers",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_data_minimization",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "sale_share",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control"
-      ]
+      "obligation_id": "tech_rights_know_access",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_know_sale_share",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_delete",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_rights_correct",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_opt_out_sale_share",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_dns_link",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_limit_sensitive_pi",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_gpc_opt_out_signal",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_channel_verifiable",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_no_dark_patterns_opt_out",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_opt_out_cooldown",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_retention_purge",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_reasonable_security",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_iam_authn_authz",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_audit_logs",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_anti_exfiltration",
+      "control_ids": ["iso27001:access-control", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_encryption_transit_rest",
+      "control_ids": ["iso27001:cryptography", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_digital_backups",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_service_provider_bindings",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control"]
+    },
+    {
+      "obligation_id": "tech_outsourced_platforms",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_adtech_sharing",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_third_party_egress",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_minors_sale_share",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_financial_incentive_opt_in",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_incident_detect_escalate",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_db_storage_hardening",
+      "control_ids": ["iso27001:access-control", "iso27001:cryptography", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_secrets_and_admin_separation",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_authorized_agent_support",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_cppa_agency",
+      "title_es": "California Privacy Protection Agency (CPPA) / AG",
+      "title_en": "California Privacy Protection Agency (CPPA) / AG",
+      "summary_es": "Preparar respuesta a reglamentos, investigaciones y enforcement de la CPPA y del Attorney General — no cubierto por el escaneo técnico.",
+      "summary_en": "Prepare for CPPA/AG regulations, investigations and enforcement — not covered by the technical scan.",
+      "citation": "Cal. Civ. Code §§ 1798.185, 1798.199.10 et seq.; CPPA"
+    },
+    {
+      "id": "remind_business_thresholds",
+      "title_es": "Umbrales de «business» y excepciones",
+      "title_en": "«Business» thresholds and exemptions",
+      "summary_es": "Confirmar con legal si aplican umbrales §1798.140 (ingresos, volumen de PI, sale/share) y excepciones (p. ej. employment/B2B según texto vigente).",
+      "summary_en": "Confirm with legal whether §1798.140 thresholds (revenue, PI volume, sale/share) and exemptions (e.g. employment/B2B per current text) apply.",
+      "citation": "Cal. Civ. Code §§ 1798.140, 1798.145"
+    },
+    {
+      "id": "remind_sp_contracts",
+      "title_es": "Contratos con service providers / contractors / third parties",
+      "title_en": "Contracts with service providers / contractors / third parties",
+      "summary_es": "Formalizar acuerdos §1798.100(d) (mismo nivel de protección, derechos de auditoría/remediación, aviso si dejan de poder cumplir) más allá de la config cloud.",
+      "summary_en": "Formalize §1798.100(d) agreements (same level of protection, audit/remediation rights, notice if they can no longer meet obligations) beyond cloud config.",
+      "citation": "Cal. Civ. Code § 1798.100(d)"
+    },
+    {
+      "id": "remind_rights_sla",
+      "title_es": "Plazos de respuesta a verifiable consumer requests",
+      "title_en": "Verifiable consumer request response timelines",
+      "summary_es": "El módulo pide canal técnico; aparte: confirmar recepción y responder en los plazos de §1798.130 (típicamente 45 días, prorrogables).",
+      "summary_en": "The module requires a technical channel; separately acknowledge and respond within §1798.130 timelines (typically 45 days, extendable).",
+      "citation": "Cal. Civ. Code § 1798.130"
+    },
+    {
+      "id": "remind_nondiscrimination",
+      "title_es": "No discriminación / incentivos financieros",
+      "title_en": "Non-discrimination / financial incentives",
+      "summary_es": "Política y valuación de incentivos §1798.125 (no denegar bienes/servicios ni cobrar precios distintos salvo diferencia razonablemente relacionada con el valor de la PI) — gestión, no solo UI.",
+      "summary_en": "§1798.125 non-discrimination / incentive valuation policy (do not deny goods/services or charge different prices unless reasonably related to the value of PI) — organizational, not UI-only.",
+      "citation": "Cal. Civ. Code § 1798.125"
+    },
+    {
+      "id": "remind_breach_notice_1798_82",
+      "title_es": "Notificación de breach (Civil Code 1798.82) y seguridad razonable",
+      "title_en": "Breach notice (Civil Code 1798.82) and reasonable security",
+      "summary_es": "Además de detectar/escalar: procedimiento de notificación de breach bajo 1798.82 cuando aplique; este run solo miró controles técnicos.",
+      "summary_en": "Beyond detect/escalate: breach-notice procedures under 1798.82 when applicable; this run only reviewed technical controls.",
+      "citation": "Cal. Civ. Code §§ 1798.81.5, 1798.82"
+    },
+    {
+      "id": "remind_risk_assessments",
+      "title_es": "Risk assessments / cybersecurity audits (CPPA rulemaking)",
+      "title_en": "Risk assessments / cybersecurity audits (CPPA rulemaking)",
+      "summary_es": "Seguir reglamentos CPPA sobre evaluaciones de riesgo y auditorías de ciberseguridad cuando entren en vigor / apliquen — fuera del escaneo de este motor.",
+      "summary_en": "Track CPPA rulemaking on risk assessments and cybersecurity audits when in force/applicable — outside this engine’s scan.",
+      "citation": "Cal. Civ. Code § 1798.185; CPPA regulations"
+    },
+    {
+      "id": "remind_training_governance",
+      "title_es": "Capacitación y gobernanza de privacidad",
+      "title_en": "Privacy training and governance",
+      "summary_es": "Capacitar al personal que maneja requests/PI y mantener oversight interno — gestión, no escaneo de código.",
+      "summary_en": "Train staff handling requests/PI and keep internal oversight — organizational, not a code scan.",
+      "citation": "Cal. Civ. Code § 1798.130; CPPA regs"
+    },
+    {
+      "id": "remind_org_physical_security",
+      "title_es": "Medidas organizativas y físicas de seguridad",
+      "title_en": "Organizational and physical security measures",
+      "summary_es": "La seguridad razonable también incluye capas organizativas/físicas; este motor solo cubrió la capa técnica digital.",
+      "summary_en": "Reasonable security also includes organizational/physical layers; this engine only covered the digital technical layer.",
+      "citation": "Cal. Civ. Code §§ 1798.100(e), 1798.81.5"
+    },
+    {
+      "id": "remind_other_state_laws",
+      "title_es": "Otras leyes estatales de privacidad de EE. UU.",
+      "title_en": "Other U.S. state privacy laws",
+      "summary_es": "Si operas en múltiples estados, valorar VCDPA, CPA, CTDPA, UCPA, etc. — este módulo solo cubre California CCPA/CPRA.",
+      "summary_en": "If you operate across states, assess VCDPA, CPA, CTDPA, UCPA, etc. — this module covers California CCPA/CPRA only.",
+      "citation": "Multi-state U.S. privacy landscape — verify separately"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Tech-scope investigation aids only — excludes physical/organizational obligations of CCPA/CPRA. Verify against official California Civil Code Title 1.81.5 and CPPA regulations."
 }

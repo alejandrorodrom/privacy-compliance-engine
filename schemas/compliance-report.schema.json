@@ -25,6 +25,11 @@
     "risks": { "type": "array" },
     "remediations": { "type": "array" },
     "changes": { "type": "array" },
+    "out_of_scope_reminders": {
+      "type": "array",
+      "description": "Recommendations for topics outside the technical audit scope of loaded modules.",
+      "items": { "type": "object" }
+    },
     "counts": {
       "type": "object",
       "required": ["evaluated", "pass", "fail", "gap", "suggested", "applied", "rejected"],

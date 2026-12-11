@@ -34,7 +34,7 @@ Follow `plays/audit-run.md`. Summary:
 5. Scan code (`privacy_inventory.py` / MCP `scan_repository_privacy_signals`).
 6. Run collectors for declared platforms.
 7. Map obligations ↔ controls ↔ evidence; write findings/remediations/changes artifacts.
-8. Emit **Informe de cumplimiento** always.
+8. Emit **Informe de cumplimiento** always. If the module has `out_of_scope_reminders`, list them at the end as follow-up recommendations (not findings). Prefer tech-scope obligations (`code` / `application` / `infrastructure`) when the module declares that scope.
 
 ## Tools
 

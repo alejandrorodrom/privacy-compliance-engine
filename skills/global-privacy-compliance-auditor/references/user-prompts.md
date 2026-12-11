@@ -24,3 +24,16 @@ Always localize to the chat language. Prefer Spanish templates when the user wri
 ## Production change
 
 > Ambiente **production**. Propongo este cambio: {change}. ¿Confirmas aplicarlo ahora? (sí/no). Sin confirmación solo dejo la recomendación.
+
+## Closing summary gloss (Spanish)
+
+> **Cómo leer los conteos**  
+> - **pass** — hay evidencia razonable del control.  
+> - **gap** — falta evidencia o el control no aparece (no es un fallo judicial).  
+> - **fail** — hay evidencia en contra.  
+> - **suggested** — remediación propuesta, sin aplicar.  
+> - **applied** — cambio ejecutado en este run.  
+>
+> **Alcance** — Se evaluaron obligaciones del módulo cargado ({n_eval} hallazgos / {n_obligations} obligaciones en el módulo). Un módulo de investigación no equivale a “toda la ley cubierta artículo por artículo” hasta que el corpus esté verificado.
+>
+> **No olvidar (fuera de este run técnico)** — lista corta de `out_of_scope_reminders` del módulo (p. ej. RNPDP, Oficial de Datos, EIPD, Documento de Seguridad, notificación ANPD ≤48 h, plazos ARCO de gestión, controles físicos, contratos de encargo). No son gaps de código; son seguimiento con legal/compliance.

@@ -4,53 +4,303 @@
   "jurisdiction": "CA",
   "type": "binding",
   "canonical_url": "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/",
-  "citation": "PIPEDA",
-  "effective_dates": {},
-  "applicability": "See official source for territorial and material scope. Unverified stub.",
+  "citation": "Personal Information Protection and Electronic Documents Act (PIPEDA), S.C. 2000, c. 5; Schedule 1 CSA principles; OPC guidance — verify official current text",
+  "effective_dates": {
+    "in_force_commercial": "verify official text",
+    "breach_reporting": "2018-11-01"
+  },
+  "applicability": "Alcance de este módulo (motor de auditoría técnica): sistemas digitales — código, APIs, aplicaciones, bases de datos, almacenamiento, logs, backups digitales, cloud/SaaS e integraciones bajo PIPEDA respecto de organizaciones sujetas (actividades comerciales / federal). Fuera de alcance: designación del privacy officer como gobernanza (sí se auditan señales técnicas), políticas documentales de accountability, CASL como régimen separado (sí intake de marketing), leyes provinciales sustancialmente similares (p. ej. Alberta/BC/Quebec) como módulos propios, trámites ante la OPC, y controles físicos/papel. Stub de investigación: no es asesoría legal ni certificación.",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source_language": "en",
-  "version": "research-stub",
-  "version_check_url": "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/",
+  "version": "research-v3-tech-scope-pipeda-ca",
+  "version_check_url": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/",
   "requirements_status": "populated",
   "obligations": [
     {
-      "id": "lawful_basis",
-      "topic": "lawful_basis",
-      "summary": "Identify and document lawful basis / consent or other grounds for processing.",
-      "citation": "see official text",
+      "id": "tech_pii_inventory",
+      "topic": "other",
+      "summary": "Inventariar en código/esquemas/config dónde viven personal information (tablas, buckets, logs, analytics, backups) y qué sistemas las recolectan, usan o divulgan.",
+      "citation": "PIPEDA Sch. 1 cls. 4.1, 4.7",
       "evidence_kinds": [
-        "process",
-        "code"
+        "code",
+        "application",
+        "infrastructure"
       ]
     },
     {
-      "id": "transparency",
-      "topic": "transparency",
-      "summary": "Provide privacy notice / transparency to data subjects.",
-      "citation": "see official text",
+      "id": "tech_purpose_identification",
+      "topic": "lawful_basis",
+      "summary": "Identificar y documentar en producto las finalidades de recolección/uso/divulgación antes o en el momento de la recolección; no ampliar sin nuevo consentimiento/aviso cuando corresponda.",
+      "citation": "PIPEDA Sch. 1 cls. 4.2, 4.2.3–4.2.4",
       "evidence_kinds": [
-        "process",
+        "code",
         "application"
       ]
     },
     {
-      "id": "rights",
-      "topic": "rights",
-      "summary": "Enable data subject rights workflows (access, deletion, etc. as applicable).",
-      "citation": "see official text",
+      "id": "tech_consent_capture",
+      "topic": "lawful_basis",
+      "summary": "Knowledge and consent: propósitos comprensibles; consentimiento válido (expreso para información sensible / contextos de alto riesgo según orientación OPC); persistir prueba; evitar bundled consent opaco.",
+      "citation": "PIPEDA Sch. 1 cls. 4.3; OPC Guidelines for obtaining meaningful consent",
       "evidence_kinds": [
-        "process",
         "application",
         "code"
       ]
     },
     {
-      "id": "security",
+      "id": "tech_consent_withdraw",
+      "topic": "lawful_basis",
+      "summary": "Retiro del consentimiento sujeto a restricciones legales/contractuales; efecto en flags/jobs/downstream; comunicar consecuencias razonables.",
+      "citation": "PIPEDA Sch. 1 cl. 4.3.8",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_limiting_collection",
+      "topic": "other",
+      "summary": "Limitar la recolección a lo necesario para las finalidades identificadas; sin PI sobrante en formularios, logs, debug o telemetría.",
+      "citation": "PIPEDA Sch. 1 cl. 4.4",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ]
+    },
+    {
+      "id": "tech_limiting_use_disclosure",
+      "topic": "lawful_basis",
+      "summary": "Usar/divulgar solo para finalidades para las que se obtuvo consentimiento (u excepciones legales s.7); amarrar en código/flags.",
+      "citation": "PIPEDA Sch. 1 cl. 4.5; PIPEDA s.7",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ]
+    },
+    {
+      "id": "tech_sensitive_data",
+      "topic": "lawful_basis",
+      "summary": "Detectar información sensible; aplicar salvaguardas más altas y consentimiento expreso cuando corresponda; acceso restringido.",
+      "citation": "PIPEDA Sch. 1 cls. 4.3.4, 4.7.2",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_accuracy",
+      "topic": "other",
+      "summary": "Exactitud, completitud y actualización según usos previstos; soporte técnico de corrección.",
+      "citation": "PIPEDA Sch. 1 cls. 4.6, 4.9",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ]
+    },
+    {
+      "id": "tech_transparency_openness",
+      "topic": "transparency",
+      "summary": "Información fácilmente disponible sobre políticas/prácticas: qué se recolecta, para qué, a quién se divulga, cómo acceder/corregir, contacto del privacy officer.",
+      "citation": "PIPEDA Sch. 1 cl. 4.8",
+      "evidence_kinds": [
+        "application"
+      ]
+    },
+    {
+      "id": "tech_cross_border_notice",
+      "topic": "transparency",
+      "summary": "Si se transfiere a terceros (incl. fuera de Canadá) para processing: transparencia razonable sobre la transferencia/ubicaciones cuando sea material para el consentimiento informado.",
+      "citation": "PIPEDA Sch. 1 cls. 4.1.3, 4.8; OPC cross-border guidelines",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_rights_access",
+      "topic": "rights",
+      "summary": "Canal técnico para individual access: existencia, uso y divulgación de PI; copia de la información; excepciones aplicables manejadas en producto/proceso técnico.",
+      "citation": "PIPEDA Sch. 1 cl. 4.9",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_rights_correct",
+      "topic": "rights",
+      "summary": "API/UI de corrección/enmienda; anotar disputas no resueltas; propagar correcciones a terceros cuando sea apropiado.",
+      "citation": "PIPEDA Sch. 1 cls. 4.9.5–4.9.6",
+      "evidence_kinds": [
+        "application",
+        "code",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_rights_channel",
+      "topic": "rights",
+      "summary": "Medios accesibles para ejercer acceso/corrección y para challenge compliance (contacto/formulario); autenticación razonable.",
+      "citation": "PIPEDA Sch. 1 cls. 4.9, 4.10",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_challenge_compliance",
+      "topic": "rights",
+      "summary": "Canal para que el individuo cuestione el cumplimiento; registro técnico de tickets/respuesta.",
+      "citation": "PIPEDA Sch. 1 cl. 4.10",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_retention_purge",
+      "topic": "retention",
+      "summary": "Retener solo el tiempo necesario para las finalidades; destruir, borrar o anonimizar de forma segura; jobs de TTL/purga en stores/logs/backups.",
+      "citation": "PIPEDA Sch. 1 cls. 4.5.2–4.5.3",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_safeguards_appropriate",
       "topic": "security",
-      "summary": "Implement appropriate security measures for personal data.",
-      "citation": "see official text",
+      "summary": "Safeguards tecnológicos apropiados a la sensibilidad: contra pérdida, robo, acceso, disclosure, copia, uso o modificación no autorizados.",
+      "citation": "PIPEDA Sch. 1 cls. 4.7–4.7.3",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_iam_authn_authz",
+      "topic": "security",
+      "summary": "Autenticación/autorización; need-to-know; separación de roles admin vs app.",
+      "citation": "PIPEDA Sch. 1 cls. 4.7.3(b)–(c)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_encryption_transit_rest",
+      "topic": "security",
+      "summary": "Cifrado u otras medidas tecnológicas para PI en tránsito y en reposo, especialmente sensible.",
+      "citation": "PIPEDA Sch. 1 cl. 4.7.3(c)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_audit_logs",
+      "topic": "security",
+      "summary": "Logs de acceso/cambio a PI con retención controlada; sin volcar PI innecesaria; soporte a investigaciones y breach assessment.",
+      "citation": "PIPEDA Sch. 1 cl. 4.7; PIPEDA s.10.1",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_anti_exfiltration",
+      "topic": "security",
+      "summary": "Controles contra exfiltración/disclosure no autorizado (egress, secrets, least privilege en APIs y buckets).",
+      "citation": "PIPEDA Sch. 1 cl. 4.7",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_digital_backups",
+      "topic": "security",
+      "summary": "Backups digitales con controles de acceso, cifrado y alineación a retención/destrucción segura.",
+      "citation": "PIPEDA Sch. 1 cls. 4.5.3, 4.7",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_secure_disposal",
+      "topic": "security",
+      "summary": "Destrucción/borrado seguro de PI en discos, snapshots y medios digitales al fin de retención.",
+      "citation": "PIPEDA Sch. 1 cl. 4.5.3",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_processor_transfer",
+      "topic": "processors",
+      "summary": "Al transferir a third-party processors (domésticos o extranjeros): bindings técnicos de purpose limitation y safeguards comparables; no uso para otros fines.",
+      "citation": "PIPEDA Sch. 1 cl. 4.1.3; OPC cross-border guidelines",
+      "evidence_kinds": [
+        "application",
+        "infrastructure",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_outsourced_platforms",
+      "topic": "processors",
+      "summary": "Inventariar SaaS/cloud que tratan PI; permisos mínimos; señales de que el responsable permanece accountable.",
+      "citation": "PIPEDA Sch. 1 cls. 4.1, 4.1.3",
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ]
+    },
+    {
+      "id": "tech_third_party_disclosure",
+      "topic": "transfers",
+      "summary": "Mapear disclosures a terceros distintos del processing; amarrar a consentimiento o excepciones s.7; honorar límites en integraciones.",
+      "citation": "PIPEDA Sch. 1 cl. 4.5; PIPEDA s.7",
+      "evidence_kinds": [
+        "application",
+        "code",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_cross_border_egress",
+      "topic": "transfers",
+      "summary": "Mapear regiones cloud/CDN/vendors fuera de Canadá; controles técnicos de protección comparable durante el processing offshore.",
+      "citation": "PIPEDA Sch. 1 cl. 4.1.3; OPC cross-border guidelines",
+      "evidence_kinds": [
+        "infrastructure",
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_children_vulnerable",
+      "topic": "children",
+      "summary": "Si hay menores u otros vulnerables: defaults más protectores, minimización y consentimiento apropiado al contexto (orientación OPC).",
+      "citation": "PIPEDA Sch. 1 cls. 4.3, 4.4; OPC guidance on children",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_incident_detect_escalate",
+      "topic": "breach",
+      "summary": "Detección/escalamiento técnico de breaches of security safeguards para evaluar RROSH y habilitar reporte/notificación as soon as feasible.",
+      "citation": "PIPEDA ss.10.1–10.3; Sch. 1 cl. 4.7",
       "evidence_kinds": [
         "infrastructure",
         "code",
@@ -58,120 +308,491 @@
       ]
     },
     {
-      "id": "retention",
-      "topic": "retention",
-      "summary": "Define and enforce retention / deletion limits.",
-      "citation": "see official text",
+      "id": "tech_breach_recordkeeping_signals",
+      "topic": "breach",
+      "summary": "Capacidad técnica de registrar incidentes/breaches (naturaleza, PI involucrada, alcance) para retention records exigidos por reglamento.",
+      "citation": "PIPEDA s.10.3; Breach of Security Safeguards Regulations",
       "evidence_kinds": [
-        "process",
+        "infrastructure",
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_db_storage_hardening",
+      "topic": "security",
+      "summary": "Endurecer DB/object storage: acceso restringido, cifrado, sin exposición pública de PI, segregación de entornos.",
+      "citation": "PIPEDA Sch. 1 cl. 4.7",
+      "evidence_kinds": [
         "infrastructure",
         "code"
       ]
     },
     {
-      "id": "transfers",
-      "topic": "transfers",
-      "summary": "Assess cross-border transfers and safeguards if applicable.",
-      "citation": "see official text",
+      "id": "tech_secrets_and_admin_separation",
+      "topic": "security",
+      "summary": "Secretos fuera del código; rotación; separación de privilegios admin.",
+      "citation": "PIPEDA Sch. 1 cl. 4.7.3",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_privacy_by_design_defaults",
+      "topic": "security",
+      "summary": "Defaults técnicos que limiten recolección/uso/disclosure al mínimo necesario (privacy-protective defaults en producto).",
+      "citation": "PIPEDA Sch. 1 cls. 4.4, 4.5, 4.7",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_least_privilege_ops",
+      "topic": "security",
+      "summary": "Acceso operativo a PI con mínimo privilegio / need-to-know en IAM y runbooks técnicos.",
+      "citation": "PIPEDA Sch. 1 cl. 4.7.3(b)",
       "evidence_kinds": [
         "infrastructure",
-        "process"
+        "code"
+      ]
+    },
+    {
+      "id": "tech_employee_access_controls",
+      "topic": "security",
+      "summary": "Limitar acceso de empleados/contratistas a PI en sistemas; cuentas individuales; revocación al offboarding.",
+      "citation": "PIPEDA Sch. 1 cls. 4.1, 4.7.3",
+      "evidence_kinds": [
+        "infrastructure",
+        "code",
+        "application"
       ]
     }
   ],
   "intake_prompts": [
     {
-      "id": "project_name",
-      "question_en": "What is the project or product name?",
-      "question_es": "¿Cómo se llama el proyecto o producto?",
-      "why_en": "We need a clear scope label for the audit run artifacts.",
-      "why_es": "Necesitamos un nombre claro de alcance para los artefactos del run.",
-      "allow_unknown": false
-    },
-    {
-      "id": "stack",
-      "question_en": "What technologies and stack do you use (languages, frameworks, mobile/web/API)?",
-      "question_es": "¿Qué tecnologías y stack usas (lenguajes, frameworks, mobile/web/API)?",
-      "why_en": "Technical stack drives which code and platform checks apply.",
-      "why_es": "El stack define qué checks de código y plataforma aplican.",
+      "id": "system_purpose",
+      "question_en": "What is the system’s purpose and which personal-information processing involves individuals in the course of commercial activities in Canada?",
+      "question_es": "¿Cuál es el propósito del sistema y qué tratamientos de personal information involucran a individuos en el curso de actividades comerciales en Canadá?",
+      "why_en": "Scopes PIPEDA applicability and purpose identification.",
+      "why_es": "Delimita aplicabilidad PIPEDA e identificación de finalidades.",
       "allow_unknown": true
     },
     {
-      "id": "infrastructure",
-      "question_en": "Which infrastructure/platforms host the system (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "question_es": "¿En qué infraestructura/plataformas corre el sistema (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "why_en": "Platform collectors only run for declared environments.",
-      "why_es": "Los collectors de plataforma solo corren en lo que declares.",
+      "id": "platforms",
+      "question_en": "Which infrastructure/platforms host the system and data (cloud regions, DB, CDN, email, AI APIs)?",
+      "question_es": "¿Qué infraestructura/plataformas alojan el sistema y los datos (regiones cloud, DB, CDN, email, APIs de IA)?",
+      "why_en": "Collectors and cross-border processing tech checks.",
+      "why_es": "Collectors y checks de processing cross-border.",
+      "allow_unknown": true
+    },
+    {
+      "id": "data_stores",
+      "question_en": "Where is personal information stored (Postgres, D1, R2/S3, Redis, logs, analytics)? Do not paste real values.",
+      "question_es": "¿Dónde se almacena personal information (Postgres, D1, R2/S3, Redis, logs, analytics)? No pegues valores reales.",
+      "why_en": "Targets safeguards, retention, and secure disposal.",
+      "why_es": "Apunta salvaguardas, retención y destrucción segura.",
       "allow_unknown": true
     },
     {
       "id": "data_categories",
-      "question_en": "What categories of personal data are stored or processed (not the actual values)?",
-      "question_es": "¿Qué categorías de datos personales se almacenan o tratan (no los valores reales)?",
-      "why_en": "Data categories inform applicable obligations without collecting PII samples.",
-      "why_es": "Las categorías informan obligaciones sin recolectar PII real.",
+      "question_en": "What categories exist (PI, sensitive PI, financial, health, children)?",
+      "question_es": "¿Qué categorías hay (PI, sensible, financiera, salud, menores)?",
+      "why_en": "Sensitivity drives consent form and safeguard level.",
+      "why_es": "La sensibilidad define forma de consentimiento y nivel de salvaguarda.",
       "allow_unknown": true
     },
     {
       "id": "data_subjects",
-      "question_en": "Who are the data subjects (customers, employees, minors, etc.)?",
-      "question_es": "¿Quiénes son los titulares (clientes, empleados, menores, etc.)?",
-      "why_en": "Subject type affects special protections (e.g., children).",
-      "why_es": "El tipo de titular afecta protecciones especiales (p. ej. menores).",
+      "question_en": "Who are the individuals (customers, employees, minors)?",
+      "question_es": "¿Quiénes son los individuos (clientes, empleados, menores)?",
+      "why_en": "Employment may engage provincial rules; children need extra care.",
+      "why_es": "Empleo puede activar reglas provinciales; menores requieren más cuidado.",
+      "allow_unknown": true
+    },
+    {
+      "id": "integrations_egress",
+      "question_en": "Which third parties receive PI (processor transfer vs disclosure)? Any outside Canada?",
+      "question_es": "¿Qué terceros reciben PI (transfer para processing vs disclosure)? ¿Alguno fuera de Canadá?",
+      "why_en": "Maps accountability 4.1.3 and OPC cross-border expectations.",
+      "why_es": "Mapea accountability 4.1.3 y expectativas OPC cross-border.",
+      "allow_unknown": true
+    },
+    {
+      "id": "rights_tech_channel",
+      "question_en": "Is there a technical channel for access, correction, and challenging compliance?",
+      "question_es": "¿Hay canal técnico para acceso, corrección y cuestionar el cumplimiento?",
+      "why_en": "Principles 9–10 require operable individual access/challenge paths.",
+      "why_es": "Los principios 9–10 exigen vías operables de acceso/cuestionamiento.",
+      "allow_unknown": true
+    },
+    {
+      "id": "marketing_casl",
+      "question_en": "Do you send commercial electronic messages (email/SMS/push) or install computer programs remotely?",
+      "question_es": "¿Envías mensajes electrónicos comerciales (email/SMS/push) o instalas programas en dispositivos de forma remota?",
+      "why_en": "CASL sits alongside PIPEDA for CEM/consent — technical signals matter.",
+      "why_es": "CASL acompaña a PIPEDA en CEM/consentimiento — importan las señales técnicas.",
+      "allow_unknown": true
+    },
+    {
+      "id": "retention_jobs",
+      "question_en": "Are there retention/TTL/purge and secure-disposal jobs for PI stores and logs?",
+      "question_es": "¿Hay jobs de retención/TTL/purga y destrucción segura para almacenes de PI y logs?",
+      "why_en": "cls. 4.5.2–4.5.3 require limiting retention and safe destruction.",
+      "why_es": "cls. 4.5.2–4.5.3 exigen limitar retención y destrucción segura.",
+      "allow_unknown": true
+    },
+    {
+      "id": "security_observability",
+      "question_en": "What auth, encryption, audit-log, and incident-alert stack do you use for PI systems?",
+      "question_es": "¿Qué stack de auth, cifrado, audit-log y alertas usas en sistemas con PI?",
+      "why_en": "Maps Principle 7 safeguards and s.10.1 breach detection.",
+      "why_es": "Mapea salvaguardas Principio 7 y detección de breaches s.10.1.",
+      "allow_unknown": true
+    },
+    {
+      "id": "provincial_overlap",
+      "question_en": "Do you also operate under substantially similar provincial private-sector laws (QC/AB/BC) or public-sector statutes?",
+      "question_es": "¿También operas bajo leyes provinciales del sector privado sustancialmente similares (QC/AB/BC) o estatutos del sector público?",
+      "why_en": "PIPEDA may not be the only Canadian regime in scope.",
+      "why_es": "PIPEDA puede no ser el único régimen canadiense en alcance.",
       "allow_unknown": true
     }
   ],
   "control_mappings": [
     {
-      "obligation_id": "lawful_basis",
+      "obligation_id": "tech_pii_inventory",
       "control_ids": [
         "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_purpose_identification",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_consent_capture",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_consent_withdraw",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_limiting_collection",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_limiting_use_disclosure",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_sensitive_data",
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-data-protection",
+        "iso27701:privacy-management"
+      ]
+    },
+    {
+      "obligation_id": "tech_accuracy",
+      "control_ids": [
+        "asvs:v5-data-protection",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_transparency_openness",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_cross_border_notice",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_rights_access",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_rights_correct",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_rights_channel",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_challenge_compliance",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_retention_purge",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "iso27001:access-control",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_safeguards_appropriate",
+      "control_ids": [
         "iso27001:access-control",
         "nist-pf:protect"
       ]
     },
     {
-      "obligation_id": "transparency",
+      "obligation_id": "tech_iam_authn_authz",
       "control_ids": [
-        "iso27701:privacy-management",
         "iso27001:access-control",
-        "nist-pf:protect",
+        "asvs:v5-auth",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_encryption_transit_rest",
+      "control_ids": [
+        "iso27001:cryptography",
         "asvs:v5-data-protection"
       ]
     },
     {
-      "obligation_id": "rights",
+      "obligation_id": "tech_audit_logs",
       "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
-    },
-    {
-      "obligation_id": "security",
-      "control_ids": [
-        "iso27701:privacy-management",
         "iso27001:access-control",
         "nist-pf:protect"
       ]
     },
     {
-      "obligation_id": "retention",
+      "obligation_id": "tech_anti_exfiltration",
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_digital_backups",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_secure_disposal",
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_processor_transfer",
       "control_ids": [
         "iso27701:privacy-management",
         "iso27001:access-control"
       ]
     },
     {
-      "obligation_id": "transfers",
+      "obligation_id": "tech_outsourced_platforms",
       "control_ids": [
         "iso27701:privacy-management",
         "iso27001:access-control",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_third_party_disclosure",
+      "control_ids": [
+        "iso27701:privacy-management",
         "nist-pf:protect",
         "asvs:v5-data-protection"
       ]
+    },
+    {
+      "obligation_id": "tech_cross_border_egress",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "nist-pf:protect",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_children_vulnerable",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_incident_detect_escalate",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_breach_recordkeeping_signals",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_db_storage_hardening",
+      "control_ids": [
+        "iso27001:access-control",
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_secrets_and_admin_separation",
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-auth",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_privacy_by_design_defaults",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_least_privilege_ops",
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-auth"
+      ]
+    },
+    {
+      "obligation_id": "tech_employee_access_controls",
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-auth",
+        "nist-pf:protect"
+      ]
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_opc",
+      "title_es": "Office of the Privacy Commissioner of Canada (OPC)",
+      "title_en": "Office of the Privacy Commissioner of Canada (OPC)",
+      "summary_es": "Preparar respuesta a quejas, investigaciones y orientación de la OPC — no cubierto por el escaneo técnico.",
+      "summary_en": "Prepare for OPC complaints, investigations and guidance — not covered by the technical scan.",
+      "citation": "PIPEDA Parts 1–2; OPC"
+    },
+    {
+      "id": "remind_privacy_officer",
+      "title_es": "Privacy officer / accountability governance",
+      "title_en": "Privacy officer / accountability governance",
+      "summary_es": "Designar persona responsable (cl. 4.1), políticas y capacitación — gestión, no escaneo de código.",
+      "summary_en": "Appoint an accountable person (cl. 4.1), policies and training — organizational, not a code scan.",
+      "citation": "PIPEDA Sch. 1 cl. 4.1"
+    },
+    {
+      "id": "remind_breach_rrosh",
+      "title_es": "Reporte de breach a la OPC y notificación (RROSH)",
+      "title_en": "Breach report to the OPC and individual notification (RROSH)",
+      "summary_es": "Además de detectar/escalar: si hay real risk of significant harm, reportar a la OPC y notificar a individuos as soon as feasible; conservar registros de todos los breaches.",
+      "summary_en": "Beyond detect/escalate: if there is a real risk of significant harm, report to the OPC and notify individuals as soon as feasible; keep records of all breaches.",
+      "citation": "PIPEDA ss.10.1–10.3; Breach of Security Safeguards Regulations"
+    },
+    {
+      "id": "remind_access_sla",
+      "title_es": "Plazos de respuesta a individual access (~30 días)",
+      "title_en": "Individual access response timelines (~30 days)",
+      "summary_es": "El módulo pide canal técnico; aparte: responder a requests de acceso en los plazos del Principio 9 (típicamente 30 días, con extensiones/avisos).",
+      "summary_en": "The module requires a technical channel; separately respond to access requests within Principle 9 timelines (typically 30 days, with extensions/notice).",
+      "citation": "PIPEDA Sch. 1 cl. 4.9"
+    },
+    {
+      "id": "remind_processor_contracts",
+      "title_es": "Contratos / means para protección comparable en transfers",
+      "title_en": "Contracts / means for comparable protection on transfers",
+      "summary_es": "Formalizar contratos u otros medios para que processors (incluso offshore) brinden protección comparable (cl. 4.1.3) — más allá de la config cloud.",
+      "summary_en": "Formalize contracts or other means so processors (including offshore) provide comparable protection (cl. 4.1.3) — beyond cloud config.",
+      "citation": "PIPEDA Sch. 1 cl. 4.1.3; OPC cross-border guidelines"
+    },
+    {
+      "id": "remind_casl",
+      "title_es": "CASL (mensajes electrónicos comerciales / software)",
+      "title_en": "CASL (commercial electronic messages / software)",
+      "summary_es": "Consentimiento CASL, identificación del remitente y unsubscribe para CEM; reglas de instalación de software — régimen distinto que complementa PIPEDA.",
+      "summary_en": "CASL consent, sender identification and unsubscribe for CEMs; computer-program installation rules — a separate regime that complements PIPEDA.",
+      "citation": "Canada’s Anti-Spam Legislation (CASL); CRTC/OPC/Competition Bureau guidance"
+    },
+    {
+      "id": "remind_provincial_laws",
+      "title_es": "Leyes provinciales (Quebec Law 25, PIPA AB/BC, sector público)",
+      "title_en": "Provincial laws (Quebec Law 25, PIPA AB/BC, public sector)",
+      "summary_es": "Valorar módulos/regímenes provinciales si aplican; este módulo solo cubre PIPEDA federal del sector privado.",
+      "summary_en": "Assess provincial regimes if they apply; this module covers federal private-sector PIPEDA only.",
+      "citation": "Provincial privacy statutes — verify separately"
+    },
+    {
+      "id": "remind_pia",
+      "title_es": "Privacy impact assessments / program controls",
+      "title_en": "Privacy impact assessments / program controls",
+      "summary_es": "Evaluaciones de impacto y programa de privacidad como accountability — fuera del escaneo técnico de este motor.",
+      "summary_en": "Impact assessments and a privacy program as accountability — outside this engine’s technical scan.",
+      "citation": "PIPEDA Sch. 1 cl. 4.1; OPC guidance"
+    },
+    {
+      "id": "remind_org_physical_safeguards",
+      "title_es": "Salvaguardas organizativas y físicas",
+      "title_en": "Organizational and physical safeguards",
+      "summary_es": "El Principio 7 exige también medidas físicas y organizativas; este motor solo cubrió la capa tecnológica digital.",
+      "summary_en": "Principle 7 also requires physical and organizational measures; this engine only covered the digital technological layer.",
+      "citation": "PIPEDA Sch. 1 cl. 4.7.3"
+    },
+    {
+      "id": "remind_law_reform",
+      "title_es": "Reforma federal de privacidad (seguimiento legislativo)",
+      "title_en": "Federal privacy law reform (legislative tracking)",
+      "summary_es": "Monitorear reformas al régimen federal canadiense (p. ej. proyectos tipo CPPA/AIDA) — verificar texto vigente al auditar.",
+      "summary_en": "Monitor federal Canadian privacy law reform (e.g. CPPA/AIDA-style bills) — verify current text when auditing.",
+      "citation": "Parliament of Canada / OPC updates — verify"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Tech-scope investigation aids only — excludes physical/organizational obligations of PIPEDA. Verify against official PIPEDA text and OPC guidance; provincial laws may also apply."
 }

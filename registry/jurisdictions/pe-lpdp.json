@@ -3,80 +3,258 @@
   "display_name": "Perú — LPDP",
   "jurisdiction": "PE",
   "type": "binding",
-  "canonical_url": "https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/",
-  "citation": "Ley de Protección de Datos Personales (Perú) — verify official current text",
-  "effective_dates": {},
-  "applicability": "See official source for territorial and material scope. Unverified stub.",
+  "canonical_url": "https://www.gob.pe/institucion/anpd/normas-legales/6554453-n-016-2024-jus",
+  "citation": "Ley N.º 29733, Ley de Protección de Datos Personales; Reglamento aprobado por D.S. N.º 016-2024-JUS — verificar texto oficial vigente",
+  "effective_dates": {
+    "enacted": "2011-07-03",
+    "in_force": "verify official text"
+  },
+  "applicability": "Alcance de este módulo (motor de auditoría técnica): sistemas digitales — código, APIs, aplicaciones, bases de datos, almacenamiento, logs, backups digitales, cloud/SaaS e integraciones. Fuera de alcance del módulo: gestión organizacional (Oficial de Datos, EIPD documental, inscripción RNPDP/SIPDP, cooperación administrativa con la Autoridad), controles físicos de locales/equipos/papel (Regl. arts. 49–50, 53–56), y procedimientos de tutela/sanciones. La ley completa sigue vigente; este módulo solo mapea lo investigable en stack tecnológico. Stub de investigación: no es asesoría legal ni certificación.",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source_language": "es",
-  "version": "research-stub",
-  "version_check_url": "https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/",
+  "version": "research-v3-tech-scope-ley29733-ds016-2024",
+  "version_check_url": "https://www.gob.pe/institucion/anpd",
   "requirements_status": "populated",
   "obligations": [
     {
-      "id": "lawful_basis",
+      "id": "tech_pii_inventory",
+      "topic": "other",
+      "summary": "Inventariar en código/esquemas/config dónde viven datos personales y sensibles (tablas, buckets, logs, colas, analytics, backups) y qué sistemas los tratan.",
+      "citation": "Ley 29733 arts. 2.4–2.5, 3; Regl. art. 46 (sistemas digitales)",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_lawful_collection",
       "topic": "lawful_basis",
-      "summary": "Identify and document lawful basis / consent or other grounds for processing.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "code"
-      ]
+      "summary": "La captura digital (forms, APIs, SDKs, scrapers, webhooks) no debe obtener datos por medios fraudulentos/ocultos; endpoints y clientes deben ser explícitos y controlados.",
+      "citation": "Ley 29733 arts. 4, 28.2",
+      "evidence_kinds": ["code", "application"]
     },
     {
-      "id": "transparency",
+      "id": "tech_consent_capture",
+      "topic": "lawful_basis",
+      "summary": "UX/API de consentimiento previo, informado, libre, expreso e inequívoco (checkbox no pre-marcado, propósito claro); persistir prueba (quién, qué, cuándo, versión de texto/política).",
+      "citation": "Ley 29733 arts. 5, 13.5, 28.1; Regl. arts. 1–6, 9",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_consent_revoke",
+      "topic": "lawful_basis",
+      "summary": "Endpoint/flujo digital para revocar consentimiento con efecto en flags de tratamiento, jobs y destinos downstream.",
+      "citation": "Ley 29733 art. 13.7; Regl. art. 10",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_sensitive_fields",
+      "topic": "lawful_basis",
+      "summary": "Detectar campos sensibles en esquema/API (biometría, salud, vida sexual, origen racial/étnico, ingresos, opiniones, afiliación sindical); exigir captura reforzada (p. ej. aceptación escrita/equivalente digital) y controles de acceso/cifrado más estrictos.",
+      "citation": "Ley 29733 arts. 2.5, 13.6; Regl. art. 8",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_purpose_binding",
+      "topic": "lawful_basis",
+      "summary": "Finalidades modeladas en código (enums/flags/scopes); impedir reuso cross-purpose (analytics, marketing, ML) sin nueva base o anonimización/disociación.",
+      "citation": "Ley 29733 arts. 6, 28.3–28.4",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_data_minimization",
+      "topic": "other",
+      "summary": "Formularios, DTOs, schemas y telemetría piden/almacenan solo campos necesarios para la finalidad (sin PII sobrante en logs/debug).",
+      "citation": "Ley 29733 art. 7; art. 28.3",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_validation_accuracy",
+      "topic": "other",
+      "summary": "Validación/normalización en API/DB que reduzca datos inexactos o incompletos; soporte técnico para corregir registros.",
+      "citation": "Ley 29733 arts. 8, 28.6",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_privacy_notice",
       "topic": "transparency",
-      "summary": "Provide privacy notice / transparency to data subjects.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "application"
-      ]
+      "summary": "En productos online: política/aviso de privacidad accesible e identificable con finalidades, destinatarios, retención, transferencias y medios de derechos (no sustituye consentimiento).",
+      "citation": "Ley 29733 art. 18; Regl. arts. 7, 74",
+      "evidence_kinds": ["application"]
     },
     {
-      "id": "rights",
+      "id": "tech_rights_access_export",
       "topic": "rights",
-      "summary": "Enable data subject rights workflows (access, deletion, etc. as applicable).",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "application",
-        "code"
-      ]
+      "summary": "Capacidad técnica de exportar/mostrar al titular los datos tratados, origen de captura y transferencias registradas (API, panel o job de exportación).",
+      "citation": "Ley 29733 art. 19; Regl. arts. 75, 77–78",
+      "evidence_kinds": ["application", "code"]
     },
     {
-      "id": "security",
-      "topic": "security",
-      "summary": "Implement appropriate security measures for personal data.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "infrastructure",
-        "code",
-        "application"
-      ]
+      "id": "tech_rights_rectify_update",
+      "topic": "rights",
+      "summary": "APIs/UI para actualizar/incluir/rectificar; bloqueo técnico de exposición a terceros mientras corre el trámite (soft-lock/flag).",
+      "citation": "Ley 29733 art. 20; Regl. arts. 79–81",
+      "evidence_kinds": ["application", "code"]
     },
     {
-      "id": "retention",
+      "id": "tech_rights_delete_erase",
+      "topic": "rights",
+      "summary": "Borrado/supresión técnica (hard delete, anonymize o cascade) en DB primaria y réplicas/colas cuando aplique; encolar aviso a destinos a los que se transfirió.",
+      "citation": "Ley 29733 arts. 20, 28.7; Regl. arts. 82–83",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_rights_opposition_flags",
+      "topic": "rights",
+      "summary": "Flags/controles que detengan tratamientos objetados (p. ej. marketing, profiling) y limiten suministro/export a terceros.",
+      "citation": "Ley 29733 arts. 21–22; Regl. art. 86",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_automated_decisions",
+      "topic": "rights",
+      "summary": "Si hay scoring/perfilado/decisiones automatizadas con efectos significativos: detectarlas en código, documentar lógica a nivel sistema y exponer vía de revisión humana/contestación.",
+      "citation": "Ley 29733 art. 23; Regl. art. 87",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_portability_export",
+      "topic": "rights",
+      "summary": "Exportación en formato estructurado e interoperable (JSON/CSV u otro de uso común) cuando el flujo de portabilidad aplique.",
+      "citation": "Regl. art. 76",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_rights_api_channel",
+      "topic": "rights",
+      "summary": "Canal digital operable para derechos (endpoint, formulario autenticado o ticket integrado al sistema de datos) con trazabilidad de solicitud/respuesta; almacenamiento que permita localizar el expediente del titular.",
+      "citation": "Ley 29733 art. 28.5; Regl. arts. 64–69",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_retention_purge",
       "topic": "retention",
-      "summary": "Define and enforce retention / deletion limits.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "infrastructure",
-        "code"
-      ]
+      "summary": "TTL, jobs de purga, políticas de retención en DB/object storage/logs; no conservación indefinida por defecto; al vencer, borrar o anonimizar/disociar.",
+      "citation": "Ley 29733 arts. 8, 28.7; Regl. art. 31.2",
+      "evidence_kinds": ["code", "infrastructure"]
     },
     {
-      "id": "transfers",
+      "id": "tech_iam_authn_authz",
+      "topic": "security",
+      "summary": "Control de acceso digital a datos personales: ciclo de alta/baja de usuarios, autenticación (password/token/cert), privilegios mínimos y señales de revisión periódica de privilegios.",
+      "citation": "Ley 29733 arts. 9, 16; Regl. art. 46.1",
+      "evidence_kinds": ["infrastructure", "code", "application"]
+    },
+    {
+      "id": "tech_audit_logs",
+      "topic": "security",
+      "summary": "Logs de trazabilidad de acceso/procesamiento/modificación/borrado/import/export de datos personales; generación continua, legibles, retención mínima 2 años y disponibilidad operativa.",
+      "citation": "Regl. art. 46.3",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_anti_exfiltration",
+      "topic": "security",
+      "summary": "Controles que limiten copia/export no autorizado (permisos de download, DLP ligero, bloqueo de canales no aprobados, secretos fuera del repo).",
+      "citation": "Regl. art. 46.4; Ley 29733 art. 17 (efecto técnico)",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_encryption_transit_rest",
+      "topic": "security",
+      "summary": "TLS u equivalente en tránsito; cifrado en reposo de almacenes con PII/sensibles; secretos/credenciales no hardcodeados.",
+      "citation": "Ley 29733 arts. 9, 16; Regl. art. 52",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_electronic_transfer_integrity",
+      "topic": "security",
+      "summary": "Transferencias lógicas/electrónicas fuera del entorno: medios autorizados, cifrado, firmas/certificados o checksums para evitar acceso, pérdida o corrupción en tránsito.",
+      "citation": "Regl. art. 52",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_digital_backups",
+      "topic": "security",
+      "summary": "Backups digitales cifrados/seguros (frecuencia ≥ semanal si hubo cambios), verificación de integridad y prueba de restauración; excluye controles físicos de sala/equipos.",
+      "citation": "Regl. arts. 48.1.3, 51",
+      "evidence_kinds": ["infrastructure"]
+    },
+    {
+      "id": "tech_transfers_integrations",
       "topic": "transfers",
-      "summary": "Assess cross-border transfers and safeguards if applicable.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "infrastructure",
-        "process"
-      ]
+      "summary": "Mapear integraciones/APIs/webhooks/SDKs que envían PII a terceros en Perú; bases técnicas (consent flag, contrato) y registro de qué se envía.",
+      "citation": "Ley 29733 art. 2.18; Regl. arts. 12–17",
+      "evidence_kinds": ["code", "infrastructure", "application"]
+    },
+    {
+      "id": "tech_cross_border_cloud",
+      "topic": "transfers",
+      "summary": "Detectar flujo transfronterizo por región de cloud, CDN, email, analytics, IA/APIs extranjeras; evidenciar región, garantías técnicas y configuración que limite egress no autorizado.",
+      "citation": "Ley 29733 arts. 11, 15; Regl. arts. 18–20",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_processor_bindings",
+      "topic": "processors",
+      "summary": "Encargados técnicos (Workers, DB managed, email, CRM): scopes mínimos, no reuso para fin propio, borrado al terminar el encargo (o retención acotada configurable).",
+      "citation": "Ley 29733 art. 30; Regl. arts. 31–33",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_outsourced_platforms",
+      "topic": "processors",
+      "summary": "Cloud/SaaS/PaaS: control del responsable sobre el tratamiento, límites de acceso del proveedor, destrucción/imposibilidad de acceso al offboard, y visibilidad de subprocesadores técnicos.",
+      "citation": "Regl. arts. 28–30",
+      "evidence_kinds": ["infrastructure"]
+    },
+    {
+      "id": "tech_least_privilege_ops",
+      "topic": "processors",
+      "summary": "Personal/ops/CI sin necesidad de PII: roles que impidan acceso a datos o soportes; secrets separados; entornos (prod/stage) sin copiar PII real innecesariamente.",
+      "citation": "Regl. art. 57",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_minors_digital",
+      "topic": "children",
+      "summary": "Si el producto digital trata NNA: gate de edad, consentimiento parental digital cuando corresponda, verificación razonable de identidad del otorgante, y no recolectar datos de familia vía el menor.",
+      "citation": "Ley 29733 art. 13.3; Regl. arts. 22–25",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_marketing_optout",
+      "topic": "other",
+      "summary": "Si hay email/SMS/push/ads: consentimiento técnico para marketing y opt-out sencillo (unsubscribe/flag) que corte envíos en el sistema de mensajería.",
+      "citation": "Regl. art. 26",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_incident_detect_escalate",
+      "topic": "breach",
+      "summary": "Capacidad técnica de detectar/registrar incidentes de seguridad sobre PII (alertas, runbooks en código/infra, tickets) y escalar a responsables; evidencia de logging del incidente. La notificación administrativa a ANPD queda fuera de este módulo.",
+      "citation": "Regl. arts. 34–36 (capa técnica de detección/documentación)",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_anonymize_dissociate",
+      "topic": "other",
+      "summary": "Pipelines/utilidades de anonimización (irreversible) o disociación/seudonimización (reversible) cuando se reutilizan datos fuera de la finalidad original o se retienen con riesgo reducido.",
+      "citation": "Ley 29733 arts. 2.14–2.15, 28.4, 28.7; Regl. art. 41",
+      "evidence_kinds": ["code", "infrastructure"]
+    },
+    {
+      "id": "tech_db_storage_hardening",
+      "topic": "security",
+      "summary": "Bases de datos y object storage con PII: redes privadas/ACL, sin exposición pública indebida, backups separados, destrucción segura al decommission de volúmenes/discos lógicos.",
+      "citation": "Ley 29733 art. 16; Regl. arts. 46, 48, 51",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_secrets_and_admin_separation",
+      "topic": "security",
+      "summary": "Separar secretos de aplicación vs admin que leen PII; comparación segura de tokens; no reutilizar el mismo secreto de escritura pública para lectura masiva de buzones/PII.",
+      "citation": "Ley 29733 arts. 9, 16; Regl. art. 46.1",
+      "evidence_kinds": ["code", "infrastructure"]
     }
   ],
   "intake_prompts": [
@@ -84,94 +262,310 @@
       "id": "project_name",
       "question_en": "What is the project or product name?",
       "question_es": "¿Cómo se llama el proyecto o producto?",
-      "why_en": "We need a clear scope label for the audit run artifacts.",
-      "why_es": "Necesitamos un nombre claro de alcance para los artefactos del run.",
+      "why_en": "Scope label for audit-run artifacts.",
+      "why_es": "Etiqueta de alcance para los artefactos del run.",
       "allow_unknown": false
     },
     {
       "id": "stack",
       "question_en": "What technologies and stack do you use (languages, frameworks, mobile/web/API)?",
       "question_es": "¿Qué tecnologías y stack usas (lenguajes, frameworks, mobile/web/API)?",
-      "why_en": "Technical stack drives which code and platform checks apply.",
-      "why_es": "El stack define qué checks de código y plataforma aplican.",
+      "why_en": "Drives code and application checks.",
+      "why_es": "Define qué checks de código y aplicación aplican.",
       "allow_unknown": true
     },
     {
       "id": "infrastructure",
-      "question_en": "Which infrastructure/platforms host the system (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "question_es": "¿En qué infraestructura/plataformas corre el sistema (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "why_en": "Platform collectors only run for declared environments.",
-      "why_es": "Los collectors de plataforma solo corren en lo que declares.",
+      "question_en": "Which infrastructure/platforms host the system and data (cloud, DB, CDN, email, AI APIs)?",
+      "question_es": "¿Qué infraestructura/plataformas alojan el sistema y los datos (cloud, DB, CDN, email, APIs de IA)?",
+      "why_en": "Platform collectors and cross-border/processor tech checks.",
+      "why_es": "Collectors de plataforma y checks de flujo/encargados técnicos.",
+      "allow_unknown": true
+    },
+    {
+      "id": "data_stores",
+      "question_en": "Where is personal data stored (Postgres, D1, R2/S3, Redis, logs, analytics)? Do not paste real values.",
+      "question_es": "¿Dónde se almacenan datos personales (Postgres, D1, R2/S3, Redis, logs, analytics)? No pegues valores reales.",
+      "why_en": "Targets DB/storage hardening, retention, and encryption checks.",
+      "why_es": "Apunta checks de endurecimiento de almacenamiento, retención y cifrado.",
       "allow_unknown": true
     },
     {
       "id": "data_categories",
-      "question_en": "What categories of personal data are stored or processed (not the actual values)?",
-      "question_es": "¿Qué categorías de datos personales se almacenan o tratan (no los valores reales)?",
-      "why_en": "Data categories inform applicable obligations without collecting PII samples.",
-      "why_es": "Las categorías informan obligaciones sin recolectar PII real.",
+      "question_en": "What personal-data field categories exist in schemas/APIs (and any sensitive ones)?",
+      "question_es": "¿Qué categorías de campos de datos personales hay en esquemas/APIs (y si hay sensibles)?",
+      "why_en": "Sensitive fields drive stricter technical controls.",
+      "why_es": "Los campos sensibles exigen controles técnicos más estrictos.",
       "allow_unknown": true
     },
     {
       "id": "data_subjects",
-      "question_en": "Who are the data subjects (customers, employees, minors, etc.)?",
-      "question_es": "¿Quiénes son los titulares (clientes, empleados, menores, etc.)?",
-      "why_en": "Subject type affects special protections (e.g., children).",
-      "why_es": "El tipo de titular afecta protecciones especiales (p. ej. menores).",
+      "question_en": "Who are the data subjects in the product (customers, employees, minors)?",
+      "question_es": "¿Quiénes son los titulares en el producto (clientes, empleados, menores)?",
+      "why_en": "Minors trigger digital age-gate / parental-consent checks.",
+      "why_es": "Menores activan checks de age-gate / consentimiento parental digital.",
+      "allow_unknown": true
+    },
+    {
+      "id": "integrations_egress",
+      "question_en": "Which third-party integrations receive personal data (webhooks, SaaS, AI, email)? Any outside Peru?",
+      "question_es": "¿Qué integraciones de terceros reciben datos personales (webhooks, SaaS, IA, email)? ¿Alguna fuera del Perú?",
+      "why_en": "Maps national transfers and cross-border cloud egress.",
+      "why_es": "Mapea transferencias nacionales y egress transfronterizo.",
+      "allow_unknown": true
+    },
+    {
+      "id": "rights_tech_channel",
+      "question_en": "Is there a technical channel (API/UI/job) for access, rectification, deletion, opposition, portability?",
+      "question_es": "¿Hay canal técnico (API/UI/job) para acceso, rectificación, borrado, oposición, portabilidad?",
+      "why_en": "LPDP rights must be operable in the system under audit.",
+      "why_es": "Los derechos LPDP deben ser operables en el sistema auditado.",
+      "allow_unknown": true
+    },
+    {
+      "id": "retention_jobs",
+      "question_en": "Are there retention/TTL/purge jobs for personal data stores and logs?",
+      "question_es": "¿Hay jobs de retención/TTL/purga para almacenes de datos personales y logs?",
+      "why_en": "Technical retention is a core LPDP control in digital systems.",
+      "why_es": "La retención técnica es un control LPDP central en sistemas digitales.",
+      "allow_unknown": true
+    },
+    {
+      "id": "marketing_channels",
+      "question_en": "Do you send marketing/push/email using personal data? How is opt-out enforced in code?",
+      "question_es": "¿Envías marketing/push/email con datos personales? ¿Cómo se fuerza el opt-out en código?",
+      "why_en": "Marketing opt-out must stop sends in messaging systems.",
+      "why_es": "El opt-out de marketing debe cortar envíos en los sistemas de mensajería.",
+      "allow_unknown": true
+    },
+    {
+      "id": "security_observability",
+      "question_en": "What auth, encryption, audit-log, and incident-alert stack do you use for systems holding PII?",
+      "question_es": "¿Qué stack de auth, cifrado, audit-log y alertas de incidentes usas en sistemas con PII?",
+      "why_en": "Maps Regl. art. 46 digital security evidence.",
+      "why_es": "Mapea evidencia de seguridad digital del Regl. art. 46.",
       "allow_unknown": true
     }
   ],
   "control_mappings": [
     {
-      "obligation_id": "lawful_basis",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect"
-      ]
+      "obligation_id": "tech_pii_inventory",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "transparency",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_lawful_collection",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "rights",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_consent_capture",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "security",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect"
-      ]
+      "obligation_id": "tech_consent_revoke",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "retention",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control"
-      ]
+      "obligation_id": "tech_sensitive_fields",
+      "control_ids": ["iso27001:access-control", "asvs:v5-data-protection", "iso27701:privacy-management"]
     },
     {
-      "obligation_id": "transfers",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_purpose_binding",
+      "control_ids": ["iso27701:pii-controllers", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_data_minimization",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_validation_accuracy",
+      "control_ids": ["asvs:v5-data-protection", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_privacy_notice",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_rights_access_export",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_rectify_update",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_delete_erase",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_rights_opposition_flags",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_automated_decisions",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_portability_export",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_api_channel",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_retention_purge",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_iam_authn_authz",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_audit_logs",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_anti_exfiltration",
+      "control_ids": ["iso27001:access-control", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_encryption_transit_rest",
+      "control_ids": ["iso27001:cryptography", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_electronic_transfer_integrity",
+      "control_ids": ["iso27001:cryptography", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_digital_backups",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_transfers_integrations",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_cross_border_cloud",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_processor_bindings",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control"]
+    },
+    {
+      "obligation_id": "tech_outsourced_platforms",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_least_privilege_ops",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth"]
+    },
+    {
+      "obligation_id": "tech_minors_digital",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_marketing_optout",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_incident_detect_escalate",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_anonymize_dissociate",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_db_storage_hardening",
+      "control_ids": ["iso27001:access-control", "iso27001:cryptography", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_secrets_and_admin_separation",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth", "asvs:v5-data-protection"]
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_rnpdp_registration",
+      "title_es": "Inscripción de bancos de datos (RNPDP / SIPDP)",
+      "title_en": "Personal data bank registration (RNPDP / SIPDP)",
+      "summary_es": "No evaluado aquí: crear/modificar/cancelar bancos e inscribirlos/actualizarlos en el Registro Nacional. Revisar con legal/compliance.",
+      "summary_en": "Not evaluated here: create/modify/cancel data banks and register/update them in the National Registry. Follow up with legal/compliance.",
+      "citation": "Ley 29733 arts. 29, 34; Regl. arts. 42–45"
+    },
+    {
+      "id": "remind_cross_border_authority_notice",
+      "title_es": "Comunicación/inscripción del flujo transfronterizo ante la Autoridad",
+      "title_en": "Authority notice/registration of cross-border flows",
+      "summary_es": "Este run puede señalar egress técnico (cloud/APIs); la comunicación formal al Registro/Autoridad es trámite administrativo aparte.",
+      "summary_en": "This run may flag technical egress (cloud/APIs); formal notice to the Authority/Registry is a separate administrative step.",
+      "citation": "Ley 29733 art. 34.2; Regl. art. 21"
+    },
+    {
+      "id": "remind_dpo_oficial",
+      "title_es": "Oficial de Datos Personales",
+      "title_en": "Personal Data Officer",
+      "summary_es": "Valorar si aplica designar Oficial (sector público, gran volumen/sensibles, giro con sensibles), publicar contacto y comunicarlo a la ANPD.",
+      "summary_en": "Assess whether a Personal Data Officer is required; publish contact details and notify ANPD when applicable.",
+      "citation": "Regl. arts. 37–39"
+    },
+    {
+      "id": "remind_eipd",
+      "title_es": "Evaluación de impacto (EIPD)",
+      "title_en": "Data protection impact assessment",
+      "summary_es": "Considerar EIPD documental para tratamientos de alto riesgo (sensibles, perfiles, NNA/vulnerables, grandes volúmenes).",
+      "summary_en": "Consider a documented DPIA/EIPD for high-risk processing (sensitive data, profiling, minors/vulnerable, large volumes).",
+      "citation": "Regl. art. 40"
+    },
+    {
+      "id": "remind_security_document",
+      "title_es": "Documento de Seguridad",
+      "title_en": "Security Document",
+      "summary_es": "Mantener Documento de Seguridad aprobado (accesos, privilegios, inventario de datos/sistemas, ciclo de vida). Aquí solo se auditaron controles técnicos equivalentes.",
+      "summary_en": "Keep an approved Security Document (access, privileges, data/system inventory, lifecycle). This run only audited equivalent technical controls.",
+      "citation": "Regl. art. 47"
+    },
+    {
+      "id": "remind_breach_admin_notify",
+      "title_es": "Notificación administrativa de incidentes (≤48 h)",
+      "title_en": "Administrative breach notification (≤48 h)",
+      "summary_es": "Además de detectar/escalar en infra: procedimiento para notificar a ANPD (y afectados / CNSD en digital) dentro de 48 h cuando corresponda.",
+      "summary_en": "Beyond technical detect/escalate: a procedure to notify ANPD (and affected subjects / CNSD for digital) within 48 h when required.",
+      "citation": "Regl. arts. 34–36"
+    },
+    {
+      "id": "remind_arco_sla_process",
+      "title_es": "Plazos y procedimiento ARCO (gestión)",
+      "title_en": "ARCO deadlines and process (organizational)",
+      "summary_es": "El módulo técnico pide canal operable; aparte: SLAs (p. ej. información 8 días, acceso 20, rectificación/cancelación/oposición 10) y denegación motivada con vía de reclamación/hábeas data.",
+      "summary_en": "The tech module requires an operable channel; separately track SLAs (e.g. information 8 days, access 20, rectify/erase/oppose 10) and reasoned refusals with complaint/habeas data paths.",
+      "citation": "Regl. arts. 61–73; Ley 29733 art. 24"
+    },
+    {
+      "id": "remind_physical_controls",
+      "title_es": "Controles físicos y documentación no automatizada",
+      "title_en": "Physical controls and non-automated records",
+      "summary_es": "Si hay papel, locales o equipos: perímetros, acceso a áreas, armarios, traslado físico y destrucción de copias — fuera de este motor.",
+      "summary_en": "If paper, premises or equipment are in scope: area controls, cabinets, physical transport and copy destruction — outside this engine.",
+      "citation": "Regl. arts. 49–50, 53–56"
+    },
+    {
+      "id": "remind_accountability_contracts",
+      "title_es": "Contratos de encargo y responsabilidad proactiva (gestión)",
+      "title_en": "Processor contracts and accountability (organizational)",
+      "summary_es": "Formalizar encargos, cláusulas de confidencialidad, códigos de conducta si aplican, y evidencia organizativa de cumplimiento más allá de la config técnica.",
+      "summary_en": "Formalize processor agreements, confidentiality clauses, codes of conduct if used, and organizational evidence of compliance beyond technical config.",
+      "citation": "Ley 29733 arts. 17, 30–31; Regl. art. IX.2, arts. 31–33, 59–60"
+    },
+    {
+      "id": "remind_authority_cooperation",
+      "title_es": "Cooperación con la Autoridad / fiscalización",
+      "title_en": "Authority cooperation / inspections",
+      "summary_es": "Preparar respuesta a requerimientos de la ANPD y acceso a bancos en procedimientos — no cubierto por el escaneo técnico.",
+      "summary_en": "Prepare for ANPD information requests and data-bank access in proceedings — not covered by the technical scan.",
+      "citation": "Ley 29733 arts. 28.8, 33"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Tech-scope investigation aids only — excludes physical/organizational obligations of LPDP/Reglamento. Verify against official Ley 29733 and D.S. 016-2024-JUS."
 }

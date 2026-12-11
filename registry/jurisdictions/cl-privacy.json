@@ -1,177 +1,571 @@
 {
   "id": "cl-privacy",
-  "display_name": "Chile — Ley de protección de datos (módulo)",
+  "display_name": "Chile — Protección de datos personales (Ley 19.628 reformada por Ley 21.719)",
   "jurisdiction": "CL",
   "type": "binding",
-  "canonical_url": "https://www.bcn.cl/leychile/",
-  "citation": "Chile data protection law module — verify current official statute",
-  "effective_dates": {},
-  "applicability": "See official source for territorial and material scope. Unverified stub.",
+  "canonical_url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+  "citation": "Ley N° 19.628 sobre Protección de los Datos Personales (texto reformado por Ley N° 21.719); Agencia de Protección de Datos Personales (APDP) — verificar texto oficial vigente y fecha de entrada en vigor",
+  "effective_dates": {
+    "published": "2024-12-13",
+    "in_force": "verify official text (Ley 21.719: diferida; historicamente 2026-12-01 — confirmar si hay prórroga)"
+  },
+  "applicability": "Alcance de este módulo (motor de auditoría técnica): sistemas digitales — código, APIs, aplicaciones, bases de datos, almacenamiento, logs, backups digitales, cloud/SaaS e integraciones bajo el régimen de la Ley 19.628 reformada por la Ley 21.719. Fuera de alcance: designación/gestión del delegado de protección, evaluación de impacto documental (art. 15 ter), modelo de prevención/programa de cumplimiento (art. 49), trámites ante la APDP, Registro Nacional de Sanciones y Cumplimiento, y controles físicos/papel. Nota: vigencia diferida — hasta la entrada en vigor puede aplicar el texto anterior de la Ley 19.628; este módulo prioriza el marco reformado. Stub de investigación: no es asesoría legal ni certificación.",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source_language": "es",
-  "version": "research-stub",
-  "version_check_url": "https://www.bcn.cl/leychile/",
+  "version": "research-v3-tech-scope-ley-21719-cl",
+  "version_check_url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
   "requirements_status": "populated",
   "obligations": [
     {
-      "id": "lawful_basis",
+      "id": "tech_pii_inventory",
+      "topic": "other",
+      "summary": "Inventariar en código/esquemas/config dónde viven datos personales y sensibles (tablas, buckets, logs, colas, analytics, backups, geolocalización, biometría) y qué sistemas los tratan.",
+      "citation": "Ley 19.628 arts. 2°, 3°, 14 quinquies (texto Ley 21.719)",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_lawful_basis_signals",
       "topic": "lawful_basis",
-      "summary": "Identify and document lawful basis / consent or other grounds for processing.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "code"
-      ]
+      "summary": "Modelar en producto la fuente de licitud (consentimiento art. 12 u otras del art. 13: obligación legal, contrato, interés legítimo, etc.) y no capturar sin base aplicable.",
+      "citation": "Ley 19.628 arts. 12–13 (texto Ley 21.719)",
+      "evidence_kinds": ["code", "application"]
     },
     {
-      "id": "transparency",
+      "id": "tech_consent_capture",
+      "topic": "lawful_basis",
+      "summary": "Cuando aplique consentimiento: libre, específico, inequívoco e informado; previo; declaración o acción afirmativa clara; medios electrónicos equivalentes; persistir prueba; no forzar consentimiento innecesario en contratos.",
+      "citation": "Ley 19.628 art. 12 (texto Ley 21.719)",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_consent_revoke",
+      "topic": "lawful_basis",
+      "summary": "Revocación expedita, fidedigna, gratuita y permanentemente disponible; efecto en flags/jobs/downstream.",
+      "citation": "Ley 19.628 art. 12 (texto Ley 21.719)",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_sensitive_data",
+      "topic": "lawful_basis",
+      "summary": "Detectar datos sensibles (art. 2° g); restringir a consentimiento expreso u hipótesis art. 16; acceso/cifrado reforzados; salud/perfil biológico y biometría con reglas 16 bis / 16 ter.",
+      "citation": "Ley 19.628 arts. 2°, 16, 16 bis, 16 ter (texto Ley 21.719)",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_biometric_transparency",
       "topic": "transparency",
-      "summary": "Provide privacy notice / transparency to data subjects.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "application"
-      ]
+      "summary": "Si hay biometría: informar sistema usado, finalidad específica, período de uso y forma de ejercer derechos antes/durante el tratamiento.",
+      "citation": "Ley 19.628 art. 16 ter (texto Ley 21.719)",
+      "evidence_kinds": ["application", "code"]
     },
     {
-      "id": "rights",
+      "id": "tech_purpose_binding",
+      "topic": "lawful_basis",
+      "summary": "Finalidades específicas, explícitas y lícitas en código; no tratar para fines incompatibles; nueva información/consentimiento si cambia la finalidad.",
+      "citation": "Ley 19.628 arts. 3° b, 12–13 (texto Ley 21.719)",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_data_minimization",
+      "topic": "other",
+      "summary": "Proporcionalidad: solo datos necesarios, adecuados y pertinentes; sin PII sobrante en logs/debug/telemetría.",
+      "citation": "Ley 19.628 art. 3° c (texto Ley 21.719)",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_quality_accuracy",
+      "topic": "other",
+      "summary": "Exactitud y actualización; soporte técnico de rectificación de datos inexactos, desactualizados o incompletos.",
+      "citation": "Ley 19.628 arts. 3°, 6 (texto Ley 21.719)",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_transparency_notice",
+      "topic": "transparency",
+      "summary": "Política/aviso permanentemente disponible (web o medio equivalente): categorías, finalidades, destinatarios/cesiones, seguridad, derechos, contacto del responsable y del encargado de prevención si existiere.",
+      "citation": "Ley 19.628 art. 14 ter (texto Ley 21.719)",
+      "evidence_kinds": ["application"]
+    },
+    {
+      "id": "tech_geolocation_notice",
+      "topic": "transparency",
+      "summary": "Si se trata geolocalización: informar tipo de datos, finalidad, duración y si se comunican/ceden a terceros de valor añadido.",
+      "citation": "Ley 19.628 art. 16 sexies (texto Ley 21.719)",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_rights_access",
       "topic": "rights",
-      "summary": "Enable data subject rights workflows (access, deletion, etc. as applicable).",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "application",
-        "code"
-      ]
+      "summary": "Canal técnico para confirmación de tratamiento y acceso a los datos del titular.",
+      "citation": "Ley 19.628 arts. 4°, 5 (texto Ley 21.719)",
+      "evidence_kinds": ["application", "code"]
     },
     {
-      "id": "security",
-      "topic": "security",
-      "summary": "Implement appropriate security measures for personal data.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "infrastructure",
-        "code",
-        "application"
-      ]
+      "id": "tech_rights_rectify",
+      "topic": "rights",
+      "summary": "API/UI de rectificación/completado de datos inexactos, desactualizados o incompletos.",
+      "citation": "Ley 19.628 art. 6 (texto Ley 21.719)",
+      "evidence_kinds": ["application", "code"]
     },
     {
-      "id": "retention",
+      "id": "tech_rights_erase",
+      "topic": "rights",
+      "summary": "Supresión/eliminación técnica cuando procedan las causales del art. 7; propagar a stores/backups/downstream según diseño.",
+      "citation": "Ley 19.628 art. 7 (texto Ley 21.719)",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_rights_opposition",
+      "topic": "rights",
+      "summary": "Oposición a tratamientos específicos (art. 8) con efecto en flags/pipelines.",
+      "citation": "Ley 19.628 art. 8 (texto Ley 21.719)",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_automated_decisions",
+      "topic": "rights",
+      "summary": "Si hay decisiones automatizadas/perfiles con efectos jurídicos o significativos: permitir oposición y no ser objeto de ellas cuando corresponda (art. 8 bis); trazabilidad y revisión humana operable.",
+      "citation": "Ley 19.628 art. 8 bis (texto Ley 21.719)",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_rights_blocking",
+      "topic": "rights",
+      "summary": "Bloqueo/suspensión temporal del tratamiento mientras se resuelve rectificación, supresión u oposición.",
+      "citation": "Ley 19.628 art. 8 ter (texto Ley 21.719)",
+      "evidence_kinds": ["application", "code", "infrastructure"]
+    },
+    {
+      "id": "tech_rights_portability",
+      "topic": "rights",
+      "summary": "Entregar copia en formato electrónico estructurado, genérico y de uso común, operable por distintos sistemas, y facilitar transferencia a otro responsable.",
+      "citation": "Ley 19.628 art. 9 (texto Ley 21.719)",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_rights_channel",
+      "topic": "rights",
+      "summary": "Medio electrónico equivalente (correo, formulario o canal) para ejercer derechos; autenticación de identidad según modalidades que fije la APDP.",
+      "citation": "Ley 19.628 arts. 4°, 11 (texto Ley 21.719)",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_retention_purge",
       "topic": "retention",
-      "summary": "Define and enforce retention / deletion limits.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "infrastructure",
-        "code"
-      ]
+      "summary": "Límites de conservación alineados a finalidad; jobs de TTL/purga en stores, logs y backups digitales; devolver/suprimir datos al terminar encargo con mandatario.",
+      "citation": "Ley 19.628 arts. 3°, 15 bis (texto Ley 21.719)",
+      "evidence_kinds": ["code", "application", "infrastructure"]
     },
     {
-      "id": "transfers",
+      "id": "tech_privacy_by_design_default",
+      "topic": "security",
+      "summary": "Medidas técnicas desde el diseño y por defecto antes y durante el tratamiento (privacidad by design/default).",
+      "citation": "Ley 19.628 art. 14 quáter (texto Ley 21.719)",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_iam_authn_authz",
+      "topic": "security",
+      "summary": "Autenticación/autorización fuerte; separación de roles admin vs app; evitar acceso no autorizado a PII.",
+      "citation": "Ley 19.628 arts. 3° f, 14 quinquies (texto Ley 21.719)",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_security_controls",
+      "topic": "security",
+      "summary": "Medidas técnicas adecuadas al riesgo: confidencialidad, integridad, disponibilidad y resiliencia; seudonimización/cifrado cuando proceda; capacidad de restauración tras incidente.",
+      "citation": "Ley 19.628 art. 14 quinquies (texto Ley 21.719)",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_audit_logs",
+      "topic": "security",
+      "summary": "Logs de acceso/cambio a PII con retención controlada; sin volcar PII innecesaria; soporte a verificación de eficacia de medidas.",
+      "citation": "Ley 19.628 art. 14 quinquies (texto Ley 21.719)",
+      "evidence_kinds": ["code", "infrastructure"]
+    },
+    {
+      "id": "tech_anti_exfiltration",
+      "topic": "security",
+      "summary": "Controles técnicos contra filtración/cesión no autorizada (egress, secrets, least privilege en APIs y buckets).",
+      "citation": "Ley 19.628 arts. 3° f–h, 14 bis, 14 quinquies (texto Ley 21.719)",
+      "evidence_kinds": ["code", "infrastructure"]
+    },
+    {
+      "id": "tech_encryption_transit_rest",
+      "topic": "security",
+      "summary": "Cifrado en tránsito y en reposo para almacenes/canales con datos personales, especialmente sensibles/biométricos.",
+      "citation": "Ley 19.628 art. 14 quinquies (texto Ley 21.719)",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_digital_backups",
+      "topic": "security",
+      "summary": "Backups digitales con controles de acceso, cifrado y alineación a retención/supresión; capacidad de restaurar disponibilidad.",
+      "citation": "Ley 19.628 art. 14 quinquies (texto Ley 21.719)",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_processor_mandatario",
+      "topic": "processors",
+      "summary": "Configurar terceros mandatarios/encargados (SaaS, cloud) solo según encargo/instrucciones; prohibir uso distinto y cesión no autorizada; señales de scope en integraciones.",
+      "citation": "Ley 19.628 art. 15 bis (texto Ley 21.719)",
+      "evidence_kinds": ["application", "infrastructure", "code"]
+    },
+    {
+      "id": "tech_outsourced_platforms",
+      "topic": "processors",
+      "summary": "Inventariar plataformas externalizadas que tratan PII; bindings/permisos mínimos; evidenciar que el encargado reporta vulneraciones al responsable.",
+      "citation": "Ley 19.628 art. 15 bis (texto Ley 21.719)",
+      "evidence_kinds": ["infrastructure", "application"]
+    },
+    {
+      "id": "tech_cross_border_transfer",
       "topic": "transfers",
-      "summary": "Assess cross-border transfers and safeguards if applicable.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "infrastructure",
-        "process"
-      ]
+      "summary": "Mapear egress internacional (regiones cloud, CDNs, vendors); señales de transferencia y necesidad de garantías (adecuación, cláusulas, BCR/certificación art. 27).",
+      "citation": "Ley 19.628 arts. 27–29 (texto Ley 21.719)",
+      "evidence_kinds": ["infrastructure", "application", "code"]
+    },
+    {
+      "id": "tech_children_nna",
+      "topic": "children",
+      "summary": "Si hay NNA: menores de 14 años requieren consentimiento de padres/representantes; sensibles de adolescentes <16 con consentimiento de representantes; UI/flujos de edad y parental gate.",
+      "citation": "Ley 19.628 art. 16 quáter (texto Ley 21.719)",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_incident_detect_escalate",
+      "topic": "breach",
+      "summary": "Detección/escalamiento técnico de vulneraciones (filtración, pérdida, acceso no autorizado) para habilitar reporte sin dilaciones indebidas a la APDP y, cuando corresponda, a titulares.",
+      "citation": "Ley 19.628 art. 14 sexies (texto Ley 21.719)",
+      "evidence_kinds": ["infrastructure", "code", "application"]
+    },
+    {
+      "id": "tech_db_storage_hardening",
+      "topic": "security",
+      "summary": "Endurecer DB/object storage: acceso restringido, cifrado, sin exposición pública de PII, segregación de entornos.",
+      "citation": "Ley 19.628 arts. 3° f, 14 quinquies (texto Ley 21.719)",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_secrets_and_admin_separation",
+      "topic": "security",
+      "summary": "Secretos fuera del código; rotación; separación de privilegios admin; seudonimización donde reduzca riesgo de atribución.",
+      "citation": "Ley 19.628 arts. 2° l, 14 quáter–quinquies (texto Ley 21.719)",
+      "evidence_kinds": ["code", "infrastructure"]
     }
   ],
   "intake_prompts": [
     {
-      "id": "project_name",
-      "question_en": "What is the project or product name?",
-      "question_es": "¿Cómo se llama el proyecto o producto?",
-      "why_en": "We need a clear scope label for the audit run artifacts.",
-      "why_es": "Necesitamos un nombre claro de alcance para los artefactos del run.",
-      "allow_unknown": false
-    },
-    {
-      "id": "stack",
-      "question_en": "What technologies and stack do you use (languages, frameworks, mobile/web/API)?",
-      "question_es": "¿Qué tecnologías y stack usas (lenguajes, frameworks, mobile/web/API)?",
-      "why_en": "Technical stack drives which code and platform checks apply.",
-      "why_es": "El stack define qué checks de código y plataforma aplican.",
+      "id": "system_purpose",
+      "question_en": "What is the system’s purpose and which personal-data processing does it perform for people in Chile?",
+      "question_es": "¿Cuál es el propósito del sistema y qué tratamientos de datos personales realiza respecto de personas en Chile?",
+      "why_en": "Scopes Ley 19.628 / 21.719 applicability (art. 1° bis) and purpose limitation.",
+      "why_es": "Delimitá alcance Ley 19.628 / 21.719 (art. 1° bis) y finalidad.",
       "allow_unknown": true
     },
     {
-      "id": "infrastructure",
-      "question_en": "Which infrastructure/platforms host the system (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "question_es": "¿En qué infraestructura/plataformas corre el sistema (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "why_en": "Platform collectors only run for declared environments.",
-      "why_es": "Los collectors de plataforma solo corren en lo que declares.",
+      "id": "platforms",
+      "question_en": "Which infrastructure/platforms host the system and data (cloud, DB, CDN, email, AI APIs)?",
+      "question_es": "¿Qué infraestructura/plataformas alojan el sistema y los datos (cloud, DB, CDN, email, APIs de IA)?",
+      "why_en": "Collectors and international-transfer tech checks.",
+      "why_es": "Collectors y checks de transferencia internacional técnica.",
+      "allow_unknown": true
+    },
+    {
+      "id": "data_stores",
+      "question_en": "Where is personal data stored (Postgres, D1, R2/S3, Redis, logs, analytics)? Do not paste real values.",
+      "question_es": "¿Dónde se almacenan datos personales (Postgres, D1, R2/S3, Redis, logs, analytics)? No pegues valores reales.",
+      "why_en": "Targets storage hardening, retention, and encryption.",
+      "why_es": "Apunta endurecimiento, retención y cifrado.",
       "allow_unknown": true
     },
     {
       "id": "data_categories",
-      "question_en": "What categories of personal data are stored or processed (not the actual values)?",
-      "question_es": "¿Qué categorías de datos personales se almacenan o tratan (no los valores reales)?",
-      "why_en": "Data categories inform applicable obligations without collecting PII samples.",
-      "why_es": "Las categorías informan obligaciones sin recolectar PII real.",
+      "question_en": "What field categories exist (personal, sensitive, health, biometric, geolocation, minors)?",
+      "question_es": "¿Qué categorías de campos hay (personales, sensibles, salud, biometría, geolocalización, NNA)?",
+      "why_en": "Sensitive, biometric, geo and NNA have stricter Chilean rules.",
+      "why_es": "Sensibles, biometría, geo y NNA tienen reglas chilenas más estrictas.",
       "allow_unknown": true
     },
     {
       "id": "data_subjects",
-      "question_en": "Who are the data subjects (customers, employees, minors, etc.)?",
-      "question_es": "¿Quiénes son los titulares (clientes, empleados, menores, etc.)?",
-      "why_en": "Subject type affects special protections (e.g., children).",
-      "why_es": "El tipo de titular afecta protecciones especiales (p. ej. menores).",
+      "question_en": "Who are the data subjects (customers, employees, children under 14, adolescents)?",
+      "question_es": "¿Quiénes son los titulares (clientes, empleados, niños <14, adolescentes)?",
+      "why_en": "Art. 16 quáter distinguishes niños (<14) and adolescents.",
+      "why_es": "El art. 16 quáter distingue niños (<14) y adolescentes.",
+      "allow_unknown": true
+    },
+    {
+      "id": "integrations_egress",
+      "question_en": "Which third parties receive personal data (mandatario/encargado vs cesión)? Any outside Chile?",
+      "question_es": "¿Qué terceros reciben datos (mandatario/encargado vs cesión)? ¿Alguno fuera de Chile?",
+      "why_en": "Maps art. 15 bis and international transfer arts. 27–29.",
+      "why_es": "Mapea art. 15 bis y transferencia internacional arts. 27–29.",
+      "allow_unknown": true
+    },
+    {
+      "id": "rights_tech_channel",
+      "question_en": "Is there a technical channel for access, rectification, erasure, opposition, blocking, portability?",
+      "question_es": "¿Hay canal técnico para acceso, rectificación, supresión, oposición, bloqueo, portabilidad?",
+      "why_en": "Arts. 4–9 / 11 require operable rights channels.",
+      "why_es": "Los arts. 4–9 / 11 exigen canales operables de derechos.",
+      "allow_unknown": true
+    },
+    {
+      "id": "automated_profiling",
+      "question_en": "Do you use automated decision-making or profiling with legal/significant effects?",
+      "question_es": "¿Usas decisiones automatizadas o perfiles con efectos jurídicos/significativos?",
+      "why_en": "Art. 8 bis grants opposition / not to be subject to such decisions.",
+      "why_es": "El art. 8 bis otorga oposición / no ser objeto de esas decisiones.",
+      "allow_unknown": true
+    },
+    {
+      "id": "retention_jobs",
+      "question_en": "Are there retention/TTL/purge jobs for personal data stores and logs?",
+      "question_es": "¿Hay jobs de retención/TTL/purga para almacenes de datos personales y logs?",
+      "why_en": "Conservation must align with purpose; processor return/delete at end of encargo.",
+      "why_es": "La conservación debe alinearse a la finalidad; devolución/supresión al fin del encargo.",
+      "allow_unknown": true
+    },
+    {
+      "id": "security_observability",
+      "question_en": "What auth, encryption, audit-log, and incident-alert stack do you use for PII systems?",
+      "question_es": "¿Qué stack de auth, cifrado, audit-log y alertas usas en sistemas con PII?",
+      "why_en": "Maps arts. 14 quáter–sexies security and breach detection.",
+      "why_es": "Mapea seguridad arts. 14 quáter–sexies y detección de vulneraciones.",
+      "allow_unknown": true
+    },
+    {
+      "id": "law_regime_timing",
+      "question_en": "Are you auditing against the reformed Ley 19.628 (Ley 21.719) or the pre-reform text still in force until the deferred entry date?",
+      "question_es": "¿Auditas contra la Ley 19.628 reformada (Ley 21.719) o el texto anterior aún vigente hasta la entrada en vigor diferida?",
+      "why_en": "Entry into force is deferred; confirm which regime applies to the audit window.",
+      "why_es": "La vigencia es diferida; confirma qué régimen aplica a la ventana de auditoría.",
       "allow_unknown": true
     }
   ],
   "control_mappings": [
     {
-      "obligation_id": "lawful_basis",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect"
-      ]
+      "obligation_id": "tech_pii_inventory",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "transparency",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_lawful_basis_signals",
+      "control_ids": ["iso27701:pii-controllers", "nist-pf:protect"]
     },
     {
-      "obligation_id": "rights",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_consent_capture",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "security",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect"
-      ]
+      "obligation_id": "tech_consent_revoke",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "retention",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control"
-      ]
+      "obligation_id": "tech_sensitive_data",
+      "control_ids": ["iso27001:access-control", "asvs:v5-data-protection", "iso27701:privacy-management"]
     },
     {
-      "obligation_id": "transfers",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_biometric_transparency",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_purpose_binding",
+      "control_ids": ["iso27701:pii-controllers", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_data_minimization",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_quality_accuracy",
+      "control_ids": ["asvs:v5-data-protection", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_transparency_notice",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_geolocation_notice",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_access",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_rectify",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_erase",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_rights_opposition",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_automated_decisions",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_blocking",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_portability",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_channel",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_retention_purge",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_privacy_by_design_default",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_iam_authn_authz",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_security_controls",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_audit_logs",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_anti_exfiltration",
+      "control_ids": ["iso27001:access-control", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_encryption_transit_rest",
+      "control_ids": ["iso27001:cryptography", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_digital_backups",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_processor_mandatario",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control"]
+    },
+    {
+      "obligation_id": "tech_outsourced_platforms",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_cross_border_transfer",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_children_nna",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_incident_detect_escalate",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_db_storage_hardening",
+      "control_ids": ["iso27001:access-control", "iso27001:cryptography", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_secrets_and_admin_separation",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth", "asvs:v5-data-protection"]
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_apdp_agency",
+      "title_es": "Agencia de Protección de Datos Personales (APDP)",
+      "title_en": "Personal Data Protection Agency (APDP)",
+      "summary_es": "Preparar respuesta a fiscalización, instrucciones y reclamos ante la APDP — no cubierto por el escaneo técnico.",
+      "summary_en": "Prepare for APDP supervision, instructions and complaints — not covered by the technical scan.",
+      "citation": "Ley 19.628 arts. 30 y ss. (texto Ley 21.719)"
+    },
+    {
+      "id": "remind_dpo_delegado",
+      "title_es": "Delegado de protección de datos / encargado de prevención",
+      "title_en": "Data protection officer / prevention officer",
+      "summary_es": "Valorar designación del delegado (art. 50), autonomía y punto de contacto con la APDP — gestión, no escaneo de código.",
+      "summary_en": "Assess appointing a DPO (art. 50), autonomy and APDP contact point — organizational, not a code scan.",
+      "citation": "Ley 19.628 art. 50 (texto Ley 21.719)"
+    },
+    {
+      "id": "remind_eipd_impacto",
+      "title_es": "Evaluación de impacto en protección de datos (art. 15 ter)",
+      "title_en": "Data-protection impact assessment (art. 15 ter)",
+      "summary_es": "Realizar EIPD documental previa cuando el tratamiento pueda producir alto riesgo; aquí solo se miraron controles técnicos.",
+      "summary_en": "Perform a documented DPIA when processing may create high risk; this run only reviewed technical controls.",
+      "citation": "Ley 19.628 art. 15 ter (texto Ley 21.719)"
+    },
+    {
+      "id": "remind_breach_apdp_titulares",
+      "title_es": "Reporte de vulneración a la APDP y a titulares",
+      "title_en": "Security-breach notice to APDP and data subjects",
+      "summary_es": "Además de detectar/escalar: reportar a la Agencia sin dilaciones indebidas (art. 14 sexies); registrar la comunicación; notificar también a titulares si hay sensibles, NNA <14 o datos económicos/financieros.",
+      "summary_en": "Beyond detect/escalate: report to the Agency without undue delay (art. 14 sexies); record the notice; also notify subjects for sensitive, children <14 or financial data.",
+      "citation": "Ley 19.628 art. 14 sexies (texto Ley 21.719)"
+    },
+    {
+      "id": "remind_rights_sla_process",
+      "title_es": "Plazos y procedimiento de tutela de derechos / reclamo APDP",
+      "title_en": "Rights attention deadlines / APDP complaint procedure",
+      "summary_es": "El módulo pide canal técnico; aparte: plazos de respuesta al titular y reclamo ante la APDP si hay denegación o silencio (arts. 11, 41).",
+      "summary_en": "The module requires a technical channel; separately meet response deadlines and APDP complaints if denied/unanswered (arts. 11, 41).",
+      "citation": "Ley 19.628 arts. 11, 41 (texto Ley 21.719)"
+    },
+    {
+      "id": "remind_intl_transfer_mechanisms",
+      "title_es": "Mecanismos de transferencia internacional (adecuación / cláusulas / BCR)",
+      "title_en": "International transfer mechanisms (adequacy / clauses / BCRs)",
+      "summary_es": "Este run señala egress técnico; formalizar hipótesis art. 27 (país adecuado, cláusulas, normas corporativas, certificación) con legal.",
+      "summary_en": "This run flags technical egress; formalize art. 27 hypothesis (adequate country, clauses, BCRs, certification) with legal.",
+      "citation": "Ley 19.628 arts. 27–29 (texto Ley 21.719)"
+    },
+    {
+      "id": "remind_mandatario_contract",
+      "title_es": "Contrato con tercero mandatario / encargado",
+      "title_en": "Contract with processor (mandatario/encargado)",
+      "summary_es": "Formalizar contrato con objeto, duración, finalidad, tipos de datos, categorías de titulares y obligaciones (art. 15 bis) más allá de la config cloud.",
+      "summary_en": "Formalize a contract covering object, duration, purpose, data types, subject categories and duties (art. 15 bis) beyond cloud config.",
+      "citation": "Ley 19.628 art. 15 bis (texto Ley 21.719)"
+    },
+    {
+      "id": "remind_compliance_model",
+      "title_es": "Modelo de prevención / programa de cumplimiento (art. 49)",
+      "title_en": "Infringement-prevention / compliance model (art. 49)",
+      "summary_es": "Programa certificable ante la APDP y Registro Nacional de Sanciones y Cumplimiento — gestión, no escaneo técnico.",
+      "summary_en": "APDP-certifiable program and National Sanctions and Compliance Registry — organizational, not a technical scan.",
+      "citation": "Ley 19.628 arts. 49–52 (texto Ley 21.719)"
+    },
+    {
+      "id": "remind_org_physical_security",
+      "title_es": "Medidas organizativas y físicas de seguridad",
+      "title_en": "Organizational and physical security measures",
+      "summary_es": "El art. 14 quinquies exige también medidas organizativas; este motor solo cubrió la capa técnica digital.",
+      "summary_en": "Art. 14 quinquies also requires organizational measures; this engine only covered the digital technical layer.",
+      "citation": "Ley 19.628 art. 14 quinquies (texto Ley 21.719)"
+    },
+    {
+      "id": "remind_entry_into_force",
+      "title_es": "Vigencia diferida Ley 21.719 / régimen transitorio",
+      "title_en": "Deferred entry into force of Law 21.719 / transitional regime",
+      "summary_es": "Confirmar con legal la fecha de entrada en vigor vigente (históricamente 1-dic-2026; puede haber prórroga legislativa) y qué obligaciones aplican en la ventana de auditoría.",
+      "summary_en": "Confirm with legal the current entry-into-force date (historically 1 Dec 2026; may be postponed) and which duties apply in the audit window.",
+      "citation": "Ley 21.719 art. primero transitorio — verificar texto oficial"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Tech-scope investigation aids only — excludes physical/organizational obligations of Chilean data-protection law. Verify against official Ley 19.628 as amended by Ley 21.719 and APDP guidance; confirm entry-into-force date."
 }

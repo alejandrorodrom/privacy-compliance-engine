@@ -3,54 +3,327 @@
   "display_name": "Reino Unido — UK GDPR + DPA 2018",
   "jurisdiction": "GB",
   "type": "binding",
-  "canonical_url": "https://www.legislation.gov.uk/ukpga/2018/12/contents",
-  "citation": "UK GDPR / Data Protection Act 2018",
-  "effective_dates": {},
-  "applicability": "See official source for territorial and material scope. Unverified stub.",
+  "canonical_url": "https://www.legislation.gov.uk/eur/2016/679/contents",
+  "citation": "UK GDPR (retained/adapted Reg. (EU) 2016/679); Data Protection Act 2018; Data (Use and Access) Act 2025 amendments; ICO guidance — verify official current text",
+  "effective_dates": {
+    "uk_gdpr_end_transition": "2021-01-01",
+    "duaa_dp_main": "2026-02-05",
+    "duaa_complaints": "2026-06-19"
+  },
+  "applicability": "Alcance de este módulo (motor de auditoría técnica): sistemas digitales — código, APIs, aplicaciones, bases de datos, almacenamiento, logs, backups digitales, cloud/SaaS e integraciones bajo UK GDPR / DPA 2018 (ámbito territorial art. 3, tal como aplica en el Reino Unido). Fuera de alcance: designación/gestión del DPO, DPIA documental, RoPA como gobernanza (sí se auditan señales técnicas de inventario), PECR documental (cookies/marketing), trámites ante la ICO, y controles físicos/papel. Nota: el Data (Use and Access) Act 2025 modifica partes del UK GDPR/DPA/PECR — verificar texto vigente. Stub de investigación: no es asesoría legal ni certificación.",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source_language": "en",
-  "version": "research-stub",
-  "version_check_url": "https://www.legislation.gov.uk/ukpga/2018/12/contents",
+  "version": "research-v3-tech-scope-uk-gdpr-duaa",
+  "version_check_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/",
   "requirements_status": "populated",
   "obligations": [
     {
-      "id": "lawful_basis",
-      "topic": "lawful_basis",
-      "summary": "Identify and document lawful basis / consent or other grounds for processing.",
-      "citation": "see official text",
+      "id": "tech_pii_inventory",
+      "topic": "other",
+      "summary": "Inventariar en código/esquemas/config dónde viven datos personales y categorías especiales (tablas, buckets, logs, colas, analytics, backups) y qué sistemas los tratan.",
+      "citation": "UK UK GDPR Arts. 4, 5, 30, 32",
       "evidence_kinds": [
-        "process",
-        "code"
+        "code",
+        "application",
+        "infrastructure"
       ]
     },
     {
-      "id": "transparency",
-      "topic": "transparency",
-      "summary": "Provide privacy notice / transparency to data subjects.",
-      "citation": "see official text",
+      "id": "tech_lawful_basis_signals",
+      "topic": "lawful_basis",
+      "summary": "Modelar en producto la base jurídica (UK GDPR art. 6: consentimiento, contrato, obligación legal, interés vital, tarea pública, interés legítimo — incl. recognised legitimate interests tras DUAA cuando apliquen) y no capturar sin base aplicable.",
+      "citation": "UK GDPR Art. 6; DUAA 2025 s.70 / Sch. 4 — verify current text",
       "evidence_kinds": [
-        "process",
+        "code",
         "application"
       ]
     },
     {
-      "id": "rights",
-      "topic": "rights",
-      "summary": "Enable data subject rights workflows (access, deletion, etc. as applicable).",
-      "citation": "see official text",
+      "id": "tech_consent_capture",
+      "topic": "lawful_basis",
+      "summary": "Cuando aplique consentimiento: libre, específico, informado e inequívoco; acción afirmativa clara; granularidad por finalidades; carga de la prueba del responsable; persistir prueba.",
+      "citation": "UK UK GDPR Arts. 4(11), 7",
       "evidence_kinds": [
-        "process",
         "application",
         "code"
       ]
     },
     {
-      "id": "security",
+      "id": "tech_consent_withdraw",
+      "topic": "lawful_basis",
+      "summary": "Retirada del consentimiento tan fácil como darlo; efecto en flags/jobs/downstream; no condicionar el servicio a consentimiento innecesario.",
+      "citation": "UK UK GDPR Art. 7(3)–(4)",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_special_categories",
+      "topic": "lawful_basis",
+      "summary": "Detectar categorías especiales (art. 9) y datos de condenas/infracciones (art. 10 / DPA 2018); restringir a condiciones aplicables (Schedules DPA); acceso/cifrado reforzados.",
+      "citation": "UK GDPR Arts. 9–10; DPA 2018 Sch. 1",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_purpose_limitation",
+      "topic": "lawful_basis",
+      "summary": "Finalidades determinadas, explícitas y legítimas en código; no tratar de forma incompatible (salvo supuestos de compatibilidad asumida/DUAA cuando apliquen); nueva base/información si cambia la finalidad.",
+      "citation": "UK GDPR Arts. 5(1)(b), 6(4); DUAA 2025 s.71 / Sch. 5 — verify current text",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ]
+    },
+    {
+      "id": "tech_data_minimization",
+      "topic": "other",
+      "summary": "Adecuación, pertinencia y limitación a lo necesario; sin PII sobrante en logs/debug/telemetría.",
+      "citation": "UK UK GDPR Art. 5(1)(c)",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ]
+    },
+    {
+      "id": "tech_accuracy",
+      "topic": "other",
+      "summary": "Exactitud y actualización; soporte técnico de rectificación de datos inexactos.",
+      "citation": "UK UK GDPR Arts. 5(1)(d), 16",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ]
+    },
+    {
+      "id": "tech_transparency_notices",
+      "topic": "transparency",
+      "summary": "Información clara y accesible al interesado (arts. 12–14): identidad del responsable, finalidades, bases, destinatarios, transferencias, plazos, derechos, contacto DPO si aplica.",
+      "citation": "UK UK GDPR Arts. 12–14",
+      "evidence_kinds": [
+        "application"
+      ]
+    },
+    {
+      "id": "tech_rights_access",
+      "topic": "rights",
+      "summary": "Canal técnico para derecho de acceso (SAR): copia de datos y metadatos del art. 15; búsquedas reasonable and proportionate (DUAA).",
+      "citation": "UK GDPR Art. 15; DUAA 2025 SAR updates — verify current text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_rights_rectify",
+      "topic": "rights",
+      "summary": "API/UI de rectificación; propagar correcciones a destinatarios cuando proceda (art. 19).",
+      "citation": "UK UK GDPR Arts. 16, 19",
+      "evidence_kinds": [
+        "application",
+        "code",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_rights_erasure",
+      "topic": "rights",
+      "summary": "Supresión («derecho al olvido») cuando procedan las causales del art. 17; borrado en stores/backups/downstream según diseño.",
+      "citation": "UK UK GDPR Art. 17",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_rights_restriction",
+      "topic": "rights",
+      "summary": "Restricción del tratamiento (art. 18): marcar/bloquear procesamiento mientras se resuelve contestación o reclamación.",
+      "citation": "UK UK GDPR Art. 18",
+      "evidence_kinds": [
+        "application",
+        "code",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_rights_portability",
+      "topic": "rights",
+      "summary": "Portabilidad en formato estructurado, de uso común y lectura mecánica; transmisión directa a otro responsable cuando sea técnicamente posible.",
+      "citation": "UK UK GDPR Art. 20",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_rights_object",
+      "topic": "rights",
+      "summary": "Oposición al tratamiento basado en interés legítimo/interés público y a marketing directo; efecto inmediato en flags/pipelines de marketing.",
+      "citation": "UK UK GDPR Art. 21",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_automated_decisions",
+      "topic": "rights",
+      "summary": "Si hay decisiones automatizadas/perfiles significativos: salvaguardas técnicas (intervención humana, impugnación) conforme al régimen UK vigente (art. 22 / reformas DUAA s.80).",
+      "citation": "UK GDPR Art. 22; DUAA 2025 s.80 / Sch. 6 — verify current text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_rights_channel",
+      "topic": "rights",
+      "summary": "Medios electrónicos para ejercer derechos; facilitar el ejercicio (art. 12); autenticación razonable de identidad.",
+      "citation": "UK UK GDPR Art. 12",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_storage_limitation",
+      "topic": "retention",
+      "summary": "Limitación del plazo de conservación; jobs de TTL/purga en stores, logs y backups digitales alineados a finalidad.",
+      "citation": "UK UK GDPR Art. 5(1)(e)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_privacy_by_design_default",
       "topic": "security",
-      "summary": "Implement appropriate security measures for personal data.",
-      "citation": "see official text",
+      "summary": "Protección de datos desde el diseño y por defecto; si el servicio online es likely used by children, incorporar higher protection matters (AADC/DUAA) en defaults técnicos.",
+      "citation": "UK GDPR Art. 25; DUAA 2025 s.81; ICO AADC",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_iam_authn_authz",
+      "topic": "security",
+      "summary": "Autenticación/autorización fuerte; control de acceso; separación de roles admin vs app.",
+      "citation": "UK UK GDPR Art. 32",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_security_of_processing",
+      "topic": "security",
+      "summary": "Medidas técnicas adecuadas al riesgo: confidencialidad, integridad, disponibilidad y resiliencia; seudonimización/cifrado; capacidad de restauración; evaluación regular de eficacia.",
+      "citation": "UK UK GDPR Art. 32",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_audit_logs",
+      "topic": "security",
+      "summary": "Logs de acceso/cambio a PII con retención controlada; sin volcar PII innecesaria; soporte a accountability y detección de incidentes.",
+      "citation": "UK UK GDPR Arts. 5(2), 32",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_anti_exfiltration",
+      "topic": "security",
+      "summary": "Controles técnicos contra acceso/revelación no autorizados (egress, secrets, least privilege en APIs y buckets).",
+      "citation": "UK UK GDPR Art. 32",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_encryption_transit_rest",
+      "topic": "security",
+      "summary": "Cifrado en tránsito y en reposo para almacenes/canales con datos personales, especialmente categorías especiales.",
+      "citation": "UK UK GDPR Art. 32(1)(a)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_digital_backups",
+      "topic": "security",
+      "summary": "Backups digitales con controles de acceso, cifrado y alineación a retención/supresión; restauración de disponibilidad.",
+      "citation": "UK UK GDPR Art. 32(1)(c)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_processor_bindings",
+      "topic": "processors",
+      "summary": "Encargados (processors) solo tratan bajo instrucciones documentadas; scope de integraciones SaaS/cloud; prohibir usos distintos; sub-encargados controlados.",
+      "citation": "UK UK GDPR Art. 28",
+      "evidence_kinds": [
+        "application",
+        "infrastructure",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_outsourced_platforms",
+      "topic": "processors",
+      "summary": "Inventariar plataformas externalizadas que tratan PII; bindings/permisos mínimos; señales de que el encargado ayuda en derechos e incidentes.",
+      "citation": "UK UK GDPR Arts. 28, 32",
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ]
+    },
+    {
+      "id": "tech_cross_border_transfer",
+      "topic": "transfers",
+      "summary": "Mapear restricted transfers fuera del Reino Unido (regiones cloud, CDNs, vendors); señales de necesidad de mecanismo válido (UK adequacy regulations, IDTA/Addendum, BCR u otras salvaguardas art. 46, excepciones art. 49).",
+      "citation": "UK GDPR Arts. 44–49; ICO IDTA/Addendum; DUAA transfer updates — verify current text",
+      "evidence_kinds": [
+        "infrastructure",
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_children",
+      "topic": "children",
+      "summary": "Si ofreces ISS directamente a menores y usas consentimiento: edad 13+; <13 consentimiento parental verificado; age-gating; para servicios online likely used by children, medidas de protección desde el diseño (AADC / DUAA children’s higher protection).",
+      "citation": "UK GDPR Arts. 8, 25; DUAA 2025 s.81; ICO Age Appropriate Design Code",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ]
+    },
+    {
+      "id": "tech_incident_detect_escalate",
+      "topic": "breach",
+      "summary": "Detección/escalamiento técnico de violaciones de seguridad para habilitar notificación a la ICO (≤72 h cuando proceda) y al interesado si hay alto riesgo.",
+      "citation": "UK GDPR Arts. 33–34",
       "evidence_kinds": [
         "infrastructure",
         "code",
@@ -58,120 +331,468 @@
       ]
     },
     {
-      "id": "retention",
-      "topic": "retention",
-      "summary": "Define and enforce retention / deletion limits.",
-      "citation": "see official text",
+      "id": "tech_db_storage_hardening",
+      "topic": "security",
+      "summary": "Endurecer DB/object storage: acceso restringido, cifrado, sin exposición pública de PII, segregación de entornos.",
+      "citation": "UK UK GDPR Art. 32",
       "evidence_kinds": [
-        "process",
         "infrastructure",
         "code"
       ]
     },
     {
-      "id": "transfers",
-      "topic": "transfers",
-      "summary": "Assess cross-border transfers and safeguards if applicable.",
-      "citation": "see official text",
+      "id": "tech_secrets_and_admin_separation",
+      "topic": "security",
+      "summary": "Secretos fuera del código; rotación; separación de privilegios admin; seudonimización donde reduzca riesgo de atribución.",
+      "citation": "UK UK GDPR Arts. 4(5), 25, 32",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "tech_least_privilege_ops",
+      "topic": "security",
+      "summary": "Acceso operativo a PII con mínimo privilegio; just-in-time/admin break-glass documentado en config/IAM.",
+      "citation": "UK UK GDPR Art. 32",
       "evidence_kinds": [
         "infrastructure",
-        "process"
+        "code"
+      ]
+    },
+    {
+      "id": "tech_integrity_confidentiality",
+      "topic": "security",
+      "summary": "Integridad y confidencialidad en el ciclo de vida digital: controles contra alteración, pérdida y tratamiento no autorizado.",
+      "citation": "UK UK GDPR Art. 5(1)(f)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
       ]
     }
   ],
   "intake_prompts": [
     {
-      "id": "project_name",
-      "question_en": "What is the project or product name?",
-      "question_es": "¿Cómo se llama el proyecto o producto?",
-      "why_en": "We need a clear scope label for the audit run artifacts.",
-      "why_es": "Necesitamos un nombre claro de alcance para los artefactos del run.",
-      "allow_unknown": false
-    },
-    {
-      "id": "stack",
-      "question_en": "What technologies and stack do you use (languages, frameworks, mobile/web/API)?",
-      "question_es": "¿Qué tecnologías y stack usas (lenguajes, frameworks, mobile/web/API)?",
-      "why_en": "Technical stack drives which code and platform checks apply.",
-      "why_es": "El stack define qué checks de código y plataforma aplican.",
+      "id": "system_purpose",
+      "question_en": "What is the system’s purpose and which personal-data processing does it perform for people in the UK (or under UK GDPR Art. 3 reach)?",
+      "question_es": "¿Cuál es el propósito del sistema y qué tratamientos de datos personales realiza respecto de personas en el Reino Unido (o bajo el alcance del art. 3 UK GDPR)?",
+      "why_en": "Scopes UK GDPR Art. 3 applicability and purpose limitation.",
+      "why_es": "Delimita alcance UK GDPR art. 3 y limitación de finalidad.",
       "allow_unknown": true
     },
     {
-      "id": "infrastructure",
-      "question_en": "Which infrastructure/platforms host the system (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "question_es": "¿En qué infraestructura/plataformas corre el sistema (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "why_en": "Platform collectors only run for declared environments.",
-      "why_es": "Los collectors de plataforma solo corren en lo que declares.",
+      "id": "platforms",
+      "question_en": "Which infrastructure/platforms host the system and data (cloud regions, DB, CDN, email, AI APIs)?",
+      "question_es": "¿Qué infraestructura/plataformas alojan el sistema y los datos (regiones cloud, DB, CDN, email, APIs de IA)?",
+      "why_en": "Collectors and UK restricted-transfer tech checks.",
+      "why_es": "Collectors y checks técnicos de restricted transfers UK.",
+      "allow_unknown": true
+    },
+    {
+      "id": "data_stores",
+      "question_en": "Where is personal data stored (Postgres, D1, R2/S3, Redis, logs, analytics)? Do not paste real values.",
+      "question_es": "¿Dónde se almacenan datos personales (Postgres, D1, R2/S3, Redis, logs, analytics)? No pegues valores reales.",
+      "why_en": "Targets storage hardening, retention, and encryption.",
+      "why_es": "Apunta endurecimiento, retención y cifrado.",
       "allow_unknown": true
     },
     {
       "id": "data_categories",
-      "question_en": "What categories of personal data are stored or processed (not the actual values)?",
-      "question_es": "¿Qué categorías de datos personales se almacenan o tratan (no los valores reales)?",
-      "why_en": "Data categories inform applicable obligations without collecting PII samples.",
-      "why_es": "Las categorías informan obligaciones sin recolectar PII real.",
+      "question_en": "What field categories exist (personal, special categories Art. 9, criminal Art. 10, children)?",
+      "question_es": "¿Qué categorías de campos hay (personales, categorías especiales art. 9, condenas art. 10, menores)?",
+      "why_en": "Arts. 8–10 / DPA Schedules impose stricter technical constraints.",
+      "why_es": "Los arts. 8–10 / Schedules DPA imponen restricciones técnicas más estrictas.",
       "allow_unknown": true
     },
     {
       "id": "data_subjects",
-      "question_en": "Who are the data subjects (customers, employees, minors, etc.)?",
-      "question_es": "¿Quiénes son los titulares (clientes, empleados, menores, etc.)?",
-      "why_en": "Subject type affects special protections (e.g., children).",
-      "why_es": "El tipo de titular afecta protecciones especiales (p. ej. menores).",
+      "question_en": "Who are the data subjects (customers, employees, children using ISS/online services)?",
+      "question_es": "¿Quiénes son los interesados (clientes, empleados, menores en ISS/servicios online)?",
+      "why_en": "Art. 8 age 13 + AADC/DUAA children’s higher protection.",
+      "why_es": "Art. 8 edad 13 + AADC/DUAA higher protection para menores.",
+      "allow_unknown": true
+    },
+    {
+      "id": "integrations_egress",
+      "question_en": "Which third parties receive personal data (processor vs controller/joint)? Any outside the UK?",
+      "question_es": "¿Qué terceros reciben datos (encargado vs responsable/corresponsables)? ¿Alguno fuera del Reino Unido?",
+      "why_en": "Maps Arts. 26–28 and UK Chapter V restricted transfers (IDTA/Addendum).",
+      "why_es": "Mapea arts. 26–28 y restricted transfers Cap. V UK (IDTA/Addendum).",
+      "allow_unknown": true
+    },
+    {
+      "id": "rights_tech_channel",
+      "question_en": "Is there a technical channel for access (SAR), rectification, erasure, restriction, portability, objection?",
+      "question_es": "¿Hay canal técnico para acceso (SAR), rectificación, supresión, limitación, portabilidad, oposición?",
+      "why_en": "Arts. 12–22 require operable rights; DUAA clarifies proportionate SAR searches.",
+      "why_es": "Los arts. 12–22 exigen derechos operables; DUAA aclara búsquedas SAR proporcionadas.",
+      "allow_unknown": true
+    },
+    {
+      "id": "automated_profiling",
+      "question_en": "Do you use automated decision-making or profiling with significant effects?",
+      "question_es": "¿Usas decisiones automatizadas o perfiles con efectos significativos?",
+      "why_en": "Art. 22 / DUAA s.80 require technical safeguards.",
+      "why_es": "El art. 22 / DUAA s.80 exigen salvaguardas técnicas.",
+      "allow_unknown": true
+    },
+    {
+      "id": "retention_jobs",
+      "question_en": "Are there retention/TTL/purge jobs for personal data stores and logs?",
+      "question_es": "¿Hay jobs de retención/TTL/purga para almacenes de datos personales y logs?",
+      "why_en": "Art. 5(1)(e) storage limitation must be enforceable in systems.",
+      "why_es": "La limitación del plazo de conservación (art. 5(1)(e)) debe ser enforceable en sistemas.",
+      "allow_unknown": true
+    },
+    {
+      "id": "security_observability",
+      "question_en": "What auth, encryption, audit-log, and incident-alert stack do you use for PII systems?",
+      "question_es": "¿Qué stack de auth, cifrado, audit-log y alertas usas en sistemas con PII?",
+      "why_en": "Maps Art. 32 security and Arts. 33–34 ICO breach detection.",
+      "why_es": "Mapea seguridad art. 32 y detección de violaciones arts. 33–34 (ICO).",
+      "allow_unknown": true
+    },
+    {
+      "id": "cookies_marketing",
+      "question_en": "Do you set non-essential cookies/trackers or send electronic marketing (email/SMS/push)?",
+      "question_es": "¿Colocas cookies/trackers no esenciales o envías marketing electrónico (email/SMS/push)?",
+      "why_en": "PECR (as amended) sits alongside UK GDPR for cookies/marketing — technical signals matter.",
+      "why_es": "PECR (modificado) acompaña al UK GDPR en cookies/marketing — importan las señales técnicas.",
       "allow_unknown": true
     }
   ],
   "control_mappings": [
     {
-      "obligation_id": "lawful_basis",
+      "obligation_id": "tech_pii_inventory",
       "control_ids": [
         "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_lawful_basis_signals",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_consent_capture",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_consent_withdraw",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_special_categories",
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-data-protection",
+        "iso27701:privacy-management"
+      ]
+    },
+    {
+      "obligation_id": "tech_purpose_limitation",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_data_minimization",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_accuracy",
+      "control_ids": [
+        "asvs:v5-data-protection",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_transparency_notices",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_rights_access",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_rights_rectify",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_rights_erasure",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_rights_restriction",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_rights_portability",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_rights_object",
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_automated_decisions",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_rights_channel",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_storage_limitation",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "iso27001:access-control",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_privacy_by_design_default",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_iam_authn_authz",
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-auth",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_security_of_processing",
+      "control_ids": [
         "iso27001:access-control",
         "nist-pf:protect"
       ]
     },
     {
-      "obligation_id": "transparency",
+      "obligation_id": "tech_audit_logs",
       "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
-    },
-    {
-      "obligation_id": "rights",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
-    },
-    {
-      "obligation_id": "security",
-      "control_ids": [
-        "iso27701:privacy-management",
         "iso27001:access-control",
         "nist-pf:protect"
       ]
     },
     {
-      "obligation_id": "retention",
+      "obligation_id": "tech_anti_exfiltration",
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_encryption_transit_rest",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_digital_backups",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_processor_bindings",
       "control_ids": [
         "iso27701:privacy-management",
         "iso27001:access-control"
       ]
     },
     {
-      "obligation_id": "transfers",
+      "obligation_id": "tech_outsourced_platforms",
       "control_ids": [
         "iso27701:privacy-management",
         "iso27001:access-control",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_cross_border_transfer",
+      "control_ids": [
+        "iso27701:privacy-management",
         "nist-pf:protect",
         "asvs:v5-data-protection"
       ]
+    },
+    {
+      "obligation_id": "tech_children",
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_incident_detect_escalate",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ]
+    },
+    {
+      "obligation_id": "tech_db_storage_hardening",
+      "control_ids": [
+        "iso27001:access-control",
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_secrets_and_admin_separation",
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-auth",
+        "asvs:v5-data-protection"
+      ]
+    },
+    {
+      "obligation_id": "tech_least_privilege_ops",
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-auth"
+      ]
+    },
+    {
+      "obligation_id": "tech_integrity_confidentiality",
+      "control_ids": [
+        "iso27001:access-control",
+        "iso27001:cryptography",
+        "nist-pf:protect"
+      ]
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_ico",
+      "title_es": "Information Commissioner’s Office (ICO) / Information Commission",
+      "title_en": "Information Commissioner’s Office (ICO) / Information Commission",
+      "summary_es": "Preparar respuesta a requerimientos, investigaciones y orientación de la ICO — no cubierto por el escaneo técnico.",
+      "summary_en": "Prepare for ICO information requests, investigations and guidance — not covered by the technical scan.",
+      "citation": "UK GDPR Arts. 31, 51–59; DPA 2018; DUAA ICO powers"
+    },
+    {
+      "id": "remind_dpo",
+      "title_es": "Delegado de protección de datos (DPO)",
+      "title_en": "Data Protection Officer (DPO)",
+      "summary_es": "Valorar designación obligatoria (art. 37), publicar contacto y garantizar independencia — gestión, no escaneo de código.",
+      "summary_en": "Assess mandatory appointment (Art. 37), publish contact details and ensure independence — organizational, not a code scan.",
+      "citation": "UK GDPR Arts. 37–39"
+    },
+    {
+      "id": "remind_dpia",
+      "title_es": "Evaluación de impacto (DPIA) y consulta previa a la ICO",
+      "title_en": "Data protection impact assessment (DPIA) and prior consultation with the ICO",
+      "summary_es": "Realizar DPIA documental cuando el tratamiento entrañe alto riesgo (art. 35); consultar a la ICO si el riesgo residual es alto (art. 36).",
+      "summary_en": "Perform a documented DPIA for high-risk processing (Art. 35); consult the ICO if residual risk remains high (Art. 36).",
+      "citation": "UK GDPR Arts. 35–36; ICO DPIA guidance"
+    },
+    {
+      "id": "remind_ropa",
+      "title_es": "Registro de actividades de tratamiento (RoPA)",
+      "title_en": "Records of processing activities (RoPA)",
+      "summary_es": "Mantener registro formal art. 30 (salvo excepciones) — más allá de señales en código.",
+      "summary_en": "Keep formal Art. 30 records (subject to exceptions) — beyond code signals.",
+      "citation": "UK GDPR Art. 30"
+    },
+    {
+      "id": "remind_breach_72h_ico",
+      "title_es": "Notificación de violación a la ICO (≤72 h) y al interesado",
+      "title_en": "Breach notice to the ICO (≤72 h) and to the data subject",
+      "summary_es": "Además de detectar/escalar: notificar a la ICO sin dilación indebida y, a ser posible, ≤72 h (art. 33); comunicar al interesado si hay alto riesgo (art. 34).",
+      "summary_en": "Beyond detect/escalate: notify the ICO without undue delay and, where feasible, within 72 hours (Art. 33); communicate to the data subject if high risk (Art. 34).",
+      "citation": "UK GDPR Arts. 33–34"
+    },
+    {
+      "id": "remind_idta_transfers",
+      "title_es": "Restricted transfers: adequacy / IDTA / Addendum / TRA",
+      "title_en": "Restricted transfers: adequacy / IDTA / Addendum / TRA",
+      "summary_es": "Este run señala egress técnico; formalizar UK adequacy regulations, IDTA o Addendum a EU SCCs, BCR u art. 49; completar transfer risk assessment (TRA) según ICO.",
+      "summary_en": "This run flags technical egress; formalize UK adequacy regulations, IDTA or Addendum to EU SCCs, BCRs or Art. 49; complete a TRA per ICO guidance.",
+      "citation": "UK GDPR Arts. 44–49; ICO IDTA/Addendum/TRA guidance"
+    },
+    {
+      "id": "remind_processor_contract",
+      "title_es": "Contrato / cláusulas con encargados del tratamiento",
+      "title_en": "Processor contracts / Art. 28 terms",
+      "summary_es": "Formalizar contrato art. 28 más allá de la config cloud.",
+      "summary_en": "Formalize an Art. 28 contract beyond cloud config.",
+      "citation": "UK GDPR Art. 28"
+    },
+    {
+      "id": "remind_pecr",
+      "title_es": "PECR: cookies, storage in terminal equipment y marketing electrónico",
+      "title_en": "PECR: cookies, terminal equipment storage and electronic marketing",
+      "summary_es": "Consentimiento/exenciones PECR para cookies no esenciales y reglas de marketing electrónico (incl. cambios DUAA) — complementar este módulo UK GDPR.",
+      "summary_en": "PECR consent/exemptions for non-essential cookies and electronic marketing rules (incl. DUAA changes) — complement this UK GDPR module.",
+      "citation": "PECR 2003 (as amended); DUAA PECR updates; ICO PECR guidance"
+    },
+    {
+      "id": "remind_complaints_duaa",
+      "title_es": "Canal electrónico de quejas (DUAA) y plazos SAR",
+      "title_en": "Electronic complaints route (DUAA) and SAR timelines",
+      "summary_es": "Facilitar quejas de protección de datos (p. ej. formulario electrónico), acusar recibo ≤30 días y responder without undue delay; atender SARs en plazos vigentes.",
+      "summary_en": "Facilitate data-protection complaints (e.g. electronic form), acknowledge within 30 days and respond without undue delay; meet current SAR timelines.",
+      "citation": "DUAA 2025 s.103; UK GDPR Art. 12; ICO complaints guidance"
+    },
+    {
+      "id": "remind_aadc_children",
+      "title_es": "Age Appropriate Design Code / children’s higher protection",
+      "title_en": "Age Appropriate Design Code / children’s higher protection",
+      "summary_es": "Si el servicio online es likely used by children: alinear diseño con el AADC de la ICO y deberes DUAA s.81 — más allá del age-gate técnico.",
+      "summary_en": "If the online service is likely used by children: align design with the ICO AADC and DUAA s.81 duties — beyond a technical age-gate.",
+      "citation": "UK GDPR Art. 25; DUAA 2025 s.81; ICO Age Appropriate Design Code"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Tech-scope investigation aids only — excludes physical/organizational obligations of UK data protection law. Verify against official UK GDPR, DPA 2018, DUAA 2025 and ICO guidance."
 }

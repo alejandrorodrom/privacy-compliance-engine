@@ -56,6 +56,22 @@
         }
       }
     },
+    "out_of_scope_reminders": {
+      "type": "array",
+      "description": "Topics intentionally not evaluated by this module (e.g. organizational/physical). Surface as end-of-report recommendations only — not findings.",
+      "items": {
+        "type": "object",
+        "required": ["id", "title_es", "summary_es", "citation"],
+        "properties": {
+          "id": { "type": "string" },
+          "title_es": { "type": "string" },
+          "title_en": { "type": "string" },
+          "summary_es": { "type": "string" },
+          "summary_en": { "type": "string" },
+          "citation": { "type": "string" }
+        }
+      }
+    },
     "disclaimer": { "type": "string" }
   },
   "anyOf": [

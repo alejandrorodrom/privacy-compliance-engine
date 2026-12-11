@@ -8,6 +8,9 @@ body:
       value: |
         Thank you. New modules stay `review_status: unverified` until human review.
         This is **not** legal advice and does **not** certify compliance.
+
+        Prefer the **tech-scope** pattern used by curated modules (`pe-lpdp` … `us-ccpa-cpra`, `uk-gdpr`, `uy-privacy`, `ca-pipeda`, …): obligations for code/API/DB/infra,
+        plus optional `out_of_scope_reminders` for organizational/physical/admin follow-ups.
   - type: input
     id: country
     attributes:

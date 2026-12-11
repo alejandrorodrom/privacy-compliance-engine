@@ -1,82 +1,260 @@
 {
   "id": "ar-pdpa",
-  "display_name": "Argentina — protección de datos personales",
+  "display_name": "Argentina — Ley 25.326 (PDPA)",
   "jurisdiction": "AR",
   "type": "binding",
-  "canonical_url": "https://www.argentina.gob.ar/aaip",
-  "citation": "Argentina PDPA / AAIP framework — verify official text",
-  "effective_dates": {},
-  "applicability": "See official source for territorial and material scope. Unverified stub.",
+  "canonical_url": "https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion",
+  "citation": "Ley N.º 25.326 de Protección de los Datos Personales; Decreto N.º 1558/01; normas AAIP (p. ej. Disposición DNPDP 60/2016) — verificar texto oficial vigente",
+  "effective_dates": {
+    "enacted": "2000-10-04",
+    "in_force": "verify official text"
+  },
+  "applicability": "Alcance de este módulo (motor de auditoría técnica): sistemas digitales — código, APIs, aplicaciones, bases de datos, almacenamiento, logs, backups digitales, cloud/SaaS e integraciones que traten datos personales bajo Ley 25.326. Fuera de alcance: inscripción administrativa de archivos ante AAIP, códigos de conducta, controles físicos/papel, trámites de autorización de contratos de transferencia internacional, sanciones y acción de habeas data como proceso judicial. La ley completa sigue vigente; este módulo solo mapea lo investigable en stack tecnológico. Stub de investigación: no es asesoría legal ni certificación.",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source_language": "es",
-  "version": "research-stub",
-  "version_check_url": "https://www.argentina.gob.ar/aaip",
+  "version": "research-v3-tech-scope-ley25326-aaip",
+  "version_check_url": "https://www.argentina.gob.ar/aaip/datospersonales",
   "requirements_status": "populated",
   "obligations": [
     {
-      "id": "lawful_basis",
+      "id": "tech_pii_inventory",
+      "topic": "other",
+      "summary": "Inventariar en código/esquemas/config dónde viven datos personales y sensibles (tablas, buckets, logs, colas, analytics, backups) y qué sistemas los tratan.",
+      "citation": "Ley 25.326 arts. 2, 3, 9",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_lawful_collection",
       "topic": "lawful_basis",
-      "summary": "Identify and document lawful basis / consent or other grounds for processing.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "code"
-      ]
+      "summary": "La captura digital (forms, APIs, SDKs, scrapers, webhooks) debe ser lícita y controlada; no obtener datos por medios engañosos u ocultos.",
+      "citation": "Ley 25.326 arts. 3–4",
+      "evidence_kinds": ["code", "application"]
     },
     {
-      "id": "transparency",
+      "id": "tech_consent_capture",
+      "topic": "lawful_basis",
+      "summary": "UX/API de consentimiento libre, expreso e informado (por escrito o medio equivalente digital); persistir prueba (quién, qué, cuándo, versión de aviso).",
+      "citation": "Ley 25.326 art. 5",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_consent_revoke",
+      "topic": "lawful_basis",
+      "summary": "Canal técnico para revocar consentimiento (incl. cesión) con efecto en flags de tratamiento, jobs y destinos downstream.",
+      "citation": "Ley 25.326 arts. 5, 11.2",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_sensitive_fields",
+      "topic": "lawful_basis",
+      "summary": "Detectar datos sensibles en esquema/API; no forzar su captura; restringir almacenamiento/tratamiento salvo supuestos legales; controles de acceso/cifrado reforzados (salud incluida).",
+      "citation": "Ley 25.326 arts. 2, 7–8",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_purpose_binding",
+      "topic": "lawful_basis",
+      "summary": "Finalidades modeladas en código (enums/flags/scopes); no usar datos para fines distintos o incompatibles con los de obtención.",
+      "citation": "Ley 25.326 art. 4.3",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_data_minimization",
+      "topic": "other",
+      "summary": "Datos ciertos, adecuados, pertinentes y no excesivos: formularios/DTOs/telemetría sin PII sobrante en logs/debug.",
+      "citation": "Ley 25.326 art. 4.1",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_validation_accuracy",
+      "topic": "other",
+      "summary": "Validación/corrección técnica de datos inexactos o incompletos; soporte para sustituir/completar registros cuando se detecte el error.",
+      "citation": "Ley 25.326 arts. 4.5, 16",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_privacy_notice",
       "topic": "transparency",
-      "summary": "Provide privacy notice / transparency to data subjects.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "application"
-      ]
+      "summary": "Información previa clara en producto digital: finalidad, destinatarios, existencia del banco, responsable, carácter obligatorio/facultativo, consecuencias y derechos de acceso/rectificación/supresión.",
+      "citation": "Ley 25.326 art. 6",
+      "evidence_kinds": ["application"]
     },
     {
-      "id": "rights",
+      "id": "tech_rights_access_export",
       "topic": "rights",
-      "summary": "Enable data subject rights workflows (access, deletion, etc. as applicable).",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "application",
-        "code"
-      ]
+      "summary": "Capacidad técnica de exportar/mostrar al titular la totalidad de su registro (sin revelar datos de terceros), origen y cesiones registradas.",
+      "citation": "Ley 25.326 arts. 4.6, 14–15",
+      "evidence_kinds": ["application", "code"]
     },
     {
-      "id": "security",
-      "topic": "security",
-      "summary": "Implement appropriate security measures for personal data.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "infrastructure",
-        "code",
-        "application"
-      ]
+      "id": "tech_rights_rectify_update",
+      "topic": "rights",
+      "summary": "APIs/UI de rectificación/actualización; bloqueo técnico o marca “en revisión” mientras corre el trámite (art. 16.6).",
+      "citation": "Ley 25.326 art. 16",
+      "evidence_kinds": ["application", "code"]
     },
     {
-      "id": "retention",
+      "id": "tech_rights_delete_erase",
+      "topic": "rights",
+      "summary": "Supresión técnica (hard delete/anonymize/cascade) en almacén primario y réplicas/colas cuando aplique; notificar a cesionarios técnicos dentro del flujo operativo.",
+      "citation": "Ley 25.326 art. 16.1–16.4",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_rights_opposition_flags",
+      "topic": "rights",
+      "summary": "Flags/controles que detengan tratamientos objetados (p. ej. publicidad art. 27) y limiten cesión/export a terceros.",
+      "citation": "Ley 25.326 arts. 11, 27",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_automated_decisions",
+      "topic": "rights",
+      "summary": "Si hay valoraciones/decisiones automatizadas con efectos sobre el titular: detectarlas en código y exponer vía técnica de impugnación/revisión (art. 20).",
+      "citation": "Ley 25.326 art. 20",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_rights_api_channel",
+      "topic": "rights",
+      "summary": "Canal digital operable para acceso/rectificación/actualización/supresión con trazabilidad de solicitud/respuesta; almacenamiento que permita localizar el expediente del titular.",
+      "citation": "Ley 25.326 arts. 14–16, 19",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_retention_purge",
       "topic": "retention",
-      "summary": "Define and enforce retention / deletion limits.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "infrastructure",
-        "code"
-      ]
+      "summary": "No conservar más de lo necesario para la finalidad; TTL/jobs de purga en DB/object storage/logs; destruir o anonimizar al vencer.",
+      "citation": "Ley 25.326 art. 4.4–4.5; art. 25.2 (encargados)",
+      "evidence_kinds": ["code", "infrastructure"]
     },
     {
-      "id": "transfers",
+      "id": "tech_iam_authn_authz",
+      "topic": "security",
+      "summary": "Control de acceso digital: alta/baja de usuarios, autenticación, privilegios mínimos; evitar consulta/tratamiento no autorizado.",
+      "citation": "Ley 25.326 art. 9",
+      "evidence_kinds": ["infrastructure", "code", "application"]
+    },
+    {
+      "id": "tech_audit_logs",
+      "topic": "security",
+      "summary": "Registros que permitan detectar desviaciones (accesos, cambios, exports) sobre datos personales; retención operable de logs de seguridad.",
+      "citation": "Ley 25.326 art. 9.1",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_anti_exfiltration",
+      "topic": "security",
+      "summary": "Controles que limiten copia/export no autorizado y secretos fuera del repo; integridad técnica del almacén de PII.",
+      "citation": "Ley 25.326 arts. 9–10",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_encryption_transit_rest",
+      "topic": "security",
+      "summary": "TLS u equivalente en tránsito; cifrado en reposo de almacenes con PII/sensibles; credenciales no hardcodeadas. Queda prohibido registrar PII en sistemas sin condiciones técnicas de integridad y seguridad.",
+      "citation": "Ley 25.326 art. 9",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_electronic_transfer_integrity",
+      "topic": "security",
+      "summary": "Cesiones/integraciones electrónicas: canales autorizados, cifrado/integridad en tránsito hacia cesionarios o procesadores.",
+      "citation": "Ley 25.326 arts. 9, 11",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_digital_backups",
+      "topic": "security",
+      "summary": "Backups digitales seguros de almacenes con PII, con integridad y restauración verificable (sin controles físicos de sala).",
+      "citation": "Ley 25.326 art. 9",
+      "evidence_kinds": ["infrastructure"]
+    },
+    {
+      "id": "tech_transfers_integrations",
       "topic": "transfers",
-      "summary": "Assess cross-border transfers and safeguards if applicable.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "infrastructure",
-        "process"
-      ]
+      "summary": "Mapear cesiones técnicas (APIs/webhooks/SDKs) a terceros en AR: consentimiento/base, finalidad informada e identidad del cesionario en config/código.",
+      "citation": "Ley 25.326 art. 11",
+      "evidence_kinds": ["code", "infrastructure", "application"]
+    },
+    {
+      "id": "tech_cross_border_cloud",
+      "topic": "transfers",
+      "summary": "Detectar transferencia internacional (regiones cloud, CDN, email, analytics, IA); evidenciar país/destino y medidas técnicas que limiten egress no autorizado. Adequacy/SCC son trámite aparte (ver recordatorios).",
+      "citation": "Ley 25.326 art. 12; Disp. DNPDP 60/2016 (contexto)",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_processor_bindings",
+      "topic": "processors",
+      "summary": "Prestación de servicios informatizados (art. 25): scopes mínimos, no reuso para fin propio, destrucción al terminar o retención acotada (máx. 2 años si hay autorización expresa).",
+      "citation": "Ley 25.326 art. 25",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_outsourced_platforms",
+      "topic": "processors",
+      "summary": "Cloud/SaaS/PaaS: control del responsable, límites de acceso del proveedor, destrucción/imposibilidad de acceso al offboard, visibilidad de subprocesadores técnicos.",
+      "citation": "Ley 25.326 arts. 9, 25",
+      "evidence_kinds": ["infrastructure"]
+    },
+    {
+      "id": "tech_least_privilege_ops",
+      "topic": "processors",
+      "summary": "Ops/CI/stage sin PII real innecesaria; roles que impidan acceso a datos; secretos separados; secreto técnico post-relación (efecto en accesos).",
+      "citation": "Ley 25.326 arts. 9–10, 25",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_marketing_optout",
+      "topic": "other",
+      "summary": "Si hay bancos/listas con fines de publicidad: consentimiento/base técnica y opt-out que corte envíos; acceso gratuito al titular sobre esos registros.",
+      "citation": "Ley 25.326 art. 27",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_credit_data_controls",
+      "topic": "other",
+      "summary": "Si el sistema trata información crediticia/solvencia: límites técnicos de qué se almacena, plazos y difusión acorde al art. 26 (sin inventar campos de deuda no autorizados).",
+      "citation": "Ley 25.326 art. 26",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_incident_detect_escalate",
+      "topic": "breach",
+      "summary": "Capacidad técnica de detectar/registrar desviaciones e incidentes sobre PII (alertas, logs, escalamiento). Notificación/gestión administrativa ante AAIP queda fuera de este módulo.",
+      "citation": "Ley 25.326 art. 9.1",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_anonymize_dissociate",
+      "topic": "other",
+      "summary": "Procedimientos técnicos de disociación cuando se cedan/reutilicen datos sin identificar titulares (p. ej. estudios, excepciones de cesión).",
+      "citation": "Ley 25.326 arts. 7.2, 11.3.e",
+      "evidence_kinds": ["code", "infrastructure"]
+    },
+    {
+      "id": "tech_db_storage_hardening",
+      "topic": "security",
+      "summary": "DB/object storage con PII: redes/ACL privadas, sin exposición pública indebida, integridad; no operar bancos sin condiciones técnicas de seguridad.",
+      "citation": "Ley 25.326 art. 9.2",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_secrets_and_admin_separation",
+      "topic": "security",
+      "summary": "Separar secretos de app vs admin que leen PII; no reutilizar el mismo secreto de escritura pública para lectura masiva de buzones/PII.",
+      "citation": "Ley 25.326 arts. 9–10",
+      "evidence_kinds": ["code", "infrastructure"]
+    },
+    {
+      "id": "tech_cesion_downstream_notify",
+      "topic": "transfers",
+      "summary": "Cuando haya rectificación/supresión, el sistema debe poder notificar/propagar el cambio a cesionarios técnicos (webhooks/jobs) en plazo operativo alineado al art. 16.4.",
+      "citation": "Ley 25.326 art. 16.4",
+      "evidence_kinds": ["code", "infrastructure"]
     }
   ],
   "intake_prompts": [
@@ -84,94 +262,310 @@
       "id": "project_name",
       "question_en": "What is the project or product name?",
       "question_es": "¿Cómo se llama el proyecto o producto?",
-      "why_en": "We need a clear scope label for the audit run artifacts.",
-      "why_es": "Necesitamos un nombre claro de alcance para los artefactos del run.",
+      "why_en": "Scope label for audit-run artifacts.",
+      "why_es": "Etiqueta de alcance para los artefactos del run.",
       "allow_unknown": false
     },
     {
       "id": "stack",
       "question_en": "What technologies and stack do you use (languages, frameworks, mobile/web/API)?",
       "question_es": "¿Qué tecnologías y stack usas (lenguajes, frameworks, mobile/web/API)?",
-      "why_en": "Technical stack drives which code and platform checks apply.",
-      "why_es": "El stack define qué checks de código y plataforma aplican.",
+      "why_en": "Drives code and application checks.",
+      "why_es": "Define qué checks de código y aplicación aplican.",
       "allow_unknown": true
     },
     {
       "id": "infrastructure",
-      "question_en": "Which infrastructure/platforms host the system (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "question_es": "¿En qué infraestructura/plataformas corre el sistema (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "why_en": "Platform collectors only run for declared environments.",
-      "why_es": "Los collectors de plataforma solo corren en lo que declares.",
+      "question_en": "Which infrastructure/platforms host the system and data (cloud, DB, CDN, email, AI APIs)?",
+      "question_es": "¿Qué infraestructura/plataformas alojan el sistema y los datos (cloud, DB, CDN, email, APIs de IA)?",
+      "why_en": "Platform collectors and cross-border/processor tech checks.",
+      "why_es": "Collectors de plataforma y checks de transferencia/encargados técnicos.",
+      "allow_unknown": true
+    },
+    {
+      "id": "data_stores",
+      "question_en": "Where is personal data stored (Postgres, D1, R2/S3, Redis, logs, analytics)? Do not paste real values.",
+      "question_es": "¿Dónde se almacenan datos personales (Postgres, D1, R2/S3, Redis, logs, analytics)? No pegues valores reales.",
+      "why_en": "Targets DB/storage hardening, retention, and encryption checks.",
+      "why_es": "Apunta checks de endurecimiento de almacenamiento, retención y cifrado.",
       "allow_unknown": true
     },
     {
       "id": "data_categories",
-      "question_en": "What categories of personal data are stored or processed (not the actual values)?",
-      "question_es": "¿Qué categorías de datos personales se almacenan o tratan (no los valores reales)?",
-      "why_en": "Data categories inform applicable obligations without collecting PII samples.",
-      "why_es": "Las categorías informan obligaciones sin recolectar PII real.",
+      "question_en": "What personal-data field categories exist in schemas/APIs (and any sensitive/health/credit ones)?",
+      "question_es": "¿Qué categorías de campos hay en esquemas/APIs (y si hay sensibles/salud/crediticios)?",
+      "why_en": "Sensitive and credit data drive stricter technical controls under Ley 25.326.",
+      "why_es": "Datos sensibles y crediticios exigen controles técnicos más estrictos bajo Ley 25.326.",
       "allow_unknown": true
     },
     {
       "id": "data_subjects",
-      "question_en": "Who are the data subjects (customers, employees, minors, etc.)?",
-      "question_es": "¿Quiénes son los titulares (clientes, empleados, menores, etc.)?",
-      "why_en": "Subject type affects special protections (e.g., children).",
-      "why_es": "El tipo de titular afecta protecciones especiales (p. ej. menores).",
+      "question_en": "Who are the data subjects in the product (customers, employees, etc.)?",
+      "question_es": "¿Quiénes son los titulares en el producto (clientes, empleados, etc.)?",
+      "why_en": "Subject type informs risk and processing purpose checks.",
+      "why_es": "El tipo de titular informa riesgo y finalidades.",
+      "allow_unknown": true
+    },
+    {
+      "id": "integrations_egress",
+      "question_en": "Which third-party integrations receive personal data (webhooks, SaaS, AI, email)? Any outside Argentina?",
+      "question_es": "¿Qué integraciones de terceros reciben datos personales (webhooks, SaaS, IA, email)? ¿Alguna fuera de Argentina?",
+      "why_en": "Maps cesión (art. 11) and international transfer (art. 12) tech signals.",
+      "why_es": "Mapea cesión (art. 11) y transferencia internacional (art. 12) en señales técnicas.",
+      "allow_unknown": true
+    },
+    {
+      "id": "rights_tech_channel",
+      "question_en": "Is there a technical channel (API/UI/job) for access, rectification, update, deletion?",
+      "question_es": "¿Hay canal técnico (API/UI/job) para acceso, rectificación, actualización, supresión?",
+      "why_en": "Ley 25.326 rights must be operable in the audited system (incl. 5-business-day ops).",
+      "why_es": "Los derechos de la Ley 25.326 deben ser operables (incl. plazo operativo de 5 días hábiles).",
+      "allow_unknown": true
+    },
+    {
+      "id": "retention_jobs",
+      "question_en": "Are there retention/TTL/purge jobs for personal data stores and logs?",
+      "question_es": "¿Hay jobs de retención/TTL/purga para almacenes de datos personales y logs?",
+      "why_en": "Art. 4 requires data not kept longer than necessary.",
+      "why_es": "El art. 4 exige no conservar más de lo necesario.",
+      "allow_unknown": true
+    },
+    {
+      "id": "marketing_channels",
+      "question_en": "Do you use personal data for advertising lists/campaigns? How is opt-out enforced in code?",
+      "question_es": "¿Usas datos para publicidad/listas/campañas? ¿Cómo se fuerza el opt-out en código?",
+      "why_en": "Art. 27 advertising databases need workable access/opt-out.",
+      "why_es": "El art. 27 (publicidad) exige acceso/opt-out operable.",
+      "allow_unknown": true
+    },
+    {
+      "id": "security_observability",
+      "question_en": "What auth, encryption, audit-log, and incident-alert stack do you use for systems holding PII?",
+      "question_es": "¿Qué stack de auth, cifrado, audit-log y alertas usas en sistemas con PII?",
+      "why_en": "Maps art. 9 technical security and deviation detection.",
+      "why_es": "Mapea seguridad técnica y detección de desviaciones del art. 9.",
       "allow_unknown": true
     }
   ],
   "control_mappings": [
     {
-      "obligation_id": "lawful_basis",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect"
-      ]
+      "obligation_id": "tech_pii_inventory",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "transparency",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_lawful_collection",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "rights",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_consent_capture",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "security",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect"
-      ]
+      "obligation_id": "tech_consent_revoke",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "retention",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control"
-      ]
+      "obligation_id": "tech_sensitive_fields",
+      "control_ids": ["iso27001:access-control", "asvs:v5-data-protection", "iso27701:privacy-management"]
     },
     {
-      "obligation_id": "transfers",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_purpose_binding",
+      "control_ids": ["iso27701:pii-controllers", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_data_minimization",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_validation_accuracy",
+      "control_ids": ["asvs:v5-data-protection", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_privacy_notice",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_rights_access_export",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_rectify_update",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_delete_erase",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_rights_opposition_flags",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_automated_decisions",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_api_channel",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_retention_purge",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_iam_authn_authz",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_audit_logs",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_anti_exfiltration",
+      "control_ids": ["iso27001:access-control", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_encryption_transit_rest",
+      "control_ids": ["iso27001:cryptography", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_electronic_transfer_integrity",
+      "control_ids": ["iso27001:cryptography", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_digital_backups",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_transfers_integrations",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_cross_border_cloud",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_processor_bindings",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control"]
+    },
+    {
+      "obligation_id": "tech_outsourced_platforms",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_least_privilege_ops",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth"]
+    },
+    {
+      "obligation_id": "tech_marketing_optout",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_credit_data_controls",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_incident_detect_escalate",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_anonymize_dissociate",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_db_storage_hardening",
+      "control_ids": ["iso27001:access-control", "iso27001:cryptography", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_secrets_and_admin_separation",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_cesion_downstream_notify",
+      "control_ids": ["iso27701:pii-controllers", "nist-pf:protect"]
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_aaip_db_registration",
+      "title_es": "Inscripción de archivos/bancos ante AAIP",
+      "title_en": "Database registration with AAIP",
+      "summary_es": "No evaluado aquí: inscripción de archivos públicos y privados destinados a dar informes en el Registro de la AAIP (arts. 3, 21, 24). Seguimiento con legal/compliance.",
+      "summary_en": "Not evaluated here: register public and private databases intended to provide reports with AAIP (arts. 3, 21, 24). Follow up with legal/compliance.",
+      "citation": "Ley 25.326 arts. 3, 21, 24"
+    },
+    {
+      "id": "remind_intl_transfer_contracts",
+      "title_es": "Contratos / SCC de transferencia internacional (Disp. 60/2016)",
+      "title_en": "International transfer contracts / SCCs (Disp. 60/2016)",
+      "summary_es": "Este run puede señalar egress técnico; formalizar cláusulas tipo o pedir aprobación AAIP si el contrato difiere (30 días) es trámite administrativo aparte.",
+      "summary_en": "This run may flag technical egress; executing model clauses or seeking AAIP approval if the contract differs (30 days) is a separate administrative step.",
+      "citation": "Ley 25.326 art. 12; Disp. DNPDP 60/2016"
+    },
+    {
+      "id": "remind_rights_sla_5_days",
+      "title_es": "Plazo de 5 días hábiles (rectificación/supresión) y habeas data",
+      "title_en": "5-business-day SLA (rectify/erase) and habeas data",
+      "summary_es": "El módulo pide canal técnico; aparte: cumplir plazo de 5 días hábiles (art. 16) y vías de reclamación/habeas data ante denegación.",
+      "summary_en": "The module requires a technical channel; separately meet the 5-business-day deadline (art. 16) and complaint/habeas data paths on refusal.",
+      "citation": "Ley 25.326 arts. 16, 33–39"
+    },
+    {
+      "id": "remind_confidentiality_agreements",
+      "title_es": "Deber de secreto / acuerdos de confidencialidad",
+      "title_en": "Duty of secrecy / confidentiality agreements",
+      "summary_es": "Formalizar secreto profesional y NDAs con personal y proveedores; aquí solo se miraron controles técnicos de acceso.",
+      "summary_en": "Formalize professional secrecy and NDAs with staff and vendors; this run only reviewed technical access controls.",
+      "citation": "Ley 25.326 art. 10"
+    },
+    {
+      "id": "remind_processor_contracts",
+      "title_es": "Contratos de prestación de servicios informatizados",
+      "title_en": "IT processing service contracts",
+      "summary_es": "Contratos de encargo (art. 25): finalidad, destrucción/retención máx. 2 años, y obligaciones del cesionario — más allá de la config cloud.",
+      "summary_en": "Processor contracts (art. 25): purpose, destruction/max 2-year retention, and assignee duties — beyond cloud config alone.",
+      "citation": "Ley 25.326 art. 25"
+    },
+    {
+      "id": "remind_codes_of_conduct",
+      "title_es": "Códigos de conducta sectoriales",
+      "title_en": "Sectoral codes of conduct",
+      "summary_es": "Si hay código de conducta, inscribirlo ante el organismo de control — fuera del escaneo técnico.",
+      "summary_en": "If a code of conduct is used, register it with the control authority — outside the technical scan.",
+      "citation": "Ley 25.326 art. 30"
+    },
+    {
+      "id": "remind_physical_controls",
+      "title_es": "Controles físicos y documentación no informatizada",
+      "title_en": "Physical controls and non-computerized records",
+      "summary_es": "Papel, locales y equipos: fuera de este motor. Solo se auditó seguridad digital.",
+      "summary_en": "Paper, premises and equipment: outside this engine. Only digital security was in scope.",
+      "citation": "Ley 25.326 art. 9 (capa organizativa/física)"
+    },
+    {
+      "id": "remind_aaip_cooperation",
+      "title_es": "Cooperación con AAIP / fiscalización",
+      "title_en": "AAIP cooperation / inspections",
+      "summary_es": "Preparar respuesta a requerimientos de información y eventual acceso a sistemas en fiscalización — no cubierto por el escaneo técnico.",
+      "summary_en": "Prepare for information requests and possible system access during inspections — not covered by the technical scan.",
+      "citation": "Ley 25.326 art. 29"
+    },
+    {
+      "id": "remind_public_db_creation_rules",
+      "title_es": "Creación/modificación de bancos públicos (Boletín Oficial)",
+      "title_en": "Public database creation/modification (Official Gazette)",
+      "summary_es": "Si el responsable es organismo público: disposiciones de creación/modificación/supresión publicadas — trámite normativo, no técnico.",
+      "summary_en": "If the controller is a public body: creation/modification/deletion dispositions must be published — regulatory, not technical.",
+      "citation": "Ley 25.326 art. 22"
+    },
+    {
+      "id": "remind_bcs_adequacy_list",
+      "title_es": "Países con nivel adecuado / BCR",
+      "title_en": "Adequate countries / BCRs",
+      "summary_es": "Validar lista de países adecuados y, si aplica, normas corporativas vinculantes (p. ej. Res. AAIP 159/2018) con legal — el módulo solo detecta egress.",
+      "summary_en": "Validate adequate-country lists and BCRs if used (e.g. AAIP Res. 159/2018) with legal — the module only detects egress.",
+      "citation": "Ley 25.326 art. 12; normas AAIP"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Tech-scope investigation aids only — excludes physical/organizational obligations of Ley 25.326 / AAIP. Verify against official text."
 }

@@ -28,13 +28,13 @@
       "display_name": "Perú — LPDP",
       "type": "binding",
       "jurisdiction": "PE",
-      "canonical_url": "https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/",
+      "canonical_url": "https://www.gob.pe/institucion/anpd/normas-legales/6554453-n-016-2024-jus",
       "review_status": "unverified",
       "redistribution": "link_only",
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/pe-lpdp.json",
       "source_language": "es",
-      "citation": "Ley de Protección de Datos Personales (Perú) — verify official current text"
+      "citation": "Ley N.º 29733; Reglamento D.S. N.º 016-2024-JUS — verify official current text"
     },
     {
       "id": "co-1581",
@@ -48,7 +48,7 @@
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/co-1581.json",
       "source_language": "es",
-      "citation": "Ley 1581 de 2012"
+      "citation": "Ley 1581 de 2012; Decreto 1377 de 2013 — verify official current text"
     },
     {
       "id": "mx-lfpdppp",
@@ -62,7 +62,7 @@
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/mx-lfpdppp.json",
       "source_language": "es",
-      "citation": "Ley Federal de Protección de Datos Personales en Posesión de los Particulares"
+      "citation": "LFPDPPP — verify official current text and competent authority"
     },
     {
       "id": "ec-lopdp",
@@ -70,13 +70,13 @@
       "display_name": "Ecuador — LOPDP",
       "type": "binding",
       "jurisdiction": "EC",
-      "canonical_url": "https://www.registroficial.gob.ec/",
+      "canonical_url": "https://www.gob.ec/sites/default/files/regulations/2025-01/01%20Ley%20Org%C3%A1nica%20de%20Protecci%C3%B3n%20de%20Datos%20Personales.pdf",
       "review_status": "unverified",
       "redistribution": "link_only",
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/ec-lopdp.json",
       "source_language": "es",
-      "citation": "Ley Orgánica de Protección de Datos Personales (Ecuador) — verify official text"
+      "citation": "Ley Orgánica de Protección de Datos Personales (Ecuador); SPDP — verify official current text"
     },
     {
       "id": "br-lgpd",
@@ -90,21 +90,21 @@
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/br-lgpd.json",
       "source_language": "pt",
-      "citation": "Lei Geral de Proteção de Dados (Lei nº 13.709/2018)"
+      "citation": "Lei nº 13.709/2018 (LGPD); normas ANPD — verify official current text"
     },
     {
       "id": "cl-privacy",
       "kind": "jurisdiction",
-      "display_name": "Chile — Ley de protección de datos (módulo)",
+      "display_name": "Chile — Protección de datos (Ley 19.628 / 21.719)",
       "type": "binding",
       "jurisdiction": "CL",
-      "canonical_url": "https://www.bcn.cl/leychile/",
+      "canonical_url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
       "review_status": "unverified",
       "redistribution": "link_only",
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/cl-privacy.json",
       "source_language": "es",
-      "citation": "Chile data protection law module — verify current official statute"
+      "citation": "Ley N° 19.628 reformada por Ley N° 21.719; APDP — verify official current text and entry into force"
     },
     {
       "id": "eu-gdpr",
@@ -118,7 +118,7 @@
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/eu-gdpr.json",
       "source_language": "en",
-      "citation": "Regulation (EU) 2016/679 (GDPR)"
+      "citation": "Regulation (EU) 2016/679 (GDPR); EDPB guidelines — verify official current text"
     },
     {
       "id": "us-ccpa-cpra",
@@ -132,7 +132,7 @@
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/us-ccpa-cpra.json",
       "source_language": "en",
-      "citation": "California Consumer Privacy Act / CPRA"
+      "citation": "Cal. Civ. Code Title 1.81.5 (CCPA/CPRA); CPPA regs — verify official current text"
     },
     {
       "id": "uk-gdpr",
@@ -140,41 +140,41 @@
       "display_name": "Reino Unido — UK GDPR + DPA 2018",
       "type": "binding",
       "jurisdiction": "GB",
-      "canonical_url": "https://www.legislation.gov.uk/ukpga/2018/12/contents",
+      "canonical_url": "https://www.legislation.gov.uk/eur/2016/679/contents",
       "review_status": "unverified",
       "redistribution": "link_only",
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/uk-gdpr.json",
       "source_language": "en",
-      "citation": "UK GDPR / Data Protection Act 2018"
+      "citation": "UK GDPR; DPA 2018; DUAA 2025; ICO — verify official current text"
     },
     {
       "id": "ar-pdpa",
       "kind": "jurisdiction",
-      "display_name": "Argentina — protección de datos personales",
+      "display_name": "Argentina — Ley 25.326 (PDPA)",
       "type": "binding",
       "jurisdiction": "AR",
-      "canonical_url": "https://www.argentina.gob.ar/aaip",
+      "canonical_url": "https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion",
       "review_status": "unverified",
       "redistribution": "link_only",
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/ar-pdpa.json",
       "source_language": "es",
-      "citation": "Argentina PDPA / AAIP framework — verify official text"
+      "citation": "Ley N.º 25.326; Decreto 1558/01; normas AAIP — verify official current text"
     },
     {
       "id": "uy-privacy",
       "kind": "jurisdiction",
-      "display_name": "Uruguay — protección de datos",
+      "display_name": "Uruguay — Ley 18.331",
       "type": "binding",
       "jurisdiction": "UY",
-      "canonical_url": "https://www.gub.uy/",
+      "canonical_url": "https://impo.com.uy/bases/leyes/18331-2008",
       "review_status": "unverified",
       "redistribution": "link_only",
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/uy-privacy.json",
       "source_language": "es",
-      "citation": "Uruguay data protection module — verify official text"
+      "citation": "Ley N° 18.331; Dec. 414/009; URCDP — verify official current text"
     },
     {
       "id": "ca-pipeda",
@@ -188,7 +188,7 @@
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/ca-pipeda.json",
       "source_language": "en",
-      "citation": "PIPEDA"
+      "citation": "PIPEDA (S.C. 2000, c. 5); OPC guidance — verify official current text"
     },
     {
       "id": "iso27701",

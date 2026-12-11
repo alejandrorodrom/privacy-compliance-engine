@@ -8,6 +8,31 @@ Research backlog of privacy laws and voluntary standards. Every catalog entry sh
 - Local mirrors only when `redistribution: mirror_ok`.
 - Paywalled / restricted texts stay `link_only` (metadata + official URL only).
 
+## Tech-scope jurisdiction modules (PE / AR pattern)
+
+Some jurisdiction modules are curated for **technical investigation** only (code, APIs, databases, infra, cloud):
+
+- `registry/jurisdictions/pe-lpdp.json`
+- `registry/jurisdictions/ar-pdpa.json`
+- `registry/jurisdictions/co-1581.json`
+- `registry/jurisdictions/mx-lfpdppp.json`
+- `registry/jurisdictions/ec-lopdp.json`
+- `registry/jurisdictions/br-lgpd.json`
+- `registry/jurisdictions/cl-privacy.json`
+- `registry/jurisdictions/eu-gdpr.json`
+- `registry/jurisdictions/us-ccpa-cpra.json`
+- `registry/jurisdictions/uk-gdpr.json`
+- `registry/jurisdictions/uy-privacy.json`
+- `registry/jurisdictions/ca-pipeda.json`
+
+Conventions:
+
+- Obligations use `evidence_kinds` of `code` / `application` / `infrastructure` (not process-only).
+- `applicability` states what is in/out of engine scope.
+- Optional `out_of_scope_reminders[]` lists organizational/physical/admin topics to surface at **report close** as follow-ups — not as findings.
+- `scripts/write_audit_artifact.py finalize` merges those reminders into `compliance-report.json` / `.md`.
+- `scripts/_bootstrap_registry.py` **must not overwrite** curated modules (`CURATED_TECH_SCOPE_MODULES`).
+
 ## Refresh to latest
 
 ```bash

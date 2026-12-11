@@ -78,6 +78,36 @@ def init_run(mode: str, modules: list[str], frameworks: list[str], scope: str, e
     return run_dir
 
 
+def load_out_of_scope_reminders(module_ids: list[str]) -> list[dict]:
+    """Collect out_of_scope_reminders from jurisdiction modules listed in the run."""
+    catalog_path = ROOT / "registry" / "catalog.json"
+    if not catalog_path.is_file():
+        return []
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    path_by_id = {
+        e["id"]: e.get("module_path")
+        for e in catalog.get("entries", [])
+        if e.get("kind") == "jurisdiction" and e.get("module_path")
+    }
+    reminders: list[dict] = []
+    seen: set[str] = set()
+    for mid in module_ids:
+        rel = path_by_id.get(mid)
+        if not rel:
+            continue
+        mod_path = ROOT / rel
+        if not mod_path.is_file():
+            continue
+        mod = json.loads(mod_path.read_text(encoding="utf-8"))
+        for item in mod.get("out_of_scope_reminders") or []:
+            rid = item.get("id") or item.get("title_es") or ""
+            if not rid or rid in seen:
+                continue
+            seen.add(rid)
+            reminders.append({**item, "module_id": mid})
+    return reminders
+
+
 def finalize_report(run_dir: Path) -> None:
     manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
     findings_idx = json.loads((run_dir / "findings" / "index.json").read_text(encoding="utf-8"))
@@ -94,6 +124,7 @@ def finalize_report(run_dir: Path) -> None:
         "applied": len(changes_idx.get("items", [])),
         "rejected": sum(1 for f in findings if f.get("status") == "rejected_by_user"),
     }
+    reminders = load_out_of_scope_reminders(manifest.get("modules") or [])
     report = {
         "run_id": manifest["run_id"],
         "mode": manifest["mode"],
@@ -105,6 +136,7 @@ def finalize_report(run_dir: Path) -> None:
         "risks": [f.get("risk") for f in findings if f.get("risk")],
         "remediations": rem_idx.get("items", []),
         "changes": changes_idx.get("items", []),
+        "out_of_scope_reminders": reminders,
         "counts": counts,
     }
     write_json(run_dir / "report" / "compliance-report.json", report)
@@ -113,6 +145,18 @@ def finalize_report(run_dir: Path) -> None:
         "\n".join(f"- {c.get('id')}: {c.get('summary', '')}" for c in changes_idx.get("items", []))
         or "- Ningún cambio aplicado"
     )
+    if reminders:
+        reminders_section = "\n".join(
+            f"- **{r.get('title_es') or r.get('title_en') or r.get('id')}** — "
+            f"{r.get('summary_es') or r.get('summary_en') or ''} "
+            f"({r.get('citation', 'ver módulo')})"
+            for r in reminders
+        )
+    else:
+        reminders_section = (
+            "- (sin recordatorios fuera de alcance en los módulos cargados; "
+            "si el módulo es solo técnico, confirma temas de gestión/físico con legal/compliance)"
+        )
     md = f"""# Informe de cumplimiento
 
 **Run:** {manifest['run_id']}  
@@ -137,12 +181,21 @@ def finalize_report(run_dir: Path) -> None:
 
 ## Conteos
 - evaluados: {counts['evaluated']}
-- pass: {counts['pass']}
-- fail: {counts['fail']}
-- gap/not_collected: {counts['gap']}
-- suggested: {counts['suggested']}
-- applied: {counts['applied']}
-- rejected: {counts['rejected']}
+- pass: {counts['pass']} — evidencia razonable del control
+- fail: {counts['fail']} — evidencia en contra del control
+- gap/not_collected: {counts['gap']} — falta evidencia o no se recolectó (no es sanción)
+- suggested: {counts['suggested']} — remediación propuesta, sin aplicar
+- applied: {counts['applied']} — cambio ejecutado en este run
+- rejected: {counts['rejected']} — cambio rechazado por el usuario
+
+## Recordatorios fuera de alcance (no olvidar)
+Estos temas **no se evaluaron** en este run técnico. Son recomendaciones de seguimiento (gestión / físico / trámites), no hallazgos de código:
+
+{reminders_section}
+
+## Cómo leer este informe
+- Es un artefacto de **investigación técnica**, no asesoría legal ni certificación.
+- Los hallazgos cubren las obligaciones del módulo cargado y la evidencia disponible; un conteo bajo no implica “ley completa revisada” si el módulo o el alcance del run son parciales.
 """
     (run_dir / "report" / "compliance-report.md").write_text(md, encoding="utf-8")
     (run_dir / "report" / "compliance-report.es.md").write_text(md, encoding="utf-8")

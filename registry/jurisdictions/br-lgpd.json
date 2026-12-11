@@ -4,79 +4,257 @@
   "jurisdiction": "BR",
   "type": "binding",
   "canonical_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
-  "citation": "Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
-  "effective_dates": {},
-  "applicability": "See official source for territorial and material scope. Unverified stub.",
+  "citation": "Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018); regulamentações ANPD (p. ex. Res. CD/ANPD nº 19/2024) — verificar texto oficial vigente",
+  "effective_dates": {
+    "enacted": "2018-08-14",
+    "in_force": "verify official text"
+  },
+  "applicability": "Alcance de este módulo (motor de auditoría técnica): sistemas digitales — código, APIs, aplicaciones, bases de datos, almacenamiento, logs, backups digitales, cloud/SaaS e integraciones bajo LGPD. Fuera de alcance: designación/gestión del encarregado (DPO), RIPD documental, registro de operações como proceso de gobernanza (sí se auditan señales técnicas de inventario), boas práticas/governança art. 50, trámites ANPD y controles físicos/papel. Stub de investigación: no es asesoría legal ni certificación.",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source_language": "pt",
-  "version": "research-stub",
-  "version_check_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+  "version": "research-v3-tech-scope-lgpd-br",
+  "version_check_url": "https://www.gov.br/anpd/pt-br",
   "requirements_status": "populated",
   "obligations": [
     {
-      "id": "lawful_basis",
+      "id": "tech_pii_inventory",
+      "topic": "other",
+      "summary": "Inventariar en código/esquemas/config dónde viven datos personales y sensibles (tablas, buckets, logs, colas, analytics, backups) y qué sistemas los tratan.",
+      "citation": "LGPD arts. 5º, 37, 46",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_lawful_basis_signals",
       "topic": "lawful_basis",
-      "summary": "Identify and document lawful basis / consent or other grounds for processing.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "code"
-      ]
+      "summary": "Modelar en producto la hipótesis legal del tratamiento (art. 7º: consentimiento, contrato, obligación legal, legítimo interés, etc.) y no capturar sin base aplicable.",
+      "citation": "LGPD art. 7º",
+      "evidence_kinds": ["code", "application"]
     },
     {
-      "id": "transparency",
+      "id": "tech_consent_capture",
+      "topic": "lawful_basis",
+      "summary": "Cuando aplique consentimiento: escrito u otro medio demostrable, finalidades determinadas (no genéricas), cláusula destacada; ônus da prova del controlador; persistir prueba.",
+      "citation": "LGPD art. 8º",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_consent_revoke",
+      "topic": "lawful_basis",
+      "summary": "Revocación gratuita y facilitada con efecto en flags/jobs/downstream; informar cambios de finalidad/aviso con opción de revocar.",
+      "citation": "LGPD arts. 8º §§5–6, 9º §2º",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_sensitive_data",
+      "topic": "lawful_basis",
+      "summary": "Detectar datos sensibles (art. 5º II / art. 11); restringir tratamiento a hipótesis del art. 11; acceso/cifrado reforzados.",
+      "citation": "LGPD arts. 5º, 11",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_purpose_binding",
+      "topic": "lawful_basis",
+      "summary": "Finalidades específicas en código; no tratar para fines incompatibles; nueva información/consentimiento si cambia la finalidad.",
+      "citation": "LGPD arts. 6º I–II, 8º §4º, 9º §2º",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_data_minimization",
+      "topic": "other",
+      "summary": "Necesidad/adecuación/proporcionalidad: solo campos necesarios; sin PII sobrante en logs/debug/telemetría.",
+      "citation": "LGPD art. 6º III",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_quality_accuracy",
+      "topic": "other",
+      "summary": "Exactitud y actualización; soporte técnico de corrección de datos incompletos/inexactos/desatualizados.",
+      "citation": "LGPD arts. 6º V, 18 III",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_transparency_notice",
       "topic": "transparency",
-      "summary": "Provide privacy notice / transparency to data subjects.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "application"
-      ]
+      "summary": "Información clara/ostensiva al titular (art. 9º): finalidad, forma/duración, controlador, contacto, uso compartido, derechos art. 18; destaque si el tratamiento es condición del servicio.",
+      "citation": "LGPD art. 9º",
+      "evidence_kinds": ["application"]
     },
     {
-      "id": "rights",
+      "id": "tech_rights_confirm_access",
       "topic": "rights",
-      "summary": "Enable data subject rights workflows (access, deletion, etc. as applicable).",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "application",
-        "code"
-      ]
+      "summary": "Canal técnico para confirmación de existencia de tratamiento y acceso a los datos.",
+      "citation": "LGPD art. 18 I–II",
+      "evidence_kinds": ["application", "code"]
     },
     {
-      "id": "security",
-      "topic": "security",
-      "summary": "Implement appropriate security measures for personal data.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "infrastructure",
-        "code",
-        "application"
-      ]
+      "id": "tech_rights_correct",
+      "topic": "rights",
+      "summary": "API/UI de corrección; propagar corrección a agentes con uso compartido (art. 18 §6º).",
+      "citation": "LGPD art. 18 III, §6º",
+      "evidence_kinds": ["application", "code", "infrastructure"]
     },
     {
-      "id": "retention",
+      "id": "tech_rights_anon_block_erase",
+      "topic": "rights",
+      "summary": "Anonimización, bloqueo o eliminación técnica de datos innecesarios/excesivos/en desconformidad; eliminación tras revocación de consentimiento cuando proceda.",
+      "citation": "LGPD art. 18 IV, VI",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_rights_portability",
+      "topic": "rights",
+      "summary": "Portabilidad a otro proveedor en formato interoperable cuando reglamente la ANPD / sea aplicable.",
+      "citation": "LGPD art. 18 V",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_rights_shared_use_info",
+      "topic": "rights",
+      "summary": "Capacidad de informar entidades con las que hubo uso compartido y de dar información sobre la posibilidad de no consentir y consecuencias.",
+      "citation": "LGPD art. 18 VII–VIII",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_rights_channel",
+      "topic": "rights",
+      "summary": "Canal digital operable para derechos del titular (art. 18) con trazabilidad de solicitud/respuesta; resguardo que permita atender sin dilación indebida.",
+      "citation": "LGPD arts. 9º, 18",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_automated_decisions",
+      "topic": "rights",
+      "summary": "Si hay decisiones basadas únicamente en tratamiento automatizado: revisar/revisión humana y explicación de criterios/datos usados (art. 20).",
+      "citation": "LGPD art. 20",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_retention_purge",
       "topic": "retention",
-      "summary": "Define and enforce retention / deletion limits.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "infrastructure",
-        "code"
-      ]
+      "summary": "Fin del tratamiento / eliminación cuando cese la finalidad (art. 15–16); TTL/jobs de purga; conservación solo en hipótesis legales (p. ej. obligación legal, estudio con anonimización).",
+      "citation": "LGPD arts. 15–16",
+      "evidence_kinds": ["code", "infrastructure"]
     },
     {
-      "id": "transfers",
+      "id": "tech_anonymization",
+      "topic": "other",
+      "summary": "Pipelines de anonimización/pseudonimización con medios técnicos razonables; tratar reidentificación como riesgo de seguridad.",
+      "citation": "LGPD arts. 5º XI, 12, 18 IV",
+      "evidence_kinds": ["code", "infrastructure"]
+    },
+    {
+      "id": "tech_children_adolescents",
+      "topic": "children",
+      "summary": "Tratamiento de niños/adolescentes: mejor interés; consentimiento específico y en destaque de padres/responsable para niños; esfuerzos razonables de verificación; información simple/clara/accesible.",
+      "citation": "LGPD art. 14",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_iam_authn_authz",
+      "topic": "security",
+      "summary": "Medidas técnicas contra acceso no autorizado y destrucción/pérdida/alteración/comunicación ilícita: IAM, autenticación, privilegios mínimos.",
+      "citation": "LGPD arts. 6º VII, 46, 49",
+      "evidence_kinds": ["infrastructure", "code", "application"]
+    },
+    {
+      "id": "tech_security_by_design_systems",
+      "topic": "security",
+      "summary": "Sistemas estructurados para seguridad, boas práticas y principios LGPD (art. 49); defaults seguros y minimización en arquitectura.",
+      "citation": "LGPD art. 49",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_audit_logs",
+      "topic": "security",
+      "summary": "Logs de acceso/cambio/export sobre PII; apoyo al registro de operaciones de tratamiento (señales técnicas).",
+      "citation": "LGPD arts. 37, 46",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_anti_exfiltration",
+      "topic": "security",
+      "summary": "Controles que limiten copia/export no autorizado; secretos fuera del repo.",
+      "citation": "LGPD arts. 46–47",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_encryption_transit_rest",
+      "topic": "security",
+      "summary": "TLS u equivalente en tránsito; cifrado en reposo de PII/sensibles; credenciales no hardcodeadas; preferir medidas que tornen datos ininteligibles ante incidente (art. 48 §3º).",
+      "citation": "LGPD arts. 46, 48 §3º",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_digital_backups",
+      "topic": "security",
+      "summary": "Backups digitales seguros con integridad/restauración (sin controles físicos de sala).",
+      "citation": "LGPD art. 46",
+      "evidence_kinds": ["infrastructure"]
+    },
+    {
+      "id": "tech_shared_use_integrations",
       "topic": "transfers",
-      "summary": "Assess cross-border transfers and safeguards if applicable.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "infrastructure",
-        "process"
-      ]
+      "summary": "Mapear uso compartido/integraciones (APIs/webhooks/SDKs) con terceros: finalidad informada y base legal; propagar correcciones/eliminaciones a agentes compartidos.",
+      "citation": "LGPD arts. 9º V, 18 §6º",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_cross_border_transfer",
+      "topic": "transfers",
+      "summary": "Detectar transferência internacional (regiones cloud, CDN, email, analytics, IA); evidenciar destino y límites de egress. Mecanismos ANPD (adequação, cláusulas-padrão, etc.) son trámite aparte.",
+      "citation": "LGPD art. 33; Res. CD/ANPD nº 19/2024 (contexto)",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_operator_bindings",
+      "topic": "processors",
+      "summary": "Operador (cloud/SaaS): tratamiento según instrucciones del controlador; scopes mínimos; seguridad; verificación técnica de cumplimiento de instrucciones.",
+      "citation": "LGPD arts. 5º VII, 39, 46",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_outsourced_platforms",
+      "topic": "processors",
+      "summary": "Cloud/SaaS/PaaS: control del controlador, límites de acceso del proveedor, destrucción/offboard, visibilidad de suboperadores técnicos.",
+      "citation": "LGPD arts. 39, 46–47",
+      "evidence_kinds": ["infrastructure"]
+    },
+    {
+      "id": "tech_least_privilege_ops",
+      "topic": "processors",
+      "summary": "Ops/CI/stage sin PII real innecesaria; roles que impidan acceso; secretos separados; seguridad incluso tras el término del tratamiento.",
+      "citation": "LGPD arts. 46–47",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_incident_detect_escalate",
+      "topic": "breach",
+      "summary": "Detectar/registrar incidentes de seguridad con riesgo o daño relevante; planes técnicos de respuesta. Comunicación a ANPD y al titular es recordatorio de gestión (art. 48).",
+      "citation": "LGPD arts. 46, 48",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_db_storage_hardening",
+      "topic": "security",
+      "summary": "DB/object storage con PII: redes/ACL privadas, sin exposición pública indebida, integridad.",
+      "citation": "LGPD arts. 46, 49",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_secrets_and_admin_separation",
+      "topic": "security",
+      "summary": "Separar secretos de app vs admin que leen PII; no reutilizar el mismo secreto de escritura pública para lectura masiva de buzones/PII.",
+      "citation": "LGPD arts. 46–47",
+      "evidence_kinds": ["code", "infrastructure"]
+    },
+    {
+      "id": "tech_treatment_records_signals",
+      "topic": "other",
+      "summary": "Señales técnicas de registro de operaciones de tratamiento (inventario en código/config/observabilidad), especialmente si hay legítimo interés.",
+      "citation": "LGPD art. 37",
+      "evidence_kinds": ["code", "infrastructure"]
     }
   ],
   "intake_prompts": [
@@ -84,94 +262,310 @@
       "id": "project_name",
       "question_en": "What is the project or product name?",
       "question_es": "¿Cómo se llama el proyecto o producto?",
-      "why_en": "We need a clear scope label for the audit run artifacts.",
-      "why_es": "Necesitamos un nombre claro de alcance para los artefactos del run.",
+      "why_en": "Scope label for audit-run artifacts.",
+      "why_es": "Etiqueta de alcance para los artefactos del run.",
       "allow_unknown": false
     },
     {
       "id": "stack",
       "question_en": "What technologies and stack do you use (languages, frameworks, mobile/web/API)?",
       "question_es": "¿Qué tecnologías y stack usas (lenguajes, frameworks, mobile/web/API)?",
-      "why_en": "Technical stack drives which code and platform checks apply.",
-      "why_es": "El stack define qué checks de código y plataforma aplican.",
+      "why_en": "Drives code and application checks.",
+      "why_es": "Define qué checks de código y aplicación aplican.",
       "allow_unknown": true
     },
     {
       "id": "infrastructure",
-      "question_en": "Which infrastructure/platforms host the system (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "question_es": "¿En qué infraestructura/plataformas corre el sistema (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "why_en": "Platform collectors only run for declared environments.",
-      "why_es": "Los collectors de plataforma solo corren en lo que declares.",
+      "question_en": "Which infrastructure/platforms host the system and data (cloud, DB, CDN, email, AI APIs)?",
+      "question_es": "¿Qué infraestructura/plataformas alojan el sistema y los datos (cloud, DB, CDN, email, APIs de IA)?",
+      "why_en": "Collectors and international-transfer tech checks.",
+      "why_es": "Collectors y checks de transferência internacional técnica.",
+      "allow_unknown": true
+    },
+    {
+      "id": "data_stores",
+      "question_en": "Where is personal data stored (Postgres, D1, R2/S3, Redis, logs, analytics)? Do not paste real values.",
+      "question_es": "¿Dónde se almacenan datos personales (Postgres, D1, R2/S3, Redis, logs, analytics)? No pegues valores reales.",
+      "why_en": "Targets storage hardening, retention, and encryption.",
+      "why_es": "Apunta endurecimiento, retención y cifrado.",
       "allow_unknown": true
     },
     {
       "id": "data_categories",
-      "question_en": "What categories of personal data are stored or processed (not the actual values)?",
-      "question_es": "¿Qué categorías de datos personales se almacenan o tratan (no los valores reales)?",
-      "why_en": "Data categories inform applicable obligations without collecting PII samples.",
-      "why_es": "Las categorías informan obligaciones sin recolectar PII real.",
+      "question_en": "What field categories exist (personal, sensitive, children)?",
+      "question_es": "¿Qué categorías de campos hay (personales, sensibles, niños/adolescentes)?",
+      "why_en": "Sensitive data and children have stricter LGPD rules.",
+      "why_es": "Sensibles y niños/adolescentes tienen reglas LGPD más estrictas.",
       "allow_unknown": true
     },
     {
       "id": "data_subjects",
-      "question_en": "Who are the data subjects (customers, employees, minors, etc.)?",
-      "question_es": "¿Quiénes son los titulares (clientes, empleados, menores, etc.)?",
-      "why_en": "Subject type affects special protections (e.g., children).",
-      "why_es": "El tipo de titular afecta protecciones especiales (p. ej. menores).",
+      "question_en": "Who are the data subjects (customers, employees, children)?",
+      "question_es": "¿Quiénes son los titulares (clientes, empleados, niños/adolescentes)?",
+      "why_en": "Art. 14 rules for children/adolescents.",
+      "why_es": "Art. 14 regula niños/adolescentes.",
+      "allow_unknown": true
+    },
+    {
+      "id": "integrations_egress",
+      "question_en": "Which third parties receive personal data (shared use vs operator)? Any outside Brazil?",
+      "question_es": "¿Qué terceros reciben datos (uso compartido vs operador)? ¿Alguno fuera de Brasil?",
+      "why_en": "Maps shared use and international transfer (art. 33).",
+      "why_es": "Mapea uso compartido y transferência internacional (art. 33).",
+      "allow_unknown": true
+    },
+    {
+      "id": "rights_tech_channel",
+      "question_en": "Is there a technical channel for art. 18 rights (access, correction, erasure, portability, etc.)?",
+      "question_es": "¿Hay canal técnico para derechos del art. 18 (acceso, corrección, eliminación, portabilidad, etc.)?",
+      "why_en": "Titular rights must be operable in the product.",
+      "why_es": "Los derechos del titular deben ser operables en el producto.",
+      "allow_unknown": true
+    },
+    {
+      "id": "lawful_bases_map",
+      "question_en": "For each main processing purpose, which art. 7º hypothesis do you rely on?",
+      "question_es": "Para cada finalidad principal, ¿qué hipótesis del art. 7º usas?",
+      "why_en": "LGPD requires a valid legal basis per purpose.",
+      "why_es": "La LGPD exige una base legal válida por finalidad.",
+      "allow_unknown": true
+    },
+    {
+      "id": "retention_jobs",
+      "question_en": "Are there retention/TTL/purge/anonymization jobs when purposes end?",
+      "question_es": "¿Hay jobs de retención/TTL/purga/anonimización al cesar finalidades?",
+      "why_en": "Arts. 15–16 govern end of processing and elimination.",
+      "why_es": "Arts. 15–16 regulan el término del tratamiento y la eliminación.",
+      "allow_unknown": true
+    },
+    {
+      "id": "security_observability",
+      "question_en": "What auth, encryption, audit-log, and incident-response stack do you use for PII systems?",
+      "question_es": "¿Qué stack de auth, cifrado, audit-log y respuesta a incidentes usas en sistemas con PII?",
+      "why_en": "Maps arts. 46–49 security and art. 48 incident detection.",
+      "why_es": "Mapea seguridad arts. 46–49 y detección de incidentes art. 48.",
       "allow_unknown": true
     }
   ],
   "control_mappings": [
     {
-      "obligation_id": "lawful_basis",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect"
-      ]
+      "obligation_id": "tech_pii_inventory",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "transparency",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_lawful_basis_signals",
+      "control_ids": ["iso27701:pii-controllers", "nist-pf:protect"]
     },
     {
-      "obligation_id": "rights",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_consent_capture",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "security",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect"
-      ]
+      "obligation_id": "tech_consent_revoke",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "retention",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control"
-      ]
+      "obligation_id": "tech_sensitive_data",
+      "control_ids": ["iso27001:access-control", "asvs:v5-data-protection", "iso27701:privacy-management"]
     },
     {
-      "obligation_id": "transfers",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_purpose_binding",
+      "control_ids": ["iso27701:pii-controllers", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_data_minimization",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_quality_accuracy",
+      "control_ids": ["asvs:v5-data-protection", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_transparency_notice",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_rights_confirm_access",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_correct",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_anon_block_erase",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_rights_portability",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_shared_use_info",
+      "control_ids": ["iso27701:pii-controllers", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_rights_channel",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_automated_decisions",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_retention_purge",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_anonymization",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_children_adolescents",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_iam_authn_authz",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_security_by_design_systems",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_audit_logs",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_anti_exfiltration",
+      "control_ids": ["iso27001:access-control", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_encryption_transit_rest",
+      "control_ids": ["iso27001:cryptography", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_digital_backups",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_shared_use_integrations",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_cross_border_transfer",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_operator_bindings",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control"]
+    },
+    {
+      "obligation_id": "tech_outsourced_platforms",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_least_privilege_ops",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth"]
+    },
+    {
+      "obligation_id": "tech_incident_detect_escalate",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_db_storage_hardening",
+      "control_ids": ["iso27001:access-control", "iso27001:cryptography", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_secrets_and_admin_separation",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_treatment_records_signals",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect"]
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_encarregado_dpo",
+      "title_es": "Encarregado (DPO) / canal con titulares y ANPD",
+      "title_en": "Encarregado (DPO) / channel with data subjects and ANPD",
+      "summary_es": "Indicar encarregado (art. 41) o régimen aplicable a agentes de pequeño porte; publicar contacto. No evaluado en el escaneo técnico.",
+      "summary_en": "Appoint an encarregado (art. 41) or apply small-agent rules; publish contact details. Not evaluated in the technical scan.",
+      "citation": "LGPD art. 41; Res. ANPD agentes de pequeno porte"
+    },
+    {
+      "id": "remind_ripd",
+      "title_es": "Relatório de Impacto (RIPD)",
+      "title_en": "Data protection impact report (RIPD)",
+      "summary_es": "Elaborar RIPD cuando el tratamiento genere alto riesgo o lo determine la ANPD (art. 38). Aquí solo se miraron controles técnicos.",
+      "summary_en": "Prepare a RIPD when processing creates high risk or ANPD requires it (art. 38). This run only reviewed technical controls.",
+      "citation": "LGPD art. 38"
+    },
+    {
+      "id": "remind_treatment_records_governance",
+      "title_es": "Registro de operaciones de tratamiento (gobernanza)",
+      "title_en": "Records of processing activities (governance)",
+      "summary_es": "Mantener registro formal de operaciones (art. 37), especialmente con legítimo interés — más allá de señales en código.",
+      "summary_en": "Keep formal records of processing (art. 37), especially for legitimate interest — beyond code signals.",
+      "citation": "LGPD art. 37"
+    },
+    {
+      "id": "remind_incident_anpd_titular",
+      "title_es": "Comunicación de incidente a ANPD y al titular",
+      "title_en": "Incident notice to ANPD and the data subject",
+      "summary_es": "Además de detectar/escalar: procedimiento para comunicar a la ANPD y al titular incidentes con riesgo o daño relevante (art. 48).",
+      "summary_en": "Beyond detect/escalate: a procedure to notify ANPD and the data subject of incidents with relevant risk or harm (art. 48).",
+      "citation": "LGPD art. 48; regulaciones ANPD de incidentes"
+    },
+    {
+      "id": "remind_intl_transfer_mechanisms",
+      "title_es": "Mecanismos de transferência internacional (ANPD)",
+      "title_en": "International transfer mechanisms (ANPD)",
+      "summary_es": "Este run señala egress técnico; formalizar hipótese legal + mecanismo válido (adequação, cláusulas-padrão, BCR, etc.) con legal.",
+      "summary_en": "This run flags technical egress; formalize a legal hypothesis + valid mechanism (adequacy, SCCs, BCRs, etc.) with legal.",
+      "citation": "LGPD art. 33; Res. CD/ANPD nº 19/2024"
+    },
+    {
+      "id": "remind_operator_contracts",
+      "title_es": "Contratos / instrucciones con operadores",
+      "title_en": "Contracts / instructions with operators",
+      "summary_es": "Formalizar instrucciones del controlador al operador (art. 39) más allá de la config cloud.",
+      "summary_en": "Formalize controller instructions to the operator (art. 39) beyond cloud config.",
+      "citation": "LGPD art. 39"
+    },
+    {
+      "id": "remind_governance_program",
+      "title_es": "Programa de governança / boas práticas (art. 50)",
+      "title_en": "Governance / best-practices program (art. 50)",
+      "summary_es": "Programa de privacidad, capacitación y supervisión interna — gestión, no escaneo de código.",
+      "summary_en": "Privacy program, training and internal oversight — organizational, not a code scan.",
+      "citation": "LGPD art. 50"
+    },
+    {
+      "id": "remind_admin_security",
+      "title_es": "Medidas administrativas de seguridad",
+      "title_en": "Administrative security measures",
+      "summary_es": "Art. 46 exige también medidas administrativas; este motor solo cubrió la capa técnica digital.",
+      "summary_en": "Art. 46 also requires administrative measures; this engine only covered the digital technical layer.",
+      "citation": "LGPD art. 46"
+    },
+    {
+      "id": "remind_anpd_cooperation",
+      "title_es": "Cooperación con la ANPD / fiscalización",
+      "title_en": "ANPD cooperation / supervision",
+      "summary_es": "Preparar respuesta a requerimientos y procedimientos de la ANPD — no cubierto por el escaneo técnico.",
+      "summary_en": "Prepare for ANPD information requests and proceedings — not covered by the technical scan.",
+      "citation": "LGPD arts. 55-J y ss."
+    },
+    {
+      "id": "remind_rights_sla_process",
+      "title_es": "Plazos y proceso de atención a derechos del titular",
+      "title_en": "Deadlines and process for data-subject rights",
+      "summary_es": "El módulo pide canal técnico; aparte: plazos/procedimiento de respuesta conforme reglamento ANPD y petições do titular.",
+      "summary_en": "The module requires a technical channel; separately meet ANPD response deadlines/procedures for data-subject requests.",
+      "citation": "LGPD art. 18; regulaciones ANPD"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Tech-scope investigation aids only — excludes physical/organizational obligations of LGPD. Verify against official Lei 13.709/2018 and ANPD regulations."
 }

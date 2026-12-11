@@ -4,79 +4,257 @@
   "jurisdiction": "MX",
   "type": "binding",
   "canonical_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf",
-  "citation": "Ley Federal de Protección de Datos Personales en Posesión de los Particulares",
-  "effective_dates": {},
-  "applicability": "See official source for territorial and material scope. Unverified stub.",
+  "citation": "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) — verificar texto oficial vigente y autoridad competente",
+  "effective_dates": {
+    "enacted": "2010-07-05",
+    "in_force": "verify official text"
+  },
+  "applicability": "Alcance de este módulo (motor de auditoría técnica): sistemas digitales de particulares — código, APIs, aplicaciones, bases de datos, almacenamiento, logs, backups digitales, cloud/SaaS e integraciones bajo LFPDPPP. Fuera de alcance: medidas de seguridad físicas y administrativas documentales, trámites ante la autoridad (protección de datos / quejas), Reglamento pendiente o guías de autoridad como certificación, y controles de papel/locales. Stub de investigación: no es asesoría legal ni certificación.",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source_language": "es",
-  "version": "research-stub",
+  "version": "research-v3-tech-scope-lfpdppp",
   "version_check_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf",
   "requirements_status": "populated",
   "obligations": [
     {
-      "id": "lawful_basis",
+      "id": "tech_pii_inventory",
+      "topic": "other",
+      "summary": "Inventariar en código/esquemas/config dónde viven datos personales, sensibles y financieros/patrimoniales (tablas, buckets, logs, colas, analytics, backups).",
+      "citation": "LFPDPPP arts. 2, 8, 18",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_lawful_collection",
       "topic": "lawful_basis",
-      "summary": "Identify and document lawful basis / consent or other grounds for processing.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "code"
-      ]
+      "summary": "Recolección digital lícita y leal (forms/APIs/SDKs); no capturar de forma engañosa; respetar excepciones del art. 9 cuando no haya consentimiento.",
+      "citation": "LFPDPPP arts. 5–6, 9",
+      "evidence_kinds": ["code", "application"]
     },
     {
-      "id": "transparency",
+      "id": "tech_consent_capture",
+      "topic": "lawful_basis",
+      "summary": "UX/API de consentimiento (expreso o tácito según el caso): medios electrónicos/ópticos/signos inequívocos; aviso de privacidad puesto a disposición; nunca asumir silencio como único mecanismo cuando se exige expreso.",
+      "citation": "LFPDPPP art. 7",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_consent_express_financial",
+      "topic": "lawful_basis",
+      "summary": "Datos financieros o patrimoniales: consentimiento expreso en flujo digital (salvo excepciones arts. 9 y 36).",
+      "citation": "LFPDPPP art. 7",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_consent_sensitive_written",
+      "topic": "lawful_basis",
+      "summary": "Datos sensibles: consentimiento expreso y por escrito (firma autógrafa, firma electrónica u otro mecanismo de autenticación); justificar existencia de bases sensibles con finalidades legítimas/concretas.",
+      "citation": "LFPDPPP art. 8",
+      "evidence_kinds": ["application", "code", "infrastructure"]
+    },
+    {
+      "id": "tech_consent_revoke",
+      "topic": "lawful_basis",
+      "summary": "Mecanismos técnicos de revocación de consentimiento (sin efectos retroactivos) publicados vía aviso y operables en el sistema.",
+      "citation": "LFPDPPP art. 7",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_purpose_binding",
+      "topic": "lawful_basis",
+      "summary": "Tratamiento limitado a finalidades del aviso; nueva captura de consentimiento si se cambia la finalidad en producto.",
+      "citation": "LFPDPPP arts. 11–12",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_data_minimization",
+      "topic": "other",
+      "summary": "Datos necesarios, adecuados y relevantes a las finalidades; sensibles con proporcionalidad reforzada; sin PII sobrante en logs/debug.",
+      "citation": "LFPDPPP art. 12",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_quality_accuracy",
+      "topic": "other",
+      "summary": "Procurar que los datos en bases estén correctos y actualizados; soporte técnico de rectificación.",
+      "citation": "LFPDPPP arts. 10, 23",
+      "evidence_kinds": ["code", "application"]
+    },
+    {
+      "id": "tech_privacy_notice",
       "topic": "transparency",
-      "summary": "Provide privacy notice / transparency to data subjects.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "application"
-      ]
+      "summary": "Aviso de privacidad accesible en producto (identidad/domicilio, datos tratados e identificación de sensibles, finalidades, limitación de uso/divulgación, ARCO, transferencias, cambios).",
+      "citation": "LFPDPPP arts. 14–16",
+      "evidence_kinds": ["application"]
     },
     {
-      "id": "rights",
+      "id": "tech_limit_use_disclosure",
       "topic": "rights",
-      "summary": "Enable data subject rights workflows (access, deletion, etc. as applicable).",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "application",
-        "code"
-      ]
+      "summary": "Opciones/medios técnicos para que el titular limite el uso o divulgación de sus datos (flags/opt-out) según el aviso.",
+      "citation": "LFPDPPP art. 15.IV",
+      "evidence_kinds": ["application", "code"]
     },
     {
-      "id": "security",
-      "topic": "security",
-      "summary": "Implement appropriate security measures for personal data.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "infrastructure",
-        "code",
-        "application"
-      ]
+      "id": "tech_rights_access",
+      "topic": "rights",
+      "summary": "Derecho de acceso técnico: poner a disposición los datos vía documentos electrónicos u otro medio del aviso, sin dilación de resguardo.",
+      "citation": "LFPDPPP arts. 21–22, 32",
+      "evidence_kinds": ["application", "code"]
     },
     {
-      "id": "retention",
+      "id": "tech_rights_rectify",
+      "topic": "rights",
+      "summary": "API/UI de rectificación/corrección de datos inexactos o incompletos.",
+      "citation": "LFPDPPP arts. 23, 30",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_rights_cancel_block",
+      "topic": "rights",
+      "summary": "Cancelación con periodo de bloqueo técnico y luego baja de la base; propagar a terceros que sigan tratando tras transmisión previa.",
+      "citation": "LFPDPPP art. 24",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_rights_opposition",
+      "topic": "rights",
+      "summary": "Flags/controles para oposición al tratamiento por causa legítima, deteniendo el flujo objetado cuando proceda.",
+      "citation": "LFPDPPP art. 26",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_rights_arco_channel",
+      "topic": "rights",
+      "summary": "Canal digital operable para solicitudes ARCO (contenido mínimo art. 28) con trazabilidad de solicitud/respuesta; resguardo que permita ejercicio sin dilación.",
+      "citation": "LFPDPPP arts. 21, 27–28, 31–32",
+      "evidence_kinds": ["application", "code"]
+    },
+    {
+      "id": "tech_retention_purge",
       "topic": "retention",
-      "summary": "Define and enforce retention / deletion limits.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "process",
-        "infrastructure",
-        "code"
-      ]
+      "summary": "Cuando los datos dejen de ser necesarios para las finalidades del aviso: bloquear y luego cancelar/purgar (TTL/jobs), salvo obligaciones legales.",
+      "citation": "LFPDPPP arts. 10, 24",
+      "evidence_kinds": ["code", "infrastructure"]
     },
     {
-      "id": "transfers",
+      "id": "tech_dissociation",
+      "topic": "other",
+      "summary": "Pipelines/utilidades de disociación cuando se trate sin consentimiento bajo art. 9.III u otros supuestos que lo requieran.",
+      "citation": "LFPDPPP arts. 2, 9.III",
+      "evidence_kinds": ["code", "infrastructure"]
+    },
+    {
+      "id": "tech_iam_authn_authz",
+      "topic": "security",
+      "summary": "Medidas técnicas de seguridad contra daño, pérdida, alteración, destrucción o uso/acceso/tratamiento no autorizado: IAM, autenticación, privilegios mínimos.",
+      "citation": "LFPDPPP art. 18",
+      "evidence_kinds": ["infrastructure", "code", "application"]
+    },
+    {
+      "id": "tech_security_risk_sensitivity",
+      "topic": "security",
+      "summary": "Nivel de control técnico acorde al riesgo, consecuencias para titulares, sensibilidad de datos y desarrollo tecnológico; no menor que el aplicado a la información propia del responsable.",
+      "citation": "LFPDPPP art. 18",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_audit_logs",
+      "topic": "security",
+      "summary": "Logs de acceso/cambio/export sobre PII que permitan detectar vulneraciones o uso no autorizado.",
+      "citation": "LFPDPPP arts. 18–19",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_anti_exfiltration",
+      "topic": "security",
+      "summary": "Controles que limiten copia/export no autorizado; secretos fuera del repo.",
+      "citation": "LFPDPPP arts. 18, 20",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_encryption_transit_rest",
+      "topic": "security",
+      "summary": "TLS u equivalente en tránsito; cifrado en reposo de PII/sensibles/financieros; credenciales no hardcodeadas.",
+      "citation": "LFPDPPP art. 18",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_digital_backups",
+      "topic": "security",
+      "summary": "Backups digitales seguros de almacenes con PII, con integridad/restauración (sin controles físicos de sala).",
+      "citation": "LFPDPPP art. 18",
+      "evidence_kinds": ["infrastructure"]
+    },
+    {
+      "id": "tech_confidentiality_access",
+      "topic": "security",
+      "summary": "Controles técnicos para que quienes intervienen en el tratamiento solo accedan bajo privilegio y no filtren PII (efecto del deber de confidencialidad).",
+      "citation": "LFPDPPP art. 20",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_transfers_integrations",
       "topic": "transfers",
-      "summary": "Assess cross-border transfers and safeguards if applicable.",
-      "citation": "see official text",
-      "evidence_kinds": [
-        "infrastructure",
-        "process"
-      ]
+      "summary": "Mapear transferencias a terceros distintos del encargado (APIs/webhooks/SDKs): cláusula de aceptación/rechazo en aviso y config que respete la voluntad del titular.",
+      "citation": "LFPDPPP arts. 15, 35",
+      "evidence_kinds": ["code", "application", "infrastructure"]
+    },
+    {
+      "id": "tech_cross_border_cloud",
+      "topic": "transfers",
+      "summary": "Detectar transferencias internacionales (regiones cloud, CDN, email, analytics, IA); evidenciar destino y límites técnicos de egress. Excepciones art. 36 / formalidades son seguimiento aparte.",
+      "citation": "LFPDPPP arts. 35–36",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_processor_encargado",
+      "topic": "processors",
+      "summary": "Persona encargada (cloud/SaaS): scopes mínimos, tratamiento conforme al aviso, seguridad y offboard/destrucción controlada; distinguir de transferencia a tercero.",
+      "citation": "LFPDPPP arts. 2.XII, 18, 35",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_downstream_rectify_cancel",
+      "topic": "transfers",
+      "summary": "Si hubo transmisión previa, notificar/propagar rectificación o cancelación a terceros que sigan tratando los datos.",
+      "citation": "LFPDPPP art. 24",
+      "evidence_kinds": ["code", "infrastructure"]
+    },
+    {
+      "id": "tech_outsourced_platforms",
+      "topic": "processors",
+      "summary": "Cloud/SaaS/PaaS: control del responsable, límites de acceso del proveedor, destrucción/imposibilidad de acceso al offboard.",
+      "citation": "LFPDPPP arts. 18, 20",
+      "evidence_kinds": ["infrastructure"]
+    },
+    {
+      "id": "tech_least_privilege_ops",
+      "topic": "processors",
+      "summary": "Ops/CI/stage sin PII real innecesaria; roles que impidan acceso; secretos separados.",
+      "citation": "LFPDPPP arts. 18, 20",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_incident_detect_escalate",
+      "topic": "breach",
+      "summary": "Detectar/registrar vulneraciones de seguridad en cualquier fase del tratamiento (alertas, logs, escalamiento). Informar de inmediato al titular afectado es capa de gestión (recordatorio).",
+      "citation": "LFPDPPP arts. 18–19",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_db_storage_hardening",
+      "topic": "security",
+      "summary": "DB/object storage con PII: redes/ACL privadas, sin exposición pública indebida, integridad.",
+      "citation": "LFPDPPP art. 18",
+      "evidence_kinds": ["infrastructure", "code"]
+    },
+    {
+      "id": "tech_secrets_and_admin_separation",
+      "topic": "security",
+      "summary": "Separar secretos de app vs admin que leen PII; no reutilizar el mismo secreto de escritura pública para lectura masiva de buzones/PII.",
+      "citation": "LFPDPPP arts. 18, 20",
+      "evidence_kinds": ["code", "infrastructure"]
     }
   ],
   "intake_prompts": [
@@ -84,94 +262,310 @@
       "id": "project_name",
       "question_en": "What is the project or product name?",
       "question_es": "¿Cómo se llama el proyecto o producto?",
-      "why_en": "We need a clear scope label for the audit run artifacts.",
-      "why_es": "Necesitamos un nombre claro de alcance para los artefactos del run.",
+      "why_en": "Scope label for audit-run artifacts.",
+      "why_es": "Etiqueta de alcance para los artefactos del run.",
       "allow_unknown": false
     },
     {
       "id": "stack",
       "question_en": "What technologies and stack do you use (languages, frameworks, mobile/web/API)?",
       "question_es": "¿Qué tecnologías y stack usas (lenguajes, frameworks, mobile/web/API)?",
-      "why_en": "Technical stack drives which code and platform checks apply.",
-      "why_es": "El stack define qué checks de código y plataforma aplican.",
+      "why_en": "Drives code and application checks.",
+      "why_es": "Define qué checks de código y aplicación aplican.",
       "allow_unknown": true
     },
     {
       "id": "infrastructure",
-      "question_en": "Which infrastructure/platforms host the system (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "question_es": "¿En qué infraestructura/plataformas corre el sistema (AWS, Cloudflare, VPS, Supabase, etc.)?",
-      "why_en": "Platform collectors only run for declared environments.",
-      "why_es": "Los collectors de plataforma solo corren en lo que declares.",
+      "question_en": "Which infrastructure/platforms host the system and data (cloud, DB, CDN, email, AI APIs)?",
+      "question_es": "¿Qué infraestructura/plataformas alojan el sistema y los datos (cloud, DB, CDN, email, APIs de IA)?",
+      "why_en": "Platform collectors and transfer/encargado tech checks.",
+      "why_es": "Collectors y checks de transferencia/encargado técnicos.",
+      "allow_unknown": true
+    },
+    {
+      "id": "data_stores",
+      "question_en": "Where is personal data stored (Postgres, D1, R2/S3, Redis, logs, analytics)? Do not paste real values.",
+      "question_es": "¿Dónde se almacenan datos personales (Postgres, D1, R2/S3, Redis, logs, analytics)? No pegues valores reales.",
+      "why_en": "Targets storage hardening, blocking/cancel, and encryption.",
+      "why_es": "Apunta endurecimiento, bloqueo/cancelación y cifrado.",
       "allow_unknown": true
     },
     {
       "id": "data_categories",
-      "question_en": "What categories of personal data are stored or processed (not the actual values)?",
-      "question_es": "¿Qué categorías de datos personales se almacenan o tratan (no los valores reales)?",
-      "why_en": "Data categories inform applicable obligations without collecting PII samples.",
-      "why_es": "Las categorías informan obligaciones sin recolectar PII real.",
+      "question_en": "What field categories exist (personal, sensitive, financial/patrimonial)?",
+      "question_es": "¿Qué categorías de campos hay (personales, sensibles, financieros/patrimoniales)?",
+      "why_en": "Sensitive and financial data require express (and written for sensitive) consent.",
+      "why_es": "Sensibles y financieros exigen consentimiento expreso (y escrito si son sensibles).",
       "allow_unknown": true
     },
     {
       "id": "data_subjects",
-      "question_en": "Who are the data subjects (customers, employees, minors, etc.)?",
-      "question_es": "¿Quiénes son los titulares (clientes, empleados, menores, etc.)?",
-      "why_en": "Subject type affects special protections (e.g., children).",
-      "why_es": "El tipo de titular afecta protecciones especiales (p. ej. menores).",
+      "question_en": "Who are the data subjects in the product?",
+      "question_es": "¿Quiénes son las personas titulares en el producto?",
+      "why_en": "Scopes ARCO and notice content.",
+      "why_es": "Define alcance de ARCO y del aviso.",
+      "allow_unknown": true
+    },
+    {
+      "id": "integrations_egress",
+      "question_en": "Which third parties receive personal data (transfer vs encargado)? Any outside Mexico?",
+      "question_es": "¿Qué terceros reciben datos (transferencia vs encargado)? ¿Alguno fuera de México?",
+      "why_en": "LFPDPPP distinguishes encargado from transfer to other third parties.",
+      "why_es": "La LFPDPPP distingue encargado de transferencia a otros terceros.",
+      "allow_unknown": true
+    },
+    {
+      "id": "arco_tech_channel",
+      "question_en": "Is there a technical channel for ARCO (access, rectification, cancellation, opposition) and consent revoke / limit use?",
+      "question_es": "¿Hay canal técnico para ARCO (acceso, rectificación, cancelación, oposición) y revocación / limitación de uso?",
+      "why_en": "ARCO and limit-use must be operable in the product.",
+      "why_es": "ARCO y limitación de uso deben ser operables en el producto.",
+      "allow_unknown": true
+    },
+    {
+      "id": "privacy_notice_url",
+      "question_en": "Where is the privacy notice published in the product (URL/route/versioning)?",
+      "question_es": "¿Dónde está publicado el aviso de privacidad en el producto (URL/ruta/versionado)?",
+      "why_en": "Arts. 14–16 require an accessible privacy notice.",
+      "why_es": "Los arts. 14–16 exigen aviso de privacidad accesible.",
+      "allow_unknown": true
+    },
+    {
+      "id": "retention_jobs",
+      "question_en": "Are there retention/TTL/block/cancel jobs when purposes end?",
+      "question_es": "¿Hay jobs de retención/TTL/bloqueo/cancelación al cumplir finalidades?",
+      "why_en": "Arts. 10 and 24 require blocking then cancellation when no longer necessary.",
+      "why_es": "Arts. 10 y 24 exigen bloqueo y luego cancelación cuando ya no son necesarios.",
+      "allow_unknown": true
+    },
+    {
+      "id": "security_observability",
+      "question_en": "What auth, encryption, audit-log, and incident-alert stack do you use for PII systems?",
+      "question_es": "¿Qué stack de auth, cifrado, audit-log y alertas usas en sistemas con PII?",
+      "why_en": "Maps art. 18 technical security and art. 19 incident detection.",
+      "why_es": "Mapea seguridad técnica art. 18 y detección de vulneraciones art. 19.",
       "allow_unknown": true
     }
   ],
   "control_mappings": [
     {
-      "obligation_id": "lawful_basis",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect"
-      ]
+      "obligation_id": "tech_pii_inventory",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "transparency",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_lawful_collection",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "rights",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_consent_capture",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "security",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect"
-      ]
+      "obligation_id": "tech_consent_express_financial",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
     },
     {
-      "obligation_id": "retention",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control"
-      ]
+      "obligation_id": "tech_consent_sensitive_written",
+      "control_ids": ["iso27001:access-control", "asvs:v5-data-protection", "iso27701:privacy-management"]
     },
     {
-      "obligation_id": "transfers",
-      "control_ids": [
-        "iso27701:privacy-management",
-        "iso27001:access-control",
-        "nist-pf:protect",
-        "asvs:v5-data-protection"
-      ]
+      "obligation_id": "tech_consent_revoke",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_purpose_binding",
+      "control_ids": ["iso27701:pii-controllers", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_data_minimization",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_quality_accuracy",
+      "control_ids": ["asvs:v5-data-protection", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_privacy_notice",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_limit_use_disclosure",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_access",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_rectify",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_cancel_block",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_rights_opposition",
+      "control_ids": ["iso27701:pii-controllers", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_rights_arco_channel",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_retention_purge",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_dissociation",
+      "control_ids": ["iso27701:privacy-management", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_iam_authn_authz",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_security_risk_sensitivity",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_audit_logs",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_anti_exfiltration",
+      "control_ids": ["iso27001:access-control", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_encryption_transit_rest",
+      "control_ids": ["iso27001:cryptography", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_digital_backups",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_confidentiality_access",
+      "control_ids": ["iso27001:access-control", "iso27701:privacy-management"]
+    },
+    {
+      "obligation_id": "tech_transfers_integrations",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_cross_border_cloud",
+      "control_ids": ["iso27701:privacy-management", "nist-pf:protect", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_processor_encargado",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control"]
+    },
+    {
+      "obligation_id": "tech_downstream_rectify_cancel",
+      "control_ids": ["iso27701:pii-controllers", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_outsourced_platforms",
+      "control_ids": ["iso27701:privacy-management", "iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_least_privilege_ops",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth"]
+    },
+    {
+      "obligation_id": "tech_incident_detect_escalate",
+      "control_ids": ["iso27001:access-control", "nist-pf:protect"]
+    },
+    {
+      "obligation_id": "tech_db_storage_hardening",
+      "control_ids": ["iso27001:access-control", "iso27001:cryptography", "asvs:v5-data-protection"]
+    },
+    {
+      "obligation_id": "tech_secrets_and_admin_separation",
+      "control_ids": ["iso27001:access-control", "asvs:v5-auth", "asvs:v5-data-protection"]
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_arco_sla_20_days",
+      "title_es": "Plazo ARCO de 20 días y procedimiento ante autoridad",
+      "title_en": "20-day ARCO SLA and authority procedure",
+      "summary_es": "El módulo pide canal técnico; aparte: responder solicitudes ARCO en máx. 20 días y vías de protección de datos ante la autoridad competente.",
+      "summary_en": "The module requires a technical channel; separately answer ARCO within 20 days and use authority protection-of-data procedures.",
+      "citation": "LFPDPPP arts. 31, 38 y ss."
+    },
+    {
+      "id": "remind_breach_notify_titular",
+      "title_es": "Aviso inmediato al titular por vulneraciones significativas",
+      "title_en": "Immediate notice to the data subject for significant breaches",
+      "summary_es": "Además de detectar/escalar en infra: procedimiento para informar de inmediato al titular cuando la vulneración afecte significativamente derechos patrimoniales o morales.",
+      "summary_en": "Beyond technical detect/escalate: a procedure to promptly inform the data subject when a breach significantly affects patrimonial or moral rights.",
+      "citation": "LFPDPPP art. 19"
+    },
+    {
+      "id": "remind_security_admin_physical",
+      "title_es": "Medidas de seguridad administrativas y físicas",
+      "title_en": "Administrative and physical security measures",
+      "summary_es": "Art. 18 exige también medidas administrativas y físicas; este motor solo cubrió la capa técnica digital.",
+      "summary_en": "Art. 18 also requires administrative and physical measures; this engine only covered the digital technical layer.",
+      "citation": "LFPDPPP art. 18"
+    },
+    {
+      "id": "remind_privacy_notice_governance",
+      "title_es": "Gobernanza del aviso de privacidad y cambios",
+      "title_en": "Privacy-notice governance and changes",
+      "summary_es": "Mantener versiones, medidas compensatorias cuando no se pueda notificar directo, y responsabilidad del responsable sobre el aviso (art. 13) — más allá de publicarlo en la app.",
+      "summary_en": "Keep versions, compensatory measures when direct notice is impossible, and controller accountability for the notice (art. 13) — beyond publishing it in the app.",
+      "citation": "LFPDPPP arts. 13–17"
+    },
+    {
+      "id": "remind_confidentiality_agreements",
+      "title_es": "Acuerdos de confidencialidad con personal y terceros",
+      "title_en": "Confidentiality agreements with staff and third parties",
+      "summary_es": "Formalizar deber de confidencialidad (art. 20) con contratos/NDAs; aquí solo se revisaron controles técnicos de acceso.",
+      "summary_en": "Formalize the confidentiality duty (art. 20) via contracts/NDAs; this run only reviewed technical access controls.",
+      "citation": "LFPDPPP art. 20"
+    },
+    {
+      "id": "remind_encargado_contracts",
+      "title_es": "Contratos / condiciones con personas encargadas",
+      "title_en": "Contracts / terms with processors (encargados)",
+      "summary_es": "Formalizar relación con encargados y transferencias (aviso + aceptación) más allá de la config cloud.",
+      "summary_en": "Formalize processor relationships and transfers (notice + acceptance) beyond cloud config.",
+      "citation": "LFPDPPP arts. 35–36"
+    },
+    {
+      "id": "remind_self_regulation",
+      "title_es": "Esquemas de autorregulación / mejores prácticas",
+      "title_en": "Self-regulation schemes / best practices",
+      "summary_es": "Códigos o esquemas voluntarios (art. 37) — fuera del escaneo técnico.",
+      "summary_en": "Voluntary codes or schemes (art. 37) — outside the technical scan.",
+      "citation": "LFPDPPP art. 37"
+    },
+    {
+      "id": "remind_authority_proceedings",
+      "title_es": "Procedimientos ante la autoridad competente",
+      "title_en": "Proceedings before the competent authority",
+      "summary_es": "Quejas/solicitud de protección de datos y cooperación con la autoridad — no cubierto por el escaneo técnico. Verificar autoridad vigente (reformas institucionales).",
+      "summary_en": "Complaints/data-protection requests and authority cooperation — not covered by the technical scan. Verify the current competent authority (institutional reforms).",
+      "citation": "LFPDPPP Capítulos de autoridad / procedimiento"
+    },
+    {
+      "id": "remind_regulation_pending",
+      "title_es": "Reglamento / lineamientos vigentes",
+      "title_en": "Current regulation / guidelines",
+      "summary_es": "Confirmar con legal el Reglamento y lineamientos aplicables (plazos de vulneraciones a autoridad, medidas compensatorias, etc.); pueden estar en transición.",
+      "summary_en": "Confirm with legal the applicable Regulation and guidelines (authority breach timelines, compensatory measures, etc.); they may be in transition.",
+      "citation": "LFPDPPP + Reglamento / lineamientos vigentes"
+    },
+    {
+      "id": "remind_training_culture",
+      "title_es": "Fomento interno de la protección de datos",
+      "title_en": "Internal data-protection culture / training",
+      "summary_es": "Programas internos de concientización (art. 29) — gestión, no código.",
+      "summary_en": "Internal awareness programs (art. 29) — organizational, not code.",
+      "citation": "LFPDPPP art. 29"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Tech-scope investigation aids only — excludes physical/organizational obligations of LFPDPPP. Verify against official text and current competent authority."
 }

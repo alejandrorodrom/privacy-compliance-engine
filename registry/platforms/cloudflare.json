@@ -9,47 +9,147 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate locally so `npx wrangler whoami` works. Do not paste secrets into chat.",
-    "user_setup_hint_es": "Autentícate en tu entorno para que `npx wrangler whoami` funcione. No pegues secretos en el chat.",
-    "probe": "npx wrangler whoami"
+    "user_setup_hint_en": "Authenticate with `wrangler login` so `wrangler whoami` works. Collectors never read env tokens.",
+    "user_setup_hint_es": "Autent\u00edcate con `wrangler login` para que `wrangler whoami` funcione. Los collectors nunca leen tokens del entorno.",
+    "probe": "wrangler whoami"
   },
   "checks": [
     {
       "id": "cloudflare-access-review",
-      "title": "Cloudflare access / IAM posture (read-only)",
+      "title": "Cloudflare account / membership posture",
       "control_ids": [
         "iso27001:access-control",
-        "nist-pf:protect"
+        "nist-pf:protect",
+        "csa-ccm:iam"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "Wrangler whoami / token verify; account membership count.",
+      "description_es": "whoami Wrangler / verify token; cuentas.",
+      "privacy_signals": [
+        "whoami",
+        "accounts"
+      ]
     },
     {
-      "id": "cloudflare-encryption-logging",
-      "title": "Cloudflare encryption / logging signals",
+      "id": "cloudflare-encryption-tls",
+      "title": "Cloudflare TLS / encryption posture",
       "control_ids": [
         "iso27001:cryptography",
-        "asvs:v5-data-protection"
+        "asvs:v12",
+        "csa-ccm:cek"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "Zone SSL modes and always-use-HTTPS when API available.",
+      "description_es": "Modo SSL por zona y always-use-HTTPS si hay API.",
+      "privacy_signals": [
+        "ssl_mode",
+        "always_use_https"
+      ]
+    },
+    {
+      "id": "cloudflare-logging-audit",
+      "title": "Cloudflare logging / audit readiness",
+      "control_ids": [
+        "iso27001:logging",
+        "asvs:v16",
+        "csa-ccm:log"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Logpush jobs / audit log API availability signals.",
+      "description_es": "Logpush / disponibilidad de audit log API.",
+      "privacy_signals": [
+        "logpush",
+        "audit_api"
+      ]
     },
     {
       "id": "cloudflare-waf-dlp",
       "title": "Cloudflare WAF / Access / DLP readiness",
       "control_ids": [
         "csa-ccm:iam",
-        "asvs:v5-auth"
+        "asvs:v6",
+        "iso27001:network"
       ],
       "evidence_kinds": [
         "infrastructure",
         "application"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "WAF packages, Access apps, and Zero Trust leads when readable.",
+      "description_es": "WAF, Access apps y pistas Zero Trust.",
+      "privacy_signals": [
+        "waf",
+        "access_apps",
+        "zero_trust"
+      ]
+    },
+    {
+      "id": "cloudflare-data-surfaces",
+      "title": "Cloudflare Workers / KV / R2 / D1 surfaces",
+      "control_ids": [
+        "iso27701:pii-inventory",
+        "nist-pf:identify",
+        "csa-ccm:dsp"
+      ],
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Inventory counts for Workers, KV, R2, D1 (names only).",
+      "description_es": "Conteos Workers, KV, R2, D1 (solo nombres).",
+      "privacy_signals": [
+        "workers",
+        "kv",
+        "r2",
+        "d1"
+      ]
+    },
+    {
+      "id": "cloudflare-residency-regions",
+      "title": "Cloudflare zone / data localization signals",
+      "control_ids": [
+        "iso27701:controller",
+        "csa-ccm:dsp",
+        "nist-pf:govern"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Zones list; Regional Services / data localization hints when present.",
+      "description_es": "Zonas; pistas de Regional Services / localizaci\u00f3n.",
+      "privacy_signals": [
+        "zones",
+        "regional_services"
+      ]
+    },
+    {
+      "id": "cloudflare-bot-privacy",
+      "title": "Cloudflare bot / Turnstile / privacy-adjacent controls",
+      "control_ids": [
+        "asvs:v14",
+        "nist-pf:control"
+      ],
+      "evidence_kinds": [
+        "application"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Bot Fight Mode / Turnstile widget leads when API readable.",
+      "description_es": "Bot Fight Mode / Turnstile si la API responde.",
+      "privacy_signals": [
+        "bot_management",
+        "turnstile"
+      ]
     }
   ]
 }

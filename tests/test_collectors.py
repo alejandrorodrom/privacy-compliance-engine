@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import importlib
 import json
 import sys
 import tempfile
@@ -12,6 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from collectors.base import evaluate_flags, redact  # noqa: E402
+from collectors.env_usage import audit_env_usage_hygiene, scan_env_usage  # noqa: E402
 from collectors.runner import collect_platform  # noqa: E402
 
 
@@ -19,13 +22,15 @@ class CollectorTests(unittest.TestCase):
     def test_aws_writes_access_and_checks(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "aws"
-            summary = collect_platform("aws", out)
+            summary = collect_platform("aws", out, offline=True, scan_root=ROOT)
             access = json.loads((out / "access.json").read_text(encoding="utf-8"))
             self.assertEqual(access["platform_id"], "aws")
             self.assertEqual(access["secret_material"], "never_captured")
+            self.assertFalse(access["env_values_read"])
+            self.assertTrue(access["env_usage_audited"])
             self.assertIn("checks", summary)
             check_files = list((out / "checks").glob("*.json"))
-            self.assertGreaterEqual(len(check_files), 1)
+            self.assertGreaterEqual(len(check_files), 6)
 
     def test_all_platform_profiles_load(self) -> None:
         platforms = list((ROOT / "registry" / "platforms").glob("*.json"))
@@ -33,7 +38,259 @@ class CollectorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             for path in platforms:
                 pid = path.stem
-                collect_platform(pid, Path(tmp) / pid)
+                summary = collect_platform(pid, Path(tmp) / pid, offline=True, scan_root=ROOT)
+                self.assertGreaterEqual(len(summary["checks"]), 5)
+
+    def test_deep_profiles_have_handlers_and_no_stubs(self) -> None:
+        platforms = list((ROOT / "registry" / "platforms").glob("*.json"))
+        for path in platforms:
+            profile = json.loads(path.read_text(encoding="utf-8"))
+            pid = profile["id"]
+            self.assertGreaterEqual(len(profile["checks"]), 5, pid)
+            for check in profile["checks"]:
+                self.assertEqual(check["collector_status"], "implemented", check["id"])
+                self.assertIn("description_en", check)
+                self.assertIn("privacy_signals", check)
+            mod = importlib.import_module(f"collectors.{pid}")
+            handlers = getattr(mod, "HANDLERS", {})
+            for check in profile["checks"]:
+                self.assertIn(check["id"], handlers, f"missing handler {check['id']}")
+
+    def test_vps_inventory_flag_not_env(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            inv = Path(tmp) / "inv.json"
+            inv.write_text(
+                json.dumps(
+                    {
+                        "ssh_keys_only": True,
+                        "disk_encryption": True,
+                        "firewall": "ufw",
+                        "provider": "example-vps",
+                        "region": "mad1",
+                        "country": "ES",
+                        "backups": True,
+                        "offsite": True,
+                        "retention_days": 14,
+                        "unattended_upgrades": True,
+                        "os_version": "Ubuntu 24.04",
+                        "syslog": True,
+                        "auditd": True,
+                        "databases": ["postgres"],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            out = Path(tmp) / "vps"
+            summary = collect_platform(
+                "vps", out, offline=True, inventory_path=inv, scan_root=ROOT
+            )
+            statuses = summary["statuses"]
+            self.assertNotEqual(statuses.get("vps-access-review"), "not_collected")
+            access = json.loads((out / "checks" / "vps-access-review.json").read_text(encoding="utf-8"))
+            self.assertIn(access["status"], {"pass", "gap", "fail"})
+
+    def test_collectors_source_never_reads_process_environ(self) -> None:
+        import ast
+
+        for path in (ROOT / "collectors").glob("*.py"):
+            tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Attribute) and node.attr == "environ":
+                    # Allow string patterns in env_usage scanner source via Attribute on names
+                    # only fail if it's os.environ style load in runtime code outside comments.
+                    # AST Attribute environ on os is banned.
+                    if isinstance(node.value, ast.Name) and node.value.id == "os":
+                        self.fail(f"{path.name} references os.environ")
+                if isinstance(node, ast.Call):
+                    func = node.func
+                    if isinstance(func, ast.Name) and func.id == "getenv":
+                        self.fail(f"{path.name} calls getenv")
+                    if isinstance(func, ast.Attribute) and func.attr == "getenv":
+                        if isinstance(func.value, ast.Name) and func.value.id == "os":
+                            self.fail(f"{path.name} calls os.getenv")
+            text = path.read_text(encoding="utf-8")
+            for token in ("CLOUDFLARE_API_TOKEN", "VPS_INVENTORY_JSON", "PRIVACY_COLLECTOR_MODE"):
+                self.assertNotIn(token, text, f"{path.name} contains {token}")
+
+    def test_env_usage_scan_names_not_values(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".gitignore").write_text(".env\n", encoding="utf-8")
+            (root / ".env.example").write_text("API_SECRET=\nPUBLIC_URL=\n", encoding="utf-8")
+            (root / "app.js").write_text(
+                "const x = process.env.API_SECRET;\nconst y = process.env.NEXT_PUBLIC_API_SECRET;\n",
+                encoding="utf-8",
+            )
+            (root / ".env").write_text("API_SECRET=super-secret-value\n", encoding="utf-8")
+            usage = scan_env_usage(root)
+            self.assertFalse(usage["values_read"])
+            self.assertIn("API_SECRET", usage["env_names_referenced"])
+            self.assertIn("NEXT_PUBLIC_API_SECRET", usage["client_exposed_sensitive_names"])
+            # Ensure raw .env value never appears in evidence blob
+            blob = json.dumps(usage)
+            self.assertNotIn("super-secret-value", blob)
+            result = audit_env_usage_hygiene(
+                "demo-secrets",
+                root=root,
+                surface="test",
+            )
+            self.assertEqual(result.status, "fail")
+            self.assertFalse(result.evidence["info"]["values_read"])
+
+    def test_env_patterns_cover_multiple_stacks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            samples = {
+                "a.py": "os.getenv('PY_TOKEN')\nenviron['DJANGO_SECRET']\nenv('ENVIRONS_KEY')\n",
+                "a.ts": "import.meta.env.VITE_API_URL\nBun.env.BUN_SECRET\nDeno.env.get('DENO_KEY')\n",
+                "A.java": '@Value("${SPRING_DB_PASSWORD}")\nSystem.getenv("JAVA_TOKEN");\n',
+                "a.go": 'os.Getenv("GO_API_KEY")\nvar _ struct { X string `env:"GO_ENV_TAG"` }\n',
+                "a.rb": "ENV.fetch('RUBY_SECRET')\nENV['RUBY_TOKEN']\n",
+                "a.php": "env('LARAVEL_KEY');\n$_ENV['PHP_TOKEN'];\n",
+                "a.rs": 'env::var("RUST_SECRET")\n',
+                "a.swift": 'ProcessInfo.processInfo.environment["SWIFT_KEY"]\n',
+                "a.dart": 'String.fromEnvironment("DART_KEY")\n',
+                "a.ex": 'System.get_env("ELIXIR_KEY")\n',
+                "Dockerfile": "ENV DOCKER_TOKEN=placeholder\nARG BUILD_SECRET\n",
+                "deploy.yml": "value: ${{ secrets.GH_SECRET }}\nenv:\n  CI_TOKEN: x\n",
+                "main.tf": 'env("TF_TOKEN")\n',
+            }
+            for name, body in samples.items():
+                (root / name).write_text(body, encoding="utf-8")
+            usage = scan_env_usage(root)
+            self.assertGreaterEqual(usage["pattern_catalog_size"], 40)
+            expected = {
+                "PY_TOKEN",
+                "VITE_API_URL",
+                "SPRING_DB_PASSWORD",
+                "GO_API_KEY",
+                "RUBY_SECRET",
+                "LARAVEL_KEY",
+                "RUST_SECRET",
+                "SWIFT_KEY",
+                "DART_KEY",
+                "ELIXIR_KEY",
+                "DOCKER_TOKEN",
+                "GH_SECRET",
+                "TF_TOKEN",
+            }
+            found = set(usage["env_names_referenced"])
+            missing = expected - found
+            self.assertFalse(missing, f"missing names: {missing}; hits={usage['pattern_hits']}")
+
+    def test_redact_secrets(self) -> None:
+        sample = "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.aaa.bbb AKIAIOSFODNN7EXAMPLE"
+        out = redact(sample)
+        self.assertNotIn("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9", out)
+        self.assertNotIn("AKIAIOSFODNN7EXAMPLE", out)
+        self.assertIn("[REDACTED]", out)
+
+    def test_angular_environment_and_ng_app(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            env_dir = root / "src" / "environments"
+            env_dir.mkdir(parents=True)
+            (env_dir / "environment.ts").write_text(
+                "export const environment = {\n"
+                "  production: false,\n"
+                "  apiUrl: 'https://example.invalid',\n"
+                "  firebaseApiKey: 'placeholder',\n"
+                "};\n",
+                encoding="utf-8",
+            )
+            (root / "app.component.ts").write_text(
+                "import { environment } from '../environments/environment';\n"
+                "const url = environment.apiUrl;\n"
+                "const key = process.env.NG_APP_SECRET_TOKEN;\n",
+                encoding="utf-8",
+            )
+            usage = scan_env_usage(root)
+            self.assertIn("apiUrl", usage["env_names_referenced"])
+            self.assertIn("firebaseApiKey", usage["env_names_referenced"])
+            self.assertIn("NG_APP_SECRET_TOKEN", usage["env_names_referenced"])
+            self.assertIn("firebaseApiKey", usage["client_exposed_sensitive_names"])
+            self.assertIn("NG_APP_SECRET_TOKEN", usage["client_exposed_sensitive_names"])
+            self.assertGreater(usage["pattern_hits"].get("angular_environment_ts_key", 0), 0)
+
+    def test_popular_stacks_sveltekit_nuxt_prisma_firebase(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "src").mkdir()
+            (root / "src" / "+page.svelte").write_text(
+                "import { PUBLIC_API_SECRET } from '$env/static/public';\n"
+                "import { DB_PASSWORD } from '$env/static/private';\n",
+                encoding="utf-8",
+            )
+            (root / "nuxt.config.ts").write_text(
+                "export default defineNuxtConfig({\n"
+                "  runtimeConfig: { apiSecret: '', public: { apiBase: '' } },\n"
+                "})\n"
+                "const x = useRuntimeConfig().public.stripeSecret\n"
+                "const y = process.env.NUXT_PUBLIC_TOKEN\n",
+                encoding="utf-8",
+            )
+            (root / "schema.prisma").write_text(
+                'datasource db {\n  url = env("DATABASE_URL")\n}\n',
+                encoding="utf-8",
+            )
+            (root / "functions.ts").write_text(
+                "import { defineString, defineSecret } from 'firebase-functions/params';\n"
+                "defineString('API_HOST');\ndefineSecret('STRIPE_SECRET');\n"
+                "const z = c.env.HONO_API_KEY;\n"
+                "value: ${env:SERVERLESS_TOKEN}\n",
+                encoding="utf-8",
+            )
+            usage = scan_env_usage(root)
+            found = set(usage["env_names_referenced"])
+            for name in (
+                "PUBLIC_API_SECRET",
+                "DB_PASSWORD",
+                "DATABASE_URL",
+                "API_HOST",
+                "STRIPE_SECRET",
+                "HONO_API_KEY",
+                "SERVERLESS_TOKEN",
+                "NUXT_PUBLIC_TOKEN",
+                "stripeSecret",
+            ):
+                self.assertIn(name, found, f"missing {name}; hits={usage['pattern_hits']}")
+            self.assertIn("PUBLIC_API_SECRET", usage["client_exposed_sensitive_names"])
+            self.assertIn("NUXT_PUBLIC_TOKEN", usage["client_exposed_sensitive_names"])
+            self.assertIn("stripeSecret", usage["client_exposed_sensitive_names"])
+            self.assertNotIn("DB_PASSWORD", usage["client_exposed_sensitive_names"])
+
+    def test_unrecognized_env_api_escalates_to_agent(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # Keyword present, but no catalog name-capture pattern matches this line.
+            (root / "legacy.py").write_text(
+                "client = VendorSdk()  # wraps getenv for ACME_SERVICE_TOKEN\n"
+                "client.bootstrap_environ()\n",
+                encoding="utf-8",
+            )
+            usage = scan_env_usage(root)
+            self.assertGreater(usage["unrecognized_env_candidates_count"], 0)
+            self.assertTrue(usage["agent_followup"]["required"])
+            cand = usage["unrecognized_env_candidates"][0]
+            self.assertEqual(cand["path"], "legacy.py")
+            self.assertIn("agent_action", cand)
+            result = audit_env_usage_hygiene("x-secrets", root=root, surface="test")
+            self.assertEqual(result.status, "gap")
+            self.assertTrue(result.evidence["info"]["agent_followup"]["required"])
+            self.assertNotIn("super-secret", json.dumps(result.evidence))
+
+    def test_evaluate_flags_ignores_info_counts(self) -> None:
+        result = evaluate_flags(
+            "demo",
+            ok_signals={"readable": True},
+            warn_signals={"bad": False},
+            fail_signals={},
+            info={"iam_users": 42, "note": "context"},
+            summary_pass="ok",
+            summary_gap="gap",
+        )
+        self.assertEqual(result.status, "pass")
+        self.assertEqual(result.evidence["info"]["iam_users"], 42)
 
 
 if __name__ == "__main__":

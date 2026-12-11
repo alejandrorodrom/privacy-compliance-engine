@@ -9,34 +9,171 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate locally so `aws sts get-caller-identity` works. Do not paste secrets into chat.",
-    "user_setup_hint_es": "Autentícate en tu entorno para que `aws sts get-caller-identity` funcione. No pegues secretos en el chat.",
+    "user_setup_hint_en": "Authenticate locally so `aws sts get-caller-identity` works (SSO/profile). Do not paste secrets into chat.",
+    "user_setup_hint_es": "Autent\u00edcate en tu entorno para que `aws sts get-caller-identity` funcione (SSO/perfil). No pegues secretos en el chat.",
     "probe": "aws sts get-caller-identity"
   },
   "checks": [
     {
       "id": "aws-access-review",
-      "title": "AWS access / IAM posture (read-only)",
+      "title": "AWS IAM / account access posture (read-only)",
       "control_ids": [
         "iso27001:access-control",
-        "nist-pf:protect"
+        "nist-pf:protect",
+        "csa-ccm:iam"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "Account summary, MFA on root/password policy, IAM user/key counts.",
+      "description_es": "Resumen de cuenta, MFA/root/pol\u00edtica de contrase\u00f1as, conteos IAM.",
+      "privacy_signals": [
+        "mfa",
+        "root_access_keys",
+        "password_policy",
+        "iam_users"
+      ]
     },
     {
-      "id": "aws-encryption-logging",
-      "title": "AWS encryption / logging signals",
+      "id": "aws-encryption",
+      "title": "AWS encryption at rest defaults and storage crypto signals",
       "control_ids": [
         "iso27001:cryptography",
-        "asvs:v5-data-protection"
+        "asvs:v11",
+        "csa-ccm:cek"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "EBS default encryption; sample S3 bucket encryption; RDS storage encrypted flags.",
+      "description_es": "Cifrado EBS por defecto; muestra de cifrado S3; flags de cifrado RDS.",
+      "privacy_signals": [
+        "ebs_default_encryption",
+        "s3_encryption",
+        "rds_encrypted"
+      ]
+    },
+    {
+      "id": "aws-logging-audit",
+      "title": "AWS CloudTrail / GuardDuty / logging readiness",
+      "control_ids": [
+        "iso27001:logging",
+        "asvs:v16",
+        "csa-ccm:log"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "CloudTrail trails present; GuardDuty detectors; Config recorder hint.",
+      "description_es": "Trails de CloudTrail; detectores GuardDuty; pista de Config recorder.",
+      "privacy_signals": [
+        "cloudtrail",
+        "guardduty",
+        "config_recorder"
+      ]
+    },
+    {
+      "id": "aws-network-exposure",
+      "title": "AWS security-group / public exposure signals",
+      "control_ids": [
+        "iso27001:network",
+        "asvs:v12",
+        "csa-ccm:ivs"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Security groups with 0.0.0.0/0 on sensitive ports; public RDS/S3 ACL leads.",
+      "description_es": "Security groups 0.0.0.0/0 en puertos sensibles; pistas RDS/S3 p\u00fablicos.",
+      "privacy_signals": [
+        "open_sg_ingress",
+        "public_rds",
+        "public_s3_acl"
+      ]
+    },
+    {
+      "id": "aws-data-surfaces",
+      "title": "AWS personal-data storage surfaces inventory",
+      "control_ids": [
+        "iso27701:pii-inventory",
+        "nist-pf:identify",
+        "csa-ccm:dsp"
+      ],
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Counts of S3 buckets, RDS/DynamoDB/ElastiCache resources (names redacted when sensitive).",
+      "description_es": "Conteos de S3, RDS/DynamoDB/ElastiCache (nombres redactados si sensibles).",
+      "privacy_signals": [
+        "s3_buckets",
+        "rds",
+        "dynamodb",
+        "elasticache"
+      ]
+    },
+    {
+      "id": "aws-residency-regions",
+      "title": "AWS region / residency signals",
+      "control_ids": [
+        "iso27701:controller",
+        "csa-ccm:dsp",
+        "nist-pf:govern"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Caller identity ARN/account (no secrets); configured region; opted-in regions list size.",
+      "description_es": "Identidad de cuenta (sin secretos); regi\u00f3n configurada; regiones opt-in.",
+      "privacy_signals": [
+        "account_id_present",
+        "default_region",
+        "regions_enabled_count"
+      ]
+    },
+    {
+      "id": "aws-backup-retention",
+      "title": "AWS backup / retention signals",
+      "control_ids": [
+        "iso27001:continuity",
+        "csa-ccm:bcr"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "AWS Backup vaults; RDS backup retention days sample.",
+      "description_es": "Vaults de AWS Backup; retenci\u00f3n de backups RDS.",
+      "privacy_signals": [
+        "backup_vaults",
+        "rds_backup_retention"
+      ]
+    },
+    {
+      "id": "aws-secrets-hygiene",
+      "title": "AWS Secrets Manager / SSM parameter hygiene (metadata only)",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v14",
+        "csa-ccm:cek"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Audit env/secret *usage* (code names + Secrets Manager/SSM names only). Never read values.",
+      "description_es": "Audita *uso* de env/secretos (nombres en c\u00f3digo + Secrets Manager/SSM). Nunca lee valores.",
+      "privacy_signals": [
+        "env_usage_names",
+        "client_exposure",
+        "secretsmanager_names"
+      ]
     }
   ]
 }

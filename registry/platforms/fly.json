@@ -9,34 +9,126 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate locally so `fly auth whoami` works. Do not paste secrets into chat.",
-    "user_setup_hint_es": "Autentícate en tu entorno para que `fly auth whoami` funcione. No pegues secretos en el chat.",
+    "user_setup_hint_en": "Authenticate so `fly auth whoami` works. Do not paste tokens.",
+    "user_setup_hint_es": "Autent\u00edcate para que `fly auth whoami` funcione. No pegues tokens.",
     "probe": "fly auth whoami"
   },
   "checks": [
     {
       "id": "fly-access-review",
-      "title": "Fly.io access / IAM posture (read-only)",
+      "title": "Fly.io org / app access posture",
       "control_ids": [
         "iso27001:access-control",
-        "nist-pf:protect"
+        "nist-pf:protect",
+        "csa-ccm:iam"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "stub"
+      "collector_status": "implemented",
+      "description_en": "Whoami; orgs; apps list.",
+      "description_es": "Whoami; orgs; apps.",
+      "privacy_signals": [
+        "whoami",
+        "orgs",
+        "apps"
+      ]
     },
     {
       "id": "fly-encryption-logging",
-      "title": "Fly.io encryption / logging signals",
+      "title": "Fly.io TLS certs / logging signals",
       "control_ids": [
         "iso27001:cryptography",
-        "asvs:v5-data-protection"
+        "iso27001:logging",
+        "asvs:v12"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "stub"
+      "collector_status": "implemented",
+      "description_en": "Certificates; log shipper / metrics leads.",
+      "description_es": "Certificados; logs/metrics.",
+      "privacy_signals": [
+        "certs",
+        "logging"
+      ]
+    },
+    {
+      "id": "fly-network-exposure",
+      "title": "Fly.io services / public exposure",
+      "control_ids": [
+        "iso27001:network",
+        "asvs:v12",
+        "csa-ccm:ivs"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Public services / IPs on apps.",
+      "description_es": "Servicios p\u00fablicos / IPs.",
+      "privacy_signals": [
+        "services",
+        "ips"
+      ]
+    },
+    {
+      "id": "fly-data-surfaces",
+      "title": "Fly.io volumes / Postgres / machines inventory",
+      "control_ids": [
+        "iso27701:pii-inventory",
+        "nist-pf:identify",
+        "csa-ccm:dsp"
+      ],
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Volumes, Postgres, Machines counts.",
+      "description_es": "Volumes, Postgres, Machines.",
+      "privacy_signals": [
+        "volumes",
+        "postgres",
+        "machines"
+      ]
+    },
+    {
+      "id": "fly-residency-regions",
+      "title": "Fly.io region residency signals",
+      "control_ids": [
+        "iso27701:controller",
+        "csa-ccm:dsp",
+        "nist-pf:govern"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "App regions / volume regions.",
+      "description_es": "Regiones de apps/volumes.",
+      "privacy_signals": [
+        "regions"
+      ]
+    },
+    {
+      "id": "fly-secrets-hygiene",
+      "title": "Fly.io secrets hygiene (names only)",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v14",
+        "csa-ccm:cek"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Audit Fly secret *names* + code env usage; never read secret values.",
+      "description_es": "Audita *nombres* de secrets Fly + uso en c\u00f3digo; nunca valores.",
+      "privacy_signals": [
+        "env_usage_names",
+        "fly_secret_names"
+      ]
     }
   ]
 }

@@ -2,36 +2,176 @@
   "id": "vps",
   "display_name": "Generic VPS (SSH)",
   "priority": "medium",
-  "reference_skills": [],
+  "reference_skills": [
+    {
+      "name": "cis-benchmarks",
+      "url": "https://www.cisecurity.org/cis-benchmarks"
+    }
+  ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate locally so `ssh -G hostname` works. Do not paste secrets into chat.",
-    "user_setup_hint_es": "Autentícate en tu entorno para que `ssh -G hostname` funcione. No pegues secretos en el chat.",
+    "user_setup_hint_en": "Provide SSH access when ready. Default collector does not open SSH. Optionally pass `--inventory path.json` to the runner (never via env vars).",
+    "user_setup_hint_es": "Prepara acceso SSH cuando puedas. El collector por defecto no abre SSH. Opcional: `--inventory path.json` en el runner (nunca v\u00eda variables de entorno).",
     "probe": "ssh -G hostname"
   },
   "checks": [
     {
       "id": "vps-access-review",
-      "title": "Generic VPS (SSH) access / IAM posture (read-only)",
+      "title": "VPS SSH / privilege access posture",
       "control_ids": [
         "iso27001:access-control",
-        "nist-pf:protect"
+        "nist-pf:protect",
+        "csa-ccm:iam"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "SSH key-only auth, sudoers, shared root usage \u2014 via inventory or structured gap.",
+      "description_es": "SSH solo-llave, sudoers, root compartido \u2014 inventario o gap.",
+      "privacy_signals": [
+        "ssh_keys_only",
+        "sudo",
+        "shared_root"
+      ]
     },
     {
-      "id": "vps-encryption-logging",
-      "title": "Generic VPS (SSH) encryption / logging signals",
+      "id": "vps-encryption",
+      "title": "VPS disk / TLS encryption signals",
       "control_ids": [
         "iso27001:cryptography",
-        "asvs:v5-data-protection"
+        "asvs:v11",
+        "csa-ccm:cek"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "Disk encryption (LUKS), TLS certs for services.",
+      "description_es": "Cifrado de disco (LUKS), certificados TLS.",
+      "privacy_signals": [
+        "disk_encryption",
+        "tls_certs"
+      ]
+    },
+    {
+      "id": "vps-logging-audit",
+      "title": "VPS logging / auditd readiness",
+      "control_ids": [
+        "iso27001:logging",
+        "asvs:v16",
+        "csa-ccm:log"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "journald/syslog, auditd, remote log shipping.",
+      "description_es": "journald/syslog, auditd, env\u00edo remoto de logs.",
+      "privacy_signals": [
+        "syslog",
+        "auditd",
+        "log_shipping"
+      ]
+    },
+    {
+      "id": "vps-network-exposure",
+      "title": "VPS firewall / listening services exposure",
+      "control_ids": [
+        "iso27001:network",
+        "asvs:v12",
+        "csa-ccm:ivs"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "ufw/iptables/nftables; listening ports; fail2ban.",
+      "description_es": "ufw/iptables/nftables; puertos; fail2ban.",
+      "privacy_signals": [
+        "firewall",
+        "listening_ports",
+        "fail2ban"
+      ]
+    },
+    {
+      "id": "vps-data-surfaces",
+      "title": "VPS local data stores inventory",
+      "control_ids": [
+        "iso27701:pii-inventory",
+        "nist-pf:identify",
+        "csa-ccm:dsp"
+      ],
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Local DB engines, app data dirs, object mounts.",
+      "description_es": "Motores DB locales, dirs de datos, mounts.",
+      "privacy_signals": [
+        "databases",
+        "data_dirs",
+        "mounts"
+      ]
+    },
+    {
+      "id": "vps-residency-regions",
+      "title": "VPS hosting region / provider residency",
+      "control_ids": [
+        "iso27701:controller",
+        "csa-ccm:dsp",
+        "nist-pf:govern"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Provider/region from inventory for transfer assessments.",
+      "description_es": "Proveedor/regi\u00f3n del inventario para transferencias.",
+      "privacy_signals": [
+        "provider",
+        "region",
+        "country"
+      ]
+    },
+    {
+      "id": "vps-backup-retention",
+      "title": "VPS backup / retention posture",
+      "control_ids": [
+        "iso27001:continuity",
+        "csa-ccm:bcr"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Backup jobs, offsite copies, retention days.",
+      "description_es": "Jobs de backup, copias offsite, retenci\u00f3n.",
+      "privacy_signals": [
+        "backups",
+        "offsite",
+        "retention_days"
+      ]
+    },
+    {
+      "id": "vps-patch-hardening",
+      "title": "VPS patch / hardening baseline",
+      "control_ids": [
+        "iso27001:operations",
+        "csa-ccm:tvm",
+        "asvs:v13"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Unattended upgrades, CVE exposure window, CIS-oriented hardening.",
+      "description_es": "Upgrades autom\u00e1ticos, ventana de CVEs, hardening CIS.",
+      "privacy_signals": [
+        "unattended_upgrades",
+        "os_version",
+        "hardening"
+      ]
     }
   ]
 }

@@ -9,34 +9,127 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate locally so `doctl account get` works. Do not paste secrets into chat.",
-    "user_setup_hint_es": "Autentícate en tu entorno para que `doctl account get` funcione. No pegues secretos en el chat.",
+    "user_setup_hint_en": "Authenticate so `doctl account get` works (`doctl auth init`). Do not paste tokens.",
+    "user_setup_hint_es": "Autent\u00edcate para que `doctl account get` funcione (`doctl auth init`). No pegues tokens.",
     "probe": "doctl account get"
   },
   "checks": [
     {
       "id": "digitalocean-access-review",
-      "title": "DigitalOcean access / IAM posture (read-only)",
+      "title": "DigitalOcean account / team access posture",
       "control_ids": [
         "iso27001:access-control",
-        "nist-pf:protect"
+        "nist-pf:protect",
+        "csa-ccm:iam"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "Account status; team context; SSH keys count.",
+      "description_es": "Estado de cuenta; team; conteo de SSH keys.",
+      "privacy_signals": [
+        "account",
+        "ssh_keys"
+      ]
     },
     {
       "id": "digitalocean-encryption-logging",
-      "title": "DigitalOcean encryption / logging signals",
+      "title": "DigitalOcean encryption / monitoring signals",
       "control_ids": [
         "iso27001:cryptography",
-        "asvs:v5-data-protection"
+        "iso27001:logging",
+        "csa-ccm:log"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "Managed DB SSL; monitoring alerts presence.",
+      "description_es": "SSL en DB gestionada; alertas de monitoring.",
+      "privacy_signals": [
+        "db_ssl",
+        "monitoring_alerts"
+      ]
+    },
+    {
+      "id": "digitalocean-network-exposure",
+      "title": "DigitalOcean firewall / public droplet exposure",
+      "control_ids": [
+        "iso27001:network",
+        "asvs:v12",
+        "csa-ccm:ivs"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Cloud firewalls; droplets with public IPv4.",
+      "description_es": "Firewalls; droplets con IPv4 p\u00fablica.",
+      "privacy_signals": [
+        "firewalls",
+        "public_droplets"
+      ]
+    },
+    {
+      "id": "digitalocean-data-surfaces",
+      "title": "DigitalOcean data surfaces inventory",
+      "control_ids": [
+        "iso27701:pii-inventory",
+        "nist-pf:identify",
+        "csa-ccm:dsp"
+      ],
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Droplets, DBs, Spaces, App Platform, Kubernetes counts.",
+      "description_es": "Droplets, DBs, Spaces, Apps, Kubernetes.",
+      "privacy_signals": [
+        "droplets",
+        "databases",
+        "spaces",
+        "apps",
+        "kubernetes"
+      ]
+    },
+    {
+      "id": "digitalocean-residency-regions",
+      "title": "DigitalOcean region residency signals",
+      "control_ids": [
+        "iso27701:controller",
+        "csa-ccm:dsp",
+        "nist-pf:govern"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Regions used by droplets/DBs/apps.",
+      "description_es": "Regiones usadas por recursos.",
+      "privacy_signals": [
+        "regions"
+      ]
+    },
+    {
+      "id": "digitalocean-backup-retention",
+      "title": "DigitalOcean backups / snapshots",
+      "control_ids": [
+        "iso27001:continuity",
+        "csa-ccm:bcr"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Droplet backup flags; snapshot counts; DB backup settings.",
+      "description_es": "Backups de droplets; snapshots; backups de DB.",
+      "privacy_signals": [
+        "droplet_backups",
+        "snapshots",
+        "db_backups"
+      ]
     }
   ]
 }

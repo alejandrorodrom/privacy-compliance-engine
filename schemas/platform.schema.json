@@ -30,15 +30,22 @@
     },
     "checks": {
       "type": "array",
+      "minItems": 1,
       "items": {
         "type": "object",
         "required": ["id", "title", "control_ids", "evidence_kinds", "collector_status"],
         "properties": {
           "id": { "type": "string" },
           "title": { "type": "string" },
-          "control_ids": { "type": "array", "items": { "type": "string" } },
-          "evidence_kinds": { "type": "array", "items": { "type": "string" } },
-          "collector_status": { "type": "string", "enum": ["implemented", "stub"] }
+          "control_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "evidence_kinds": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "collector_status": { "type": "string", "enum": ["implemented", "stub"] },
+          "description_en": { "type": "string" },
+          "description_es": { "type": "string" },
+          "privacy_signals": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
         }
       }
     }

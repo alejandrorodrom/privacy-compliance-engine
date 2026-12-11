@@ -550,7 +550,7 @@
       "kind": "platform",
       "display_name": "Generic VPS (SSH)",
       "type": "guidance",
-      "canonical_url": "https://example.invalid/local-platform",
+      "canonical_url": "https://www.cisecurity.org/cis-benchmarks",
       "review_status": "unverified",
       "redistribution": "link_only",
       "update_policy": "latest",

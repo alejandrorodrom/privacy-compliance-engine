@@ -9,47 +9,147 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate locally so `supabase projects list` works. Do not paste secrets into chat.",
-    "user_setup_hint_es": "Autentícate en tu entorno para que `supabase projects list` funcione. No pegues secretos en el chat.",
+    "user_setup_hint_en": "Run `supabase login` locally so `supabase projects list` works. Do not paste access tokens.",
+    "user_setup_hint_es": "Ejecuta `supabase login` para que `supabase projects list` funcione. No pegues tokens.",
     "probe": "supabase projects list"
   },
   "checks": [
     {
       "id": "supabase-access-review",
-      "title": "Supabase access / IAM posture (read-only)",
+      "title": "Supabase org / project access posture",
       "control_ids": [
         "iso27001:access-control",
-        "nist-pf:protect"
+        "nist-pf:protect",
+        "csa-ccm:iam"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "Projects/orgs visibility; linked project detection.",
+      "description_es": "Visibilidad de projects/orgs; proyecto linkeado.",
+      "privacy_signals": [
+        "projects",
+        "orgs",
+        "linked_project"
+      ]
     },
     {
       "id": "supabase-encryption-logging",
       "title": "Supabase encryption / logging signals",
       "control_ids": [
         "iso27001:cryptography",
-        "asvs:v5-data-protection"
+        "iso27001:logging",
+        "asvs:v16"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "Project region + SSL/DB connection leads; advisory on log drains.",
+      "description_es": "Regi\u00f3n del proyecto + SSL; log drains.",
+      "privacy_signals": [
+        "project_region",
+        "ssl",
+        "log_drains"
+      ]
     },
     {
       "id": "supabase-rls",
-      "title": "Supabase RLS / key exposure checklist",
+      "title": "Supabase RLS / table privilege posture",
       "control_ids": [
-        "asvs:v5-data-protection",
-        "iso27701:pii-controllers"
+        "asvs:v8",
+        "asvs:v14",
+        "iso27701:controller"
       ],
       "evidence_kinds": [
         "application",
         "code"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "RLS enabled tables vs public tables when DB inspect available.",
+      "description_es": "Tablas con RLS vs p\u00fablicas si hay inspect DB.",
+      "privacy_signals": [
+        "rls_enabled",
+        "public_tables"
+      ]
+    },
+    {
+      "id": "supabase-keys-hygiene",
+      "title": "Supabase API key exposure hygiene (metadata only)",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v14",
+        "csa-ccm:cek"
+      ],
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Audit whether code references Supabase anon/service keys via env names; never dump key values.",
+      "description_es": "Audita si el c\u00f3digo referencia keys Supabase v\u00eda nombres de env; nunca vuelca valores.",
+      "privacy_signals": [
+        "env_usage_names",
+        "service_role_exposure"
+      ]
+    },
+    {
+      "id": "supabase-data-surfaces",
+      "title": "Supabase storage / auth / db surfaces",
+      "control_ids": [
+        "iso27701:pii-inventory",
+        "nist-pf:identify",
+        "csa-ccm:dsp"
+      ],
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Auth users capability, storage buckets, DB extensions leads.",
+      "description_es": "Auth, storage buckets, extensiones DB.",
+      "privacy_signals": [
+        "auth",
+        "storage_buckets",
+        "db"
+      ]
+    },
+    {
+      "id": "supabase-residency-regions",
+      "title": "Supabase project region residency",
+      "control_ids": [
+        "iso27701:controller",
+        "csa-ccm:dsp",
+        "nist-pf:govern"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Project regions from CLI listing.",
+      "description_es": "Regiones de proyectos v\u00eda CLI.",
+      "privacy_signals": [
+        "regions"
+      ]
+    },
+    {
+      "id": "supabase-backups",
+      "title": "Supabase backup / PITR readiness hints",
+      "control_ids": [
+        "iso27001:continuity",
+        "csa-ccm:bcr"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Plan/PITR hints when exposed by CLI; otherwise structured gap.",
+      "description_es": "Pistas de plan/PITR v\u00eda CLI; si no, gap estructurado.",
+      "privacy_signals": [
+        "pitr",
+        "backups"
+      ]
     }
   ]
 }

@@ -9,34 +9,126 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate locally so `render whoami` works. Do not paste secrets into chat.",
-    "user_setup_hint_es": "Autentícate en tu entorno para que `render whoami` funcione. No pegues secretos en el chat.",
+    "user_setup_hint_en": "Authenticate so `render whoami` works. Do not paste API keys.",
+    "user_setup_hint_es": "Autent\u00edcate para que `render whoami` funcione. No pegues API keys.",
     "probe": "render whoami"
   },
   "checks": [
     {
       "id": "render-access-review",
-      "title": "Render access / IAM posture (read-only)",
+      "title": "Render account / owner posture",
       "control_ids": [
         "iso27001:access-control",
-        "nist-pf:protect"
+        "nist-pf:protect",
+        "csa-ccm:iam"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "stub"
+      "collector_status": "implemented",
+      "description_en": "Whoami / workspace ownership signals.",
+      "description_es": "Whoami / ownership del workspace.",
+      "privacy_signals": [
+        "whoami",
+        "owner"
+      ]
     },
     {
       "id": "render-encryption-logging",
-      "title": "Render encryption / logging signals",
+      "title": "Render TLS / logging signals",
       "control_ids": [
         "iso27001:cryptography",
-        "asvs:v5-data-protection"
+        "iso27001:logging",
+        "asvs:v12"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "stub"
+      "collector_status": "implemented",
+      "description_en": "Service HTTPS; log stream availability leads.",
+      "description_es": "HTTPS de servicios; logs.",
+      "privacy_signals": [
+        "https",
+        "logs"
+      ]
+    },
+    {
+      "id": "render-network-exposure",
+      "title": "Render public service exposure",
+      "control_ids": [
+        "iso27001:network",
+        "asvs:v12",
+        "csa-ccm:ivs"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Public web services vs private services.",
+      "description_es": "Servicios web p\u00fablicos vs privados.",
+      "privacy_signals": [
+        "public_services",
+        "private_services"
+      ]
+    },
+    {
+      "id": "render-data-surfaces",
+      "title": "Render services / Postgres / Redis / disks",
+      "control_ids": [
+        "iso27701:pii-inventory",
+        "nist-pf:identify",
+        "csa-ccm:dsp"
+      ],
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Inventory of services, databases, Redis, disks.",
+      "description_es": "Inventario de services, DBs, Redis, disks.",
+      "privacy_signals": [
+        "services",
+        "postgres",
+        "redis",
+        "disks"
+      ]
+    },
+    {
+      "id": "render-residency-regions",
+      "title": "Render region residency signals",
+      "control_ids": [
+        "iso27701:controller",
+        "csa-ccm:dsp",
+        "nist-pf:govern"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Service/database regions.",
+      "description_es": "Regiones de services/DBs.",
+      "privacy_signals": [
+        "regions"
+      ]
+    },
+    {
+      "id": "render-secrets-hygiene",
+      "title": "Render env-var hygiene (names only)",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v14",
+        "csa-ccm:cek"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Audit Render env *usage* from code names; never `render env` value dumps.",
+      "description_es": "Audita *uso* de env Render desde nombres en c\u00f3digo; nunca dumps de valores.",
+      "privacy_signals": [
+        "env_usage_names",
+        "client_exposure"
+      ]
     }
   ]
 }

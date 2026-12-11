@@ -9,34 +9,168 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate locally so `gcloud auth list` works. Do not paste secrets into chat.",
-    "user_setup_hint_es": "Autentícate en tu entorno para que `gcloud auth list` funcione. No pegues secretos en el chat.",
-    "probe": "gcloud auth list"
+    "user_setup_hint_en": "Authenticate locally so `gcloud auth list` shows an active account. Do not paste secrets into chat.",
+    "user_setup_hint_es": "Autent\u00edcate para que `gcloud auth list` muestre una cuenta activa. No pegues secretos en el chat.",
+    "probe": "gcloud auth list --filter=status:ACTIVE --format=value(account)"
   },
   "checks": [
     {
       "id": "gcp-access-review",
-      "title": "Google Cloud access / IAM posture (read-only)",
+      "title": "GCP IAM / service-account posture",
       "control_ids": [
         "iso27001:access-control",
-        "nist-pf:protect"
+        "nist-pf:protect",
+        "csa-ccm:iam"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "Active account present; service accounts count; project IAM policy bindings size.",
+      "description_es": "Cuenta activa; conteo de service accounts; tama\u00f1o de bindings IAM.",
+      "privacy_signals": [
+        "active_account",
+        "service_accounts",
+        "iam_bindings"
+      ]
     },
     {
-      "id": "gcp-encryption-logging",
-      "title": "Google Cloud encryption / logging signals",
+      "id": "gcp-encryption",
+      "title": "GCP CMEK / disk encryption signals",
       "control_ids": [
         "iso27001:cryptography",
-        "asvs:v5-data-protection"
+        "asvs:v11",
+        "csa-ccm:cek"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "Persistent disk encryption keys; KMS keyrings count; bucket default encryption.",
+      "description_es": "Cifrado de discos; keyrings KMS; cifrado por defecto en buckets.",
+      "privacy_signals": [
+        "disk_cmek",
+        "kms_keyrings",
+        "bucket_encryption"
+      ]
+    },
+    {
+      "id": "gcp-logging-audit",
+      "title": "GCP audit logs / sinks readiness",
+      "control_ids": [
+        "iso27001:logging",
+        "asvs:v16",
+        "csa-ccm:log"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Logging sinks; Data Access audit config presence.",
+      "description_es": "Sinks de logging; presencia de audit config Data Access.",
+      "privacy_signals": [
+        "logging_sinks",
+        "audit_configs"
+      ]
+    },
+    {
+      "id": "gcp-network-exposure",
+      "title": "GCP firewall / public IP exposure",
+      "control_ids": [
+        "iso27001:network",
+        "asvs:v12",
+        "csa-ccm:ivs"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Firewall rules allowing 0.0.0.0/0; instances with external IPs.",
+      "description_es": "Firewall 0.0.0.0/0; instancias con IP externa.",
+      "privacy_signals": [
+        "open_firewall",
+        "external_ips"
+      ]
+    },
+    {
+      "id": "gcp-data-surfaces",
+      "title": "GCP data storage surfaces inventory",
+      "control_ids": [
+        "iso27701:pii-inventory",
+        "nist-pf:identify",
+        "csa-ccm:dsp"
+      ],
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Buckets, SQL instances, BigQuery datasets, Firestore DBs counts.",
+      "description_es": "Buckets, Cloud SQL, datasets BigQuery, Firestore.",
+      "privacy_signals": [
+        "gcs_buckets",
+        "cloud_sql",
+        "bigquery",
+        "firestore"
+      ]
+    },
+    {
+      "id": "gcp-residency-regions",
+      "title": "GCP project / location residency signals",
+      "control_ids": [
+        "iso27701:controller",
+        "csa-ccm:dsp",
+        "nist-pf:govern"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Configured project and compute/region settings (no credentials).",
+      "description_es": "Proyecto y regi\u00f3n configurados (sin credenciales).",
+      "privacy_signals": [
+        "project_id",
+        "compute_region",
+        "compute_zone"
+      ]
+    },
+    {
+      "id": "gcp-backup-retention",
+      "title": "GCP backup / snapshot signals",
+      "control_ids": [
+        "iso27001:continuity",
+        "csa-ccm:bcr"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "SQL backups enabled; disk snapshots count.",
+      "description_es": "Backups Cloud SQL; snapshots de disco.",
+      "privacy_signals": [
+        "sql_backups",
+        "disk_snapshots"
+      ]
+    },
+    {
+      "id": "gcp-secrets-hygiene",
+      "title": "GCP Secret Manager hygiene (metadata only)",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v14",
+        "csa-ccm:cek"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Audit env/secret *usage* (code names + Secret Manager names only). Never read values.",
+      "description_es": "Audita *uso* de env/secretos (nombres en c\u00f3digo + Secret Manager). Nunca lee valores.",
+      "privacy_signals": [
+        "env_usage_names",
+        "client_exposure",
+        "secretmanager_names"
+      ]
     }
   ]
 }

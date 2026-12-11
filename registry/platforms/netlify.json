@@ -9,34 +9,129 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate locally so `netlify status` works. Do not paste secrets into chat.",
-    "user_setup_hint_es": "Autentícate en tu entorno para que `netlify status` funcione. No pegues secretos en el chat.",
+    "user_setup_hint_en": "Authenticate so `netlify status` works. Do not paste tokens.",
+    "user_setup_hint_es": "Autent\u00edcate para que `netlify status` funcione. No pegues tokens.",
     "probe": "netlify status"
   },
   "checks": [
     {
       "id": "netlify-access-review",
-      "title": "Netlify access / IAM posture (read-only)",
+      "title": "Netlify account / team access posture",
       "control_ids": [
         "iso27001:access-control",
-        "nist-pf:protect"
+        "nist-pf:protect",
+        "csa-ccm:iam"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "stub"
+      "collector_status": "implemented",
+      "description_en": "Status/login; team; linked site.",
+      "description_es": "Status/login; team; site linkeado.",
+      "privacy_signals": [
+        "status",
+        "team",
+        "site"
+      ]
     },
     {
       "id": "netlify-encryption-logging",
-      "title": "Netlify encryption / logging signals",
+      "title": "Netlify TLS / logging signals",
       "control_ids": [
         "iso27001:cryptography",
-        "asvs:v5-data-protection"
+        "iso27001:logging",
+        "asvs:v12"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "stub"
+      "collector_status": "implemented",
+      "description_en": "HTTPS/force TLS; log drain leads.",
+      "description_es": "HTTPS/force TLS; log drains.",
+      "privacy_signals": [
+        "https",
+        "log_drains"
+      ]
+    },
+    {
+      "id": "netlify-network-exposure",
+      "title": "Netlify site / form / function exposure",
+      "control_ids": [
+        "iso27001:network",
+        "asvs:v12",
+        "csa-ccm:ivs"
+      ],
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Public sites, forms, and functions inventory leads.",
+      "description_es": "Sites p\u00fablicos, forms y functions.",
+      "privacy_signals": [
+        "sites",
+        "forms",
+        "functions"
+      ]
+    },
+    {
+      "id": "netlify-data-surfaces",
+      "title": "Netlify data / identity / blobs surfaces",
+      "control_ids": [
+        "iso27701:pii-inventory",
+        "nist-pf:identify",
+        "csa-ccm:dsp"
+      ],
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Identity, blobs, env-backed integrations presence.",
+      "description_es": "Identity, blobs, integraciones.",
+      "privacy_signals": [
+        "identity",
+        "blobs",
+        "integrations"
+      ]
+    },
+    {
+      "id": "netlify-residency-regions",
+      "title": "Netlify CDN / region signals",
+      "control_ids": [
+        "iso27701:controller",
+        "csa-ccm:dsp",
+        "nist-pf:govern"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Site processing settings / CDN leads.",
+      "description_es": "Processing settings / CDN.",
+      "privacy_signals": [
+        "cdn",
+        "processing_settings"
+      ]
+    },
+    {
+      "id": "netlify-secrets-hygiene",
+      "title": "Netlify env hygiene (usage audit)",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v14",
+        "csa-ccm:cek"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Audit Netlify env *usage* from code names; never `env:list` value dumps.",
+      "description_es": "Audita *uso* de env Netlify desde nombres en c\u00f3digo; nunca dumps de valores.",
+      "privacy_signals": [
+        "env_usage_names",
+        "client_exposure"
+      ]
     }
   ]
 }

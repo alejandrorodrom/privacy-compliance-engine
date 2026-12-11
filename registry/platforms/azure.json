@@ -10,33 +10,165 @@
   ],
   "access_profile": {
     "user_setup_hint_en": "Authenticate locally so `az account show` works. Do not paste secrets into chat.",
-    "user_setup_hint_es": "Autentícate en tu entorno para que `az account show` funcione. No pegues secretos en el chat.",
+    "user_setup_hint_es": "Autent\u00edcate para que `az account show` funcione. No pegues secretos en el chat.",
     "probe": "az account show"
   },
   "checks": [
     {
       "id": "azure-access-review",
-      "title": "Microsoft Azure access / IAM posture (read-only)",
+      "title": "Azure RBAC / subscription access posture",
       "control_ids": [
         "iso27001:access-control",
-        "nist-pf:protect"
+        "nist-pf:protect",
+        "csa-ccm:iam"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "Subscription context; role assignment counts; privileged role leads.",
+      "description_es": "Contexto de suscripci\u00f3n; conteos RBAC; roles privilegiados.",
+      "privacy_signals": [
+        "subscription",
+        "role_assignments",
+        "owner_contributor"
+      ]
     },
     {
-      "id": "azure-encryption-logging",
-      "title": "Microsoft Azure encryption / logging signals",
+      "id": "azure-encryption",
+      "title": "Azure storage / disk encryption signals",
       "control_ids": [
         "iso27001:cryptography",
-        "asvs:v5-data-protection"
+        "asvs:v11",
+        "csa-ccm:cek"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "Storage account encryption; Key Vault presence; disk encryption settings.",
+      "description_es": "Cifrado de storage; Key Vault; cifrado de discos.",
+      "privacy_signals": [
+        "storage_encryption",
+        "key_vaults",
+        "disk_encryption"
+      ]
+    },
+    {
+      "id": "azure-logging-audit",
+      "title": "Azure Monitor / diagnostic logging readiness",
+      "control_ids": [
+        "iso27001:logging",
+        "asvs:v16",
+        "csa-ccm:log"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Activity log access; diagnostic settings count on sample resources.",
+      "description_es": "Activity log; diagnostic settings.",
+      "privacy_signals": [
+        "activity_log",
+        "diagnostic_settings"
+      ]
+    },
+    {
+      "id": "azure-network-exposure",
+      "title": "Azure NSG / public endpoint exposure",
+      "control_ids": [
+        "iso27001:network",
+        "asvs:v12",
+        "csa-ccm:ivs"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "NSG rules allowing Internet; public IPs count.",
+      "description_es": "NSG abiertos a Internet; IPs p\u00fablicas.",
+      "privacy_signals": [
+        "open_nsg",
+        "public_ips"
+      ]
+    },
+    {
+      "id": "azure-data-surfaces",
+      "title": "Azure data storage surfaces inventory",
+      "control_ids": [
+        "iso27701:pii-inventory",
+        "nist-pf:identify",
+        "csa-ccm:dsp"
+      ],
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Storage accounts, SQL servers, Cosmos DB, App Services counts.",
+      "description_es": "Storage, SQL, Cosmos, App Services.",
+      "privacy_signals": [
+        "storage_accounts",
+        "sql_servers",
+        "cosmos",
+        "webapps"
+      ]
+    },
+    {
+      "id": "azure-residency-regions",
+      "title": "Azure region / residency signals",
+      "control_ids": [
+        "iso27701:controller",
+        "csa-ccm:dsp",
+        "nist-pf:govern"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Subscription tenant/cloud; resource locations distribution.",
+      "description_es": "Tenant/cloud; distribuci\u00f3n de locations.",
+      "privacy_signals": [
+        "tenant_id_present",
+        "locations"
+      ]
+    },
+    {
+      "id": "azure-backup-retention",
+      "title": "Azure Backup / recovery signals",
+      "control_ids": [
+        "iso27001:continuity",
+        "csa-ccm:bcr"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Recovery Services vaults count.",
+      "description_es": "Vaults de Recovery Services.",
+      "privacy_signals": [
+        "recovery_vaults"
+      ]
+    },
+    {
+      "id": "azure-secrets-hygiene",
+      "title": "Azure Key Vault secret hygiene (metadata only)",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v14",
+        "csa-ccm:cek"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Audit env/secret *usage* (code names + Key Vault names). Never read secret values.",
+      "description_es": "Audita *uso* de env/secretos (nombres en c\u00f3digo + Key Vault). Nunca lee valores.",
+      "privacy_signals": [
+        "env_usage_names",
+        "client_exposure",
+        "key_vault_names"
+      ]
     }
   ]
 }

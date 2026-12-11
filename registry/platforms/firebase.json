@@ -9,34 +9,131 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate locally so `firebase projects:list` works. Do not paste secrets into chat.",
-    "user_setup_hint_es": "Autentícate en tu entorno para que `firebase projects:list` funcione. No pegues secretos en el chat.",
+    "user_setup_hint_en": "Authenticate with `firebase login` so `firebase projects:list` works. Do not paste tokens.",
+    "user_setup_hint_es": "Autent\u00edcate con `firebase login` para `firebase projects:list`. No pegues tokens.",
     "probe": "firebase projects:list"
   },
   "checks": [
     {
       "id": "firebase-access-review",
-      "title": "Firebase access / IAM posture (read-only)",
+      "title": "Firebase project access posture",
       "control_ids": [
         "iso27001:access-control",
-        "nist-pf:protect"
+        "nist-pf:protect",
+        "csa-ccm:iam"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "Projects list; active project; apps inventory.",
+      "description_es": "Lista de proyectos; proyecto activo; apps.",
+      "privacy_signals": [
+        "projects",
+        "active_project",
+        "apps"
+      ]
     },
     {
       "id": "firebase-encryption-logging",
       "title": "Firebase encryption / logging signals",
       "control_ids": [
         "iso27001:cryptography",
-        "asvs:v5-data-protection"
+        "iso27001:logging",
+        "asvs:v16"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "implemented"
+      "collector_status": "implemented",
+      "description_en": "GCP-backed encryption assumed; Cloud Logging / Crashlytics leads.",
+      "description_es": "Cifrado GCP subyacente; pistas Logging/Crashlytics.",
+      "privacy_signals": [
+        "gcp_backing",
+        "logging"
+      ]
+    },
+    {
+      "id": "firebase-security-rules",
+      "title": "Firebase Security Rules / Auth posture",
+      "control_ids": [
+        "asvs:v8",
+        "asvs:v14",
+        "iso27701:controller"
+      ],
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Detects rules files / open rules leads; Auth providers metadata.",
+      "description_es": "Archivos de rules / reglas abiertas; proveedores Auth.",
+      "privacy_signals": [
+        "firestore_rules",
+        "storage_rules",
+        "auth_providers"
+      ]
+    },
+    {
+      "id": "firebase-data-surfaces",
+      "title": "Firebase data surfaces inventory",
+      "control_ids": [
+        "iso27701:pii-inventory",
+        "nist-pf:identify",
+        "csa-ccm:dsp"
+      ],
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Firestore/RTDB/Storage/Functions/Hosting presence leads.",
+      "description_es": "Presencia Firestore/RTDB/Storage/Functions/Hosting.",
+      "privacy_signals": [
+        "firestore",
+        "rtdb",
+        "storage",
+        "functions",
+        "hosting"
+      ]
+    },
+    {
+      "id": "firebase-residency-regions",
+      "title": "Firebase / GCP location signals",
+      "control_ids": [
+        "iso27701:controller",
+        "csa-ccm:dsp",
+        "nist-pf:govern"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Project resource locations when CLI exposes them.",
+      "description_es": "Locations de recursos si el CLI las expone.",
+      "privacy_signals": [
+        "locations"
+      ]
+    },
+    {
+      "id": "firebase-secrets-hygiene",
+      "title": "Firebase / Functions secrets hygiene (metadata only)",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v14",
+        "csa-ccm:cek"
+      ],
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Audit Functions/env *usage* from code names; never `functions:config:get` values.",
+      "description_es": "Audita *uso* de Functions/env desde nombres en c\u00f3digo; nunca valores de config:get.",
+      "privacy_signals": [
+        "env_usage_names",
+        "client_exposure"
+      ]
     }
   ]
 }

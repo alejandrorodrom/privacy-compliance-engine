@@ -9,34 +9,124 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate locally so `railway whoami` works. Do not paste secrets into chat.",
-    "user_setup_hint_es": "Autentícate en tu entorno para que `railway whoami` funcione. No pegues secretos en el chat.",
+    "user_setup_hint_en": "Authenticate so `railway whoami` works. Do not paste tokens.",
+    "user_setup_hint_es": "Autent\u00edcate para que `railway whoami` funcione. No pegues tokens.",
     "probe": "railway whoami"
   },
   "checks": [
     {
       "id": "railway-access-review",
-      "title": "Railway access / IAM posture (read-only)",
+      "title": "Railway account / project access posture",
       "control_ids": [
         "iso27001:access-control",
-        "nist-pf:protect"
+        "nist-pf:protect",
+        "csa-ccm:iam"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "stub"
+      "collector_status": "implemented",
+      "description_en": "Whoami; linked project/environment.",
+      "description_es": "Whoami; proyecto/entorno linkeado.",
+      "privacy_signals": [
+        "whoami",
+        "project",
+        "environment"
+      ]
     },
     {
       "id": "railway-encryption-logging",
-      "title": "Railway encryption / logging signals",
+      "title": "Railway TLS / logging signals",
       "control_ids": [
         "iso27001:cryptography",
-        "asvs:v5-data-protection"
+        "iso27001:logging",
+        "asvs:v12"
       ],
       "evidence_kinds": [
         "infrastructure"
       ],
-      "collector_status": "stub"
+      "collector_status": "implemented",
+      "description_en": "Public HTTPS domains; log access leads.",
+      "description_es": "Dominios HTTPS; logs.",
+      "privacy_signals": [
+        "domains",
+        "logs"
+      ]
+    },
+    {
+      "id": "railway-network-exposure",
+      "title": "Railway public networking exposure",
+      "control_ids": [
+        "iso27001:network",
+        "asvs:v12",
+        "csa-ccm:ivs"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Public networking / TCP proxy leads.",
+      "description_es": "Networking p\u00fablico / TCP proxy.",
+      "privacy_signals": [
+        "public_networking"
+      ]
+    },
+    {
+      "id": "railway-data-surfaces",
+      "title": "Railway services / volumes / plugins inventory",
+      "control_ids": [
+        "iso27701:pii-inventory",
+        "nist-pf:identify",
+        "csa-ccm:dsp"
+      ],
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Services and volume counts in linked project.",
+      "description_es": "Servicios y volumes del proyecto linkeado.",
+      "privacy_signals": [
+        "services",
+        "volumes"
+      ]
+    },
+    {
+      "id": "railway-residency-regions",
+      "title": "Railway region residency signals",
+      "control_ids": [
+        "iso27701:controller",
+        "csa-ccm:dsp",
+        "nist-pf:govern"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Project/service regions when exposed.",
+      "description_es": "Regiones de proyecto/servicio.",
+      "privacy_signals": [
+        "regions"
+      ]
+    },
+    {
+      "id": "railway-secrets-hygiene",
+      "title": "Railway variables hygiene (manual)",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v14",
+        "csa-ccm:cek"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Audit Railway env *usage* from code names; never `railway variables` value dumps.",
+      "description_es": "Audita *uso* de env Railway desde nombres en c\u00f3digo; nunca dumps de valores.",
+      "privacy_signals": [
+        "env_usage_names",
+        "client_exposure"
+      ]
     }
   ]
 }

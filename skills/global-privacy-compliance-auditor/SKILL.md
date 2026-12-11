@@ -16,7 +16,7 @@ Engineering investigation skill. **Not legal advice. Not ISO/SOC/STAR certificat
 
 1. Authority order: **binding law modules** → **guidance frameworks** → **platform checks** (plus only).
 2. Default **read-only**. Suggest remediations without write permission. In **production**, confirm **each** change before apply; otherwise suggest only. Do **not** install or copy this skill into the audit target; skill / registry / collectors / `audit-runs/` live in the engine clone (or user-level skill install). Scan the target with `--root` / MCP only.
-3. **Never** read, echo, store, alter, or renew secrets/tokens/passwords. Access is user-side only. If access missing: ask to renew CLI login; if declined, record `not_collected` and continue.
+3. **Never** read, echo, store, alter, or renew secret **values**. Env/secret **usage** (names, exposure) is auditable. If collectors emit `unrecognized_env_candidates` / `agent_followup`, investigate per `plays/env-usage-agent.md` and record names only. Access is user-side only. If access missing: ask to renew CLI login; if declined, record `not_collected` and continue.
 4. Do not invent jurisdiction modules. Offer GitHub suggest link + optional standards mode.
 5. Code signals ≠ processing proof. Missing evidence ≠ automatic non-compliance.
 6. Persist every evaluation under `audit-runs/<run_id>/`. Close with `report/compliance-report.md` + `.json`.
@@ -49,4 +49,5 @@ Follow `plays/audit-run.md`. Summary:
 - `plays/audit-run.md`
 - `plays/intake.md`
 - `plays/platform-collect.md`
+- `plays/env-usage-agent.md`
 - `plays/report-assembly.md`

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """One-shot bootstrap for registry jurisdictions, frameworks, platforms, catalog.
 
-Hand-authored tech-scope jurisdiction modules (see CURATED_TECH_SCOPE_MODULES) are
-never overwritten. Re-running this script keeps those JSON files intact and only
+Hand-authored tech-scope jurisdiction modules (see CURATED_TECH_SCOPE_MODULES) and
+deep platform profiles (CURATED_PLATFORMS / scripts/deepen_platforms.py) are never
+overwritten. Re-running this script keeps those JSON files intact and only
 refreshes catalog metadata from the on-disk module.
 """
 
@@ -53,6 +54,25 @@ CURATED_TECH_SCOPE_FRAMEWORKS = frozenset(
         "iso29134",
         "oecd-privacy",
         "iapp-info",
+    }
+)
+
+# Deep platform profiles (scripts/deepen_platforms.py + collectors/* handlers).
+# Do not overwrite with bootstrap stubs.
+CURATED_PLATFORMS = frozenset(
+    {
+        "aws",
+        "gcp",
+        "azure",
+        "cloudflare",
+        "supabase",
+        "firebase",
+        "digitalocean",
+        "fly",
+        "render",
+        "railway",
+        "netlify",
+        "vps",
     }
 )
 
@@ -560,7 +580,7 @@ def main() -> None:
         ("aws", "AWS", "high", "aws sts get-caller-identity", "https://github.com/aws/agent-toolkit-for-aws", "aws-security"),
         ("gcp", "Google Cloud", "high", "gcloud auth list", "https://github.com/google/skills", "google-cloud-waf-security"),
         ("azure", "Microsoft Azure", "high", "az account show", "https://github.com/MicrosoftDocs/Agent-Skills", "azure-security"),
-        ("cloudflare", "Cloudflare", "high", "npx wrangler whoami", "https://developers.cloudflare.com/", "cloudflare-one"),
+        ("cloudflare", "Cloudflare", "high", "wrangler whoami", "https://developers.cloudflare.com/", "cloudflare-one"),
         ("supabase", "Supabase", "high", "supabase projects list", "https://github.com/supabase/agent-skills", "supabase"),
         ("firebase", "Firebase", "high", "firebase projects:list", "https://github.com/firebase/agent-skills", "firebase-security-rules-auditor"),
         ("digitalocean", "DigitalOcean", "medium", "doctl account get", "https://github.com/digitalocean-labs/do-app-platform-skills", "app-platform-router"),
@@ -663,6 +683,26 @@ def main() -> None:
         )
 
     for pid, name, priority, probe, ref_url, ref_name in platform_defs:
+        mod_path = ROOT / "registry" / "platforms" / f"{pid}.json"
+        if pid in CURATED_PLATFORMS and mod_path.is_file():
+            existing_p = json.loads(mod_path.read_text(encoding="utf-8"))
+            skipped_curated.append(pid)
+            catalog_entries.append(
+                {
+                    "id": existing_p["id"],
+                    "kind": "platform",
+                    "display_name": existing_p.get("display_name", name),
+                    "type": "guidance",
+                    "canonical_url": ref_url
+                    or (existing_p.get("reference_skills") or [{}])[0].get("url")
+                    or "https://www.cisecurity.org/cis-benchmarks",
+                    "review_status": "unverified",
+                    "redistribution": "link_only",
+                    "update_policy": "latest",
+                    "module_path": f"registry/platforms/{existing_p['id']}.json",
+                }
+            )
+            continue
         implemented = priority == "high" or pid in {"digitalocean", "vps"}
         checks = [
             {
@@ -695,7 +735,7 @@ def main() -> None:
                 {
                     "id": "supabase-rls",
                     "title": "Supabase RLS / key exposure checklist",
-                    "control_ids": ["asvs:v5-data-protection", "iso27701:pii-controllers"],
+                    "control_ids": ["asvs:v5-data-protection", "iso27701:controller"],
                     "evidence_kinds": ["application", "code"],
                     "collector_status": "implemented",
                 }
@@ -714,7 +754,7 @@ def main() -> None:
             },
             "checks": checks,
         }
-        write_json(ROOT / "registry" / "platforms" / f"{pid}.json", platform)
+        write_json(mod_path, platform)
         catalog_entries.append(
             {
                 "id": pid,

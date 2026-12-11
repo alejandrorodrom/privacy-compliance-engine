@@ -1,16 +1,42 @@
 #!/usr/bin/env python3
-"""Tests for install paths and packaging."""
+"""Tests for install paths, packaging, manifests, and audit artifact locations."""
 
 from __future__ import annotations
 
+import json
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
-import subprocess
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class ManifestTests(unittest.TestCase):
+    def test_plugin_json_agent_plugins_schema(self) -> None:
+        payload = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(
+            payload.get("$schema"),
+            "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+        )
+        self.assertEqual(payload.get("name"), "global-privacy-compliance-auditor")
+
+    def test_client_marketplaces_exist(self) -> None:
+        paths = [
+            ROOT / ".github" / "plugin" / "marketplace.json",
+            ROOT / ".claude-plugin" / "marketplace.json",
+            ROOT / ".claude-plugin" / "plugin.json",
+            ROOT / ".codex-plugin" / "plugin.json",
+            ROOT / ".agents" / "plugins" / "marketplace.json",
+        ]
+        for path in paths:
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                self.assertTrue(path.is_file(), f"missing {path}")
+                payload = json.loads(path.read_text(encoding="utf-8"))
+                self.assertTrue(payload.get("name") or payload.get("plugins") is not None)
 
 
 class InstallAndPackageTests(unittest.TestCase):
@@ -23,6 +49,8 @@ class InstallAndPackageTests(unittest.TestCase):
         )
         self.assertEqual(help_proc.returncode, 0, help_proc.stderr)
         self.assertIn("user (default)", help_proc.stdout)
+        self.assertIn("--update", help_proc.stdout)
+        self.assertIn("all", help_proc.stdout)
 
     def test_install_vscode_copilot_and_windsurf(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -64,13 +92,18 @@ class InstallAndPackageTests(unittest.TestCase):
                 self.assertIn("WARNING", proc.stdout)
                 skill_md = project / rel / "SKILL.md"
                 self.assertTrue(skill_md.is_file(), f"missing {skill_md}")
+                engine_catalog = (
+                    project / rel / "engine" / "registry" / "catalog.json"
+                )
+                self.assertTrue(engine_catalog.is_file(), f"missing {engine_catalog}")
+                self.assertTrue(
+                    (project / rel / "engine" / "scripts" / "write_audit_artifact.py").is_file()
+                )
                 gitignore = (project / ".gitignore").read_text(encoding="utf-8")
                 self.assertIn(ignore_needle, gitignore)
-            # Cursor docs list both .agents/skills and .cursor/skills.
             self.assertTrue(
                 (project / ".cursor/skills/global-privacy-compliance-auditor/SKILL.md").is_file()
             )
-            # Devin Local / Windsurf docs list .devin, .agents, and legacy .windsurf.
             self.assertTrue(
                 (project / ".agents/skills/global-privacy-compliance-auditor/SKILL.md").is_file()
             )
@@ -79,8 +112,6 @@ class InstallAndPackageTests(unittest.TestCase):
             )
 
     def test_user_scope_does_not_touch_project_root(self) -> None:
-        import os
-
         with tempfile.TemporaryDirectory() as tmp:
             project = Path(tmp)
             fake_home = project / "fake-home"
@@ -110,14 +141,15 @@ class InstallAndPackageTests(unittest.TestCase):
                         env=env,
                     )
                     self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+                    skill_root = user_skills / "global-privacy-compliance-auditor"
+                    self.assertTrue((skill_root / "SKILL.md").is_file())
                     self.assertTrue(
-                        (user_skills / "global-privacy-compliance-auditor" / "SKILL.md").is_file()
+                        (skill_root / "engine" / "registry" / "catalog.json").is_file()
                     )
                     self.assertFalse((project / ".agents").exists())
                     self.assertFalse((project / ".github" / "skills").exists())
                     self.assertFalse((project / ".devin").exists())
                     self.assertIn("Do not re-run install against the audit target", proc.stdout)
-                    # Extra paths each vendor also documents for the same scope.
                     also_documented = {
                         "cursor": fake_home / ".cursor" / "skills",
                         "codex": fake_home / ".codex" / "skills",
@@ -134,7 +166,47 @@ class InstallAndPackageTests(unittest.TestCase):
                             f"missing documented user path for {agent}",
                         )
 
-    def test_package_release_creates_three_zips(self) -> None:
+    def test_update_refreshes_existing_install(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            fake_home = project / "fake-home"
+            env = os.environ.copy()
+            env["HOME"] = str(fake_home)
+            cmd_base = [
+                sys.executable,
+                str(ROOT / "scripts" / "install_skill.py"),
+                "--agent",
+                "cursor",
+            ]
+            first = subprocess.run(
+                [*cmd_base, "--force"],
+                capture_output=True,
+                text=True,
+                check=False,
+                env=env,
+            )
+            self.assertEqual(first.returncode, 0, first.stderr + first.stdout)
+            skill = (
+                fake_home
+                / ".agents"
+                / "skills"
+                / "global-privacy-compliance-auditor"
+            )
+            marker = skill / "CUSTOM_MARKER.txt"
+            marker.write_text("stale", encoding="utf-8")
+            second = subprocess.run(
+                [*cmd_base, "--update"],
+                capture_output=True,
+                text=True,
+                check=False,
+                env=env,
+            )
+            self.assertEqual(second.returncode, 0, second.stderr + second.stdout)
+            self.assertIn("updating existing install", second.stdout)
+            self.assertFalse(marker.exists())
+            self.assertTrue((skill / "engine" / "ENGINE_ROOT.json").is_file())
+
+    def test_package_release_creates_three_zips_with_engine(self) -> None:
         proc = subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "package_release.py")],
             capture_output=True,
@@ -147,25 +219,93 @@ class InstallAndPackageTests(unittest.TestCase):
         zips = list(dist.glob("*.zip"))
         self.assertGreaterEqual(len(zips), 3)
         skill_zip = next(p for p in zips if "skill-" in p.name)
+        plugin_zip = next(p for p in zips if "plugin-" in p.name)
         with zipfile.ZipFile(skill_zip) as zf:
             names = zf.namelist()
             self.assertTrue(any(n.endswith("SKILL.md") for n in names))
+            self.assertTrue(
+                any(n.endswith("engine/registry/catalog.json") for n in names),
+                names[:20],
+            )
+        with zipfile.ZipFile(plugin_zip) as zf:
+            names = zf.namelist()
+            self.assertIn("plugin.json", names)
+            self.assertTrue(any(n.endswith("marketplace.json") for n in names))
+            self.assertTrue(any("registry/catalog.json" in n for n in names))
 
 
 class AuditArtifactTests(unittest.TestCase):
     def test_demo_closes_with_report_and_checksums(self) -> None:
-        proc = subprocess.run(
-            [sys.executable, str(ROOT / "scripts" / "write_audit_artifact.py"), "demo"],
-            capture_output=True,
-            text=True,
-            check=False,
-            cwd=str(ROOT),
-        )
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-        run_dir = Path(proc.stdout.strip())
-        self.assertTrue((run_dir / "report" / "compliance-report.md").is_file())
-        self.assertTrue((run_dir / "report" / "compliance-report.json").is_file())
-        self.assertTrue((run_dir / "integrity" / "checksums.sha256").is_file())
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts" / "write_audit_artifact.py"),
+                    "demo",
+                    "--target",
+                    str(target),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+                cwd=str(ROOT),
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            run_dir = Path(proc.stdout.strip()).resolve()
+            self.assertEqual(run_dir.parent, (target / "privacy-audit").resolve())
+            self.assertTrue((run_dir / "report" / "compliance-report.md").is_file())
+            self.assertTrue((run_dir / "report" / "compliance-report.json").is_file())
+            self.assertTrue((run_dir / "integrity" / "checksums.sha256").is_file())
+
+    def test_init_target_and_out(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = (Path(tmp) / "app").resolve()
+            target.mkdir()
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts" / "write_audit_artifact.py"),
+                    "init",
+                    "--mode",
+                    "jurisdiction",
+                    "--modules",
+                    "eu-gdpr",
+                    "--target",
+                    str(target),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+                cwd=str(ROOT),
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            run_dir = Path(proc.stdout.strip()).resolve()
+            self.assertTrue((run_dir / "manifest.json").is_file())
+            self.assertEqual(run_dir.parent.name, "privacy-audit")
+            self.assertEqual(run_dir.parent.parent, target)
+
+            custom = (Path(tmp) / "custom-run").resolve()
+            proc2 = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts" / "write_audit_artifact.py"),
+                    "init",
+                    "--mode",
+                    "global_standards",
+                    "--frameworks",
+                    "iso27701",
+                    "--out",
+                    str(custom),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+                cwd=str(ROOT),
+            )
+            self.assertEqual(proc2.returncode, 0, proc2.stderr)
+            self.assertEqual(Path(proc2.stdout.strip()).resolve(), custom)
+            self.assertTrue((custom / "manifest.json").is_file())
 
     def test_tech_scope_modules_finalize_includes_out_of_scope_reminders(self) -> None:
         for module_id, needle in (
@@ -183,51 +323,60 @@ class AuditArtifactTests(unittest.TestCase):
             ("ca-pipeda", "OPC"),
         ):
             with self.subTest(module=module_id):
-                proc = subprocess.run(
-                    [
-                        sys.executable,
-                        str(ROOT / "scripts" / "write_audit_artifact.py"),
-                        "init",
-                        "--mode",
-                        "jurisdiction",
-                        "--modules",
-                        module_id,
-                    ],
-                    capture_output=True,
-                    text=True,
-                    check=False,
-                    cwd=str(ROOT),
-                )
-                self.assertEqual(proc.returncode, 0, proc.stderr)
-                run_dir = Path(proc.stdout.strip())
-                write_json = __import__("json").dumps
-                (run_dir / "findings" / "index.json").write_text(
-                    write_json({"items": []}) + "\n", encoding="utf-8"
-                )
-                fin = subprocess.run(
-                    [
-                        sys.executable,
-                        str(ROOT / "scripts" / "write_audit_artifact.py"),
-                        "finalize",
-                        "--run-dir",
-                        str(run_dir),
-                    ],
-                    capture_output=True,
-                    text=True,
-                    check=False,
-                    cwd=str(ROOT),
-                )
-                self.assertEqual(fin.returncode, 0, fin.stderr)
-                report = __import__("json").loads(
-                    (run_dir / "report" / "compliance-report.json").read_text(encoding="utf-8")
-                )
-                self.assertGreaterEqual(len(report.get("out_of_scope_reminders") or []), 5)
-                md_en = (run_dir / "report" / "compliance-report.md").read_text(encoding="utf-8")
-                md_es = (run_dir / "report" / "compliance-report.es.md").read_text(encoding="utf-8")
-                self.assertIn("Out-of-scope reminders", md_en)
-                self.assertIn("Recordatorios fuera de alcance", md_es)
-                self.assertIn(needle, md_en)
-                self.assertIn(needle, md_es)
+                with tempfile.TemporaryDirectory() as tmp:
+                    proc = subprocess.run(
+                        [
+                            sys.executable,
+                            str(ROOT / "scripts" / "write_audit_artifact.py"),
+                            "init",
+                            "--mode",
+                            "jurisdiction",
+                            "--modules",
+                            module_id,
+                            "--target",
+                            tmp,
+                        ],
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                        cwd=str(ROOT),
+                    )
+                    self.assertEqual(proc.returncode, 0, proc.stderr)
+                    run_dir = Path(proc.stdout.strip())
+                    write_json = __import__("json").dumps
+                    (run_dir / "findings" / "index.json").write_text(
+                        write_json({"items": []}) + "\n", encoding="utf-8"
+                    )
+                    fin = subprocess.run(
+                        [
+                            sys.executable,
+                            str(ROOT / "scripts" / "write_audit_artifact.py"),
+                            "finalize",
+                            "--run-dir",
+                            str(run_dir),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                        cwd=str(ROOT),
+                    )
+                    self.assertEqual(fin.returncode, 0, fin.stderr)
+                    report = __import__("json").loads(
+                        (run_dir / "report" / "compliance-report.json").read_text(
+                            encoding="utf-8"
+                        )
+                    )
+                    self.assertGreaterEqual(len(report.get("out_of_scope_reminders") or []), 5)
+                    md_en = (run_dir / "report" / "compliance-report.md").read_text(
+                        encoding="utf-8"
+                    )
+                    md_es = (run_dir / "report" / "compliance-report.es.md").read_text(
+                        encoding="utf-8"
+                    )
+                    self.assertIn("Out-of-scope reminders", md_en)
+                    self.assertIn("Recordatorios fuera de alcance", md_es)
+                    self.assertIn(needle, md_en)
+                    self.assertIn(needle, md_es)
 
     def test_framework_point_by_point_report(self) -> None:
         for framework_id, check_id, min_checks in (
@@ -246,73 +395,97 @@ class AuditArtifactTests(unittest.TestCase):
             ("iapp-info", "iapp-tc-i-a-1", 45),
         ):
             with self.subTest(framework=framework_id):
-                proc = subprocess.run(
-                    [
-                        sys.executable,
-                        str(ROOT / "scripts" / "write_audit_artifact.py"),
-                        "init",
-                        "--mode",
-                        "global_standards",
-                        "--frameworks",
-                        framework_id,
-                    ],
-                    capture_output=True,
-                    text=True,
-                    check=False,
-                    cwd=str(ROOT),
-                )
-                self.assertEqual(proc.returncode, 0, proc.stderr)
-                run_dir = Path(proc.stdout.strip())
-                finding = {
-                    "id": f"finding-{framework_id}-demo",
-                    "status": "pass",
-                    "title": f"{framework_id} demo signal",
-                    "tech_check_ids": [check_id],
-                    "control_ids": [],
-                    "obligation_ids": [],
-                }
-                (run_dir / "findings" / "index.json").write_text(
-                    __import__("json").dumps({"items": [finding]}) + "\n", encoding="utf-8"
-                )
-                fin = subprocess.run(
-                    [
-                        sys.executable,
-                        str(ROOT / "scripts" / "write_audit_artifact.py"),
-                        "finalize",
-                        "--run-dir",
-                        str(run_dir),
-                    ],
-                    capture_output=True,
-                    text=True,
-                    check=False,
-                    cwd=str(ROOT),
-                )
-                self.assertEqual(fin.returncode, 0, fin.stderr)
-                fw_json = run_dir / "report" / f"framework-{framework_id}.json"
-                fw_md = run_dir / "report" / f"framework-{framework_id}.md"
-                self.assertTrue(fw_json.is_file())
-                self.assertTrue(fw_md.is_file())
-                payload = __import__("json").loads(fw_json.read_text(encoding="utf-8"))
-                self.assertGreaterEqual(payload.get("total_checks", 0), min_checks)
-                self.assertEqual(payload["counts"].get("pass"), 1)
-                self.assertIn("not_evaluated", payload["counts"])
-                main = __import__("json").loads(
-                    (run_dir / "report" / "compliance-report.json").read_text(encoding="utf-8")
-                )
-                self.assertTrue(main.get("framework_point_by_point"))
-                md_en = (run_dir / "report" / "compliance-report.md").read_text(encoding="utf-8")
-                md_es = (run_dir / "report" / "compliance-report.es.md").read_text(encoding="utf-8")
-                self.assertIn("Point-by-point framework reports", md_en)
-                self.assertIn("Informes punto a punto", md_es)
-                fw_md = fw_md.read_text(encoding="utf-8")
-                self.assertIn("Point-by-point report", fw_md)
-                self.assertNotIn("Informe punto a punto", fw_md)
-                self.assertTrue(
-                    any(
-                        "certific" in ((r.get("summary_es") or "") + (r.get("title_es") or "")).lower()
-                        for r in main.get("out_of_scope_reminders") or []
+                with tempfile.TemporaryDirectory() as tmp:
+                    proc = subprocess.run(
+                        [
+                            sys.executable,
+                            str(ROOT / "scripts" / "write_audit_artifact.py"),
+                            "init",
+                            "--mode",
+                            "global_standards",
+                            "--frameworks",
+                            framework_id,
+                            "--target",
+                            tmp,
+                        ],
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                        cwd=str(ROOT),
                     )
-                )
+                    self.assertEqual(proc.returncode, 0, proc.stderr)
+                    run_dir = Path(proc.stdout.strip())
+                    finding = {
+                        "id": f"finding-{framework_id}-demo",
+                        "status": "pass",
+                        "title": f"{framework_id} demo signal",
+                        "tech_check_ids": [check_id],
+                        "control_ids": [],
+                        "obligation_ids": [],
+                    }
+                    (run_dir / "findings" / "index.json").write_text(
+                        __import__("json").dumps({"items": [finding]}) + "\n",
+                        encoding="utf-8",
+                    )
+                    fin = subprocess.run(
+                        [
+                            sys.executable,
+                            str(ROOT / "scripts" / "write_audit_artifact.py"),
+                            "finalize",
+                            "--run-dir",
+                            str(run_dir),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                        cwd=str(ROOT),
+                    )
+                    self.assertEqual(fin.returncode, 0, fin.stderr)
+                    fw_json = run_dir / "report" / f"framework-{framework_id}.json"
+                    fw_md = run_dir / "report" / f"framework-{framework_id}.md"
+                    self.assertTrue(fw_json.is_file())
+                    self.assertTrue(fw_md.is_file())
+                    payload = __import__("json").loads(fw_json.read_text(encoding="utf-8"))
+                    self.assertGreaterEqual(payload.get("total_checks", 0), min_checks)
+                    self.assertEqual(payload["counts"].get("pass"), 1)
+                    self.assertIn("not_evaluated", payload["counts"])
+                    main = __import__("json").loads(
+                        (run_dir / "report" / "compliance-report.json").read_text(
+                            encoding="utf-8"
+                        )
+                    )
+                    self.assertTrue(main.get("framework_point_by_point"))
+                    md_en = (run_dir / "report" / "compliance-report.md").read_text(
+                        encoding="utf-8"
+                    )
+                    md_es = (run_dir / "report" / "compliance-report.es.md").read_text(
+                        encoding="utf-8"
+                    )
+                    self.assertIn("Point-by-point framework reports", md_en)
+                    self.assertIn("Informes punto a punto", md_es)
+                    fw_md_text = fw_md.read_text(encoding="utf-8")
+                    self.assertIn("Point-by-point report", fw_md_text)
+                    self.assertNotIn("Informe punto a punto", fw_md_text)
+                    self.assertTrue(
+                        any(
+                            "certific"
+                            in ((r.get("summary_es") or "") + (r.get("title_es") or "")).lower()
+                            for r in main.get("out_of_scope_reminders") or []
+                        )
+                    )
+
+
+class EnginePathsTests(unittest.TestCase):
+    def test_resolve_monorepo_root(self) -> None:
+        proc = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "engine_paths.py")],
+            capture_output=True,
+            text=True,
+            check=False,
+            cwd=str(ROOT),
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(Path(proc.stdout.strip()).resolve(), ROOT.resolve())
 
 
 class ValidateCatalogTests(unittest.TestCase):

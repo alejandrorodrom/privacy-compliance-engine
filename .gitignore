@@ -1,6 +1,7 @@
 # Runtime / local
 audit-runs/*
 !audit-runs/.gitkeep
+privacy-audit/
 dist/
 .venv/
 __pycache__/

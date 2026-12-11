@@ -1,0 +1,15 @@
+{
+  "name": "privacy-compliance-engine",
+  "description": "Marketplace for the Global Privacy Compliance Auditor plugin (Claude Code).",
+  "owner": {
+    "name": "alejandrorodrom"
+  },
+  "plugins": [
+    {
+      "name": "global-privacy-compliance-auditor",
+      "source": "./",
+      "description": "Privacy compliance investigation skill: jurisdictions, standards baseline, collectors, and privacy-audit artifacts in the audited repo. Not legal advice or certification.",
+      "version": "0.1.0"
+    }
+  ]
+}

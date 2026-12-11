@@ -1,38 +1,22 @@
-# Adapter: Codex / ChatGPT desktop skills
+# Adapter: Codex / ChatGPT desktop
 
-## Happy path (recommended)
-
-```bash
-python3 scripts/install_skill.py --agent codex
-# --scope user → ~/.agents/skills/… and ~/.codex/skills/… (docs + legacy)
-```
-
-Install once at user level; open any app repo and request the audit. Do **not** copy the skill into the audited repository.
-
-| Piece | Where |
-|---|---|
-| Skill | `~/.agents/skills/…` and `~/.codex/skills/…` |
-| Registry / collectors / `audit-runs/` | Engine clone |
-| Audit target | App repo — read-only for install |
-
-Local marketplace stub: `.agents/plugins/marketplace.json` (see `docs/local-marketplace.md`).
-
-## MCP
+## Happy path (native)
 
 ```bash
-cd mcp-server && npm install && npm run build
+codex plugin marketplace add alejandrorodrom/privacy-compliance-engine
+codex plugin add global-privacy-compliance-auditor@privacy-compliance-engine
 ```
 
-Stdio: `node mcp-server/dist/index.js` with **engine root** as cwd (not the audit target).
+Restart / new session so skills load. Open the app repo; artifacts go to `privacy-audit/run-<id>/`.
 
-## Project scope (advanced)
-
-Only for this engine monorepo or an explicit local skill checkout:
+## Alternative — one command
 
 ```bash
-python3 scripts/install_skill.py --agent codex --scope project --project-root .
+python3 scripts/install_skill.py --agent codex --update
 ```
 
-→ `./.agents/skills/…` and `./.codex/skills/…`.
+→ `~/.agents/skills/…` and `~/.codex/skills/…` + `engine/` runtime.
+
+Manifests: `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`.
 
 Investigation aid only.

@@ -130,7 +130,8 @@ server.tool(
   async ({ root, output }) => {
     const out =
       output ||
-      path.join(REPO_ROOT, "audit-runs", "_mcp_scan", `privacy-inventory-${Date.now()}.json`);
+      path.join(root, "privacy-audit", "_mcp_scan", `privacy-inventory-${Date.now()}.json`);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
     const result = runPython("skills/global-privacy-compliance-auditor/scripts/privacy_inventory.py", [
       "--root",
       root,
@@ -150,20 +151,26 @@ server.tool(
 
 server.tool(
   "write_audit_artifact",
-  "Create or finalize audit-run artifacts under audit-runs/ (no secrets).",
+  "Create or finalize audit artifacts under the audited repo (privacy-audit/run-<id>/). No secrets.",
   {
     action: z.enum(["init", "finalize", "demo"]),
     mode: z.enum(["jurisdiction", "global_standards", "combined"]).optional(),
     modules: z.string().optional(),
     frameworks: z.string().optional(),
     run_dir: z.string().optional(),
+    target: z.string().optional(),
+    out: z.string().optional(),
   },
-  async ({ action, mode, modules, frameworks, run_dir }) => {
+  async ({ action, mode, modules, frameworks, run_dir, target, out }) => {
     const args: string[] = [action];
-    if (action === "init") {
-      args.push("--mode", mode || "global_standards");
-      if (modules) args.push("--modules", modules);
-      if (frameworks) args.push("--frameworks", frameworks);
+    if (action === "init" || action === "demo") {
+      if (action === "init") {
+        args.push("--mode", mode || "global_standards");
+        if (modules) args.push("--modules", modules);
+        if (frameworks) args.push("--frameworks", frameworks);
+      }
+      if (out) args.push("--out", out);
+      else if (target) args.push("--target", target);
     }
     if (action === "finalize") {
       if (!run_dir) {

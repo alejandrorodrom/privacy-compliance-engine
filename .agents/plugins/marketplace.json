@@ -1,21 +1,25 @@
 {
-  "name": "privacy-compliance-local-marketplace",
+  "name": "privacy-compliance-engine",
   "version": "0.1.0",
-  "description": "Local marketplace stub for the Global Privacy Compliance Auditor plugin (Codex / ChatGPT desktop style). Copilot and Windsurf use their adapters instead.",
+  "description": "Marketplace for the Global Privacy Compliance Auditor plugin (Codex / ChatGPT desktop).",
   "plugins": [
     {
-      "id": "global-privacy-compliance-auditor",
-      "name": "Global Privacy Compliance Auditor",
-      "version": "0.1.0",
-      "manifest": "plugin.json",
-      "skill": "skills/global-privacy-compliance-auditor",
-      "mcp": {
-        "transport": "stdio",
-        "command": "node",
-        "args": ["mcp-server/dist/index.js"],
-        "cwd": "."
+      "name": "global-privacy-compliance-auditor",
+      "source": {
+        "source": "local",
+        "path": "./"
       },
-      "disclaimer": "Investigation aid only. Not legal advice. Not ISO/SOC/STAR certification."
+      "interface": {
+        "displayName": "Global Privacy Compliance Auditor"
+      },
+      "description": "Privacy compliance investigation skill: jurisdictions, standards baseline, collectors, and privacy-audit artifacts in the audited repo. Not legal advice or certification.",
+      "version": "0.1.0",
+      "category": "Productivity",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "keywords": ["privacy", "compliance", "audit", "gdpr", "lgpd"]
     }
   ]
 }

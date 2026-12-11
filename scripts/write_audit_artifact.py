@@ -6,12 +6,18 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-RUNS = ROOT / "audit-runs"
+_SCRIPTS = Path(__file__).resolve().parent
+if str(_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS))
+from engine_paths import resolve_engine_root  # noqa: E402
+
+ROOT = resolve_engine_root()
+DEFAULT_RUNS_DIRNAME = "privacy-audit"
 
 DISCLAIMER = (
     "This compliance report is an investigation artifact only. "
@@ -29,9 +35,32 @@ def write_json(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def init_run(mode: str, modules: list[str], frameworks: list[str], scope: str, environment: str) -> Path:
+def resolve_run_dir(
+    *,
+    target: Path | None = None,
+    out: Path | None = None,
+    run_id: str | None = None,
+) -> Path:
+    """Place audit artifacts under the audited repo (not the engine install)."""
+    rid = run_id or new_run_id()
+    if out is not None:
+        return Path(out).expanduser().resolve()
+    base = Path(target).expanduser().resolve() if target is not None else Path.cwd().resolve()
+    return base / DEFAULT_RUNS_DIRNAME / rid
+
+
+def init_run(
+    mode: str,
+    modules: list[str],
+    frameworks: list[str],
+    scope: str,
+    environment: str,
+    *,
+    target: Path | None = None,
+    out: Path | None = None,
+) -> Path:
     run_id = new_run_id()
-    run_dir = RUNS / run_id
+    run_dir = resolve_run_dir(target=target, out=out, run_id=run_id)
     for sub in [
         "intake",
         "normative",
@@ -513,7 +542,12 @@ These topics were **not evaluated** in this technical run. They are follow-up re
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(
+        description=(
+            "Create and finalize privacy-audit runs under the audited repository "
+            f"(default <target>/{DEFAULT_RUNS_DIRNAME}/<run_id>/)."
+        )
+    )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_init = sub.add_parser("init")
@@ -522,20 +556,40 @@ def main() -> int:
     p_init.add_argument("--frameworks", default="")
     p_init.add_argument("--scope", default="read_audit")
     p_init.add_argument("--environment", default="dev")
+    p_init.add_argument(
+        "--target",
+        default=None,
+        help="Audited repository root (default: cwd). Ignored when --out is set.",
+    )
+    p_init.add_argument(
+        "--out",
+        default=None,
+        help=f"Exact run directory. Default: <target>/{DEFAULT_RUNS_DIRNAME}/<run_id>/",
+    )
 
     p_fin = sub.add_parser("finalize")
     p_fin.add_argument("--run-dir", required=True)
 
     p_demo = sub.add_parser("demo")
+    p_demo.add_argument(
+        "--target",
+        default=None,
+        help="Where to write the demo run (default: cwd).",
+    )
+    p_demo.add_argument("--out", default=None, help="Exact demo run directory.")
 
     args = parser.parse_args()
     if args.cmd == "init":
+        target = Path(args.target) if args.target else None
+        out = Path(args.out) if args.out else None
         run_dir = init_run(
             args.mode,
             [m for m in args.modules.split(",") if m],
             [f for f in args.frameworks.split(",") if f],
             args.scope,
             args.environment,
+            target=target,
+            out=out,
         )
         print(run_dir)
         return 0
@@ -544,7 +598,17 @@ def main() -> int:
         print(Path(args.run_dir) / "report" / "compliance-report.md")
         return 0
     if args.cmd == "demo":
-        run_dir = init_run("combined", ["eu-gdpr"], ["iso27701", "iso27001", "nist-pf", "asvs"], "read_audit", "dev")
+        target = Path(args.target) if args.target else None
+        out = Path(args.out) if args.out else None
+        run_dir = init_run(
+            "combined",
+            ["eu-gdpr"],
+            ["iso27701", "iso27001", "nist-pf", "asvs"],
+            "read_audit",
+            "dev",
+            target=target,
+            out=out,
+        )
         finding = {
             "id": "finding-demo-1",
             "status": "gap",

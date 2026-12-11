@@ -1,52 +1,62 @@
 #!/usr/bin/env python3
-"""Install the portable skill into the skill directories each agent documents.
+"""Install the portable skill (+ runtime) into agent skill directories.
+
+Happy paths:
+  python3 scripts/install_skill.py                  # didactic menu
+  python3 scripts/install_skill.py --agent cursor
+  python3 scripts/install_skill.py --agent all --update
 
 Default is --scope user so auditing an external repo does not copy tooling
 into the product under review. Use --scope project only for this engine
 monorepo or an explicit local skill checkout.
-
-Every destination below is taken from that product's docs (not inventing a
-"primary" vs "mirror" split). When a vendor lists several valid paths, we
-install into all of them so discovery works on every surface they support.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_SRC = ROOT / "skills" / "global-privacy-compliance-auditor"
 SKILL_NAME = "global-privacy-compliance-auditor"
+VERSION = "0.1.0"
+REPO_SLUG = "alejandrorodrom/privacy-compliance-engine"
+REPO_URL = f"https://github.com/{REPO_SLUG}"
+
+AGENT_CHOICES = (
+    "cursor",
+    "vscode-copilot",
+    "claude-code",
+    "codex",
+    "windsurf",
+    "all",
+)
+
+MENU = (
+    ("1", "cursor", "Cursor"),
+    ("2", "vscode-copilot", "VS Code / GitHub Copilot"),
+    ("3", "claude-code", "Claude Code"),
+    ("4", "codex", "Codex / ChatGPT"),
+    ("5", "windsurf", "Devin / Windsurf"),
+    ("6", "all", "All of the above (user-level)"),
+)
 
 
 @dataclass(frozen=True)
 class AgentSkillLayout:
-    """Paths from vendor docs for one --agent value."""
-
-    # Relative to --project-root (skills parent dirs)
     project_dirs: tuple[str, ...]
-    # Absolute user/home skill parent dirs
     user_dirs: tuple[Path, ...]
-    # Lines to append to project .gitignore on --scope project
     gitignore: tuple[str, ...]
-    # Short citation for --help / errors
     docs: str
+    native_hint: str
 
 
-# Sources (checked 2026-03):
-# - Cursor: https://cursor.com/docs/context/skills
-# - Copilot/VS Code: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference
-# - Claude Code: https://code.claude.com/docs/en/skills
-# - Codex: https://learn.chatgpt.com/docs/build-skills
-# - Devin Local (Windsurf): https://docs.windsurf.com/windsurf/cascade/skills
 AGENT_LAYOUTS: dict[str, AgentSkillLayout] = {
     "cursor": AgentSkillLayout(
-        # Docs: project .agents/skills + .cursor/skills;
-        # user ~/.agents/skills + ~/.cursor/skills.
-        # ~/.agents/skills is the only path both Agents Window and Terminal UI read.
         project_dirs=(".agents/skills", ".cursor/skills"),
         user_dirs=(
             Path.home() / ".agents" / "skills",
@@ -54,10 +64,12 @@ AGENT_LAYOUTS: dict[str, AgentSkillLayout] = {
         ),
         gitignore=(".agents/", ".cursor/skills/"),
         docs="https://cursor.com/docs/context/skills",
+        native_hint=(
+            "Cursor: after install, open any app repo and ask for the privacy audit. "
+            "Re-run with --update after pulling this engine repo."
+        ),
     ),
     "vscode-copilot": AgentSkillLayout(
-        # Copilot harness table: project .github/skills; personal ~/.copilot/skills.
-        # GitHub also documents ~/.agents/skills as a personal location.
         project_dirs=(".github/skills",),
         user_dirs=(
             Path.home() / ".copilot" / "skills",
@@ -65,17 +77,26 @@ AGENT_LAYOUTS: dict[str, AgentSkillLayout] = {
         ),
         gitignore=(".github/skills/",),
         docs="https://code.visualstudio.com/docs/agents/reference/agent-skills-reference",
+        native_hint=(
+            "VS Code Copilot (optional native): Command Palette → "
+            f"'Chat: Install Plugin from Source' → paste {REPO_URL} "
+            f"(or Add Marketplace → {REPO_SLUG})."
+        ),
     ),
     "claude-code": AgentSkillLayout(
-        # Docs: project .claude/skills/<name>; personal ~/.claude/skills/<name>.
         project_dirs=(".claude/skills",),
         user_dirs=(Path.home() / ".claude" / "skills",),
         gitignore=(".claude/skills/",),
         docs="https://code.claude.com/docs/en/skills",
+        native_hint=(
+            "Claude Code (optional native):\n"
+            f"  /plugin install {REPO_SLUG}\n"
+            f"  # or: claude plugin marketplace add {REPO_SLUG}\n"
+            "  # then: claude plugin install "
+            "global-privacy-compliance-auditor@privacy-compliance-engine"
+        ),
     ),
     "codex": AgentSkillLayout(
-        # Docs: REPO .agents/skills; USER $HOME/.agents/skills.
-        # Codex still loads legacy .codex/skills and ~/.codex/skills.
         project_dirs=(".agents/skills", ".codex/skills"),
         user_dirs=(
             Path.home() / ".agents" / "skills",
@@ -83,10 +104,14 @@ AGENT_LAYOUTS: dict[str, AgentSkillLayout] = {
         ),
         gitignore=(".agents/", ".codex/skills/"),
         docs="https://learn.chatgpt.com/docs/build-skills",
+        native_hint=(
+            "Codex (optional native):\n"
+            f"  codex plugin marketplace add {REPO_SLUG}\n"
+            "  codex plugin add "
+            "global-privacy-compliance-auditor@privacy-compliance-engine"
+        ),
     ),
     "windsurf": AgentSkillLayout(
-        # Devin Local docs: workspace .devin/skills (also .agents/skills and
-        # legacy .windsurf/skills); global ~/.config/devin/skills (also ~/.agents/skills).
         project_dirs=(".devin/skills", ".agents/skills", ".windsurf/skills"),
         user_dirs=(
             Path.home() / ".config" / "devin" / "skills",
@@ -94,6 +119,10 @@ AGENT_LAYOUTS: dict[str, AgentSkillLayout] = {
         ),
         gitignore=(".devin/", ".windsurf/", ".agents/"),
         docs="https://docs.windsurf.com/windsurf/cascade/skills",
+        native_hint=(
+            "Devin / Windsurf (optional native): Customize → Plugins → "
+            f"Add plugin → From repository → {REPO_SLUG}"
+        ),
     ),
 }
 
@@ -101,9 +130,14 @@ PROJECT_SCOPE_WARNING = """\
 WARNING: --scope project copies the skill into the project tree.
 Do NOT use this on a repository you only intend to audit (read-only target).
 Happy path: --scope user (default), then open any repo and ask for the audit.
-Skill / registry / collectors / audit-runs/ live in the engine clone (or user install).
-The audit target should stay free of skill/install writes.
+Skill + runtime live in the agent environment; audit artifacts go under the
+target repo at privacy-audit/run-<id>/.
 """
+
+ESSENTIAL_SCRIPTS = (
+    "write_audit_artifact.py",
+    "engine_paths.py",
+)
 
 
 def _ensure_gitignore(project_root: Path, entries: tuple[str, ...]) -> None:
@@ -131,14 +165,72 @@ def _ensure_gitignore(project_root: Path, entries: tuple[str, ...]) -> None:
     print(f"gitignore updated (+{', '.join(still_missing)}): {gitignore}")
 
 
-def _install_copy(dest: Path, *, force: bool) -> None:
+def _copy_tree(src: Path, dest: Path) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists():
-        if not force:
-            raise SystemExit(f"destination exists (use --force): {dest}")
+        shutil.rmtree(dest)
+    shutil.copytree(src, dest)
+
+
+def _copy_registry(dest_registry: Path) -> None:
+    if dest_registry.exists():
+        shutil.rmtree(dest_registry)
+    dest_registry.mkdir(parents=True, exist_ok=True)
+    src = ROOT / "registry"
+    for name in ("catalog.json", "jurisdictions", "frameworks", "platforms"):
+        item = src / name
+        if item.is_file():
+            shutil.copy2(item, dest_registry / name)
+        elif item.is_dir():
+            shutil.copytree(item, dest_registry / name)
+    sources = dest_registry / "sources"
+    sources.mkdir(exist_ok=True)
+    keep = src / "sources" / ".gitkeep"
+    if keep.is_file():
+        shutil.copy2(keep, sources / ".gitkeep")
+    else:
+        (sources / ".gitkeep").write_text("", encoding="utf-8")
+
+
+def _install_runtime(engine_dir: Path) -> None:
+    """Materialize portable runtime next to the skill (registry/collectors/scripts)."""
+    if engine_dir.exists():
+        shutil.rmtree(engine_dir)
+    engine_dir.mkdir(parents=True, exist_ok=True)
+    _copy_registry(engine_dir / "registry")
+    _copy_tree(ROOT / "collectors", engine_dir / "collectors")
+    scripts_dest = engine_dir / "scripts"
+    scripts_dest.mkdir(parents=True, exist_ok=True)
+    for name in ESSENTIAL_SCRIPTS:
+        src = ROOT / "scripts" / name
+        if not src.is_file():
+            raise SystemExit(f"missing essential script: {src}")
+        shutil.copy2(src, scripts_dest / name)
+    marker = {
+        "name": "privacy-compliance-engine",
+        "version": VERSION,
+        "layout": "skill-engine-bundle",
+        "repo": REPO_URL,
+        "note": "Write audit artifacts under the audited repo: privacy-audit/run-<id>/",
+    }
+    (engine_dir / "ENGINE_ROOT.json").write_text(
+        json.dumps(marker, indent=2) + "\n", encoding="utf-8"
+    )
+
+
+def _install_copy(dest: Path, *, update: bool, force: bool) -> None:
+    if dest.exists():
+        if not (update or force):
+            raise SystemExit(
+                f"destination exists (use --update or --force): {dest}"
+            )
+        if update and not force:
+            print(f"updating existing install → {dest}")
         shutil.rmtree(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(SKILL_SRC, dest)
-    print(f"installed {SKILL_NAME} -> {dest}")
+    _install_runtime(dest / "engine")
+    print(f"installed {SKILL_NAME} (+ engine runtime) -> {dest}")
 
 
 def _dest_parents(
@@ -153,33 +245,85 @@ def _dest_parents(
     return list(layout.user_dirs)
 
 
+def _prompt_agent() -> str:
+    print("Install Global Privacy Compliance Auditor — choose a platform:\n")
+    for num, _key, label in MENU:
+        print(f"  {num}) {label}")
+    print()
+    raw = input("Enter number [1-6]: ").strip()
+    for num, key, _label in MENU:
+        if raw == num:
+            return key
+    raise SystemExit(f"invalid choice: {raw!r} (expected 1-6)")
+
+
+def _install_agent(
+    agent: str,
+    *,
+    scope: str,
+    project_root: Path | None,
+    update: bool,
+    force: bool,
+    ensure_gitignore: bool,
+) -> None:
+    layout = AGENT_LAYOUTS[agent]
+    if scope == "project":
+        print(PROJECT_SCOPE_WARNING, end="")
+        assert project_root is not None
+        if ensure_gitignore:
+            _ensure_gitignore(project_root, layout.gitignore)
+        else:
+            print(
+                "Reminder: add these to .gitignore so the skill does not land in PRs: "
+                + ", ".join(layout.gitignore)
+            )
+
+    print(f"docs: {layout.docs}")
+    parents = _dest_parents(layout, scope=scope, project_root=project_root)
+    for parent in parents:
+        _install_copy(parent / SKILL_NAME, update=update, force=force)
+    print(layout.native_hint)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=(
-            "Install the portable privacy auditor skill into the directories "
-            "documented by each agent. Default scope is user-level so audit "
-            "targets stay unmodified."
+            "Install the privacy auditor skill (+ runtime) into agent skill "
+            "directories. Default scope is user-level so audit targets stay clean."
         ),
         epilog=(
-            "Skill location ≠ audit target. Install once with --scope user; "
-            "point inventory/MCP at the target path. Prefer running collectors "
-            "and writing audit-runs/ from the engine clone."
+            "Artifacts belong in the audited repo under privacy-audit/run-<id>/. "
+            "Skill/runtime stay in the agent environment (or this installer output)."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("--agent", required=True, choices=sorted(AGENT_LAYOUTS))
+    parser.add_argument(
+        "--agent",
+        choices=AGENT_CHOICES,
+        default=None,
+        help="Target agent (omit for interactive menu). 'all' installs every user layout.",
+    )
     parser.add_argument(
         "--scope",
         choices=["project", "user"],
         default="user",
-        help="user (default): home skill dirs from vendor docs; project: only for this engine monorepo",
+        help="user (default): home skill dirs; project: only for this engine monorepo",
     )
     parser.add_argument(
         "--project-root",
         default=".",
         help="Used only with --scope project (destination repo root)",
     )
-    parser.add_argument("--force", action="store_true")
+    parser.add_argument(
+        "--update",
+        action="store_true",
+        help="Refresh an existing install from this engine checkout",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Overwrite existing install without the softer --update message",
+    )
     parser.add_argument(
         "--ensure-gitignore",
         action=argparse.BooleanOptionalAction,
@@ -188,37 +332,51 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    layout = AGENT_LAYOUTS[args.agent]
+    if not SKILL_SRC.is_dir():
+        raise SystemExit(f"skill source missing: {SKILL_SRC}")
+
+    agent = args.agent or _prompt_agent()
     project_root: Path | None = None
     if args.scope == "project":
-        print(PROJECT_SCOPE_WARNING, end="")
         project_root = Path(args.project_root).resolve()
-        if args.ensure_gitignore:
-            _ensure_gitignore(project_root, layout.gitignore)
-        else:
-            print(
-                "Reminder: add these to .gitignore so the skill does not land in PRs: "
-                + ", ".join(layout.gitignore)
-            )
 
-    parents = _dest_parents(layout, scope=args.scope, project_root=project_root)
-    print(f"docs: {layout.docs}")
-    for parent in parents:
-        _install_copy(parent / SKILL_NAME, force=args.force)
+    agents = list(AGENT_LAYOUTS) if agent == "all" else [agent]
+    if agent == "all" and args.scope == "project":
+        raise SystemExit("--agent all is only supported with --scope user")
 
-    if args.scope == "user":
-        print(
-            "Next: open any app repo in the agent and request the audit. "
-            "Do not re-run install against the audit target. "
-            f"Keep audit-runs/ under the engine root ({ROOT})."
+    for name in agents:
+        print(f"\n=== {name} ===")
+        _install_agent(
+            name,
+            scope=args.scope,
+            project_root=project_root,
+            update=args.update or args.force,
+            force=args.force,
+            ensure_gitignore=args.ensure_gitignore,
         )
-        if args.agent == "cursor":
-            print(
-                "Note: enable Sync Skills (Settings → Agents) if you need "
-                "~/.cursor/skills/ in Cloud Agents; ~/.agents/skills is local-only."
-            )
+
+    print(
+        "\nNext: open the app repo you want to audit and ask for the privacy audit. "
+        "Do not re-run install against the audit target. "
+        "Artifacts appear under privacy-audit/run-<id>/ in that repo. "
+        f"To refresh after updating this engine ({ROOT}): "
+        "python3 scripts/install_skill.py --agent <name> --update"
+    )
+    if "cursor" in agents or agent == "all":
+        print(
+            "Note (Cursor): enable Sync Skills (Settings → Agents) if you need "
+            "~/.cursor/skills/ in Cloud Agents; ~/.agents/skills is local-only."
+        )
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except EOFError:
+        print(
+            "\nNo interactive input. Pass --agent cursor|vscode-copilot|claude-code|"
+            "codex|windsurf|all",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)

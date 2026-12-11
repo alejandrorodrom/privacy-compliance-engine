@@ -8,10 +8,10 @@ Spanish guide: [`README.es.md`](README.es.md)
 
 - Skill: `skills/global-privacy-compliance-auditor/` (intake → scan → collectors → compliance report)
 - Registry: jurisdictions, frameworks (ISO/NIST/ASVS baseline + optionals), platforms
-- Read-only inventory scanner + MCP stdio server
-- Collectors (high + medium vendors) that probe **user-owned** CLI sessions without capturing secrets
-- Audit-run artifacts under `audit-runs/` ending in a **compliance report**
-- Adapters: Copilot, Windsurf, Cursor, Codex, Claude Code
+- Read-only inventory scanner + MCP stdio server (optional)
+- Collectors that probe **user-owned** CLI sessions without capturing secrets
+- Audit artifacts under the **audited repo**: `privacy-audit/run-<id>/`
+- Adapters: Copilot, Windsurf/Devin, Cursor, Codex, Claude Code
 
 ## Authority order
 
@@ -26,32 +26,67 @@ Spanish guide: [`README.es.md`](README.es.md)
 | **Python** | **≥ 3.10** | Scripts, collectors, tests. **Stdlib only** — no `pip install` for the engine itself. |
 | **Node.js** | **≥ 20** | Only if you build/run the MCP server (`mcp-server/`). See `mcp-server/package.json`. |
 
-Optional CLIs (aws, gcloud, doctl, etc.) are used by collectors when you declare those platforms; they are not Python package dependencies.
+## Install (pick one)
 
-Declared in [`pyproject.toml`](pyproject.toml) (`requires-python`).
+Install the skill/plugin into the **agent environment**, then open the app you want to audit. Do **not** copy tooling into the product repo.
 
-## Quick start
+### Option A — Native (by platform)
+
+| Platform | One-step install |
+|---|---|
+| **VS Code + Copilot** | Command Palette → *Chat: Install Plugin from Source* → paste `https://github.com/alejandrorodrom/privacy-compliance-engine` (or Add Marketplace → `alejandrorodrom/privacy-compliance-engine`) |
+| **Claude Code** | `/plugin install alejandrorodrom/privacy-compliance-engine` |
+| **Codex** | `codex plugin marketplace add alejandrorodrom/privacy-compliance-engine` then `codex plugin add global-privacy-compliance-auditor@privacy-compliance-engine` |
+| **Devin / Windsurf** | Customize → Plugins → *Add plugin* → *From repository* → `alejandrorodrom/privacy-compliance-engine` |
+| **Cursor** | Use Option B (`install_skill.py --agent cursor`) |
+
+Then: open the **app repo** → ask for the privacy audit → artifacts appear under `privacy-audit/` in that repo.
+
+### Option B — One command (any platform)
+
+From a checkout of this engine (developers / Cursor / fallback):
+
+```bash
+python3 scripts/install_skill.py                  # didactic menu
+python3 scripts/install_skill.py --agent cursor   # or: vscode-copilot | claude-code | codex | windsurf | all
+python3 scripts/install_skill.py --agent all --update
+```
+
+This copies the skill **and** a portable `engine/` runtime (registry + collectors + artifact scripts) into user skill dirs. After you `git pull` this repo, re-run with `--update`.
+
+| Piece | Where |
+|---|---|
+| Skill + registry + collectors | Agent install (plugin or `~/.…/skills/…/engine/`) |
+| Report / findings / inventory | `<audited-repo>/privacy-audit/run-<id>/` |
+
+### `install_skill.py` flags
+
+| Flag | Default | Notes |
+|---|---|---|
+| `--agent` | *(menu if omitted)* | `cursor`, `vscode-copilot`, `claude-code`, `codex`, `windsurf`, `all` |
+| `--scope` | `user` | `user` or `project` (project only for this monorepo) |
+| `--update` | off | Refresh an existing install |
+| `--force` | off | Overwrite without the softer update message |
+| `--project-root` | `.` | Only with `--scope project` |
+
+```bash
+python3 scripts/install_skill.py --help
+```
+
+## Quick start (developers)
 
 ```bash
 # Validate catalog
 python3 scripts/validate_normative_catalog.py
 
-# Optional: fetch mirrors / refresh versions
-python3 scripts/fetch_normative_sources.py
-python3 scripts/check_normative_versions.py --update
-
-# Demo audit run + report
-python3 scripts/write_audit_artifact.py demo
+# Demo audit run + report (writes under cwd/privacy-audit/ by default)
+python3 scripts/write_audit_artifact.py demo --target /path/to/app
 
 # Inventory scan (identifiers only)
 python3 skills/global-privacy-compliance-auditor/scripts/privacy_inventory.py \
-  --root . --output /tmp/privacy-inventory.json
+  --root /path/to/app --output /tmp/privacy-inventory.json
 
-# Install skill once at user level (do NOT install into the audited app repo)
-python3 scripts/install_skill.py --agent cursor          # or: vscode-copilot | claude-code | codex | windsurf
-# Then open any target repo and ask for the audit; keep audit-runs/ in this engine clone
-
-# MCP
+# MCP (optional)
 cd mcp-server && npm install && npm run build
 
 # Package ZIPs
@@ -67,40 +102,6 @@ Ask first (didactic prompts in the user’s language):
 3. **combined** — law + baseline (+ optional extras)
 
 Missing country → GitHub issue template + optional standards mode. See `.github/ISSUE_TEMPLATE/suggest-jurisdiction-module.yml`.
-
-## Skill location vs audit target
-
-| Piece | Where |
-|---|---|
-| Skill install | **User scope (default)** — paths each vendor documents (see table below). Never into the audited app. |
-| Registry / collectors / MCP / `audit-runs/` | This engine clone |
-| App under review | Read-only target; no skill/install writes |
-
-`python3 scripts/install_skill.py --agent <name>` writes into **all** documented dirs for that agent:
-
-| `--agent` | User paths (default) | Project paths (advanced) |
-|---|---|---|
-| `cursor` | `~/.agents/skills`, `~/.cursor/skills` | `.agents/skills`, `.cursor/skills` |
-| `vscode-copilot` | `~/.copilot/skills`, `~/.agents/skills` | `.github/skills` |
-| `claude-code` | `~/.claude/skills` | `.claude/skills` |
-| `codex` | `~/.agents/skills`, `~/.codex/skills` | `.agents/skills`, `.codex/skills` |
-| `windsurf` | `~/.config/devin/skills`, `~/.agents/skills` | `.devin/skills`, `.agents/skills`, `.windsurf/skills` |
-
-Details + MCP: `adapters/<agent>/`. `--scope project` only for this monorepo or an explicit local skill checkout.
-
-### `install_skill.py` flags
-
-| Flag | Default | Notes |
-|---|---|---|
-| `--agent` | *(required)* | `cursor`, `vscode-copilot`, `claude-code`, `codex`, `windsurf` |
-| `--scope` | `user` | `user` or `project` |
-| `--project-root` | `.` | Only with `--scope project` |
-| `--force` | off | Overwrite if the skill folder already exists |
-| `--ensure-gitignore` / `--no-ensure-gitignore` | on | Only with `--scope project` |
-
-```bash
-python3 scripts/install_skill.py --help
-```
 
 ## Hard limits
 

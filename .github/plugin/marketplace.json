@@ -1,0 +1,20 @@
+{
+  "name": "privacy-compliance-engine",
+  "owner": {
+    "name": "alejandrorodrom",
+    "url": "https://github.com/alejandrorodrom"
+  },
+  "metadata": {
+    "description": "Marketplace for the Global Privacy Compliance Auditor plugin (VS Code / GitHub Copilot).",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "global-privacy-compliance-auditor",
+      "source": ".",
+      "description": "Privacy compliance investigation skill: jurisdictions, standards baseline, collectors, and privacy-audit artifacts in the audited repo. Not legal advice or certification.",
+      "version": "0.1.0",
+      "keywords": ["privacy", "compliance", "audit", "gdpr", "lgpd"]
+    }
+  ]
+}

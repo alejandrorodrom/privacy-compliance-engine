@@ -32,7 +32,22 @@ except ImportError:  # script-style: python3 collectors/runner.py
         write_check,
     )
 
-ROOT = Path(__file__).resolve().parents[1]
+def _resolve_engine_root() -> Path:
+    """Prefer shared resolver; fall back to collectors/ parent (monorepo or skill/engine/)."""
+    try:
+        import sys
+
+        scripts = Path(__file__).resolve().parents[1] / "scripts"
+        if scripts.is_dir() and str(scripts) not in sys.path:
+            sys.path.insert(0, str(scripts))
+        from engine_paths import resolve_engine_root
+
+        return resolve_engine_root()
+    except Exception:
+        return Path(__file__).resolve().parents[1]
+
+
+ROOT = _resolve_engine_root()
 
 
 def _load_handlers(platform_id: str) -> dict[str, Handler]:

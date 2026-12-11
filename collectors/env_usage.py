@@ -29,6 +29,7 @@ SKIP_DIRS = {
     "target",
     "vendor",
     "audit-runs",
+    "privacy-audit",
     ".cursor",
     ".turbo",
     ".nuxt",

@@ -1,30 +1,28 @@
 # Adapter: Claude Code
 
-## Happy path (recommended)
+## Happy path (native)
 
-```bash
-python3 scripts/install_skill.py --agent claude-code
-# --scope user (default) → ~/.claude/skills/global-privacy-compliance-auditor/
+```text
+/plugin install alejandrorodrom/privacy-compliance-engine
 ```
 
-Install once at user level; then audit any repo without copying the skill into it.
-
-| Piece | Where |
-|---|---|
-| Skill | `~/.claude/skills/…` |
-| Registry / collectors / `audit-runs/` | Engine clone |
-| Audit target | App repo — read-only for install |
-
-## MCP
-
-Build the TypeScript server, then add a stdio MCP entry pointing at `mcp-server/dist/index.js` with **`cwd` = engine root**.
-
-## Project scope (advanced)
+Or:
 
 ```bash
-python3 scripts/install_skill.py --agent claude-code --scope project --project-root .
+claude plugin marketplace add alejandrorodrom/privacy-compliance-engine
+claude plugin install global-privacy-compliance-auditor@privacy-compliance-engine --scope user
 ```
 
-→ `./.claude/skills/…` (gitignore updated unless `--no-ensure-gitignore`). Do not use project scope on an audit-only target.
+Open the app repo and request the audit. Artifacts: `privacy-audit/run-<id>/` in that repo.
+
+## Alternative — one command
+
+```bash
+python3 scripts/install_skill.py --agent claude-code --update
+```
+
+→ `~/.claude/skills/…` + `engine/` runtime.
+
+Manifests in this repo: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`.
 
 Investigation aid only — not legal advice or certification.

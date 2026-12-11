@@ -1,20 +1,34 @@
-# Local marketplace
+# Local marketplaces & plugin install
 
-This starter ships a local plugin marketplace stub at `.agents/plugins/marketplace.json` for Codex / ChatGPT desktop style installs.
+This repository is both the **plugin** and a **marketplace catalog** for several agent clients. Prefer installing into the agent environment; write audit artifacts under the audited app at `privacy-audit/run-<id>/`.
 
-## Use
+Repo slug: `alejandrorodrom/privacy-compliance-engine`
 
-1. Point the agent/plugin loader at this repository root (or the packaged plugin ZIP) — that is the **engine**, not the app under audit.
-2. Install the skill once at user level: `python3 scripts/install_skill.py --agent codex` (default `--scope user`).
-3. Build MCP: `cd mcp-server && npm install && npm run build`.
-4. Register the stdio MCP server (`node mcp-server/dist/index.js`) with **cwd = engine root**, as documented in each adapter.
+## Manifests shipped
 
-Do not install the skill into the audit target. Skill / registry / collectors / `audit-runs/` stay on the engine (or user skill path); the target is scanned read-only.
+| Client | Manifest / catalog |
+|---|---|
+| VS Code / Copilot (Agent Plugins 1.0) | Root `plugin.json` (`$schema`) + `.github/plugin/marketplace.json` |
+| Claude Code | `.claude-plugin/plugin.json` + `.claude-plugin/marketplace.json` |
+| Codex / ChatGPT | `.codex-plugin/plugin.json` + `.agents/plugins/marketplace.json` |
+| Devin / Windsurf | `skills/*/SKILL.md` (Install *From repository*) |
+| Cursor | `scripts/install_skill.py` (user skill dirs + `engine/` runtime) |
 
-## Not used by
+## Native install (summary)
 
-- **GitHub Copilot / VS Code** — use `adapters/vscode-copilot/` (`~/.copilot/skills/` + `~/.agents/skills/`; not the Codex `plugin.json` marketplace).
-- **Windsurf / Devin Local** — use `adapters/windsurf/` (`~/.config/devin/skills/` + `~/.agents/skills/`).
-- **Cursor** — use `adapters/cursor/` (`~/.agents/skills/` + `~/.cursor/skills/`; user-scope is the happy path).
+- **Copilot:** *Chat: Install Plugin from Source* → GitHub URL, or Add Marketplace → `owner/repo`
+- **Claude Code:** `/plugin install owner/repo` or `claude plugin marketplace add owner/repo`
+- **Codex:** `codex plugin marketplace add owner/repo` then `codex plugin add …`
+- **Devin:** Customize → Plugins → From repository
+
+## Unified fallback
+
+```bash
+python3 scripts/install_skill.py --agent all --update
+```
+
+## MCP (optional)
+
+Build once: `cd mcp-server && npm install && npm run build`. Point stdio MCP at `mcp-server/dist/index.js` with engine/plugin root as cwd when using a full checkout. Artifact outputs should still target the audited repo (`privacy-audit/`).
 
 Disclaimer: investigation aid only; not legal advice; not certification.

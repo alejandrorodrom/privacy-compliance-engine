@@ -3,7 +3,7 @@
 Use when a platform secrets/env hygiene check returns `gap` with
 `agent_followup.required=true` or `unrecognized_env_candidates`.
 
-1. Read the check artifact under `audit-runs/<run>/platforms/<id>/checks/*secrets*` (or `*keys*`).
+1. Read the check artifact under `privacy-audit/<run>/platforms/<id>/checks/*secrets*` (or `*keys*`) in the **audited repo**.
 2. For each `unrecognized_env_candidates[]` entry, open `path` at `line`.
 3. Identify the framework/API that reads configuration/env.
 4. Extract **names only** (never values). Update the finding / write a short note artifact.

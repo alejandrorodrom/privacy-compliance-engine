@@ -1,29 +1,1095 @@
 {
   "id": "nist-csf",
   "display_name": "NIST Cybersecurity Framework",
-  "user_label_es": "NIST CSF — gestión de riesgos de ciberseguridad",
-  "user_label_en": "NIST CSF — cybersecurity risk management",
+  "user_label_es": "NIST CSF 2.0 — gestión de riesgos de ciberseguridad",
+  "user_label_en": "NIST CSF 2.0 — cybersecurity risk management",
   "type": "guidance",
   "canonical_url": "https://www.nist.gov/cyberframework",
-  "citation": "NIST CSF",
+  "citation": "NIST Cybersecurity Framework 2.0 (CSWP 29) — verify official Core; tech-scope readiness only",
   "review_status": "unverified",
   "redistribution": "mirror_ok",
   "update_policy": "latest",
   "source": "standards_body",
   "baseline": false,
-  "version": "check-remote",
+  "version": "research-v3-tech-scope-point-by-point-csf20",
   "version_check_url": "https://www.nist.gov/cyberframework",
+  "tech_scope": true,
+  "report_mode": "point_by_point",
+  "applicability": "Alcance técnico: verificación punto a punto de señales ingenieriles alineadas a las seis Functions del NIST CSF 2.0 (Govern, Identify, Protect, Detect, Respond, Recover). No es certificación NIST ni perfil organizacional formal Current/Target. Fuera de alcance: políticas documentales GV.PO, awareness training presencial, oversight de la dirección y evaluación ERM completa. Verificar contra el Core oficial NIST.",
   "controls": [
     {
+      "id": "nist-csf:govern",
+      "title": "Govern (GV)",
+      "summary": "Tech-adjacent governance, IAM duties and supply-chain risk signals."
+    },
+    {
+      "id": "nist-csf:identify",
+      "title": "Identify (ID)",
+      "summary": "Asset inventory, risk signals and improvement tracking."
+    },
+    {
       "id": "nist-csf:protect",
-      "title": "Protect",
-      "summary": "CSF Protect function (stub)."
+      "title": "Protect (PR)",
+      "summary": "Access, data security, platform hardening and resilience (legacy id)."
     },
     {
       "id": "nist-csf:detect",
-      "title": "Detect",
-      "summary": "CSF Detect function (stub)."
+      "title": "Detect (DE)",
+      "summary": "Continuous monitoring, logging and adverse-event analysis (legacy id)."
+    },
+    {
+      "id": "nist-csf:respond",
+      "title": "Respond (RS)",
+      "summary": "Incident containment, evidence, comms and mitigation tracking."
+    },
+    {
+      "id": "nist-csf:recover",
+      "title": "Recover (RC)",
+      "summary": "Restore capability, testing, backup integrity and recovery comms."
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+  "tech_checks": [
+    {
+      "id": "nist-csf-tc-01-policy-as-code-gates",
+      "control_id": "nist-csf:govern",
+      "domain": "govern",
+      "title_es": "Policy-as-code / gates de ciberseguridad",
+      "title_en": "Cybersecurity policy-as-code / gates",
+      "summary_es": "Reglas automatizadas que bloquean configs o deploys inseguros (OPA, CI policies).",
+      "summary_en": "Automated rules blocking insecure configs or deploys (OPA, CI policies).",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "OPA/Conftest",
+        "CI security gates",
+        "Admission controllers"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-02-roles-in-iam",
+      "control_id": "nist-csf:govern",
+      "domain": "govern",
+      "title_es": "Roles y responsabilidades reflejados en IAM",
+      "title_en": "Roles and responsibilities reflected in IAM",
+      "summary_es": "Separación técnica de roles (ops, security, deploy) con privilegios acotados.",
+      "summary_en": "Technical role separation (ops, security, deploy) with bounded privileges.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Least-privilege roles",
+        "Break-glass",
+        "SoD in cloud IAM"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-03-supply-chain-inventory",
+      "control_id": "nist-csf:govern",
+      "domain": "supply-chain",
+      "title_es": "Inventario de cadena de suministro digital",
+      "title_en": "Digital supply-chain inventory",
+      "summary_es": "Dependencias, imágenes base y vendors con acceso al sistema inventariados.",
+      "summary_en": "Dependencies, base images and vendors with system access inventoried.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "SBOM",
+        "Vendor SDK list",
+        "Base image registry"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-04-supplier-access-controls",
+      "control_id": "nist-csf:govern",
+      "domain": "supply-chain",
+      "title_es": "Controles de acceso a suppliers / partners",
+      "title_en": "Supplier / partner access controls",
+      "summary_es": "Credenciales de terceros con alcance mínimo, rotación y audit trail.",
+      "summary_en": "Third-party credentials with minimal scope, rotation and audit trail.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Scoped OAuth",
+        "Vendor keys vaulted",
+        "Egress allowlist"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-05-asset-inventory",
+      "control_id": "nist-csf:identify",
+      "domain": "assets",
+      "title_es": "Inventario de activos (HW/SW/servicios/datos)",
+      "title_en": "Asset inventory (HW/SW/services/data)",
+      "summary_es": "Catálogo técnico de sistemas, stores, cuentas cloud y repos en alcance.",
+      "summary_en": "Technical catalog of systems, stores, cloud accounts and repos in scope.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "CMDB/as-code",
+        "Cloud inventory",
+        "Service ownership tags"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-06-software-inventory",
+      "control_id": "nist-csf:identify",
+      "domain": "assets",
+      "title_es": "Inventario de software / dependencias",
+      "title_en": "Software / dependency inventory",
+      "summary_es": "Lockfiles, SBOMs o inventarios de paquetes por servicio.",
+      "summary_en": "Lockfiles, SBOMs or per-service package inventories.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "SBOM",
+        "package-lock/poetry.lock",
+        "Container image SBOM"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-07-data-flow-map",
+      "control_id": "nist-csf:identify",
+      "domain": "assets",
+      "title_es": "Mapa de flujos de datos / confianza",
+      "title_en": "Data-flow / trust-boundary map",
+      "summary_es": "Flujos entre servicios y fronteras de confianza representados o generados.",
+      "summary_en": "Flows among services and trust boundaries represented or generated.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Architecture diagrams",
+        "Service mesh edges",
+        "IaC peer refs"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-08-vuln-risk-signals",
+      "control_id": "nist-csf:identify",
+      "domain": "risk",
+      "title_es": "Señales de riesgo / vulnerabilidades conocidas",
+      "title_en": "Risk signals / known vulnerabilities",
+      "summary_es": "CVE y hallazgos priorizados por exposición de activos críticos.",
+      "summary_en": "CVEs and findings prioritized by exposure of critical assets.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "CVE dashboards",
+        "EPSS/priority tags",
+        "Critical asset labels"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-09-threat-intel-feeds",
+      "control_id": "nist-csf:identify",
+      "domain": "risk",
+      "title_es": "Integración de threat intel / IOC (si aplica)",
+      "title_en": "Threat intel / IOC integration (if applicable)",
+      "summary_es": "Feeds o reglas que enriquecen detección con indicadores externos.",
+      "summary_en": "Feeds or rules enriching detection with external indicators.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "IOC feeds",
+        "SIEM intel packs",
+        "Blocklists updated"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-10-findings-remediation-tracking",
+      "control_id": "nist-csf:identify",
+      "domain": "improvement",
+      "title_es": "Seguimiento técnico de hallazgos / remediación",
+      "title_en": "Technical findings / remediation tracking",
+      "summary_es": "Tickets o issues vinculados a vulns/misconfigs con estado y due date.",
+      "summary_en": "Tickets or issues linked to vulns/misconfigs with status and due date.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Security issue labels",
+        "SLA fields",
+        "Auto-opened CVE tickets"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-11-identity-lifecycle",
+      "control_id": "nist-csf:protect",
+      "domain": "access",
+      "title_es": "Ciclo de vida de identidades",
+      "title_en": "Identity lifecycle",
+      "summary_es": "Altas/bajas auditables; offboarding revoca acceso.",
+      "summary_en": "Auditable joiner/leaver; offboarding revokes access.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "IdP provisioning",
+        "Deprovision",
+        "No orphans"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-12-mfa-authn",
+      "control_id": "nist-csf:protect",
+      "domain": "access",
+      "title_es": "Autenticación reforzada / MFA",
+      "title_en": "Strong authentication / MFA",
+      "summary_es": "MFA en accesos humanos a sistemas y consolas sensibles.",
+      "summary_en": "MFA for human access to sensitive systems and consoles.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "IdP MFA",
+        "Cloud MFA",
+        "Phishing-resistant where used"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-13-least-privilege",
+      "control_id": "nist-csf:protect",
+      "domain": "access",
+      "title_es": "Mínimo privilegio / RBAC",
+      "title_en": "Least privilege / RBAC",
+      "summary_es": "Roles con alcance mínimo; sin wildcards amplios en prod.",
+      "summary_en": "Roles with minimal scope; no broad wildcards in prod.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Scoped IAM",
+        "Deny-by-default",
+        "Periodic access review exports"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-14-privileged-access",
+      "control_id": "nist-csf:protect",
+      "domain": "access",
+      "title_es": "Acceso privilegiado controlado",
+      "title_en": "Controlled privileged access",
+      "summary_es": "Admin JIT/vaulted; sin shared root permanente.",
+      "summary_en": "JIT/vaulted admin; no standing shared root.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "PAM/JIT",
+        "Vaulted creds",
+        "Named admins"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-15-encryption-at-rest",
+      "control_id": "nist-csf:protect",
+      "domain": "data",
+      "title_es": "Cifrado en reposo",
+      "title_en": "Encryption at rest",
+      "summary_es": "Stores sensibles cifrados (gestionado o CMEK).",
+      "summary_en": "Sensitive stores encrypted (managed or CMEK).",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Volume encryption",
+        "CMEK",
+        "Encrypted backups"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-16-encryption-in-transit",
+      "control_id": "nist-csf:protect",
+      "domain": "data",
+      "title_es": "Cifrado en tránsito",
+      "title_en": "Encryption in transit",
+      "summary_es": "TLS en bordes y hacia backends sensibles.",
+      "summary_en": "TLS at edges and toward sensitive backends.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "HTTPS only",
+        "mTLS",
+        "TLS policy"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-17-secret-management",
+      "control_id": "nist-csf:protect",
+      "domain": "data",
+      "title_es": "Gestión de secretos / claves",
+      "title_en": "Secret / key management",
+      "summary_es": "Secretos fuera del código; rotación y acceso auditado.",
+      "summary_en": "Secrets out of code; rotation and audited access.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Vault/KMS",
+        "No secrets in git",
+        "Rotation"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-18-hardening-baselines",
+      "control_id": "nist-csf:protect",
+      "domain": "platform",
+      "title_es": "Baselines de hardening de plataformas",
+      "title_en": "Platform hardening baselines",
+      "summary_es": "Imágenes/hosts endurecidos (CIS-like, minimal OS, secure defaults).",
+      "summary_en": "Hardened images/hosts (CIS-like, minimal OS, secure defaults).",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Hardened AMIs/images",
+        "CIS benchmarks",
+        "Disabled unused services"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-19-secure-config-management",
+      "control_id": "nist-csf:protect",
+      "domain": "platform",
+      "title_es": "Gestión de configuración segura",
+      "title_en": "Secure configuration management",
+      "summary_es": "Configs versionadas; drift detectado; cambios vía IaC/CI.",
+      "summary_en": "Versioned configs; drift detected; changes via IaC/CI.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "IaC",
+        "Config drift alerts",
+        "GitOps"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-20-vuln-patch-management",
+      "control_id": "nist-csf:protect",
+      "domain": "platform",
+      "title_es": "Gestión de vulnerabilidades / parches",
+      "title_en": "Vulnerability / patch management",
+      "summary_es": "Escaneo y remediación priorizada de hosts, contenedores y deps.",
+      "summary_en": "Prioritized scanning and remediation of hosts, containers and deps.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "CVE scan",
+        "Patch SLAs",
+        "Dependabot/renovate"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-21-malware-edr",
+      "control_id": "nist-csf:protect",
+      "domain": "platform",
+      "title_es": "Protección malware / EDR en endpoints relevantes",
+      "title_en": "Malware / EDR protection on relevant endpoints",
+      "summary_es": "EDR/AV o controles equivalentes en hosts administrados en alcance.",
+      "summary_en": "EDR/AV or equivalent on managed in-scope hosts.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "EDR agents",
+        "Image scanning",
+        "Runtime security"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-22-network-segmentation",
+      "control_id": "nist-csf:protect",
+      "domain": "network",
+      "title_es": "Segmentación de red / microsegmentación",
+      "title_en": "Network / micro-segmentation",
+      "summary_es": "Segmentos restringidos para stores/APIs sensibles; egress controlado.",
+      "summary_en": "Restricted segments for sensitive stores/APIs; controlled egress.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Private subnets",
+        "Security groups",
+        "Service mesh policies"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-23-boundary-protection",
+      "control_id": "nist-csf:protect",
+      "domain": "network",
+      "title_es": "Protección de frontera / exposición",
+      "title_en": "Boundary protection / exposure",
+      "summary_es": "Servicios públicos limitados; WAF/ACL; sin admin ports abiertos.",
+      "summary_en": "Limited public services; WAF/ACL; no open admin ports.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "WAF",
+        "SG/NACL",
+        "No 22/3389 public"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-24-backup-resilience",
+      "control_id": "nist-csf:protect",
+      "domain": "resilience",
+      "title_es": "Backups y resiliencia de infraestructura",
+      "title_en": "Backups and infrastructure resilience",
+      "summary_es": "Backups automatizados; multi-AZ/diseño resiliente donde aplique.",
+      "summary_en": "Automated backups; multi-AZ/resilient design where applicable.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Scheduled backups",
+        "Multi-AZ",
+        "Cross-region copy"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-25-secure-sdlc-gates",
+      "control_id": "nist-csf:protect",
+      "domain": "sdlc",
+      "title_es": "Gates de seguridad en SDLC",
+      "title_en": "Secure SDLC gates",
+      "summary_es": "SAST/SCA/secret scan en CI antes de merge/deploy.",
+      "summary_en": "SAST/SCA/secret scan in CI before merge/deploy.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "CI security jobs",
+        "PR required checks",
+        "Secret scanning"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-26-env-separation",
+      "control_id": "nist-csf:protect",
+      "domain": "sdlc",
+      "title_es": "Separación de entornos",
+      "title_en": "Environment separation",
+      "summary_es": "Dev/stage/prod separados; secretos y datos de prod aislados.",
+      "summary_en": "Dev/stage/prod separated; prod secrets and data isolated.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Env-scoped creds",
+        "Network isolation",
+        "No prod data in dev"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-27-continuous-monitoring",
+      "control_id": "nist-csf:detect",
+      "domain": "monitoring",
+      "title_es": "Monitoreo continuo de sistemas",
+      "title_en": "Continuous system monitoring",
+      "summary_es": "Telemetría de hosts, redes y apps con cobertura de componentes críticos.",
+      "summary_en": "Host, network and app telemetry covering critical components.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Metrics/logs agents",
+        "Coverage dashboards",
+        "Heartbeat checks"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-28-log-centralization",
+      "control_id": "nist-csf:detect",
+      "domain": "monitoring",
+      "title_es": "Centralización de logs de seguridad",
+      "title_en": "Centralization of security logs",
+      "summary_es": "Logs de auth, admin y borde enviados a sink central consultable.",
+      "summary_en": "Auth, admin and edge logs sent to a queryable central sink.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Log sink/SIEM",
+        "CloudTrail-like",
+        "Retention set"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-29-anomaly-detection",
+      "control_id": "nist-csf:detect",
+      "domain": "monitoring",
+      "title_es": "Detección de anomalías / IoC",
+      "title_en": "Anomaly / IoC detection",
+      "summary_es": "Reglas o ML que marcan comportamiento anómalo o indicadores de compromiso.",
+      "summary_en": "Rules or ML flagging anomalous behavior or indicators of compromise.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "SIEM rules",
+        "UEBA/anomaly",
+        "IOC matching"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-30-integrity-monitoring",
+      "control_id": "nist-csf:detect",
+      "domain": "monitoring",
+      "title_es": "Monitoreo de integridad de configs/archivos críticos",
+      "title_en": "Integrity monitoring of critical configs/files",
+      "summary_es": "Detección de cambios no autorizados en binaries/configs sensibles.",
+      "summary_en": "Detection of unauthorized changes to sensitive binaries/configs.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "FIM",
+        "Image drift",
+        "Config checksum alerts"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-31-alert-triage-pipeline",
+      "control_id": "nist-csf:detect",
+      "domain": "analysis",
+      "title_es": "Pipeline de triaje de alertas",
+      "title_en": "Alert triage pipeline",
+      "summary_es": "Severidad, deduplicación y routing on-call para eventos adversos.",
+      "summary_en": "Severity, deduplication and on-call routing for adverse events.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Alertmanager",
+        "Severity taxonomy",
+        "On-call schedules"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-32-adverse-event-correlation",
+      "control_id": "nist-csf:detect",
+      "domain": "analysis",
+      "title_es": "Correlación de eventos adversos",
+      "title_en": "Adverse event correlation",
+      "summary_es": "Correlación multi-fuente (auth + red + endpoint) para incidentes candidatos.",
+      "summary_en": "Multi-source correlation (auth + network + endpoint) for candidate incidents.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "SIEM correlation",
+        "Timeline views",
+        "Linked alerts"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-33-incident-runbooks",
+      "control_id": "nist-csf:respond",
+      "domain": "incident",
+      "title_es": "Runbooks técnicos de incidentes",
+      "title_en": "Technical incident runbooks",
+      "summary_es": "Procedimientos ejecutables (docs/as-code) para clasificar y contener.",
+      "summary_en": "Executable procedures (docs/as-code) to classify and contain.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Runbook repo",
+        "Pager playbooks",
+        "Severity matrix"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-34-containment-automation",
+      "control_id": "nist-csf:respond",
+      "domain": "incident",
+      "title_es": "Automatización de contención",
+      "title_en": "Containment automation",
+      "summary_es": "Hooks para aislar hosts, revocar tokens, bloquear IPs o rotar secretos.",
+      "summary_en": "Hooks to isolate hosts, revoke tokens, block IPs or rotate secrets.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Quarantine tags",
+        "Key revoke",
+        "WAF emergency rules"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-35-forensics-evidence-preservation",
+      "control_id": "nist-csf:respond",
+      "domain": "incident",
+      "title_es": "Preservación de evidencia / forense ligera",
+      "title_en": "Evidence preservation / light forensics",
+      "summary_es": "Snapshots/logs inmutables capturables durante incidente.",
+      "summary_en": "Immutable snapshots/logs capturable during an incident.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Volume snapshots",
+        "Log immutability",
+        "Evidence bucket"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-36-incident-comms-hooks",
+      "control_id": "nist-csf:respond",
+      "domain": "incident",
+      "title_es": "Hooks de comunicación de incidentes",
+      "title_en": "Incident communication hooks",
+      "summary_es": "Canales/plantillas para notificar stakeholders internos (y externos si aplica).",
+      "summary_en": "Channels/templates to notify internal stakeholders (and external if applicable).",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Status page hooks",
+        "Comms templates",
+        "Escalation chat"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-37-mitigation-tracking",
+      "control_id": "nist-csf:respond",
+      "domain": "incident",
+      "title_es": "Seguimiento de mitigaciones de incidente",
+      "title_en": "Incident mitigation tracking",
+      "summary_es": "Estado de acciones de mitigación vinculado al incidente (tickets/issues).",
+      "summary_en": "Mitigation action status linked to the incident (tickets/issues).",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Incident tickets",
+        "Action items",
+        "Posture after fix"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-38-restore-capability",
+      "control_id": "nist-csf:recover",
+      "domain": "recovery",
+      "title_es": "Capacidad de restore / recuperación",
+      "title_en": "Restore / recovery capability",
+      "summary_es": "Restore de datos/servicios definido en IaC o runbooks ejecutables.",
+      "summary_en": "Data/service restore defined in IaC or executable runbooks.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Restore runbooks",
+        "DR IaC",
+        "Backup catalogs"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-39-recovery-testing",
+      "control_id": "nist-csf:recover",
+      "domain": "recovery",
+      "title_es": "Pruebas de recuperación",
+      "title_en": "Recovery testing",
+      "summary_es": "Evidencia de restore/failover testado periódicamente.",
+      "summary_en": "Evidence of periodically tested restore/failover.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Restore drill logs",
+        "Game days",
+        "Failover timestamps"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-40-backup-integrity",
+      "control_id": "nist-csf:recover",
+      "domain": "recovery",
+      "title_es": "Integridad y protección de backups",
+      "title_en": "Backup integrity and protection",
+      "summary_es": "Backups cifrados, acceso restringido y verificables.",
+      "summary_en": "Encrypted, access-restricted and verifiable backups.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Backup encryption",
+        "Backup IAM",
+        "Checksum/verify jobs"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-41-rto-rpo-observability",
+      "control_id": "nist-csf:recover",
+      "domain": "recovery",
+      "title_es": "Observabilidad de RTO/RPO",
+      "title_en": "RTO/RPO observability",
+      "summary_es": "Objetivos de recuperación medibles o alertados para sistemas críticos.",
+      "summary_en": "Measurable or alerted recovery objectives for critical systems.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "RPO monitors",
+        "Backup age alerts",
+        "Failover SLO"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-42-recovery-comms",
+      "control_id": "nist-csf:recover",
+      "domain": "recovery",
+      "title_es": "Comunicación durante recuperación",
+      "title_en": "Communication during recovery",
+      "summary_es": "Hooks de estado hacia usuarios/equipos mientras se restaura el servicio.",
+      "summary_en": "Status hooks to users/teams while service is restored.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Status page",
+        "Incident bridge",
+        "Customer notify job"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-43-service-to-service-auth",
+      "control_id": "nist-csf:protect",
+      "domain": "access",
+      "title_es": "Autenticación servicio-a-servicio",
+      "title_en": "Service-to-service authentication",
+      "summary_es": "Llamadas internas autenticadas (mTLS/JWT); sin trust de red sola.",
+      "summary_en": "Internal calls authenticated (mTLS/JWT); no network-only trust.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "mTLS",
+        "Service tokens",
+        "Mesh authz"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-44-log-pii-minimization",
+      "control_id": "nist-csf:protect",
+      "domain": "data",
+      "title_es": "Minimización de datos sensibles en logs",
+      "title_en": "Sensitive data minimization in logs",
+      "summary_es": "Logs/traces sin secretos ni PII innecesaria.",
+      "summary_en": "Logs/traces without secrets or unnecessary PII.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Log scrubbers",
+        "Allowlisted fields",
+        "APM filters"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-45-admin-activity-audit",
+      "control_id": "nist-csf:detect",
+      "domain": "monitoring",
+      "title_es": "Auditoría de actividad administrativa",
+      "title_en": "Administrative activity audit",
+      "summary_es": "Acciones privilegiadas registradas (quién/qué/cuándo).",
+      "summary_en": "Privileged actions logged (who/what/when).",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Cloud audit logs",
+        "Admin action trail",
+        "Immutable store"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-46-egress-anomaly",
+      "control_id": "nist-csf:detect",
+      "domain": "monitoring",
+      "title_es": "Anomalías de egress / exfiltración",
+      "title_en": "Egress / exfiltration anomalies",
+      "summary_es": "Detección de salidas anómalas de datos o destinos no allowlisted.",
+      "summary_en": "Detection of anomalous data egress or non-allowlisted destinations.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Egress alerts",
+        "DNS/firewall logs",
+        "DLP hooks"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-47-artifact-provenance",
+      "control_id": "nist-csf:govern",
+      "domain": "supply-chain",
+      "title_es": "Procedencia / firma de artefactos",
+      "title_en": "Artifact provenance / signing",
+      "summary_es": "Builds firmados o con provenance (SLSA-like) cuando sea factible.",
+      "summary_en": "Signed builds or provenance (SLSA-like) when feasible.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Cosign/sigstore",
+        "Provenance attestations",
+        "Verified deploy"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-48-external-attack-surface",
+      "control_id": "nist-csf:identify",
+      "domain": "assets",
+      "title_es": "Superficie de ataque externa inventariada",
+      "title_en": "Inventoried external attack surface",
+      "summary_es": "Dominios, IPs y servicios públicos conocidos y revisados.",
+      "summary_en": "Known and reviewed public domains, IPs and services.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "ASM inventory",
+        "DNS catalog",
+        "Public endpoint list"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-49-account-compromise-playbook",
+      "control_id": "nist-csf:respond",
+      "domain": "incident",
+      "title_es": "Playbook técnico de compromiso de cuentas",
+      "title_en": "Account-compromise technical playbook",
+      "summary_es": "Revocación masiva de sesiones/tokens y reset de credenciales automatizable.",
+      "summary_en": "Bulk session/token revocation and automatable credential reset.",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Session revoke API",
+        "Force logout",
+        "Key rotation job"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-50-post-incident-hardening",
+      "control_id": "nist-csf:recover",
+      "domain": "recovery",
+      "title_es": "Endurecimiento post-incidente (cambios técnicos)",
+      "title_en": "Post-incident hardening (technical changes)",
+      "summary_es": "Cambios de config/código trazables tras incidente (PRs vinculados).",
+      "summary_en": "Traceable config/code changes after incident (linked PRs).",
+      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Linked fix PRs",
+        "Control improvements",
+        "Re-test evidence"
+      ]
+    }
+  ],
+  "intake_questions": [
+    {
+      "id": "system_assets",
+      "question_en": "Critical assets/services in scope (unknown ok)?",
+      "question_es": "¿Activos/servicios críticos en alcance (unknown ok)?",
+      "why_en": "Identify asset management.",
+      "why_es": "Identify — gestión de activos.",
+      "allow_unknown": true
+    },
+    {
+      "id": "idp_mfa",
+      "question_en": "IdP/MFA posture for admin and production access?",
+      "question_es": "¿Postura IdP/MFA para admin y acceso a producción?",
+      "why_en": "Protect identity/access.",
+      "why_es": "Protect — identidad/acceso.",
+      "allow_unknown": true
+    },
+    {
+      "id": "logging_detection",
+      "question_en": "Central logging / detection (SIEM or equivalent)?",
+      "question_es": "¿Logging central / detección (SIEM o equivalente)?",
+      "why_en": "Detect continuous monitoring.",
+      "why_es": "Detect — monitoreo continuo.",
+      "allow_unknown": true
+    },
+    {
+      "id": "incident_response",
+      "question_en": "Incident runbooks / on-call for security events?",
+      "question_es": "¿Runbooks de incidente / on-call para eventos de seguridad?",
+      "why_en": "Respond function.",
+      "why_es": "Función Respond.",
+      "allow_unknown": true
+    },
+    {
+      "id": "backup_dr",
+      "question_en": "Backup/DR and last restore test (unknown ok)?",
+      "question_es": "¿Backup/DR y última prueba de restore (unknown ok)?",
+      "why_en": "Recover function.",
+      "why_es": "Función Recover.",
+      "allow_unknown": true
+    },
+    {
+      "id": "csf_goal",
+      "question_en": "Using CSF for formal organizational Profile, or technical readiness only?",
+      "question_es": "¿Usas CSF para Profile organizacional formal, o solo readiness técnica?",
+      "why_en": "This engine never issues certifications or formal CSF Profiles.",
+      "why_es": "Este motor no emite certificaciones ni Profiles CSF formales.",
+      "allow_unknown": true
+    }
+  ],
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_csf_not_cert",
+      "title_es": "NIST CSF no es un esquema de certificación",
+      "title_en": "NIST CSF is not a certification scheme",
+      "summary_es": "Este informe es readiness técnica — NIST no certifica cumplimiento del CSF.",
+      "summary_en": "This report is technical readiness — NIST does not certify CSF compliance.",
+      "citation": "NIST CSF — voluntary framework"
+    },
+    {
+      "id": "remind_csf_profiles",
+      "title_es": "Profiles Current / Target organizacionales",
+      "title_en": "Organizational Current / Target Profiles",
+      "summary_es": "Elaborar Profiles CSF es gobernanza de riesgo — no sustituido por este escaneo.",
+      "summary_en": "Building CSF Profiles is risk governance — not replaced by this scan.",
+      "citation": "NIST CSF 2.0 — Profiles"
+    },
+    {
+      "id": "remind_csf_govern_docs",
+      "title_es": "Políticas, oversight y estrategia documentales (GV)",
+      "title_en": "Documentary policies, oversight and strategy (GV)",
+      "summary_es": "GV.PO/OV/RM documentales y ERM de dirección quedan fuera del escaneo técnico.",
+      "summary_en": "Documentary GV.PO/OV/RM and board-level ERM remain outside the technical scan.",
+      "citation": "NIST CSF 2.0 Govern categories"
+    },
+    {
+      "id": "remind_csf_awareness",
+      "title_es": "Concienciación y formación (PR.AT)",
+      "title_en": "Awareness and training (PR.AT)",
+      "summary_es": "Programas de awareness/training de personal — no evaluados aquí.",
+      "summary_en": "Workforce awareness/training programs — not evaluated here.",
+      "citation": "NIST CSF 2.0 PR.AT"
+    },
+    {
+      "id": "remind_csf_physical",
+      "title_es": "Controles físicos de instalaciones",
+      "title_en": "Facility physical controls",
+      "summary_es": "Seguridad física de sitios/datacenters — fuera de alcance (salvo señales cloud).",
+      "summary_en": "Site/datacenter physical security — out of scope (except cloud-provider signals).",
+      "citation": "NIST CSF — physical environment themes"
+    },
+    {
+      "id": "remind_csf_tiering",
+      "title_es": "Implementation Tiers formales",
+      "title_en": "Formal Implementation Tiers",
+      "summary_es": "Asignar Tiers CSF es ejercicio organizacional — no emitido por este motor.",
+      "summary_en": "Assigning CSF Tiers is an organizational exercise — not issued by this engine.",
+      "citation": "NIST CSF 2.0 Implementation Tiers"
+    },
+    {
+      "id": "remind_csf_legal",
+      "title_es": "Requisitos legales / contractuales de ciberseguridad",
+      "title_en": "Legal / contractual cybersecurity requirements",
+      "summary_es": "Obligaciones legales y contratos se evalúan aparte (jurisdicción/procurement).",
+      "summary_en": "Legal duties and contracts are evaluated separately (jurisdiction/procurement).",
+      "citation": "NIST CSF + binding obligations hierarchy"
+    },
+    {
+      "id": "remind_csf_verify_core",
+      "title_es": "Verificar Core CSF 2.0 oficial",
+      "title_en": "Verify official CSF 2.0 Core",
+      "summary_es": "Categories/Subcategories completas están en el Core NIST — este módulo es representativo.",
+      "summary_en": "Full Categories/Subcategories are in the NIST Core — this module is representative.",
+      "citation": "https://www.nist.gov/cyberframework"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point technical readiness only against NIST CSF 2.0 themes. This engine does not issue NIST certificates, CSF Profiles, or Implementation Tiers. Verify against official NIST CSF 2.0 Core text."
 }

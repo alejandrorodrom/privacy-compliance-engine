@@ -1,24 +1,1148 @@
 {
   "id": "cis-controls",
   "display_name": "CIS Controls",
-  "user_label_es": "CIS Controls — defensas técnicas prioritarias",
-  "user_label_en": "CIS Controls — prioritized technical defenses",
+  "user_label_es": "CIS Controls v8.1 — defensas técnicas prioritarias",
+  "user_label_en": "CIS Controls v8.1 — prioritized technical defenses",
   "type": "guidance",
   "canonical_url": "https://www.cisecurity.org/controls",
-  "citation": "CIS Controls",
+  "citation": "CIS Controls v8.1 — verify official CIS text (link_only); tech-scope readiness only",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source": "standards_body",
   "baseline": false,
-  "version": "link-only",
+  "version": "research-v3-tech-scope-point-by-point-cis81",
   "version_check_url": "https://www.cisecurity.org/controls",
+  "tech_scope": true,
+  "report_mode": "point_by_point",
+  "applicability": "Alcance técnico: verificación punto a punto de señales ingenieriles alineadas a CIS Controls v8.1 (énfasis Safeguards implementables en código/infra; IG1–IG3 representativo, no los 153 Safeguards uno a uno). No es certificación CIS ni evaluación formal de Implementation Group. Texto CIS es link_only — verificar Safeguards oficiales. Fuera de alcance: Control 14 (awareness/training documental), governance puramente organizacional y pruebas físicas de sitio.",
   "controls": [
     {
       "id": "cis:inventory",
-      "title": "Asset inventory",
-      "summary": "Hardware/software inventory controls (stub)."
+      "title": "CIS 1 Enterprise asset inventory",
+      "summary": "Inventory and control of enterprise assets (legacy id cis:inventory)."
+    },
+    {
+      "id": "cis:software",
+      "title": "CIS 2 Software assets",
+      "summary": "Inventory and control of software assets."
+    },
+    {
+      "id": "cis:data",
+      "title": "CIS 3 Data protection",
+      "summary": "Sensitive data inventory, access, crypto, retention."
+    },
+    {
+      "id": "cis:secure-config",
+      "title": "CIS 4 Secure configuration",
+      "summary": "Hardening baselines and config drift control."
+    },
+    {
+      "id": "cis:accounts",
+      "title": "CIS 5 Account management",
+      "summary": "Account inventory, lifecycle and admin separation."
+    },
+    {
+      "id": "cis:access",
+      "title": "CIS 6 Access control",
+      "summary": "MFA, least privilege and service auth."
+    },
+    {
+      "id": "cis:vuln",
+      "title": "CIS 7 Vulnerability management",
+      "summary": "Scanning, patching and exception tracking."
+    },
+    {
+      "id": "cis:logging",
+      "title": "CIS 8 Audit log management",
+      "summary": "Collection, centralization, protection and alerting."
+    },
+    {
+      "id": "cis:email-web",
+      "title": "CIS 9 Email and browser",
+      "summary": "Email auth DNS and browser/web hardening signals."
+    },
+    {
+      "id": "cis:malware",
+      "title": "CIS 10 Malware defenses",
+      "summary": "Endpoint and workload malware defenses."
+    },
+    {
+      "id": "cis:recovery",
+      "title": "CIS 11 Data recovery",
+      "summary": "Backups, protection and restore testing."
+    },
+    {
+      "id": "cis:network-infra",
+      "title": "CIS 12 Network infrastructure",
+      "summary": "Network inventory, admin access and hardening."
+    },
+    {
+      "id": "cis:network-monitor",
+      "title": "CIS 13 Network monitoring",
+      "summary": "Flow logs, IDS signals and egress control."
+    },
+    {
+      "id": "cis:providers",
+      "title": "CIS 15 Service providers",
+      "summary": "Provider inventory and least privilege."
+    },
+    {
+      "id": "cis:appsec",
+      "title": "CIS 16 Application security",
+      "summary": "SDLC gates, dependencies and app hardening."
+    },
+    {
+      "id": "cis:incident",
+      "title": "CIS 17 Incident response",
+      "summary": "Detection routing and containment playbooks."
+    },
+    {
+      "id": "cis:pentest",
+      "title": "CIS 18 Penetration testing",
+      "summary": "Security testing cadence and finding closure."
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+  "tech_checks": [
+    {
+      "id": "cis-tc-01-enterprise-asset-inventory",
+      "control_id": "cis:inventory",
+      "domain": "assets",
+      "title_es": "Inventario de activos empresariales",
+      "title_en": "Enterprise asset inventory",
+      "summary_es": "Inventario técnico de hosts, VMs, contenedores, cuentas cloud y dispositivos en alcance.",
+      "summary_en": "Technical inventory of hosts, VMs, containers, cloud accounts and in-scope devices.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "CMDB/as-code",
+        "Cloud resource inventory",
+        "Ownership tags"
+      ]
+    },
+    {
+      "id": "cis-tc-02-unauthorized-asset-detection",
+      "control_id": "cis:inventory",
+      "domain": "assets",
+      "title_es": "Detección de activos no autorizados",
+      "title_en": "Unauthorized asset detection",
+      "summary_es": "Señales de activos desconocidos en red/cloud frente al inventario aprobado.",
+      "summary_en": "Signals of unknown network/cloud assets versus the approved inventory.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "ASM/discovery",
+        "DHCP/cloud drift",
+        "Untracked resource alerts"
+      ]
+    },
+    {
+      "id": "cis-tc-03-asset-ownership",
+      "control_id": "cis:inventory",
+      "domain": "assets",
+      "title_es": "Propiedad / responsable de cada activo",
+      "title_en": "Ownership / accountable party per asset",
+      "summary_es": "Tags de owner/team en servicios y recursos críticos.",
+      "summary_en": "Owner/team tags on critical services and resources.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "owner labels",
+        "CODEOWNERS",
+        "Service catalog"
+      ]
+    },
+    {
+      "id": "cis-tc-04-software-inventory",
+      "control_id": "cis:software",
+      "domain": "software",
+      "title_es": "Inventario de software / paquetes",
+      "title_en": "Software / package inventory",
+      "summary_es": "Lockfiles, imágenes y paquetes instalados inventariados por servicio.",
+      "summary_en": "Lockfiles, images and installed packages inventoried per service.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "SBOM",
+        "package lock",
+        "Image SBOM"
+      ]
+    },
+    {
+      "id": "cis-tc-05-unauthorized-software",
+      "control_id": "cis:software",
+      "domain": "software",
+      "title_es": "Software no autorizado / no soportado",
+      "title_en": "Unauthorized / unsupported software",
+      "summary_es": "Allowlists o detección de paquetes/imágenes no aprobados o EOL.",
+      "summary_en": "Allowlists or detection of unapproved or EOL packages/images.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Allowlisted base images",
+        "EOL scanners",
+        "Policy deny"
+      ]
+    },
+    {
+      "id": "cis-tc-06-supported-software-only",
+      "control_id": "cis:software",
+      "domain": "software",
+      "title_es": "Solo software soportado / parcheable",
+      "title_en": "Supported / patchable software only",
+      "summary_es": "Runtime y libs en versiones con soporte de seguridad activo.",
+      "summary_en": "Runtimes and libs on versions with active security support.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Version pins",
+        "Distroless/minimal",
+        "Support-window checks"
+      ]
+    },
+    {
+      "id": "cis-tc-07-sensitive-data-inventory",
+      "control_id": "cis:data",
+      "domain": "data",
+      "title_es": "Inventario de datos sensibles",
+      "title_en": "Sensitive data inventory",
+      "summary_es": "Datasets/campos sensibles (PII, secretos, confidential) etiquetados.",
+      "summary_en": "Sensitive datasets/fields (PII, secrets, confidential) tagged.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Schema tags",
+        "Bucket labels",
+        "PII scanners"
+      ]
+    },
+    {
+      "id": "cis-tc-08-data-access-control",
+      "control_id": "cis:data",
+      "domain": "data",
+      "title_es": "Control de acceso a datos sensibles",
+      "title_en": "Access control for sensitive data",
+      "summary_es": "IAM/RBAC restringe lectura/escritura de stores sensibles.",
+      "summary_en": "IAM/RBAC restricts read/write on sensitive stores.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "DB IAM",
+        "Bucket policies",
+        "No public sensitive stores"
+      ]
+    },
+    {
+      "id": "cis-tc-09-encryption-at-rest-transit",
+      "control_id": "cis:data",
+      "domain": "data",
+      "title_es": "Cifrado en reposo y en tránsito",
+      "title_en": "Encryption at rest and in transit",
+      "summary_es": "Stores sensibles cifrados; TLS en bordes y backends sensibles.",
+      "summary_en": "Sensitive stores encrypted; TLS at edges and sensitive backends.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "CMEK/volume encryption",
+        "HTTPS only",
+        "mTLS"
+      ]
+    },
+    {
+      "id": "cis-tc-10-data-retention-disposal",
+      "control_id": "cis:data",
+      "domain": "data",
+      "title_es": "Retención y disposición de datos",
+      "title_en": "Data retention and disposal",
+      "summary_es": "TTL/lifecycle y borrado seguro al fin de retención o decommission.",
+      "summary_en": "TTL/lifecycle and secure delete at end of retention or decommission.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Lifecycle policies",
+        "TTL indexes",
+        "Crypto-erase"
+      ]
+    },
+    {
+      "id": "cis-tc-11-log-data-minimization",
+      "control_id": "cis:data",
+      "domain": "data",
+      "title_es": "Minimización de datos sensibles en logs",
+      "title_en": "Sensitive data minimization in logs",
+      "summary_es": "Logs/traces sin secretos ni PII innecesaria.",
+      "summary_en": "Logs/traces without secrets or unnecessary PII.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Log scrubbers",
+        "Allowlisted fields",
+        "APM filters"
+      ]
+    },
+    {
+      "id": "cis-tc-12-hardening-baselines",
+      "control_id": "cis:secure-config",
+      "domain": "config",
+      "title_es": "Baselines de configuración segura",
+      "title_en": "Secure configuration baselines",
+      "summary_es": "Imágenes/hosts endurecidos; defaults inseguros deshabilitados.",
+      "summary_en": "Hardened images/hosts; insecure defaults disabled.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "CIS-like images",
+        "Benchmarks",
+        "Minimal OS"
+      ]
+    },
+    {
+      "id": "cis-tc-13-config-drift-detection",
+      "control_id": "cis:secure-config",
+      "domain": "config",
+      "title_es": "Detección de drift de configuración",
+      "title_en": "Configuration drift detection",
+      "summary_es": "Drift respecto a IaC/baseline alertado y corregible.",
+      "summary_en": "Drift from IaC/baseline alerted and remediable.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "GitOps drift",
+        "CSPM",
+        "Config checksum"
+      ]
+    },
+    {
+      "id": "cis-tc-14-secure-defaults-as-code",
+      "control_id": "cis:secure-config",
+      "domain": "config",
+      "title_es": "Defaults seguros como código",
+      "title_en": "Secure defaults as code",
+      "summary_es": "Plantillas IaC/Helm con seguridad por defecto (no open SG, no public buckets).",
+      "summary_en": "IaC/Helm templates secure-by-default (no open SG, no public buckets).",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Terraform modules",
+        "Policy checks",
+        "Default deny"
+      ]
+    },
+    {
+      "id": "cis-tc-15-account-inventory",
+      "control_id": "cis:accounts",
+      "domain": "accounts",
+      "title_es": "Inventario de cuentas",
+      "title_en": "Account inventory",
+      "summary_es": "Cuentas humanas y de servicio inventariadas; dormidas detectables.",
+      "summary_en": "Human and service accounts inventoried; dormant accounts detectable.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "IdP user export",
+        "Service account list",
+        "Last-login signals"
+      ]
+    },
+    {
+      "id": "cis-tc-16-joiner-mover-leaver",
+      "control_id": "cis:accounts",
+      "domain": "accounts",
+      "title_es": "Altas / bajas / cambios de cuentas",
+      "title_en": "Joiner / mover / leaver account lifecycle",
+      "summary_es": "Offboarding revoca acceso; cuentas huérfanas evitadas.",
+      "summary_en": "Offboarding revokes access; orphan accounts avoided.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "IdP deprovision",
+        "SCIM",
+        "Access review exports"
+      ]
+    },
+    {
+      "id": "cis-tc-17-admin-account-separation",
+      "control_id": "cis:accounts",
+      "domain": "accounts",
+      "title_es": "Separación de cuentas administrativas",
+      "title_en": "Administrative account separation",
+      "summary_es": "Cuentas admin distintas de uso diario; sin shared root permanente.",
+      "summary_en": "Admin accounts separate from daily use; no standing shared root.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Named admins",
+        "JIT/PAM",
+        "No shared root"
+      ]
+    },
+    {
+      "id": "cis-tc-18-mfa-required",
+      "control_id": "cis:access",
+      "domain": "access",
+      "title_es": "MFA en accesos remotos y admin",
+      "title_en": "MFA for remote and admin access",
+      "summary_es": "MFA (o equivalente) en VPN/consolas y apps externas sensibles.",
+      "summary_en": "MFA (or equivalent) on VPN/consoles and sensitive external apps.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "IdP MFA",
+        "Cloud MFA",
+        "App MFA"
+      ]
+    },
+    {
+      "id": "cis-tc-19-rbac-least-privilege",
+      "control_id": "cis:access",
+      "domain": "access",
+      "title_es": "RBAC / mínimo privilegio",
+      "title_en": "RBAC / least privilege",
+      "summary_es": "Roles con alcance mínimo; permisos revisables.",
+      "summary_en": "Roles with minimal scope; reviewable permissions.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Scoped IAM",
+        "Deny-by-default",
+        "Access reviews"
+      ]
+    },
+    {
+      "id": "cis-tc-20-service-to-service-auth",
+      "control_id": "cis:access",
+      "domain": "access",
+      "title_es": "Autenticación servicio-a-servicio",
+      "title_en": "Service-to-service authentication",
+      "summary_es": "Llamadas internas autenticadas (mTLS/JWT); sin trust de red sola.",
+      "summary_en": "Internal calls authenticated (mTLS/JWT); no network-only trust.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "mTLS",
+        "Service tokens",
+        "Mesh authz"
+      ]
+    },
+    {
+      "id": "cis-tc-21-vulnerability-scanning",
+      "control_id": "cis:vuln",
+      "domain": "vuln",
+      "title_es": "Escaneo continuo de vulnerabilidades",
+      "title_en": "Continuous vulnerability scanning",
+      "summary_es": "Hosts, contenedores y deps escaneados en ritmo definido.",
+      "summary_en": "Hosts, containers and deps scanned on a defined cadence.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "CVE scanners",
+        "Image scan in CI",
+        "CSPM"
+      ]
+    },
+    {
+      "id": "cis-tc-22-patch-remediation-sla",
+      "control_id": "cis:vuln",
+      "domain": "vuln",
+      "title_es": "Remediación / parches con SLA",
+      "title_en": "Patch remediation with SLA",
+      "summary_es": "Hallazgos priorizados con fechas de remediación trazables.",
+      "summary_en": "Prioritized findings with traceable remediation due dates.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Ticket SLA",
+        "Dependabot/renovate",
+        "Patch windows"
+      ]
+    },
+    {
+      "id": "cis-tc-23-vuln-exception-tracking",
+      "control_id": "cis:vuln",
+      "domain": "vuln",
+      "title_es": "Excepciones de vulnerabilidades trazables",
+      "title_en": "Traceable vulnerability exceptions",
+      "summary_es": "Aceptación de riesgo temporal documentada/ticketed con expiry.",
+      "summary_en": "Temporary risk acceptance documented/ticketed with expiry.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Exception tickets",
+        "Expiry dates",
+        "Compensating controls notes"
+      ]
+    },
+    {
+      "id": "cis-tc-24-audit-log-collection",
+      "control_id": "cis:logging",
+      "domain": "logging",
+      "title_es": "Recolección de audit logs",
+      "title_en": "Audit log collection",
+      "summary_es": "Logs de auth, admin, borde y sistemas críticos habilitados.",
+      "summary_en": "Auth, admin, edge and critical-system logs enabled.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Cloud audit",
+        "Auth logs",
+        "App audit events"
+      ]
+    },
+    {
+      "id": "cis-tc-25-central-log-sink",
+      "control_id": "cis:logging",
+      "domain": "logging",
+      "title_es": "Sink central de logs",
+      "title_en": "Central log sink",
+      "summary_es": "Logs enviados a almacén central consultable.",
+      "summary_en": "Logs sent to a queryable central store.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "SIEM/log platform",
+        "Retention configured",
+        "Access restricted"
+      ]
+    },
+    {
+      "id": "cis-tc-26-log-protection-retention",
+      "control_id": "cis:logging",
+      "domain": "logging",
+      "title_es": "Protección y retención de logs",
+      "title_en": "Log protection and retention",
+      "summary_es": "Logs protegidos contra alteración y retenidos el periodo definido.",
+      "summary_en": "Logs protected against tampering and retained for the defined period.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Immutable storage",
+        "WORM/object lock",
+        "Retention policy"
+      ]
+    },
+    {
+      "id": "cis-tc-27-log-review-alerting",
+      "control_id": "cis:logging",
+      "domain": "logging",
+      "title_es": "Revisión / alertas sobre logs de seguridad",
+      "title_en": "Review / alerting on security logs",
+      "summary_es": "Reglas que alertan sobre eventos de seguridad relevantes.",
+      "summary_en": "Rules alerting on relevant security events.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "SIEM rules",
+        "Failed-auth alerts",
+        "Admin-action alerts"
+      ]
+    },
+    {
+      "id": "cis-tc-28-email-auth-dns",
+      "control_id": "cis:email-web",
+      "domain": "email-web",
+      "title_es": "Autenticación de correo (SPF/DKIM/DMARC)",
+      "title_en": "Email authentication (SPF/DKIM/DMARC)",
+      "summary_es": "Registros DNS de autenticación de dominio de correo configurados.",
+      "summary_en": "Email domain authentication DNS records configured.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "SPF",
+        "DKIM",
+        "DMARC policy"
+      ]
+    },
+    {
+      "id": "cis-tc-29-web-content-filtering-signals",
+      "control_id": "cis:email-web",
+      "domain": "email-web",
+      "title_es": "Señales de filtrado web / browser hardening",
+      "title_en": "Web filtering / browser hardening signals",
+      "summary_es": "Controles técnicos de navegación o políticas de browser en flotas gestionadas.",
+      "summary_en": "Technical browsing controls or browser policies on managed fleets.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Secure browser policies",
+        "URL filtering",
+        "Extension allowlists"
+      ]
+    },
+    {
+      "id": "cis-tc-30-malware-defense-endpoints",
+      "control_id": "cis:malware",
+      "domain": "malware",
+      "title_es": "Defensas antimalware en endpoints relevantes",
+      "title_en": "Malware defenses on relevant endpoints",
+      "summary_es": "EDR/AV o equivalente en hosts administrados en alcance.",
+      "summary_en": "EDR/AV or equivalent on managed in-scope hosts.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "EDR agents",
+        "Central console",
+        "Alert routing"
+      ]
+    },
+    {
+      "id": "cis-tc-31-runtime-container-security",
+      "control_id": "cis:malware",
+      "domain": "malware",
+      "title_es": "Seguridad runtime de contenedores / workloads",
+      "title_en": "Container / workload runtime security",
+      "summary_es": "Controles runtime o admission que bloquean comportamientos maliciosos.",
+      "summary_en": "Runtime or admission controls blocking malicious behaviors.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Admission policies",
+        "Runtime sensors",
+        "Readonly rootfs"
+      ]
+    },
+    {
+      "id": "cis-tc-32-automated-backups",
+      "control_id": "cis:recovery",
+      "domain": "recovery",
+      "title_es": "Backups automatizados",
+      "title_en": "Automated backups",
+      "summary_es": "Backups programados de datos/sistemas críticos.",
+      "summary_en": "Scheduled backups of critical data/systems.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Backup schedules",
+        "Cross-region copy",
+        "Backup catalog"
+      ]
+    },
+    {
+      "id": "cis-tc-33-backup-protection",
+      "control_id": "cis:recovery",
+      "domain": "recovery",
+      "title_es": "Protección de backups",
+      "title_en": "Backup protection",
+      "summary_es": "Backups cifrados, acceso restringido e idealmente offline/immutable.",
+      "summary_en": "Encrypted, access-restricted and ideally offline/immutable backups.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Backup IAM",
+        "Immutability",
+        "Encryption"
+      ]
+    },
+    {
+      "id": "cis-tc-34-restore-testing",
+      "control_id": "cis:recovery",
+      "domain": "recovery",
+      "title_es": "Pruebas de restore",
+      "title_en": "Restore testing",
+      "summary_es": "Evidencia de restore testado periódicamente.",
+      "summary_en": "Evidence of periodically tested restores.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Restore drill logs",
+        "Game days",
+        "Verified RPO"
+      ]
+    },
+    {
+      "id": "cis-tc-35-network-diagram-as-code",
+      "control_id": "cis:network-infra",
+      "domain": "network",
+      "title_es": "Diagrama / inventario de infraestructura de red",
+      "title_en": "Network infrastructure diagram / inventory",
+      "summary_es": "Segmentos, gateways y peers documentados o generados desde IaC.",
+      "summary_en": "Segments, gateways and peers documented or generated from IaC.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "VPC diagrams",
+        "IaC modules",
+        "Route tables as code"
+      ]
+    },
+    {
+      "id": "cis-tc-36-secure-admin-network-access",
+      "control_id": "cis:network-infra",
+      "domain": "network",
+      "title_es": "Administración segura de red",
+      "title_en": "Secure network administration",
+      "summary_es": "Admin de dispositivos/cloud networking autenticado y no expuesto públicamente.",
+      "summary_en": "Network device/cloud networking admin authenticated and not publicly exposed.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "No public admin ports",
+        "Bastion/ZTNA",
+        "MFA admin"
+      ]
+    },
+    {
+      "id": "cis-tc-37-network-device-hardening",
+      "control_id": "cis:network-infra",
+      "domain": "network",
+      "title_es": "Hardening de infraestructura de red",
+      "title_en": "Network infrastructure hardening",
+      "summary_es": "SG/NACL/firewall con deny-by-default; reglas mínimas.",
+      "summary_en": "SG/NACL/firewall deny-by-default; minimal rules.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Default deny",
+        "Least-open ports",
+        "IaC firewall rules"
+      ]
+    },
+    {
+      "id": "cis-tc-38-network-flow-logging",
+      "control_id": "cis:network-monitor",
+      "domain": "network",
+      "title_es": "Logging de flujos de red",
+      "title_en": "Network flow logging",
+      "summary_es": "Flow logs / DNS / proxy logs habilitados en segmentos críticos.",
+      "summary_en": "Flow/DNS/proxy logs enabled on critical segments.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "VPC flow logs",
+        "DNS query logs",
+        "Proxy logs"
+      ]
+    },
+    {
+      "id": "cis-tc-39-intrusion-detection-signals",
+      "control_id": "cis:network-monitor",
+      "domain": "network",
+      "title_es": "Señales IDS/IPS / detección de intrusiones",
+      "title_en": "IDS/IPS / intrusion detection signals",
+      "summary_es": "Detección de tráfico malicioso o anómalo en borde/red.",
+      "summary_en": "Detection of malicious or anomalous traffic at edge/network.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "IDS/IPS",
+        "WAF anomaly",
+        "Threat intel blocks"
+      ]
+    },
+    {
+      "id": "cis-tc-40-egress-control",
+      "control_id": "cis:network-monitor",
+      "domain": "network",
+      "title_es": "Control de egress",
+      "title_en": "Egress control",
+      "summary_es": "Salida a Internet restringida/allowlisted desde workloads sensibles.",
+      "summary_en": "Internet egress restricted/allowlisted from sensitive workloads.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Egress gateways",
+        "Allowlists",
+        "Deny default egress"
+      ]
+    },
+    {
+      "id": "cis-tc-41-service-provider-inventory",
+      "control_id": "cis:providers",
+      "domain": "providers",
+      "title_es": "Inventario de service providers",
+      "title_en": "Service provider inventory",
+      "summary_es": "Proveedores con acceso a datos/plataformas inventariados.",
+      "summary_en": "Providers with data/platform access inventoried.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Vendor SDK list",
+        "Subprocessor registry",
+        "Egress catalog"
+      ]
+    },
+    {
+      "id": "cis-tc-42-provider-least-privilege",
+      "control_id": "cis:providers",
+      "domain": "providers",
+      "title_es": "Mínimo privilegio a providers",
+      "title_en": "Least privilege for providers",
+      "summary_es": "Integraciones de terceros con alcance mínimo y rotables.",
+      "summary_en": "Third-party integrations with minimal scope and rotatable.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Scoped OAuth",
+        "Key rotation",
+        "IP restrict"
+      ]
+    },
+    {
+      "id": "cis-tc-43-secure-sdlc-ci-gates",
+      "control_id": "cis:appsec",
+      "domain": "appsec",
+      "title_es": "Gates de AppSec en CI/CD",
+      "title_en": "AppSec gates in CI/CD",
+      "summary_es": "SAST/SCA/secret scan como checks requeridos antes de merge/deploy.",
+      "summary_en": "SAST/SCA/secret scan as required checks before merge/deploy.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "CI security jobs",
+        "Required status checks",
+        "Secret scanning"
+      ]
+    },
+    {
+      "id": "cis-tc-44-dependency-management",
+      "control_id": "cis:appsec",
+      "domain": "appsec",
+      "title_es": "Gestión de dependencias de aplicación",
+      "title_en": "Application dependency management",
+      "summary_es": "Dependencias pinneadas, escaneadas y actualizadas con proceso.",
+      "summary_en": "Dependencies pinned, scanned and updated with a process.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Lockfiles",
+        "SCA",
+        "Renovate/Dependabot"
+      ]
+    },
+    {
+      "id": "cis-tc-45-input-output-hardening",
+      "control_id": "cis:appsec",
+      "domain": "appsec",
+      "title_es": "Hardening de input/output de aplicaciones",
+      "title_en": "Application input/output hardening",
+      "summary_es": "Validación server-side, encoding de salida y protección injection.",
+      "summary_en": "Server-side validation, output encoding and injection protection.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Parameterized queries",
+        "Schema validation",
+        "CSP where web"
+      ]
+    },
+    {
+      "id": "cis-tc-46-env-separation-app",
+      "control_id": "cis:appsec",
+      "domain": "appsec",
+      "title_es": "Separación de entornos de aplicación",
+      "title_en": "Application environment separation",
+      "summary_es": "Dev/stage/prod separados; sin secretos/datos de prod en non-prod.",
+      "summary_en": "Dev/stage/prod separated; no prod secrets/data in non-prod.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Env-scoped creds",
+        "Masked data",
+        "Protected prod deploys"
+      ]
+    },
+    {
+      "id": "cis-tc-47-incident-detection-routing",
+      "control_id": "cis:incident",
+      "domain": "incident",
+      "title_es": "Detección y routing de incidentes",
+      "title_en": "Incident detection and routing",
+      "summary_es": "Alertas de seguridad con severidad y on-call definidos.",
+      "summary_en": "Security alerts with defined severity and on-call.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "On-call schedules",
+        "Severity taxonomy",
+        "Pager integration"
+      ]
+    },
+    {
+      "id": "cis-tc-48-containment-playbooks",
+      "control_id": "cis:incident",
+      "domain": "incident",
+      "title_es": "Playbooks técnicos de contención",
+      "title_en": "Technical containment playbooks",
+      "summary_es": "Hooks para aislar hosts, revocar tokens y bloquear IoCs.",
+      "summary_en": "Hooks to isolate hosts, revoke tokens and block IoCs.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Quarantine",
+        "Key revoke",
+        "WAF emergency rules"
+      ]
+    },
+    {
+      "id": "cis-tc-49-security-testing-cadence",
+      "control_id": "cis:pentest",
+      "domain": "pentest",
+      "title_es": "Cadencia de pruebas de seguridad",
+      "title_en": "Security testing cadence",
+      "summary_es": "Evidencia de pentest/DAST/bug bounty o ejercicios periódicos.",
+      "summary_en": "Evidence of periodic pentest/DAST/bug bounty or exercises.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Pentest reports meta",
+        "DAST in CI",
+        "Bug bounty program"
+      ]
+    },
+    {
+      "id": "cis-tc-50-finding-remediation-loop",
+      "control_id": "cis:pentest",
+      "domain": "pentest",
+      "title_es": "Cierre de hallazgos de pruebas de seguridad",
+      "title_en": "Security-test finding remediation loop",
+      "summary_es": "Hallazgos de pentest/DAST ticketed hasta remediación verificada.",
+      "summary_en": "Pentest/DAST findings ticketed through verified remediation.",
+      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Linked fix PRs",
+        "Retest evidence",
+        "SLA on findings"
+      ]
+    }
+  ],
+  "intake_questions": [
+    {
+      "id": "ig_target",
+      "question_en": "Target Implementation Group (IG1/IG2/IG3) or unknown?",
+      "question_es": "¿Implementation Group objetivo (IG1/IG2/IG3) o unknown?",
+      "why_en": "Scopes which Safeguards are prioritized.",
+      "why_es": "Define qué Safeguards priorizar.",
+      "allow_unknown": true
+    },
+    {
+      "id": "asset_inventory",
+      "question_en": "Do you maintain a technical asset/software inventory?",
+      "question_es": "¿Mantienes inventario técnico de activos/software?",
+      "why_en": "CIS 1–2.",
+      "why_es": "CIS 1–2.",
+      "allow_unknown": true
+    },
+    {
+      "id": "mfa_posture",
+      "question_en": "MFA posture for admin/remote access (unknown ok)?",
+      "question_es": "¿Postura MFA para admin/acceso remoto (unknown ok)?",
+      "why_en": "CIS 6.",
+      "why_es": "CIS 6.",
+      "allow_unknown": true
+    },
+    {
+      "id": "vuln_program",
+      "question_en": "Vulnerability scanning and patch SLA in place?",
+      "question_es": "¿Escaneo de vulnerabilidades y SLA de parches?",
+      "why_en": "CIS 7.",
+      "why_es": "CIS 7.",
+      "allow_unknown": true
+    },
+    {
+      "id": "logging_backup",
+      "question_en": "Central logging and tested backups (unknown ok)?",
+      "question_es": "¿Logging central y backups probados (unknown ok)?",
+      "why_en": "CIS 8 and 11.",
+      "why_es": "CIS 8 y 11.",
+      "allow_unknown": true
+    },
+    {
+      "id": "cis_goal",
+      "question_en": "Pursuing formal CIS Controls assessment/certification path, or technical readiness only?",
+      "question_es": "¿Buscas evaluación/certificación formal CIS Controls, o solo readiness técnica?",
+      "why_en": "This engine never issues CIS certifications.",
+      "why_es": "Este motor nunca emite certificaciones CIS.",
+      "allow_unknown": true
+    }
+  ],
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_cis_not_cert",
+      "title_es": "CIS Controls no es certificación emitida por este motor",
+      "title_en": "CIS Controls is not a certification issued by this engine",
+      "summary_es": "Este informe es readiness técnica — no sustituye evaluación CIS formal ni certificación de terceros.",
+      "summary_en": "This report is technical readiness — it does not replace a formal CIS assessment or third-party certification.",
+      "citation": "CIS Controls — voluntary prioritized safeguards"
+    },
+    {
+      "id": "remind_cis_paid_text",
+      "title_es": "Texto oficial CIS (link_only)",
+      "title_en": "Official CIS text (link_only)",
+      "summary_es": "Los 153 Safeguards completos están en publicaciones CIS — verificar contra el texto oficial.",
+      "summary_en": "All 153 Safeguards are in CIS publications — verify against official text.",
+      "citation": "https://www.cisecurity.org/controls"
+    },
+    {
+      "id": "remind_cis_ig_selection",
+      "title_es": "Selección formal de Implementation Group",
+      "title_en": "Formal Implementation Group selection",
+      "summary_es": "Elegir IG1/IG2/IG3 es decisión de riesgo organizacional — no asignada automáticamente aquí.",
+      "summary_en": "Choosing IG1/IG2/IG3 is an organizational risk decision — not auto-assigned here.",
+      "citation": "CIS Controls Implementation Groups"
+    },
+    {
+      "id": "remind_cis_c14_awareness",
+      "title_es": "CIS 14 Awareness and skills training",
+      "title_en": "CIS 14 Awareness and skills training",
+      "summary_es": "Formación y awareness de personal — fuera del escaneo técnico de este motor.",
+      "summary_en": "Workforce training and awareness — outside this engine's technical scan.",
+      "citation": "CIS Control 14"
+    },
+    {
+      "id": "remind_cis_governance_docs",
+      "title_es": "Gobernanza y políticas documentales",
+      "title_en": "Documentary governance and policies",
+      "summary_es": "Políticas, roles organizacionales y oversight documental complementan los Safeguards técnicos.",
+      "summary_en": "Policies, organizational roles and documentary oversight complement technical Safeguards.",
+      "citation": "CIS Controls governance themes / v8.1 Governance function"
+    },
+    {
+      "id": "remind_cis_physical",
+      "title_es": "Controles físicos de sitio",
+      "title_en": "Site physical controls",
+      "summary_es": "Seguridad física de oficinas/datacenters — no cubierta (salvo señales cloud).",
+      "summary_en": "Office/datacenter physical security — not covered (except cloud-provider signals).",
+      "citation": "CIS enterprise asset physical themes"
+    },
+    {
+      "id": "remind_cis_provider_contracts",
+      "title_es": "Contratos y due diligence de providers",
+      "title_en": "Provider contracts and due diligence",
+      "summary_es": "Cláusulas de seguridad y assessments contractuales — legal/procurement.",
+      "summary_en": "Security clauses and contractual assessments — legal/procurement.",
+      "citation": "CIS Control 15"
+    },
+    {
+      "id": "remind_cis_pentest_ethics",
+      "title_es": "Pentesting autorizado y alcance legal",
+      "title_en": "Authorized pentesting and legal scope",
+      "summary_es": "Pruebas ofensivas requieren autorización y alcance escrito — este motor no ejecuta exploits.",
+      "summary_en": "Offensive testing requires written authorization and scope — this engine does not run exploits.",
+      "citation": "CIS Control 18"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point technical readiness only against CIS Controls themes. Official CIS text is link_only — verify against CIS Controls v8.1. This engine does not issue CIS certifications or assign Implementation Groups."
 }

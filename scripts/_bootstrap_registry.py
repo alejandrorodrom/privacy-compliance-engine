@@ -36,6 +36,26 @@ CURATED_TECH_SCOPE_MODULES = frozenset(
     }
 )
 
+# Curated frameworks with dense tech_checks + point-by-point reports.
+# Do not regenerate with stub controls only.
+CURATED_TECH_SCOPE_FRAMEWORKS = frozenset(
+    {
+        "iso27701",
+        "iso27001",
+        "asvs",
+        "nist-pf",
+        "soc2-tsc",
+        "nist-csf",
+        "cis-controls",
+        "csa-ccm",
+        "csa-caiq",
+        "iso42001",
+        "iso29134",
+        "oecd-privacy",
+        "iapp-info",
+    }
+)
+
 BASE_INTAKE = [
     {
         "id": "project_name",
@@ -595,7 +615,32 @@ def main() -> None:
         )
 
     for f in frameworks:
-        write_json(ROOT / "registry" / "frameworks" / f"{f['id']}.json", f)
+        fpath = ROOT / "registry" / "frameworks" / f"{f['id']}.json"
+        if f["id"] in CURATED_TECH_SCOPE_FRAMEWORKS and fpath.is_file():
+            existing_f = json.loads(fpath.read_text(encoding="utf-8"))
+            skipped_curated.append(f["id"])
+            catalog_entries.append(
+                {
+                    "id": existing_f["id"],
+                    "kind": "framework",
+                    "display_name": existing_f["display_name"],
+                    "user_label_es": existing_f.get("user_label_es"),
+                    "user_label_en": existing_f.get("user_label_en"),
+                    "type": "guidance",
+                    "canonical_url": existing_f["canonical_url"],
+                    "review_status": existing_f.get("review_status", "unverified"),
+                    "redistribution": existing_f["redistribution"],
+                    "update_policy": "latest",
+                    "baseline": existing_f.get("baseline", f["baseline"]),
+                    "source": existing_f.get("source", f["source"]),
+                    "module_path": f"registry/frameworks/{f['id']}.json",
+                    "citation": existing_f["citation"],
+                    "version": existing_f.get("version"),
+                    "version_check_url": existing_f.get("version_check_url"),
+                }
+            )
+            continue
+        write_json(fpath, f)
         catalog_entries.append(
             {
                 "id": f["id"],

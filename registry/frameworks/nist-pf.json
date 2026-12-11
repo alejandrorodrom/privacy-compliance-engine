@@ -1,29 +1,1105 @@
 {
   "id": "nist-pf",
   "display_name": "NIST Privacy Framework",
-  "user_label_es": "NIST Privacy Framework — gestión de riesgos de privacidad",
-  "user_label_en": "NIST Privacy Framework — privacy risk management",
+  "user_label_es": "NIST Privacy Framework 1.0 — gestión de riesgos de privacidad",
+  "user_label_en": "NIST Privacy Framework 1.0 — privacy risk management",
   "type": "guidance",
   "canonical_url": "https://www.nist.gov/privacy-framework",
-  "citation": "NIST Privacy Framework",
+  "citation": "NIST Privacy Framework 1.0 (CSWP) — verify official NIST Core; tech-scope readiness only",
   "review_status": "unverified",
   "redistribution": "mirror_ok",
   "update_policy": "latest",
   "source": "standards_body",
   "baseline": true,
-  "version": "check-remote",
+  "version": "research-v3-tech-scope-point-by-point-nist-pf10",
   "version_check_url": "https://www.nist.gov/privacy-framework",
+  "tech_scope": true,
+  "report_mode": "point_by_point",
+  "applicability": "Alcance técnico: verificación punto a punto de señales ingenieriles alineadas a las cinco Functions del NIST Privacy Framework 1.0 Core (Identify-P, Govern-P, Control-P, Communicate-P, Protect-P). No es certificación NIST ni evaluación formal del programa de privacidad. Fuera de alcance: políticas documentales, risk tolerance de la dirección, awareness training presencial y perfiles Target/Current formales del Framework. NIST PF 1.1 (2026) puede añadirse como actualización de catálogo cuando se estabilice el Core publicado.",
   "controls": [
     {
       "id": "nist-pf:identify",
       "title": "Identify-P",
-      "summary": "Inventory and privacy risk identification (stub)."
+      "summary": "Inventory, mapping, ecosystem and privacy risk identification (legacy id)."
+    },
+    {
+      "id": "nist-pf:govern",
+      "title": "Govern-P",
+      "summary": "Tech-adjacent governance signals (policy-as-code, metrics, IAM duties)."
+    },
+    {
+      "id": "nist-pf:control",
+      "title": "Control-P",
+      "summary": "Data processing management, minimization, rights pipelines, disassociation."
+    },
+    {
+      "id": "nist-pf:communicate",
+      "title": "Communicate-P",
+      "summary": "Transparency, notices versioning, request channels and sharing visibility."
     },
     {
       "id": "nist-pf:protect",
       "title": "Protect-P",
-      "summary": "Protective privacy safeguards (stub)."
+      "summary": "Data protection safeguards overlapping cybersecurity (legacy id)."
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+  "tech_checks": [
+    {
+      "id": "nist-pf-tc-01-pii-system-inventory",
+      "control_id": "nist-pf:identify",
+      "domain": "inventory",
+      "title_es": "Inventario de sistemas que procesan datos personales",
+      "title_en": "Inventory of systems processing personal data",
+      "summary_es": "Catálogo técnico de apps, APIs, stores y pipelines que procesan PII/datos personales.",
+      "summary_en": "Technical catalog of apps, APIs, stores and pipelines processing PII/personal data.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Service catalog tags",
+        "Store inventory",
+        "PII data classification"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-02-processing-purpose-map",
+      "control_id": "nist-pf:identify",
+      "domain": "inventory",
+      "title_es": "Mapa de tratamientos y finalidades en código/config",
+      "title_en": "Processing and purpose map in code/config",
+      "summary_es": "Finalidades de tratamiento etiquetadas en esquemas, eventos o configs (no solo política).",
+      "summary_en": "Processing purposes tagged in schemas, events or configs (not policy alone).",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Purpose enums",
+        "Event taxonomy",
+        "Feature flags by purpose"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-03-data-flow-diagram-as-code",
+      "control_id": "nist-pf:identify",
+      "domain": "inventory",
+      "title_es": "Flujos de datos personales (diagramas/as-code)",
+      "title_en": "Personal data flows (diagrams/as-code)",
+      "summary_es": "Flujos entre servicios, colas y terceros representados o generados desde infra/código.",
+      "summary_en": "Flows among services, queues and third parties represented or generated from infra/code.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Architecture diagrams",
+        "OpenTelemetry edges",
+        "IaC peer refs"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-04-data-element-catalog",
+      "control_id": "nist-pf:identify",
+      "domain": "inventory",
+      "title_es": "Catálogo de elementos de datos personales",
+      "title_en": "Personal data element catalog",
+      "summary_es": "Campos/atributos sensibles inventariados (email, ID nacional, biometría, etc.).",
+      "summary_en": "Sensitive fields/attributes inventoried (email, national ID, biometrics, etc.).",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Schema annotations",
+        "DB column tags",
+        "PII scanners"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-05-data-subject-types",
+      "control_id": "nist-pf:identify",
+      "domain": "inventory",
+      "title_es": "Tipos de interesados modelados técnicamente",
+      "title_en": "Data subject types modeled technically",
+      "summary_es": "Roles/tipos de persona (cliente, empleado, visitante) distinguibles en modelo de datos.",
+      "summary_en": "Person roles/types (customer, employee, visitor) distinguishable in the data model.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Subject type enums",
+        "Tenant vs user",
+        "B2B contact types"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-06-high-risk-processing-signals",
+      "control_id": "nist-pf:identify",
+      "domain": "risk",
+      "title_es": "Señales técnicas de tratamientos de alto riesgo",
+      "title_en": "Technical signals of high-risk processing",
+      "summary_es": "Detección de profiling, biometría, geolocalización continua, menores u otras señales de alto riesgo.",
+      "summary_en": "Detection of profiling, biometrics, continuous geolocation, children or other high-risk signals.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Feature inventory",
+        "ML scoring paths",
+        "Sensitive SDK usage"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-07-processor-thirdparty-inventory",
+      "control_id": "nist-pf:identify",
+      "domain": "ecosystem",
+      "title_es": "Inventario técnico de procesadores / terceros",
+      "title_en": "Technical inventory of processors / third parties",
+      "summary_es": "SaaS, CDNs, analytics y APIs externas con acceso a datos personales inventariados.",
+      "summary_en": "SaaS, CDNs, analytics and external APIs with personal-data access inventoried.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Vendor SDK list",
+        "Egress allowlist",
+        "Subprocessor registry as code"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-08-cross-border-transfer-signals",
+      "control_id": "nist-pf:identify",
+      "domain": "ecosystem",
+      "title_es": "Señales de transferencias / regiones de datos",
+      "title_en": "Cross-border transfer / data-region signals",
+      "summary_es": "Regiones de despliegue y réplicas documentadas en IaC; destinos fuera de región visibles.",
+      "summary_en": "Deployment regions and replicas documented in IaC; out-of-region destinations visible.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Cloud region tags",
+        "Multi-region DBs",
+        "CDN origins"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-09-privacy-risk-from-architecture",
+      "control_id": "nist-pf:identify",
+      "domain": "risk",
+      "title_es": "Riesgos de privacidad derivados de arquitectura",
+      "title_en": "Privacy risks derived from architecture",
+      "summary_es": "Hallazgos de diseño (data lakes sin segregación, logs con PII, shared tenancy) como leads.",
+      "summary_en": "Design findings (unsegregated data lakes, PII in logs, shared tenancy) as investigation leads.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Shared DB tenancy",
+        "Log PII scanners",
+        "Wide event payloads"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-10-privacy-requirements-as-code",
+      "control_id": "nist-pf:govern",
+      "domain": "governance-tech",
+      "title_es": "Requisitos de privacidad como código / gates",
+      "title_en": "Privacy requirements as code / gates",
+      "summary_es": "Checks CI o policy-as-code que bloquean patrones de privacidad inseguros.",
+      "summary_en": "CI or policy-as-code checks blocking unsafe privacy patterns.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "OPA/Conftest",
+        "Semgrep privacy rules",
+        "PR privacy checklist automation"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-11-processing-lawful-basis-tags",
+      "control_id": "nist-pf:govern",
+      "domain": "governance-tech",
+      "title_es": "Etiquetas técnicas de base / justificación de tratamiento",
+      "title_en": "Technical tags for processing basis / justification",
+      "summary_es": "Bases o justificación de tratamiento asociadas a datasets o flujos (señal técnica).",
+      "summary_en": "Processing bases/justifications associated to datasets or flows (technical signal).",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "lawful_basis fields",
+        "Consent vs contract flags",
+        "Purpose+basis pairs"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-12-privacy-control-metrics",
+      "control_id": "nist-pf:govern",
+      "domain": "governance-tech",
+      "title_es": "Métricas / alertas de eficacia de controles de privacidad",
+      "title_en": "Metrics / alerts on privacy control effectiveness",
+      "summary_es": "Telemetría de borrados, consentimientos, accesos DSAR o fallos de retención.",
+      "summary_en": "Telemetry for deletions, consents, DSAR access or retention failures.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Deletion success rate",
+        "Consent sync lag",
+        "Retention job alerts"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-13-role-based-privacy-duties-in-iam",
+      "control_id": "nist-pf:govern",
+      "domain": "governance-tech",
+      "title_es": "Roles IAM alineados a deberes de privacidad",
+      "title_en": "IAM roles aligned to privacy duties",
+      "summary_es": "Separación técnica entre operadores de datos, admins y roles de soporte con PII.",
+      "summary_en": "Technical separation among data operators, admins and support roles with PII.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Least-privilege roles",
+        "Break-glass",
+        "Support impersonation controls"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-14-purpose-limitation-enforcement",
+      "control_id": "nist-pf:control",
+      "domain": "data-processing",
+      "title_es": "Limitación de finalidad aplicada en APIs/servicios",
+      "title_en": "Purpose limitation enforced in APIs/services",
+      "summary_es": "Uso de datos acotado por finalidad en código (no reutilizar PII entre features sin control).",
+      "summary_en": "Data use bounded by purpose in code (no uncontrolled PII reuse across features).",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Purpose-scoped clients",
+        "Separate stores by purpose",
+        "Feature access gates"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-15-data-minimization-schemas",
+      "control_id": "nist-pf:control",
+      "domain": "data-processing",
+      "title_es": "Minimización de datos en esquemas y formularios",
+      "title_en": "Data minimization in schemas and forms",
+      "summary_es": "Campos opcionales/eliminados; no recolectar más de lo necesario en DTOs/APIs.",
+      "summary_en": "Optional/removed fields; do not collect more than needed in DTOs/APIs.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Required vs optional fields",
+        "Dead columns",
+        "Form field audit"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-16-retention-ttl-automation",
+      "control_id": "nist-pf:control",
+      "domain": "data-processing",
+      "title_es": "Retención / TTL automatizado",
+      "title_en": "Automated retention / TTL",
+      "summary_es": "Jobs o políticas de ciclo de vida que expiran o archivan datos personales.",
+      "summary_en": "Lifecycle jobs or policies that expire or archive personal data.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "TTL indexes",
+        "Lifecycle policies",
+        "Retention cron"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-17-erasure-deletion-pipeline",
+      "control_id": "nist-pf:control",
+      "domain": "data-processing",
+      "title_es": "Pipeline de borrado / ejercicio de eliminación",
+      "title_en": "Erasure / deletion pipeline",
+      "summary_es": "Flujo técnico para borrar o anonimizar sujeto en stores primarios y réplicas.",
+      "summary_en": "Technical flow to delete or anonymize a subject across primary stores and replicas.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Delete cascade",
+        "Outbox deletion events",
+        "Hard vs soft delete policy"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-18-dsar-access-export",
+      "control_id": "nist-pf:control",
+      "domain": "data-processing",
+      "title_es": "Exportación / acceso del interesado (DSAR técnico)",
+      "title_en": "Data subject access / export (technical DSAR)",
+      "summary_es": "Endpoint o job que reúne datos del interesado en formato exportable.",
+      "summary_en": "Endpoint or job that assembles subject data in an exportable format.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "GDPR export API",
+        "Subject data aggregator",
+        "Portability format"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-19-consent-preference-store",
+      "control_id": "nist-pf:control",
+      "domain": "data-processing",
+      "title_es": "Almacén técnico de consentimiento / preferencias",
+      "title_en": "Technical consent / preference store",
+      "summary_es": "Preferencias de marketing/cookies/tratamiento versionadas y consultables por servicios.",
+      "summary_en": "Marketing/cookie/processing preferences versioned and queryable by services.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Consent service",
+        "CMP integration",
+        "Preference API"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-20-opt-out-suppression",
+      "control_id": "nist-pf:control",
+      "domain": "data-processing",
+      "title_es": "Opt-out / listas de exclusión técnicas",
+      "title_en": "Technical opt-out / suppression lists",
+      "summary_es": "Supresión de comunicaciones o tratamientos tras opt-out, propagada a canales.",
+      "summary_en": "Suppression of communications or processing after opt-out, propagated across channels.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Suppression list",
+        "Unsubscribe sync",
+        "Channel gates"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-21-pseudonymization",
+      "control_id": "nist-pf:control",
+      "domain": "disassociation",
+      "title_es": "Seudonimización de identificadores",
+      "title_en": "Pseudonymization of identifiers",
+      "summary_es": "IDs internos separados de identidad directa; claves de reidentificación controladas.",
+      "summary_en": "Internal IDs separated from direct identity; re-identification keys controlled.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Tokenized IDs",
+        "Separate ID vault",
+        "Keyed HMAC IDs"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-22-anonymization-aggregation",
+      "control_id": "nist-pf:control",
+      "domain": "disassociation",
+      "title_es": "Anonimización / agregación antes de analytics",
+      "title_en": "Anonymization / aggregation before analytics",
+      "summary_es": "Pipelines que agregan o eliminan identificadores antes de data science/BI.",
+      "summary_en": "Pipelines that aggregate or strip identifiers before data science/BI.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "k-anonymity jobs",
+        "Aggregate-only warehouses",
+        "PII drop transforms"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-23-tokenization-hashing",
+      "control_id": "nist-pf:control",
+      "domain": "disassociation",
+      "title_es": "Tokenización / hashing de datos sensibles",
+      "title_en": "Tokenization / hashing of sensitive data",
+      "summary_es": "PAN, documentos u otros secretos tokenizados o hasheados en reposo de aplicación.",
+      "summary_en": "PAN, ID documents or other secrets tokenized or hashed in application storage.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Vault tokenize",
+        "One-way hash + salt",
+        "Format-preserving token"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-24-field-level-access-control",
+      "control_id": "nist-pf:control",
+      "domain": "data-processing",
+      "title_es": "Control de acceso a nivel de campo / atributo",
+      "title_en": "Field- / attribute-level access control",
+      "summary_es": "Campos sensibles ocultos o redactados según rol en APIs y UIs.",
+      "summary_en": "Sensitive fields hidden or redacted by role in APIs and UIs.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Field ACL",
+        "GraphQL field auth",
+        "Response redaction"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-25-correction-rectification-api",
+      "control_id": "nist-pf:control",
+      "domain": "data-processing",
+      "title_es": "API / flujo de rectificación de datos",
+      "title_en": "Data correction / rectification API or flow",
+      "summary_es": "Capacidad técnica para que el interesado o operador corrija datos personales.",
+      "summary_en": "Technical ability for the subject or operator to correct personal data.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Profile update API",
+        "Audit of corrections",
+        "Source-of-truth sync"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-26-privacy-notice-versioning",
+      "control_id": "nist-pf:communicate",
+      "domain": "transparency",
+      "title_es": "Versionado técnico de avisos de privacidad",
+      "title_en": "Technical versioning of privacy notices",
+      "summary_es": "Versión del aviso enlazada en producto/config y rastreable en aceptación.",
+      "summary_en": "Notice version linked in product/config and traceable on acceptance.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "notice_version field",
+        "CMS privacy pages",
+        "Acceptance logs"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-27-in-product-processing-disclosure",
+      "control_id": "nist-pf:communicate",
+      "domain": "transparency",
+      "title_es": "Divulgación in-product de tratamientos relevantes",
+      "title_en": "In-product disclosure of relevant processing",
+      "summary_es": "UI/API docs que explican usos sensibles (ubicación, biometría, sharing) en contexto.",
+      "summary_en": "UI/API docs explaining sensitive uses (location, biometrics, sharing) in context.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Just-in-time notices",
+        "Permission rationales",
+        "OpenAPI privacy notes"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-28-thirdparty-sharing-visibility",
+      "control_id": "nist-pf:communicate",
+      "domain": "transparency",
+      "title_es": "Visibilidad técnica de sharing con terceros",
+      "title_en": "Technical visibility of third-party sharing",
+      "summary_es": "Lista o telemetría de destinos externos de datos personales accesible al equipo.",
+      "summary_en": "List or telemetry of external personal-data destinations available to the team.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Egress catalog",
+        "SDK disclosure list",
+        "Subprocessor page as code"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-29-privacy-request-channel",
+      "control_id": "nist-pf:communicate",
+      "domain": "transparency",
+      "title_es": "Canal técnico para solicitudes de privacidad",
+      "title_en": "Technical channel for privacy requests",
+      "summary_es": "Endpoint, form o cola dedicada a DSAR/quejas con tracking de estado.",
+      "summary_en": "Dedicated endpoint, form or queue for DSARs/complaints with status tracking.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Privacy ticket queue",
+        "Request status API",
+        "SLA timers"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-30-breach-user-notification-hooks",
+      "control_id": "nist-pf:communicate",
+      "domain": "transparency",
+      "title_es": "Hooks técnicos de notificación a afectados",
+      "title_en": "Technical hooks for notifying affected individuals",
+      "summary_es": "Plantillas/jobs listos para notificar afectados tras incidente (señal técnica).",
+      "summary_en": "Templates/jobs ready to notify affected individuals after an incident (technical signal).",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Notification templates",
+        "Affected-user query",
+        "Comms job"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-31-pii-store-access-control",
+      "control_id": "nist-pf:protect",
+      "domain": "access",
+      "title_es": "Control de acceso a almacenes de PII",
+      "title_en": "Access control to PII stores",
+      "summary_es": "IAM/RBAC restringe quién lee/escribe bases y buckets con datos personales.",
+      "summary_en": "IAM/RBAC restricts who reads/writes databases and buckets with personal data.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "DB IAM",
+        "Bucket policies",
+        "No public PII stores"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-32-authn-mfa-pii-systems",
+      "control_id": "nist-pf:protect",
+      "domain": "access",
+      "title_es": "Autenticación / MFA en sistemas con datos personales",
+      "title_en": "Authentication / MFA on systems with personal data",
+      "summary_es": "Acceso humano a consolas y stores con PII exige MFA o controles equivalentes.",
+      "summary_en": "Human access to consoles and stores with PII requires MFA or equivalent controls.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "IdP MFA",
+        "Cloud console MFA",
+        "VPN + MFA"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-33-least-privilege-pii",
+      "control_id": "nist-pf:protect",
+      "domain": "access",
+      "title_es": "Mínimo privilegio sobre datos personales",
+      "title_en": "Least privilege over personal data",
+      "summary_es": "Roles de aplicación e infra con alcance mínimo a PII; sin wildcards amplios.",
+      "summary_en": "App and infra roles with minimal PII scope; no broad wildcards.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Scoped IAM",
+        "Service accounts per app",
+        "Deny-by-default"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-34-encryption-at-rest-pii",
+      "control_id": "nist-pf:protect",
+      "domain": "crypto",
+      "title_es": "Cifrado en reposo de datos personales",
+      "title_en": "Encryption at rest for personal data",
+      "summary_es": "Stores con PII cifrados (gestionado o CMEK) en reposo.",
+      "summary_en": "PII stores encrypted at rest (managed or CMEK).",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Disk/volume encryption",
+        "CMEK",
+        "Encrypted backups"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-35-encryption-in-transit",
+      "control_id": "nist-pf:protect",
+      "domain": "crypto",
+      "title_es": "Cifrado en tránsito de datos personales",
+      "title_en": "Encryption in transit for personal data",
+      "summary_es": "TLS en bordes y hacia backends sensibles que transportan PII.",
+      "summary_en": "TLS at edges and toward sensitive backends carrying PII.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "HTTPS only",
+        "mTLS internal",
+        "No plain HTTP PII"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-36-key-secret-management",
+      "control_id": "nist-pf:protect",
+      "domain": "crypto",
+      "title_es": "Gestión de claves / secretos",
+      "title_en": "Key / secret management",
+      "summary_es": "Secretos y claves fuera del código; rotación y acceso auditado.",
+      "summary_en": "Secrets and keys out of code; rotation and audited access.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Vault/KMS",
+        "No secrets in git",
+        "Rotation policy"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-37-pii-minimization-in-logs",
+      "control_id": "nist-pf:protect",
+      "domain": "logging",
+      "title_es": "Minimización de PII en logs",
+      "title_en": "PII minimization in logs",
+      "summary_es": "Logs/traces sin secretos ni PII innecesaria; redaction configurada.",
+      "summary_en": "Logs/traces without secrets or unnecessary PII; redaction configured.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Log scrubbers",
+        "Allowlisted fields",
+        "APM PII filters"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-38-admin-access-audit",
+      "control_id": "nist-pf:protect",
+      "domain": "logging",
+      "title_es": "Auditoría de accesos administrativos a PII",
+      "title_en": "Audit of administrative access to PII",
+      "summary_es": "Accesos privilegiados a datos personales registrados e inmutables.",
+      "summary_en": "Privileged access to personal data logged and immutable.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "CloudTrail/audit logs",
+        "DB audit",
+        "Break-glass records"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-39-pii-integrity-controls",
+      "control_id": "nist-pf:protect",
+      "domain": "integrity",
+      "title_es": "Controles de integridad de datos personales",
+      "title_en": "Personal data integrity controls",
+      "summary_es": "Checksums, WORM o controles que detectan alteración no autorizada de PII.",
+      "summary_en": "Checksums, WORM or controls detecting unauthorized PII alteration.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Object lock",
+        "Row versioning",
+        "Tamper alerts"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-40-backup-protection-pii",
+      "control_id": "nist-pf:protect",
+      "domain": "continuity",
+      "title_es": "Protección de backups con datos personales",
+      "title_en": "Protection of backups containing personal data",
+      "summary_es": "Backups cifrados, acceso restringido y alineados a borrado cuando aplique.",
+      "summary_en": "Encrypted backups, restricted access and aligned to erasure where applicable.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Encrypted backups",
+        "Backup IAM",
+        "Erasure vs backup policy"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-41-network-segmentation-pii",
+      "control_id": "nist-pf:protect",
+      "domain": "network",
+      "title_es": "Segmentación de red para datos sensibles",
+      "title_en": "Network segmentation for sensitive data",
+      "summary_es": "Stores/APIs con PII en segmentos restringidos; egress controlado.",
+      "summary_en": "PII stores/APIs in restricted segments; controlled egress.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Private subnets",
+        "Security groups",
+        "Service mesh policies"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-42-vuln-patch-pii-systems",
+      "control_id": "nist-pf:protect",
+      "domain": "protective-tech",
+      "title_es": "Vulnerabilidades / parches en sistemas con PII",
+      "title_en": "Vulnerabilities / patching on PII systems",
+      "summary_es": "Escaneo y remediación priorizada en servicios que procesan datos personales.",
+      "summary_en": "Scanning and prioritized remediation on services processing personal data.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "CVE scan",
+        "Dependabot",
+        "Patch SLAs"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-43-waf-edge-protection",
+      "control_id": "nist-pf:protect",
+      "domain": "protective-tech",
+      "title_es": "Protección de borde / WAF ante abuso",
+      "title_en": "Edge / WAF protection against abuse",
+      "summary_es": "Controles de borde que mitigan scraping, inyección y abuso de endpoints con PII.",
+      "summary_en": "Edge controls mitigating scraping, injection and abuse of PII endpoints.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "WAF rules",
+        "Bot management",
+        "Rate limits"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-44-dlp-exfil-signals",
+      "control_id": "nist-pf:protect",
+      "domain": "protective-tech",
+      "title_es": "Señales DLP / exfiltración de datos personales",
+      "title_en": "DLP / personal-data exfiltration signals",
+      "summary_es": "Detección de salidas anómalas de PII (egress, exports masivos, webhooks).",
+      "summary_en": "Detection of anomalous PII egress (exports, bulk downloads, webhooks).",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Egress anomaly alerts",
+        "Export quotas",
+        "CASB/DLP hooks"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-45-secure-disposal-storage",
+      "control_id": "nist-pf:protect",
+      "domain": "disposal",
+      "title_es": "Disposición segura de almacenamiento con PII",
+      "title_en": "Secure disposal of storage with PII",
+      "summary_es": "Borrado criptográfico o destroy de volúmenes/objetos al decommission.",
+      "summary_en": "Crypto-erase or destroy of volumes/objects on decommission.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Volume destroy",
+        "Bucket lifecycle delete",
+        "Key deletion"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-46-privacy-in-sdlc-gates",
+      "control_id": "nist-pf:protect",
+      "domain": "sdlc",
+      "title_es": "Privacidad en gates del SDLC",
+      "title_en": "Privacy in SDLC gates",
+      "summary_es": "Revisiones/tests automatizados de privacidad antes de merge/deploy.",
+      "summary_en": "Automated privacy reviews/tests before merge/deploy.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Privacy unit tests",
+        "CI secret/PII scan",
+        "Threat model checklist automation"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-47-env-separation-prod-pii",
+      "control_id": "nist-pf:protect",
+      "domain": "sdlc",
+      "title_es": "Separación de entornos / PII de producción",
+      "title_en": "Environment separation / production PII",
+      "summary_es": "No usar PII real de prod en non-prod sin ofuscación; secretos separados.",
+      "summary_en": "No real prod PII in non-prod without obfuscation; separated secrets.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Synthetic data",
+        "Masked ETL",
+        "Env-scoped credentials"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-48-service-to-service-authz-pii",
+      "control_id": "nist-pf:protect",
+      "domain": "access",
+      "title_es": "Autorización servicio-a-servicio para PII",
+      "title_en": "Service-to-service authorization for PII",
+      "summary_es": "Llamadas internas a datos personales autenticadas y autorizadas (mTLS/JWT scopes).",
+      "summary_en": "Internal calls to personal data authenticated and authorized (mTLS/JWT scopes).",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "mTLS",
+        "Scoped service tokens",
+        "Mesh authz"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-49-security-privacy-alerting",
+      "control_id": "nist-pf:protect",
+      "domain": "logging",
+      "title_es": "Alertas de seguridad con impacto en privacidad",
+      "title_en": "Security alerts with privacy impact",
+      "summary_es": "Alertas por acceso anómalo, exfiltración o fallo de controles que afectan PII.",
+      "summary_en": "Alerts for anomalous access, exfiltration or control failures affecting PII.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "SIEM rules",
+        "Anomaly detection",
+        "On-call runbooks"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-50-restore-test-pii-aware",
+      "control_id": "nist-pf:protect",
+      "domain": "continuity",
+      "title_es": "Pruebas de restore conscientes de PII",
+      "title_en": "PII-aware restore tests",
+      "summary_es": "Restore verificado periódicamente; datos restaurados con controles de acceso equivalentes.",
+      "summary_en": "Restore verified periodically; restored data with equivalent access controls.",
+      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Restore drill logs",
+        "Access on restore",
+        "RPO/RTO for PII systems"
+      ]
+    }
+  ],
+  "intake_questions": [
+    {
+      "id": "systems_with_pii",
+      "question_en": "Which systems/stores process personal data (unknown ok)?",
+      "question_es": "¿Qué sistemas/almacenes procesan datos personales (unknown ok)?",
+      "why_en": "Identify-P inventory checks.",
+      "why_es": "Checks de inventario Identify-P.",
+      "allow_unknown": true
+    },
+    {
+      "id": "dsar_automation",
+      "question_en": "Is there a technical DSAR/export/erasure pipeline?",
+      "question_es": "¿Hay pipeline técnico de DSAR/exportación/borrado?",
+      "why_en": "Control-P rights/processing management.",
+      "why_es": "Gestión de derechos/tratamientos Control-P.",
+      "allow_unknown": true
+    },
+    {
+      "id": "consent_preferences",
+      "question_en": "Consent/preference store or CMP integration (unknown ok)?",
+      "question_es": "¿Almacén de consentimiento/preferencias o CMP (unknown ok)?",
+      "why_en": "Control-P preference management.",
+      "why_es": "Gestión de preferencias Control-P.",
+      "allow_unknown": true
+    },
+    {
+      "id": "third_parties",
+      "question_en": "Key third parties/processors receiving personal data?",
+      "question_es": "¿Terceros/procesadores clave que reciben datos personales?",
+      "why_en": "Identify-P ecosystem + Communicate-P sharing.",
+      "why_es": "Ecosistema Identify-P + sharing Communicate-P.",
+      "allow_unknown": true
+    },
+    {
+      "id": "encryption_posture",
+      "question_en": "Encryption at rest/in transit for PII stores (unknown ok)?",
+      "question_es": "¿Cifrado en reposo/tránsito para almacenes con PII (unknown ok)?",
+      "why_en": "Protect-P crypto checks.",
+      "why_es": "Checks crypto Protect-P.",
+      "allow_unknown": true
+    },
+    {
+      "id": "pf_goal",
+      "question_en": "Using NIST PF for formal Current/Target Profile, or technical readiness only?",
+      "question_es": "¿Usas NIST PF para perfil Current/Target formal, o solo readiness técnica?",
+      "why_en": "This engine never issues certificates or formal PF profiles.",
+      "why_es": "Este motor no emite certificados ni perfiles PF formales.",
+      "allow_unknown": true
+    }
+  ],
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_pf_profiles",
+      "title_es": "Perfiles Current / Target del Framework",
+      "title_en": "Framework Current / Target Profiles",
+      "summary_es": "Elaborar y mantener perfiles PF es gobernanza de riesgo — no sustituido por este informe técnico.",
+      "summary_en": "Building and maintaining PF profiles is risk governance — not replaced by this technical report.",
+      "citation": "NIST Privacy Framework — Profiles"
+    },
+    {
+      "id": "remind_pf_policies",
+      "title_es": "Políticas, valores y tolerancia al riesgo de privacidad",
+      "title_en": "Privacy policies, values and risk tolerance",
+      "summary_es": "Govern-P documental (políticas, estrategia, tolerancia) queda fuera del escaneo técnico.",
+      "summary_en": "Documentary Govern-P (policies, strategy, tolerance) remains outside the technical scan.",
+      "citation": "NIST PF Govern-P categories"
+    },
+    {
+      "id": "remind_pf_awareness",
+      "title_es": "Concienciación y formación en privacidad",
+      "title_en": "Privacy awareness and training",
+      "summary_es": "Programas de awareness/training de personal — no evaluados aquí.",
+      "summary_en": "Workforce awareness/training programs — not evaluated here.",
+      "citation": "NIST PF Govern-P Awareness and Training"
+    },
+    {
+      "id": "remind_pf_legal",
+      "title_es": "Requisitos legales / regulatorios aplicables",
+      "title_en": "Applicable legal / regulatory requirements",
+      "summary_es": "Inventario legal y obligaciones vinculantes se evalúan con módulos de jurisdicción, no con PF solo.",
+      "summary_en": "Legal inventory and binding duties are evaluated with jurisdiction modules, not PF alone.",
+      "citation": "NIST PF + binding law hierarchy"
+    },
+    {
+      "id": "remind_pf_risk_assessment_docs",
+      "title_es": "Evaluación documental de riesgos de privacidad",
+      "title_en": "Documented privacy risk assessment",
+      "summary_es": "DPIA/PIA y risk assessment formales complementan las señales de arquitectura.",
+      "summary_en": "Formal DPIA/PIA and risk assessments complement architecture signals.",
+      "citation": "NIST PF Identify-P Risk Assessment"
+    },
+    {
+      "id": "remind_pf_individual_engagement",
+      "title_es": "Diálogo organizacional con individuos",
+      "title_en": "Organizational dialogue with individuals",
+      "summary_es": "Comunicación humana y procesos de engagement van más allá de hooks técnicos de aviso/DSAR.",
+      "summary_en": "Human communication and engagement processes go beyond technical notice/DSAR hooks.",
+      "citation": "NIST PF Communicate-P"
+    },
+    {
+      "id": "remind_pf_not_cert",
+      "title_es": "NIST PF no es un esquema de certificación",
+      "title_en": "NIST PF is not a certification scheme",
+      "summary_es": "Este informe es readiness técnica — NIST no certifica cumplimiento del Privacy Framework.",
+      "summary_en": "This report is technical readiness — NIST does not certify Privacy Framework compliance.",
+      "citation": "NIST Privacy Framework — voluntary tool"
+    },
+    {
+      "id": "remind_pf_11_update",
+      "title_es": "Actualización a Privacy Framework 1.1",
+      "title_en": "Update to Privacy Framework 1.1",
+      "summary_es": "Verificar Core 1.1 publicado por NIST al planificar la próxima revisión del módulo.",
+      "summary_en": "Verify NIST-published Core 1.1 when planning the next module revision.",
+      "citation": "https://www.nist.gov/privacy-framework"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point technical readiness only against NIST Privacy Framework themes. This engine does not issue NIST certificates or formal PF Profiles. Verify against official NIST Privacy Framework Core text."
 }

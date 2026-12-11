@@ -33,6 +33,32 @@ Conventions:
 - `scripts/write_audit_artifact.py finalize` merges those reminders into `compliance-report.json` / `.md`.
 - `scripts/_bootstrap_registry.py` **must not overwrite** curated modules (`CURATED_TECH_SCOPE_MODULES`).
 
+## Tech-scope framework modules (certification readiness)
+
+Frameworks are **guidance**, never issued certificates. Curated frameworks add dense `tech_checks[]` and `report_mode: point_by_point`:
+
+- `registry/frameworks/iso27701.json`
+- `registry/frameworks/iso27001.json`
+- `registry/frameworks/asvs.json`
+- `registry/frameworks/nist-pf.json`
+- `registry/frameworks/soc2-tsc.json`
+- `registry/frameworks/nist-csf.json`
+- `registry/frameworks/cis-controls.json`
+- `registry/frameworks/csa-ccm.json`
+- `registry/frameworks/csa-caiq.json`
+- `registry/frameworks/iso42001.json`
+- `registry/frameworks/iso29134.json`
+- `registry/frameworks/oecd-privacy.json`
+- `registry/frameworks/iapp-info.json`
+
+Conventions:
+
+- `tech_checks` are granular engineering verification points (more specific than jurisdiction obligations).
+- On `finalize`, emit `report/framework-<id>.md` + `.json` listing **every** check with status (`pass` / `fail` / `gap` / `not_evaluated`).
+- Paid standards stay `link_only` — do not paste copyrighted ISO/AICPA text; cite and verify officially.
+- Bootstrap must not overwrite curated frameworks (`CURATED_TECH_SCOPE_FRAMEWORKS`).
+- **Latest corpus ≠ certified compliance.** This engine does not issue ISO/SOC/STAR certificates.
+
 ## Refresh to latest
 
 ```bash

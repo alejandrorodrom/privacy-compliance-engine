@@ -1,24 +1,1143 @@
 {
   "id": "csa-caiq",
   "display_name": "CSA CAIQ / STAR (reference)",
-  "user_label_es": "CSA CAIQ / STAR (referencia) — no emite STAR",
-  "user_label_en": "CSA CAIQ / STAR (reference) — does not issue STAR",
+  "user_label_es": "CSA CAIQ v4 — cuestionario STAR Level 1 (referencia; no emite STAR)",
+  "user_label_en": "CSA CAIQ v4 — STAR Level 1 questionnaire (reference; does not issue STAR)",
   "type": "guidance",
   "canonical_url": "https://cloudsecurityalliance.org/star",
-  "citation": "CSA CAIQ / STAR",
+  "citation": "CSA CAIQ v4/v4.1 / STAR Level 1 Security Questionnaire — verify official CSA text (link_only); not a STAR certification",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source": "standards_body",
   "baseline": false,
-  "version": "link-only",
+  "version": "research-v3-tech-scope-point-by-point-caiq4",
   "version_check_url": "https://cloudsecurityalliance.org/star",
+  "tech_scope": true,
+  "report_mode": "point_by_point",
+  "applicability": "Alcance técnico: readiness para responder el cuestionario CAIQ (STAR Level 1) con evidencia ingenieril y matriz SSRM — complemento del módulo csa-ccm, no sustituto de los controles CCM ni de las ~260+ preguntas oficiales. No emite certificación STAR Level 1/2 ni envía al STAR Registry. Texto CSA es link_only. Fuera de alcance: publicación en Registry, Level 2 attestation, A&A/HRS/DCS documentales y due diligence legal de contratos.",
   "controls": [
     {
       "id": "csa-caiq:self-assessment",
-      "title": "Self-assessment reference",
-      "summary": "CAIQ self-assessment reference only."
+      "title": "Self-assessment process",
+      "summary": "Scope, evidence index, NA tracking and refresh (legacy id)."
+    },
+    {
+      "id": "csa-caiq:ssrm",
+      "title": "SSRM shared responsibility",
+      "summary": "CSP vs CSC ownership and customer responsibility guidance."
+    },
+    {
+      "id": "csa-caiq:transparency",
+      "title": "Transparency to customers",
+      "summary": "Security disclosures, subprocessors and audit request hooks."
+    },
+    {
+      "id": "csa-caiq:registry-prep",
+      "title": "STAR L1 package prep",
+      "summary": "Local questionnaire package structure and consistency checks (no submission)."
+    },
+    {
+      "id": "csa-caiq:iam",
+      "title": "IAM answer evidence",
+      "summary": "Technical evidence supporting CAIQ IAM answers."
+    },
+    {
+      "id": "csa-caiq:cek",
+      "title": "CEK answer evidence",
+      "summary": "Encryption and key-management evidence for CAIQ."
+    },
+    {
+      "id": "csa-caiq:ivs",
+      "title": "IVS answer evidence",
+      "summary": "Segmentation, exposure and isolation evidence."
+    },
+    {
+      "id": "csa-caiq:log",
+      "title": "LOG answer evidence",
+      "summary": "Audit logging, monitoring and log protection evidence."
+    },
+    {
+      "id": "csa-caiq:dsp",
+      "title": "DSP answer evidence",
+      "summary": "Data classification, retention and isolation evidence."
+    },
+    {
+      "id": "csa-caiq:ais",
+      "title": "AIS/CCC answer evidence",
+      "summary": "SDLC, API security and change-control evidence."
+    },
+    {
+      "id": "csa-caiq:ccc",
+      "title": "CCC config evidence",
+      "summary": "IaC and anti-drift evidence for change/config answers."
+    },
+    {
+      "id": "csa-caiq:bcr",
+      "title": "BCR answer evidence",
+      "summary": "Backup, restore and HA evidence."
+    },
+    {
+      "id": "csa-caiq:tvm",
+      "title": "TVM answer evidence",
+      "summary": "Vulnerability, patch and threat-detection evidence."
+    },
+    {
+      "id": "csa-caiq:sta",
+      "title": "STA answer evidence",
+      "summary": "Vendor inventory and supply-chain evidence."
+    },
+    {
+      "id": "csa-caiq:sef",
+      "title": "SEF answer evidence",
+      "summary": "Incident, forensics and notification evidence."
+    },
+    {
+      "id": "csa-caiq:uem",
+      "title": "UEM answer evidence",
+      "summary": "Endpoint posture evidence for cloud access."
+    },
+    {
+      "id": "csa-caiq:ipy",
+      "title": "IPY answer evidence",
+      "summary": "Portability and export evidence."
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only. Not a STAR certification."
+  "tech_checks": [
+    {
+      "id": "csa-caiq-tc-01-caiq-scope-definition",
+      "control_id": "csa-caiq:self-assessment",
+      "domain": "process",
+      "title_es": "Alcance CAIQ definido (servicios/cuentas)",
+      "title_en": "CAIQ scope defined (services/accounts)",
+      "summary_es": "Servicios IaaS/PaaS/SaaS y cuentas cloud en alcance del cuestionario identificados.",
+      "summary_en": "IaaS/PaaS/SaaS services and cloud accounts in questionnaire scope identified.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Service catalog",
+        "Account list",
+        "In-scope tags"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-02-answer-evidence-index",
+      "control_id": "csa-caiq:self-assessment",
+      "domain": "process",
+      "title_es": "Índice de evidencia por respuesta CAIQ",
+      "title_en": "Evidence index per CAIQ answer",
+      "summary_es": "Mapa técnico Yes/No/NA → artefacto (repo, ticket, config, captura).",
+      "summary_en": "Technical map Yes/No/NA → artifact (repo, ticket, config, capture).",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Evidence matrix as code",
+        "Control→path index",
+        "Screenshot/run IDs"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-03-na-justification-tracked",
+      "control_id": "csa-caiq:self-assessment",
+      "domain": "process",
+      "title_es": "Justificaciones NA trazables",
+      "title_en": "Traceable NA justifications",
+      "summary_es": "Respuestas NA con justificación y owner; no NA silenciosos.",
+      "summary_en": "NA answers with justification and owner; no silent NAs.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "NA register",
+        "Owner field",
+        "Review date"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-04-version-pin-caiq",
+      "control_id": "csa-caiq:self-assessment",
+      "domain": "process",
+      "title_es": "Versión CAIQ / CCM pineada",
+      "title_en": "Pinned CAIQ / CCM version",
+      "summary_es": "Versión del cuestionario (p. ej. v4.1) y fecha de evaluación registradas.",
+      "summary_en": "Questionnaire version (e.g. v4.1) and assessment date recorded.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "version.txt",
+        "Assessment metadata",
+        "Changelog link"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-05-periodic-refresh",
+      "control_id": "csa-caiq:self-assessment",
+      "domain": "process",
+      "title_es": "Refresco periódico del self-assessment",
+      "title_en": "Periodic self-assessment refresh",
+      "summary_es": "Cadencia definida para revisar respuestas cuando cambia el stack.",
+      "summary_en": "Defined cadence to review answers when the stack changes.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Review calendar",
+        "CI remind job",
+        "Change-triggered review"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-06-ssrm-ownership-matrix",
+      "control_id": "csa-caiq:ssrm",
+      "domain": "ssrm",
+      "title_es": "Matriz SSRM CSP vs CSC",
+      "title_en": "SSRM CSP vs CSC ownership matrix",
+      "summary_es": "Ownership por dominio/control (CSP/CSC/Shared) documentada o as-code.",
+      "summary_en": "Per-domain/control ownership (CSP/CSC/Shared) documented or as-code.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "SSRM spreadsheet/as-code",
+        "Provider SSRM link",
+        "Shared tags"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-07-customer-responsibility-docs",
+      "control_id": "csa-caiq:ssrm",
+      "domain": "ssrm",
+      "title_es": "Responsabilidades del cliente publicadas",
+      "title_en": "Published customer responsibilities",
+      "summary_es": "Guía técnica de lo que el CSC debe configurar (IAM, cifrado, logging).",
+      "summary_en": "Technical guide of what the CSC must configure (IAM, encryption, logging).",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Shared responsibility page",
+        "Runbooks for CSC",
+        "Config checklists"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-08-provider-inherited-controls",
+      "control_id": "csa-caiq:ssrm",
+      "domain": "ssrm",
+      "title_es": "Controles heredados del CSP inventariados",
+      "title_en": "Inherited CSP controls inventoried",
+      "summary_es": "Qué se hereda del hyperscaler (DCS físico, etc.) vs qué opera el equipo.",
+      "summary_en": "What is inherited from the hyperscaler (physical DCS, etc.) vs what the team operates.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Provider compliance links",
+        "Inherited control list",
+        "Gap list"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-09-public-security-whitepaper",
+      "control_id": "csa-caiq:transparency",
+      "domain": "transparency",
+      "title_es": "Whitepaper / página de seguridad actualizable",
+      "title_en": "Updatable security whitepaper / page",
+      "summary_es": "Descripción técnica de controles alineable a respuestas CAIQ.",
+      "summary_en": "Technical control description alignable to CAIQ answers.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Security page as content",
+        "Architecture overview",
+        "Last-updated"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-10-subprocessor-transparency",
+      "control_id": "csa-caiq:transparency",
+      "domain": "transparency",
+      "title_es": "Transparencia de subprocesadores",
+      "title_en": "Subprocessor transparency",
+      "summary_es": "Lista de subprocesadores/proveedores accesible y versionada.",
+      "summary_en": "Accessible, versioned subprocessor/provider list.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Subprocessor page",
+        "Vendor registry",
+        "Change log"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-11-customer-audit-hooks",
+      "control_id": "csa-caiq:transparency",
+      "domain": "transparency",
+      "title_es": "Hooks para auditorías / requests de clientes",
+      "title_en": "Hooks for customer audits / requests",
+      "summary_es": "Canal o paquete de evidencia reutilizable ante due diligence de clientes.",
+      "summary_en": "Channel or reusable evidence pack for customer due diligence.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Trust center",
+        "Evidence pack path",
+        "Request queue"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-12-iam-mfa-evidence",
+      "control_id": "csa-caiq:iam",
+      "domain": "iam",
+      "title_es": "Evidencia MFA / consola cloud",
+      "title_en": "MFA / cloud console evidence",
+      "summary_es": "MFA en consolas y acceso privilegiado demostrable (config/export).",
+      "summary_en": "Demonstrable MFA on consoles and privileged access (config/export).",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "IdP MFA policy",
+        "Console MFA",
+        "Break-glass MFA"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-13-iam-lifecycle-evidence",
+      "control_id": "csa-caiq:iam",
+      "domain": "iam",
+      "title_es": "Evidencia de ciclo de vida de identidades",
+      "title_en": "Identity lifecycle evidence",
+      "summary_es": "Altas/bajas y offboarding auditables para responder CAIQ IAM.",
+      "summary_en": "Auditable joiner/leaver and offboarding to answer CAIQ IAM.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "SCIM/IdP logs",
+        "Deprovision runbooks",
+        "Access review exports"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-14-least-privilege-evidence",
+      "control_id": "csa-caiq:iam",
+      "domain": "iam",
+      "title_es": "Evidencia de mínimo privilegio",
+      "title_en": "Least-privilege evidence",
+      "summary_es": "Roles scoped y sin wildcards amplios; revisiones exportables.",
+      "summary_en": "Scoped roles without broad wildcards; exportable reviews.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "IAM policies as code",
+        "Access reviews",
+        "Deny-by-default"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-15-workload-identity-evidence",
+      "control_id": "csa-caiq:iam",
+      "domain": "iam",
+      "title_es": "Evidencia de workload identity",
+      "title_en": "Workload identity evidence",
+      "summary_es": "Identidades de workload (IRSA/WIF/etc.) en lugar de keys estáticas.",
+      "summary_en": "Workload identities (IRSA/WIF/etc.) instead of static keys.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Workload identity",
+        "Short-lived creds",
+        "No long-lived keys"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-16-encryption-rest-evidence",
+      "control_id": "csa-caiq:cek",
+      "domain": "cek",
+      "title_es": "Evidencia de cifrado en reposo",
+      "title_en": "Encryption-at-rest evidence",
+      "summary_es": "Stores sensibles con cifrado/CMEK demostrable.",
+      "summary_en": "Sensitive stores with demonstrable encryption/CMEK.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Encryption flags",
+        "CMEK ARNs",
+        "Backup encryption"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-17-encryption-transit-evidence",
+      "control_id": "csa-caiq:cek",
+      "domain": "cek",
+      "title_es": "Evidencia de cifrado en tránsito",
+      "title_en": "Encryption-in-transit evidence",
+      "summary_es": "TLS en bordes y backends sensibles verificable.",
+      "summary_en": "Verifiable TLS at edges and sensitive backends.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "HTTPS only",
+        "TLS policy",
+        "mTLS"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-18-key-management-evidence",
+      "control_id": "csa-caiq:cek",
+      "domain": "cek",
+      "title_es": "Evidencia de gestión de claves/secretos",
+      "title_en": "Key/secret management evidence",
+      "summary_es": "KMS/vault, rotación y ausencia de secretos en git/imágenes.",
+      "summary_en": "KMS/vault, rotation and no secrets in git/images.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Vault/KMS",
+        "Secret scan clean",
+        "Rotation policy"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-19-segmentation-evidence",
+      "control_id": "csa-caiq:ivs",
+      "domain": "ivs",
+      "title_es": "Evidencia de segmentación de red",
+      "title_en": "Network segmentation evidence",
+      "summary_es": "VPC/subnets/SG privados para tiers sensibles documentados.",
+      "summary_en": "Private VPC/subnets/SG for sensitive tiers documented.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "IaC network",
+        "SG rules",
+        "Private endpoints"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-20-exposure-control-evidence",
+      "control_id": "csa-caiq:ivs",
+      "domain": "ivs",
+      "title_es": "Evidencia de control de exposición",
+      "title_en": "Exposure control evidence",
+      "summary_es": "Sin admin ports públicos; WAF/ACL en bordes.",
+      "summary_en": "No public admin ports; WAF/ACL at edges.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Public exposure scan",
+        "WAF",
+        "Bastion/ZTNA"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-21-workload-isolation-evidence",
+      "control_id": "csa-caiq:ivs",
+      "domain": "ivs",
+      "title_es": "Evidencia de aislamiento de workloads",
+      "title_en": "Workload isolation evidence",
+      "summary_es": "Namespaces/cuentas/policies que separan tenants o entornos.",
+      "summary_en": "Namespaces/accounts/policies separating tenants or environments.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Namespace isolation",
+        "Env accounts",
+        "Network policies"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-22-audit-log-evidence",
+      "control_id": "csa-caiq:log",
+      "domain": "log",
+      "title_es": "Evidencia de audit logging",
+      "title_en": "Audit logging evidence",
+      "summary_es": "CloudTrail-like / auth / admin logs activos y retenidos.",
+      "summary_en": "CloudTrail-like / auth / admin logs active and retained.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Audit trail on",
+        "Retention set",
+        "Log sink"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-23-monitoring-alert-evidence",
+      "control_id": "csa-caiq:log",
+      "domain": "log",
+      "title_es": "Evidencia de monitoreo y alertas",
+      "title_en": "Monitoring and alerting evidence",
+      "summary_es": "Reglas de detección y on-call para eventos de seguridad.",
+      "summary_en": "Detection rules and on-call for security events.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "SIEM rules",
+        "Alert routes",
+        "Sample alert"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-24-log-protection-evidence",
+      "control_id": "csa-caiq:log",
+      "domain": "log",
+      "title_es": "Evidencia de protección de logs",
+      "title_en": "Log protection evidence",
+      "summary_es": "Acceso restringido e integridad/inmutabilidad donde aplique.",
+      "summary_en": "Restricted access and integrity/immutability where applicable.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Immutable logs",
+        "Separate log account",
+        "ACL on sink"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-25-data-classification-evidence",
+      "control_id": "csa-caiq:dsp",
+      "domain": "dsp",
+      "title_es": "Evidencia de clasificación de datos",
+      "title_en": "Data classification evidence",
+      "summary_es": "Etiquetas de sensibilidad/PII en stores y esquemas.",
+      "summary_en": "Sensitivity/PII tags on stores and schemas.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Labels",
+        "Schema tags",
+        "Inventory"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-26-retention-disposal-evidence",
+      "control_id": "csa-caiq:dsp",
+      "domain": "dsp",
+      "title_es": "Evidencia de retención / disposición",
+      "title_en": "Retention / disposal evidence",
+      "summary_es": "Lifecycle/TTL y borrado demostrables.",
+      "summary_en": "Demonstrable lifecycle/TTL and deletion.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Lifecycle policies",
+        "Delete jobs",
+        "TTL indexes"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-27-customer-isolation-evidence",
+      "control_id": "csa-caiq:dsp",
+      "domain": "dsp",
+      "title_es": "Evidencia de aislamiento de datos de clientes",
+      "title_en": "Customer data isolation evidence",
+      "summary_es": "Separación tenant-aware en app/infra verificable.",
+      "summary_en": "Verifiable tenant-aware separation in app/infra.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Tenant enforcement tests",
+        "Separate schemas",
+        "Authz checks"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-28-secure-sdlc-evidence",
+      "control_id": "csa-caiq:ais",
+      "domain": "ais",
+      "title_es": "Evidencia de SDLC seguro / CI gates",
+      "title_en": "Secure SDLC / CI gate evidence",
+      "summary_es": "SAST/SCA/secret scan como checks requeridos.",
+      "summary_en": "SAST/SCA/secret scan as required checks.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "CI logs",
+        "Required status checks",
+        "Scan reports"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-29-api-security-evidence",
+      "control_id": "csa-caiq:ais",
+      "domain": "ais",
+      "title_es": "Evidencia de seguridad de APIs",
+      "title_en": "API security evidence",
+      "summary_es": "Auth, rate limits y validación en interfaces expuestas.",
+      "summary_en": "Auth, rate limits and validation on exposed interfaces.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "API gateway config",
+        "Auth middleware",
+        "Schema validation"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-30-change-control-evidence",
+      "control_id": "csa-caiq:ais",
+      "domain": "ais",
+      "title_es": "Evidencia de control de cambios",
+      "title_en": "Change control evidence",
+      "summary_es": "Deploys vía pipeline con PR/aprobación auditables.",
+      "summary_en": "Deployments via pipeline with auditable PR/approval.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Deploy audit",
+        "Protected branches",
+        "CODEOWNERS"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-31-backup-evidence",
+      "control_id": "csa-caiq:bcr",
+      "domain": "bcr",
+      "title_es": "Evidencia de backups",
+      "title_en": "Backup evidence",
+      "summary_es": "Backups programados y cifrados de sistemas en alcance.",
+      "summary_en": "Scheduled encrypted backups of in-scope systems.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Backup schedules",
+        "Encryption",
+        "Catalog"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-32-restore-test-evidence",
+      "control_id": "csa-caiq:bcr",
+      "domain": "bcr",
+      "title_es": "Evidencia de pruebas de restore",
+      "title_en": "Restore test evidence",
+      "summary_es": "Restore/failover testado con fecha y resultado.",
+      "summary_en": "Restore/failover tested with date and result.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Drill logs",
+        "RTO/RPO notes",
+        "Screenshots/meta"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-33-ha-design-evidence",
+      "control_id": "csa-caiq:bcr",
+      "domain": "bcr",
+      "title_es": "Evidencia de diseño de alta disponibilidad",
+      "title_en": "High-availability design evidence",
+      "summary_es": "Multi-AZ/redundancia en workloads críticos.",
+      "summary_en": "Multi-AZ/redundancy on critical workloads.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Multi-AZ config",
+        "Health checks",
+        "Failover design"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-34-vuln-scan-evidence",
+      "control_id": "csa-caiq:tvm",
+      "domain": "tvm",
+      "title_es": "Evidencia de escaneo de vulnerabilidades",
+      "title_en": "Vulnerability scanning evidence",
+      "summary_es": "Cadencia de scan de hosts/imágenes/deps con reportes.",
+      "summary_en": "Host/image/dep scan cadence with reports.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Scan dashboards",
+        "CI SCA",
+        "CSPM"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-35-patch-sla-evidence",
+      "control_id": "csa-caiq:tvm",
+      "domain": "tvm",
+      "title_es": "Evidencia de remediación / SLA de parches",
+      "title_en": "Patch remediation / SLA evidence",
+      "summary_es": "Tickets de vulns con due dates y cierre verificable.",
+      "summary_en": "Vuln tickets with due dates and verifiable closure.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Ticket exports",
+        "SLA fields",
+        "Fix PRs"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-36-threat-detection-evidence",
+      "control_id": "csa-caiq:tvm",
+      "domain": "tvm",
+      "title_es": "Evidencia de detección de amenazas",
+      "title_en": "Threat detection evidence",
+      "summary_es": "Servicio/reglas de detección (malware, anomalías IAM) activos.",
+      "summary_en": "Active detection service/rules (malware, IAM anomalies).",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Threat detection",
+        "Sample findings",
+        "Alert routing"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-37-vendor-inventory-evidence",
+      "control_id": "csa-caiq:sta",
+      "domain": "sta",
+      "title_es": "Evidencia de inventario de vendors",
+      "title_en": "Vendor inventory evidence",
+      "summary_es": "Proveedores/SaaS con acceso a datos inventariados.",
+      "summary_en": "Providers/SaaS with data access inventoried.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Vendor registry",
+        "SDK list",
+        "Egress catalog"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-38-thirdparty-access-evidence",
+      "control_id": "csa-caiq:sta",
+      "domain": "sta",
+      "title_es": "Evidencia de acceso de terceros",
+      "title_en": "Third-party access evidence",
+      "summary_es": "Integraciones con mínimo privilegio y rotación.",
+      "summary_en": "Integrations with least privilege and rotation.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Scoped tokens",
+        "Key rotation",
+        "Access logs"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-39-supply-chain-artifact-evidence",
+      "control_id": "csa-caiq:sta",
+      "domain": "sta",
+      "title_es": "Evidencia de supply chain de artefactos",
+      "title_en": "Artifact supply-chain evidence",
+      "summary_es": "SBOM/scans/firma de imágenes cuando sea factible.",
+      "summary_en": "SBOM/scans/image signing when feasible.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "SBOM",
+        "Image scan",
+        "Cosign"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-40-incident-runbook-evidence",
+      "control_id": "csa-caiq:sef",
+      "domain": "sef",
+      "title_es": "Evidencia de runbooks de incidentes",
+      "title_en": "Incident runbook evidence",
+      "summary_es": "Playbooks de detección/contención versionados.",
+      "summary_en": "Versioned detection/containment playbooks.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Runbook repo",
+        "On-call",
+        "Severity matrix"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-41-forensics-readiness-evidence",
+      "control_id": "csa-caiq:sef",
+      "domain": "sef",
+      "title_es": "Evidencia de readiness forense",
+      "title_en": "Forensics readiness evidence",
+      "summary_es": "Capacidad de snapshot/logs inmutables durante incidente.",
+      "summary_en": "Ability to take immutable snapshots/logs during an incident.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Snapshot runbook",
+        "Evidence bucket",
+        "Log freeze"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-42-notification-hooks-evidence",
+      "control_id": "csa-caiq:sef",
+      "domain": "sef",
+      "title_es": "Evidencia de hooks de notificación",
+      "title_en": "Notification hooks evidence",
+      "summary_es": "Plantillas/canales para comunicar incidentes a stakeholders.",
+      "summary_en": "Templates/channels to communicate incidents to stakeholders.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Comms templates",
+        "Status page",
+        "Escalation path"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-43-star-l1-package-structure",
+      "control_id": "csa-caiq:registry-prep",
+      "domain": "registry",
+      "title_es": "Estructura de paquete STAR Level 1 (local)",
+      "title_en": "STAR Level 1 package structure (local)",
+      "summary_es": "Carpeta/repo con cuestionario, SSRM y evidencias referenciadas — sin envío automático.",
+      "summary_en": "Folder/repo with questionnaire, SSRM and referenced evidence — no automatic submission.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "star-l1/ tree",
+        "README index",
+        "File checklist"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-44-response-consistency-checks",
+      "control_id": "csa-caiq:registry-prep",
+      "domain": "registry",
+      "title_es": "Checks de consistencia de respuestas",
+      "title_en": "Answer consistency checks",
+      "summary_es": "Validaciones que detectan Yes sin evidencia o contradicciones SSRM.",
+      "summary_en": "Validations detecting Yes without evidence or SSRM contradictions.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Lint script",
+        "CI check on matrix",
+        "Broken-link detector"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-45-sensitive-redaction-in-pack",
+      "control_id": "csa-caiq:registry-prep",
+      "domain": "registry",
+      "title_es": "Redacción de secretos en el paquete de evidencia",
+      "title_en": "Secret redaction in the evidence pack",
+      "summary_es": "Evidencias sin secretos/PII innecesaria antes de compartir.",
+      "summary_en": "Evidence without secrets/unnecessary PII before sharing.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Redaction checklist",
+        "Secret scan on pack",
+        "Sanitized exports"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-46-public-storage-block-evidence",
+      "control_id": "csa-caiq:iam",
+      "domain": "iam",
+      "title_es": "Evidencia de bloqueo de almacenamiento público",
+      "title_en": "Public storage block evidence",
+      "summary_es": "Public access block / políticas anti-público en stores.",
+      "summary_en": "Public access block / anti-public policies on stores.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Public access block",
+        "CSPM findings clean",
+        "Exceptions ticketed"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-47-iac-drift-evidence",
+      "control_id": "csa-caiq:ccc",
+      "domain": "ccc",
+      "title_es": "Evidencia de IaC / anti-drift",
+      "title_en": "IaC / anti-drift evidence",
+      "summary_es": "Infra como código con detección de drift para responder CCC.",
+      "summary_en": "Infrastructure as code with drift detection to answer CCC.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "IaC PRs",
+        "Drift alerts",
+        "GitOps"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-48-endpoint-access-evidence",
+      "control_id": "csa-caiq:uem",
+      "domain": "uem",
+      "title_es": "Evidencia de postura de endpoints con acceso cloud",
+      "title_en": "Endpoint posture evidence for cloud access",
+      "summary_es": "MDM/ZTNA/posture antes de consolas o datos cloud.",
+      "summary_en": "MDM/ZTNA/posture before cloud consoles or data.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Device posture",
+        "ZTNA",
+        "MDM compliance"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-49-portability-export-evidence",
+      "control_id": "csa-caiq:ipy",
+      "domain": "ipy",
+      "title_es": "Evidencia de portabilidad / exportación",
+      "title_en": "Portability / export evidence",
+      "summary_es": "Export de datos de cliente documentado y ejecutable.",
+      "summary_en": "Documented and executable customer data export.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Export API",
+        "Dump job",
+        "Format docs"
+      ]
+    },
+    {
+      "id": "csa-caiq-tc-50-crosswalk-to-ccm",
+      "control_id": "csa-caiq:self-assessment",
+      "domain": "process",
+      "title_es": "Cruce CAIQ ↔ controles CCM",
+      "title_en": "CAIQ ↔ CCM control crosswalk",
+      "summary_es": "Tabla de cruce pregunta CAIQ → control CCM → evidencia técnica.",
+      "summary_en": "Crosswalk table CAIQ question → CCM control → technical evidence.",
+      "citation": "CSA CAIQ v4/v4.1 (STAR Level 1 questionnaire) — verify official CSA text (link_only); evidence readiness only — does not issue STAR",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Crosswalk CSV/JSON",
+        "CCM IDs",
+        "Evidence paths"
+      ]
+    }
+  ],
+  "intake_questions": [
+    {
+      "id": "role_csp_csc",
+      "question_en": "Are you answering as CSP, CSC, or both (shared stack)?",
+      "question_es": "¿Respondes como CSP, CSC o ambos (stack compartido)?",
+      "why_en": "CAIQ/SSRM ownership depends on role.",
+      "why_es": "CAIQ/SSRM ownership depende del rol.",
+      "allow_unknown": true
+    },
+    {
+      "id": "caiq_version",
+      "question_en": "Which CAIQ version are you targeting (v4 / v4.1 / unknown)?",
+      "question_es": "¿Qué versión CAIQ apuntas (v4 / v4.1 / unknown)?",
+      "why_en": "Pin questionnaire version for evidence mapping.",
+      "why_es": "Fijar versión del cuestionario para mapear evidencia.",
+      "allow_unknown": true
+    },
+    {
+      "id": "star_registry_intent",
+      "question_en": "Planning STAR Registry Level 1 submission, or internal readiness only?",
+      "question_es": "¿Planeas envío STAR Registry Level 1, o solo readiness interna?",
+      "why_en": "This engine never submits to STAR or issues certification.",
+      "why_es": "Este motor nunca envía a STAR ni emite certificación.",
+      "allow_unknown": true
+    },
+    {
+      "id": "evidence_repo",
+      "question_en": "Where do you store CAIQ evidence (repo path / unknown)?",
+      "question_es": "¿Dónde guardas evidencia CAIQ (ruta repo / unknown)?",
+      "why_en": "Evidence index checks.",
+      "why_es": "Checks de índice de evidencia.",
+      "allow_unknown": true
+    },
+    {
+      "id": "use_ccm_module",
+      "question_en": "Also running the dense csa-ccm tech module in this audit?",
+      "question_es": "¿También corres el módulo técnico denso csa-ccm en esta auditoría?",
+      "why_en": "CAIQ complements CCM; avoid treating questionnaire as full CCM.",
+      "why_es": "CAIQ complementa CCM; no tratar el cuestionario como CCM completo.",
+      "allow_unknown": true
+    }
+  ],
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_caiq_star_cert",
+      "title_es": "Certificación / listing STAR (Level 1/2)",
+      "title_en": "STAR certification / listing (Level 1/2)",
+      "summary_es": "Este informe es readiness de evidencia CAIQ — no emite certificación STAR ni publica en el Registry.",
+      "summary_en": "This report is CAIQ evidence readiness — it does not issue STAR certification or publish to the Registry.",
+      "citation": "CSA STAR program"
+    },
+    {
+      "id": "remind_caiq_official_form",
+      "title_es": "Formulario oficial CAIQ (link_only)",
+      "title_en": "Official CAIQ form (link_only)",
+      "summary_es": "Usar el Security Questionnaire oficial CSA para Registry; este módulo no reproduce las ~260+ preguntas.",
+      "summary_en": "Use the official CSA Security Questionnaire for Registry; this module does not reproduce the ~260+ questions.",
+      "citation": "https://cloudsecurityalliance.org/star"
+    },
+    {
+      "id": "remind_caiq_vs_ccm",
+      "title_es": "CAIQ vs CCM",
+      "title_en": "CAIQ vs CCM",
+      "summary_es": "CAIQ pregunta; CCM define controles. Para profundidad de controles técnicos usa csa-ccm.",
+      "summary_en": "CAIQ asks; CCM defines controls. For deep technical controls use csa-ccm.",
+      "citation": "CSA CCM + CAIQ relationship"
+    },
+    {
+      "id": "remind_caiq_level2",
+      "title_es": "STAR Level 2 attestation",
+      "title_en": "STAR Level 2 attestation",
+      "summary_es": "Level 2 requiere third-party assessment — fuera de este motor.",
+      "summary_en": "Level 2 requires third-party assessment — outside this engine.",
+      "citation": "CSA STAR Level 2"
+    },
+    {
+      "id": "remind_caiq_registry_submission",
+      "title_es": "Envío al STAR Registry",
+      "title_en": "STAR Registry submission",
+      "summary_es": "Publicar/enviar el cuestionario es acción manual del usuario con aprobación explícita.",
+      "summary_en": "Publishing/submitting the questionnaire is a manual user action with explicit approval.",
+      "citation": "CSA STAR Registry process"
+    },
+    {
+      "id": "remind_caiq_legal",
+      "title_es": "Contratos / DPA / claims legales",
+      "title_en": "Contracts / DPA / legal claims",
+      "summary_es": "Afirmaciones legales en el cuestionario y contratos cloud — legal/procurement.",
+      "summary_en": "Legal assertions in the questionnaire and cloud contracts — legal/procurement.",
+      "citation": "CAIQ + contracting"
+    },
+    {
+      "id": "remind_caiq_hrs_dcs",
+      "title_es": "Dominios HRS / DCS documentales",
+      "title_en": "Documentary HRS / DCS domains",
+      "summary_es": "Personas y seguridad física de datacenter suelen ser NA heredado del CSP o evidencia documental.",
+      "summary_en": "People and datacenter physical security are often CSP-inherited NA or documentary evidence.",
+      "citation": "CCM HRS / DCS via CAIQ"
+    },
+    {
+      "id": "remind_caiq_no_auto_yes",
+      "title_es": "No auto-completar Yes sin evidencia",
+      "title_en": "Do not auto-answer Yes without evidence",
+      "summary_es": "Señales técnicas son leads — no marcar Yes en CAIQ oficial sin verificación humana.",
+      "summary_en": "Technical signals are leads — do not mark Yes on the official CAIQ without human verification.",
+      "citation": "CAIQ assessment practice"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point technical readiness for CAIQ evidence only. Does not issue CSA STAR Level 1/2 and does not submit to the STAR Registry. Official CAIQ text is link_only — verify against CSA publications. Complement with csa-ccm for control-depth technical checks."
 }

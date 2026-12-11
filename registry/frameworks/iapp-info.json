@@ -1,18 +1,1075 @@
 {
   "id": "iapp-info",
   "display_name": "IAPP certifications (informational)",
-  "user_label_es": "IAPP (CIPP/CIPM) — certificación profesional externa",
-  "user_label_en": "IAPP (CIPP/CIPM) — external professional certification",
+  "user_label_es": "IAPP (CIPP/CIPM/CIPT) — readiness técnica informacional; no emite certificación",
+  "user_label_en": "IAPP (CIPP/CIPM/CIPT) — informational technical readiness; does not issue certification",
   "type": "guidance",
   "canonical_url": "https://iapp.org/certify/",
-  "citation": "IAPP certification programs",
+  "citation": "IAPP CIPP / CIPM / CIPT certification programs — informational only; verify official IAPP BoK/exam materials (link_only)",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source": "standards_body",
   "baseline": false,
-  "version": "link-only",
+  "version": "research-v3-tech-scope-point-by-point-iapp-info",
   "version_check_url": "https://iapp.org/certify/",
-  "controls": [],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only. Informational only; not an audit module."
+  "tech_scope": true,
+  "report_mode": "point_by_point",
+  "applicability": "Alcance técnico informacional: señales ingenieriles alineadas a temas públicos de competencia privacy-tech (énfasis CIPT: ingeniería/operaciones de privacidad) y operaciones de programa (énfasis CIPM), más puente a módulos de jurisdicción (CIPP). NO evalúa ni certifica personas. NO emite CIPP/CIPM/CIPT. NO reproduce Bodies of Knowledge propietarios de IAPP. La ley vinculante sigue en registry/jurisdictions/. Fuera de alcance: exámenes IAPP, CEUs, membresía, scoring de candidatos y asesoría de carrera.",
+  "controls": [
+    {
+      "id": "iapp:cipt-engineering",
+      "title": "CIPT-aligned privacy engineering",
+      "summary": "Tech signals for privacy engineering, data lifecycle, PETs, testing and incidents."
+    },
+    {
+      "id": "iapp:cipm-operations",
+      "title": "CIPM-aligned program operations",
+      "summary": "Technical program inventory, metrics, vendors, change and evidence packs."
+    },
+    {
+      "id": "iapp:cipp-jurisdiction-bridge",
+      "title": "CIPP-aligned jurisdiction bridge",
+      "summary": "Pointers to binding jurisdiction modules — not legal advice or exam prep."
+    },
+    {
+      "id": "iapp:professional-practice",
+      "title": "Professional practice guardrails",
+      "summary": "Role clarity, link_only refs, system-vs-exam scope and no-cert claims."
+    }
+  ],
+  "tech_checks": [
+    {
+      "id": "iapp-tc-01-privacy-tech-owners",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "role",
+      "title_es": "Owners técnicos de privacidad por sistema",
+      "title_en": "Technical privacy owners per system",
+      "summary_es": "Servicios/datasets con owner técnico y contacto de privacidad etiquetados.",
+      "summary_en": "Services/datasets tagged with technical owner and privacy contact.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "owner labels",
+        "CODEOWNERS privacy",
+        "Escalation contacts"
+      ]
+    },
+    {
+      "id": "iapp-tc-02-legal-to-tech-requirements",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "role",
+      "title_es": "Traducción requisitos legales → checks técnicos",
+      "title_en": "Legal requirements → technical checks translation",
+      "summary_es": "Mapa jurisdicción/obligación → tech_check o ticket de implementación.",
+      "summary_en": "Jurisdiction/obligation → tech_check or implementation ticket map.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "obligation→check index",
+        "Linked jurisdiction modules",
+        "Gap tickets"
+      ]
+    },
+    {
+      "id": "iapp-tc-03-privacy-threat-model-signals",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "role",
+      "title_es": "Señales de threat modeling de privacidad",
+      "title_en": "Privacy threat-modeling signals",
+      "summary_es": "Amenazas de privacidad (p. ej. LINDDUN-like) ligadas a componentes en diseño.",
+      "summary_en": "Privacy threats (e.g. LINDDUN-like) linked to components in design.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Threat model notes",
+        "Privacy STRIDE/LINDDUN stubs",
+        "ADR privacy section"
+      ]
+    },
+    {
+      "id": "iapp-tc-04-risk-framework-crosswalk",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "role",
+      "title_es": "Cruce a frameworks de riesgo de privacidad",
+      "title_en": "Crosswalk to privacy risk frameworks",
+      "summary_es": "Enlaces técnicos a NIST PF / OECD / ASVS usados en el programa.",
+      "summary_en": "Technical links to NIST PF / OECD / ASVS used in the program.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Framework IDs in registry",
+        "Crosswalk CSV",
+        "Selected module list"
+      ]
+    },
+    {
+      "id": "iapp-tc-05-collection-minimization",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "lifecycle-data",
+      "title_es": "Minimización en recolección",
+      "title_en": "Collection minimization",
+      "summary_es": "Schemas/formularios sin PII innecesaria; required vs optional auditado.",
+      "summary_en": "Schemas/forms without unnecessary PII; required vs optional audited.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Optional fields",
+        "Dead columns",
+        "Form audit"
+      ]
+    },
+    {
+      "id": "iapp-tc-06-consent-preference-tech",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "lifecycle-data",
+      "title_es": "Consentimiento / preferencias técnicas",
+      "title_en": "Technical consent / preferences",
+      "summary_es": "Almacén de preferencias versionado y consultable por servicios.",
+      "summary_en": "Versioned preference store queryable by services.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Consent service",
+        "CMP integration",
+        "Preference API"
+      ]
+    },
+    {
+      "id": "iapp-tc-07-purpose-limitation-tech",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "lifecycle-data",
+      "title_es": "Limitación de finalidad en código",
+      "title_en": "Purpose limitation in code",
+      "summary_es": "Uso de PII acotado por finalidad; gates para usos secundarios.",
+      "summary_en": "PII use bounded by purpose; gates for secondary uses.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Purpose enums",
+        "Feature gates",
+        "Pipeline allowlists"
+      ]
+    },
+    {
+      "id": "iapp-tc-08-retention-destruction",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "lifecycle-data",
+      "title_es": "Retención y destrucción técnica",
+      "title_en": "Technical retention and destruction",
+      "summary_es": "TTL/lifecycle y pipelines de borrado/anonimización.",
+      "summary_en": "TTL/lifecycle and deletion/anonymization pipelines.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "TTL indexes",
+        "Delete jobs",
+        "Lifecycle policies"
+      ]
+    },
+    {
+      "id": "iapp-tc-09-dissemination-egress-control",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "lifecycle-data",
+      "title_es": "Control de diseminación / egress de PII",
+      "title_en": "PII dissemination / egress control",
+      "summary_es": "Destinos externos allowlisted, autenticados y auditados.",
+      "summary_en": "External destinations allowlisted, authenticated and audited.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Egress catalog",
+        "Webhook ACL",
+        "Transfer audit"
+      ]
+    },
+    {
+      "id": "iapp-tc-10-automatic-collection-controls",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "lifecycle-data",
+      "title_es": "Controles de recolección automática",
+      "title_en": "Automatic collection controls",
+      "summary_es": "Telemetría/trackers sin PII innecesaria; allowlist de propiedades.",
+      "summary_en": "Telemetry/trackers without unnecessary PII; allowlisted properties.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Analytics allowlist",
+        "PII scrubbers",
+        "Event schemas"
+      ]
+    },
+    {
+      "id": "iapp-tc-11-privacy-by-design-gates",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "engineering",
+      "title_es": "Gates privacy-by-design en SDLC",
+      "title_en": "Privacy-by-design gates in SDLC",
+      "summary_es": "Checklist/CI de privacidad antes de merge de features con PII.",
+      "summary_en": "Privacy checklist/CI before merge of PII features.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "PR privacy checklist",
+        "Required checks",
+        "pia-required label"
+      ]
+    },
+    {
+      "id": "iapp-tc-12-data-lineage-catalog",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "engineering",
+      "title_es": "Catálogo / lineage de datos personales",
+      "title_en": "Personal data catalog / lineage",
+      "summary_es": "Origen y transforms de PII trazables hasta stores y usos.",
+      "summary_en": "PII origin and transforms traceable to stores and uses.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Dataset catalog",
+        "Lineage DAG",
+        "Schema tags"
+      ]
+    },
+    {
+      "id": "iapp-tc-13-pseudonymization-pets",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "engineering",
+      "title_es": "Seudonimización / PETs aplicados",
+      "title_en": "Pseudonymization / applied PETs",
+      "summary_es": "Tokenización, hashing o agregación donde el riesgo lo requiere.",
+      "summary_en": "Tokenization, hashing or aggregation where risk requires.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Token vault",
+        "k-anon jobs",
+        "HMAC IDs"
+      ]
+    },
+    {
+      "id": "iapp-tc-14-encryption-secrets",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "engineering",
+      "title_es": "Cifrado y secretos en sistemas con PII",
+      "title_en": "Encryption and secrets on PII systems",
+      "summary_es": "Cifrado en reposo/tránsito; secretos fuera del código.",
+      "summary_en": "Encryption at rest/in transit; secrets out of code.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "CMEK",
+        "TLS",
+        "Vault"
+      ]
+    },
+    {
+      "id": "iapp-tc-15-access-authz-field-level",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "engineering",
+      "title_es": "Authz / control a nivel de campo",
+      "title_en": "Authz / field-level control",
+      "summary_es": "RBAC y redaction de campos sensibles por rol.",
+      "summary_en": "RBAC and role-based redaction of sensitive fields.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Field ACL",
+        "Response redaction",
+        "Least privilege"
+      ]
+    },
+    {
+      "id": "iapp-tc-16-log-pii-minimization",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "engineering",
+      "title_es": "Minimización de PII en logs/traces",
+      "title_en": "PII minimization in logs/traces",
+      "summary_es": "Scrubbing configurado; allowlist de campos de telemetría.",
+      "summary_en": "Configured scrubbing; allowlisted telemetry fields.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Log scrubbers",
+        "APM filters",
+        "Allowlisted fields"
+      ]
+    },
+    {
+      "id": "iapp-tc-17-env-separation-masked-data",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "engineering",
+      "title_es": "Separación de entornos / datos enmascarados",
+      "title_en": "Environment separation / masked data",
+      "summary_es": "Sin PII real de prod en non-prod sin ofuscación.",
+      "summary_en": "No real prod PII in non-prod without obfuscation.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Masked ETL",
+        "Synthetic fixtures",
+        "Env-scoped creds"
+      ]
+    },
+    {
+      "id": "iapp-tc-18-secure-api-interfaces",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "engineering",
+      "title_es": "Interfaces/APIs seguras para PII",
+      "title_en": "Secure APIs/interfaces for PII",
+      "summary_es": "Auth, rate limits, validación y sin mass-assignment inseguro.",
+      "summary_en": "Auth, rate limits, validation and no unsafe mass-assignment.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "API auth",
+        "Schema validation",
+        "Rate limits"
+      ]
+    },
+    {
+      "id": "iapp-tc-19-privacy-control-monitoring",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "ops",
+      "title_es": "Monitoreo de controles de privacidad",
+      "title_en": "Privacy control monitoring",
+      "summary_es": "Métricas de borrado, consent sync, DSAR SLA y fallos de retención.",
+      "summary_en": "Metrics for deletion, consent sync, DSAR SLA and retention failures.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Control KPIs",
+        "Job alerts",
+        "Coverage dashboards"
+      ]
+    },
+    {
+      "id": "iapp-tc-20-privacy-incident-hooks",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "ops",
+      "title_es": "Hooks técnicos de incidentes de privacidad",
+      "title_en": "Technical privacy-incident hooks",
+      "summary_es": "Detección, contención y query de afectados ante incidente de PII.",
+      "summary_en": "Detection, containment and affected-user query for PII incidents.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "SIEM rules",
+        "Quarantine",
+        "Affected-user job"
+      ]
+    },
+    {
+      "id": "iapp-tc-21-thirdparty-tech-assessment",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "ops",
+      "title_es": "Assessment técnico de terceros",
+      "title_en": "Technical third-party assessment",
+      "summary_es": "Inventario de vendors, mínimo privilegio y evidencias de config.",
+      "summary_en": "Vendor inventory, least privilege and config evidence.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subprocessor registry",
+        "Scoped tokens",
+        "Egress catalog"
+      ]
+    },
+    {
+      "id": "iapp-tc-22-code-runtime-privacy-tests",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "ops",
+      "title_es": "Tests de privacidad en código/runtime",
+      "title_en": "Code/runtime privacy tests",
+      "summary_es": "Tests automatizados de authz, redaction, borrado o purpose gates.",
+      "summary_en": "Automated tests for authz, redaction, deletion or purpose gates.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Privacy unit/integration tests",
+        "CI required",
+        "Regression suites"
+      ]
+    },
+    {
+      "id": "iapp-tc-23-dsar-export",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "rights",
+      "title_es": "Exportación / acceso DSAR técnico",
+      "title_en": "Technical DSAR access / export",
+      "summary_es": "Agregador/export de datos del interesado.",
+      "summary_en": "Subject data aggregator/export.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Export API",
+        "Portability format",
+        "Authn for rights"
+      ]
+    },
+    {
+      "id": "iapp-tc-24-dsar-erasure-correction",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "rights",
+      "title_es": "Borrado y rectificación técnicos",
+      "title_en": "Technical erasure and rectification",
+      "summary_es": "Pipelines de delete/update con propagación a réplicas.",
+      "summary_en": "Delete/update pipelines with replica propagation.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Delete cascade",
+        "Correction API",
+        "Outbox events"
+      ]
+    },
+    {
+      "id": "iapp-tc-25-rights-request-tracking",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "rights",
+      "title_es": "Tracking de solicitudes de derechos",
+      "title_en": "Rights-request tracking",
+      "summary_es": "Cola/estado/SLA para solicitudes del interesado.",
+      "summary_en": "Queue/status/SLA for subject requests.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Ticket queue",
+        "Status API",
+        "SLA timers"
+      ]
+    },
+    {
+      "id": "iapp-tc-26-processing-inventory",
+      "control_id": "iapp:cipm-operations",
+      "domain": "program",
+      "title_es": "Inventario de tratamientos / RoPA-like técnico",
+      "title_en": "Processing inventory / technical RoPA-like",
+      "summary_es": "Catálogo de sistemas, finalidades y categorías de PII versionado.",
+      "summary_en": "Versioned catalog of systems, purposes and PII categories.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Processing registry",
+        "Purpose enums",
+        "System tags"
+      ]
+    },
+    {
+      "id": "iapp-tc-27-privacy-metrics-dashboard",
+      "control_id": "iapp:cipm-operations",
+      "domain": "program",
+      "title_es": "Dashboard / métricas del programa",
+      "title_en": "Program metrics / dashboard",
+      "summary_es": "KPIs operativos (DSAR aging, deletion success, vendor count) observables.",
+      "summary_en": "Observable operational KPIs (DSAR aging, deletion success, vendor count).",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Metrics export",
+        "Dashboards",
+        "Alert thresholds"
+      ]
+    },
+    {
+      "id": "iapp-tc-28-vendor-lifecycle-tech",
+      "control_id": "iapp:cipm-operations",
+      "domain": "program",
+      "title_es": "Ciclo de vida técnico de vendors",
+      "title_en": "Technical vendor lifecycle",
+      "summary_es": "Onboarding gate, inventario y offboarding de accesos de terceros.",
+      "summary_en": "Onboarding gate, inventory and offboarding of third-party access.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Vendor intake",
+        "Key revoke on exit",
+        "Registry updates"
+      ]
+    },
+    {
+      "id": "iapp-tc-29-training-completion-signals",
+      "control_id": "iapp:cipm-operations",
+      "domain": "program",
+      "title_es": "Señales de completion de training (si hay LMS)",
+      "title_en": "Training completion signals (if LMS exists)",
+      "summary_es": "Integración técnica de completion records — no evalúa contenido formativo.",
+      "summary_en": "Technical integration of completion records — does not evaluate training content.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "LMS webhook",
+        "Completion export",
+        "Role-required flags"
+      ]
+    },
+    {
+      "id": "iapp-tc-30-policy-as-code-enforcement",
+      "control_id": "iapp:cipm-operations",
+      "domain": "program",
+      "title_es": "Enforcement de políticas como código",
+      "title_en": "Policy-as-code enforcement",
+      "summary_es": "OPA/CI/admission que bloquean configs que violan políticas de privacidad.",
+      "summary_en": "OPA/CI/admission blocking configs that violate privacy policies.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "OPA/Conftest",
+        "Admission policies",
+        "CI deny rules"
+      ]
+    },
+    {
+      "id": "iapp-tc-31-audit-evidence-pack",
+      "control_id": "iapp:cipm-operations",
+      "domain": "program",
+      "title_es": "Paquete de evidencia para auditorías internas",
+      "title_en": "Evidence pack for internal audits",
+      "summary_es": "Índice de artefactos técnicos reutilizable ante reviews del programa.",
+      "summary_en": "Reusable technical artifact index for program reviews.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "evidence-index.json",
+        "Control→path map",
+        "Redaction checklist"
+      ]
+    },
+    {
+      "id": "iapp-tc-32-change-management-privacy",
+      "control_id": "iapp:cipm-operations",
+      "domain": "program",
+      "title_es": "Change management con impacto en privacidad",
+      "title_en": "Change management with privacy impact",
+      "summary_es": "Labels/gates cuando un cambio toca PII, terceros o finalidades.",
+      "summary_en": "Labels/gates when a change touches PII, third parties or purposes.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "pia-required label",
+        "Privacy reviewers",
+        "Change tickets"
+      ]
+    },
+    {
+      "id": "iapp-tc-33-binding-modules-selected",
+      "control_id": "iapp:cipp-jurisdiction-bridge",
+      "domain": "jurisdiction",
+      "title_es": "Módulos de jurisdicción vinculante seleccionados",
+      "title_en": "Binding jurisdiction modules selected",
+      "summary_es": "El run de auditoría incluye módulos de ley aplicables (no solo IAPP).",
+      "summary_en": "Audit run includes applicable law modules (not IAPP alone).",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Selected jurisdiction IDs",
+        "catalog.json refs",
+        "Run metadata"
+      ]
+    },
+    {
+      "id": "iapp-tc-34-obligation-to-tech-mapping",
+      "control_id": "iapp:cipp-jurisdiction-bridge",
+      "domain": "jurisdiction",
+      "title_es": "Mapeo obligaciones → tech checks",
+      "title_en": "Obligations → tech checks mapping",
+      "summary_es": "Obligaciones de módulos de jurisdicción enlazadas a verificaciones técnicas.",
+      "summary_en": "Jurisdiction-module obligations linked to technical verifications.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "obligation_ids in findings",
+        "Crosswalk table",
+        "Gap list"
+      ]
+    },
+    {
+      "id": "iapp-tc-35-cross-border-signals-for-law",
+      "control_id": "iapp:cipp-jurisdiction-bridge",
+      "domain": "jurisdiction",
+      "title_es": "Señales transfronterizas para análisis legal",
+      "title_en": "Cross-border signals for legal analysis",
+      "summary_es": "Regiones/destinos de PII inventariados como input a revisión jurídica.",
+      "summary_en": "PII regions/destinations inventoried as input to legal review.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Region tags",
+        "Egress catalog",
+        "Transfer tags"
+      ]
+    },
+    {
+      "id": "iapp-tc-36-no-cert-substitutes-law",
+      "control_id": "iapp:cipp-jurisdiction-bridge",
+      "domain": "jurisdiction",
+      "title_es": "Certificación profesional ≠ cumplimiento legal",
+      "title_en": "Professional certification ≠ legal compliance",
+      "summary_es": "Recordatorio técnico en el run: CIPP/etc. no sustituye evaluación de jurisdicción.",
+      "summary_en": "Technical reminder in the run: CIPP/etc. does not replace jurisdiction evaluation.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Report disclaimer present",
+        "out_of_scope reminder",
+        "Authority hierarchy note"
+      ]
+    },
+    {
+      "id": "iapp-tc-37-role-clarity-dpo-vs-eng",
+      "control_id": "iapp:professional-practice",
+      "domain": "practice",
+      "title_es": "Claridad de roles DPO / engineering / security",
+      "title_en": "Role clarity DPO / engineering / security",
+      "summary_es": "Separación técnica de roles IAM y routing de tickets de privacidad.",
+      "summary_en": "Technical IAM role separation and privacy ticket routing.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Role matrix as code",
+        "Ticket routing",
+        "SoD where needed"
+      ]
+    },
+    {
+      "id": "iapp-tc-38-continuing-education-links",
+      "control_id": "iapp:professional-practice",
+      "domain": "practice",
+      "title_es": "Enlaces a BoK / materiales oficiales (no reproducidos)",
+      "title_en": "Links to official BoK / materials (not reproduced)",
+      "summary_es": "Referencias link_only a IAPP certify/train — sin copiar BoK propietario.",
+      "summary_en": "link_only references to IAPP certify/train — without copying proprietary BoK.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "refs.md with iapp.org links",
+        "No verbatim BoK",
+        "Version pin of links"
+      ]
+    },
+    {
+      "id": "iapp-tc-39-exam-vs-system-scope",
+      "control_id": "iapp:professional-practice",
+      "domain": "practice",
+      "title_es": "Separación alcance examen vs alcance sistema",
+      "title_en": "Exam scope vs system scope separation",
+      "summary_es": "Metadatos del run marcan que esto evalúa sistemas, no competencia individual.",
+      "summary_en": "Run metadata marks this evaluates systems, not individual competence.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "report_mode note",
+        "disclaimer field",
+        "No personal exam scoring"
+      ]
+    },
+    {
+      "id": "iapp-tc-40-ethical-data-handling-in-audit",
+      "control_id": "iapp:professional-practice",
+      "domain": "practice",
+      "title_es": "Manejo ético de datos en la auditoría",
+      "title_en": "Ethical data handling in the audit",
+      "summary_es": "Artefactos de evidencia sin secretos/PII innecesaria; redacción aplicada.",
+      "summary_en": "Evidence artifacts without secrets/unnecessary PII; redaction applied.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Secret scan on packs",
+        "Redaction checklist",
+        "Sanitized exports"
+      ]
+    },
+    {
+      "id": "iapp-tc-41-privacy-enhancing-architecture",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "engineering",
+      "title_es": "Arquitectura que reduce exposición de PII",
+      "title_en": "Architecture that reduces PII exposure",
+      "summary_es": "Patrones de minimización (vault de identidad, stores separados por finalidad).",
+      "summary_en": "Minimization patterns (identity vault, purpose-separated stores).",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "ID vault",
+        "Purpose stores",
+        "Tokenized joins"
+      ]
+    },
+    {
+      "id": "iapp-tc-42-ai-ml-privacy-hooks",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "engineering",
+      "title_es": "Hooks de privacidad en IA/ML (si aplica)",
+      "title_en": "AI/ML privacy hooks (if applicable)",
+      "summary_es": "Inventario de sistemas IA, logging y redaction hacia proveedores LLM.",
+      "summary_en": "AI system inventory, logging and redaction toward LLM providers.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "AI registry",
+        "Prompt log scrubbing",
+        "Vendor retention flags"
+      ]
+    },
+    {
+      "id": "iapp-tc-43-breach-notification-readiness",
+      "control_id": "iapp:cipm-operations",
+      "domain": "program",
+      "title_es": "Readiness técnica de notificación de brechas",
+      "title_en": "Technical breach-notification readiness",
+      "summary_es": "Plantillas/jobs para notificar afectados cuando el programa lo requiera.",
+      "summary_en": "Templates/jobs to notify affected parties when the program requires.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Notification templates",
+        "Affected-user query",
+        "Comms job"
+      ]
+    },
+    {
+      "id": "iapp-tc-44-records-of-decisions",
+      "control_id": "iapp:cipm-operations",
+      "domain": "program",
+      "title_es": "Registro técnico de decisiones de privacidad",
+      "title_en": "Technical record of privacy decisions",
+      "summary_es": "ADRs/tickets de trade-offs de privacidad versionados.",
+      "summary_en": "Versioned ADRs/tickets of privacy trade-offs.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "ADR privacy/",
+        "Decision log",
+        "Linked PRs"
+      ]
+    },
+    {
+      "id": "iapp-tc-45-public-source-scraping-controls",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "lifecycle-data",
+      "title_es": "Controles ante extracción de datos públicos",
+      "title_en": "Controls on extracting data from public sources",
+      "summary_es": "Si se scrapea/ingesta público, límites, robots y minimización aplicados.",
+      "summary_en": "If scraping/ingesting public data, limits, robots and minimization applied.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Scraper allowlists",
+        "Rate limits",
+        "PII filters on ingest"
+      ]
+    },
+    {
+      "id": "iapp-tc-46-continuous-privacy-testing",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "ops",
+      "title_es": "Pruebas continuas de privacidad",
+      "title_en": "Continuous privacy testing",
+      "summary_es": "DAST/SAST/secret scan y tests de authz en CI para rutas con PII.",
+      "summary_en": "DAST/SAST/secret scan and authz tests in CI for PII paths.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "CI security jobs",
+        "Authz regression",
+        "Secret scanning"
+      ]
+    },
+    {
+      "id": "iapp-tc-47-stakeholder-reporting-exports",
+      "control_id": "iapp:cipm-operations",
+      "domain": "program",
+      "title_es": "Exports para reporting a stakeholders",
+      "title_en": "Exports for stakeholder reporting",
+      "summary_es": "Exportes de métricas/hallazgos sin secretos para management.",
+      "summary_en": "Secret-free metrics/findings exports for management.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Sanitized report export",
+        "Executive summary json",
+        "Redaction"
+      ]
+    },
+    {
+      "id": "iapp-tc-48-notice-vs-code-consistency",
+      "control_id": "iapp:cipp-jurisdiction-bridge",
+      "domain": "jurisdiction",
+      "title_es": "Consistencia aviso ↔ implementación",
+      "title_en": "Notice ↔ implementation consistency",
+      "summary_es": "Checks de que categorías/finalidades del aviso tienen correlato en código.",
+      "summary_en": "Checks that notice categories/purposes have counterparts in code.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Purpose catalog vs notice",
+        "Diff job",
+        "Gap tickets"
+      ]
+    },
+    {
+      "id": "iapp-tc-49-no-iapp-cert-claim-in-report",
+      "control_id": "iapp:professional-practice",
+      "domain": "practice",
+      "title_es": "El informe no reivindica certificación IAPP",
+      "title_en": "Report does not claim IAPP certification",
+      "summary_es": "Plantilla/disclaimer explícito: no CIPP/CIPM/CIPT emitidos por este motor.",
+      "summary_en": "Explicit template/disclaimer: no CIPP/CIPM/CIPT issued by this engine.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "disclaimer text",
+        "out_of_scope certific reminder",
+        "report footer"
+      ]
+    },
+    {
+      "id": "iapp-tc-50-privacy-requirements-traceability",
+      "control_id": "iapp:cipt-engineering",
+      "domain": "engineering",
+      "title_es": "Trazabilidad requisitos de privacidad → tests",
+      "title_en": "Privacy requirements → tests traceability",
+      "summary_es": "Requisitos NFR de privacidad enlazados a tests/CI que los verifican.",
+      "summary_en": "Privacy NFR requirements linked to tests/CI that verify them.",
+      "citation": "IAPP CIPP/CIPM/CIPT programs — verify official IAPP materials (link_only); informational tech readiness only — this engine does not issue IAPP certifications",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Req IDs in tests",
+        "Traceability matrix",
+        "Failing gate on gap"
+      ]
+    }
+  ],
+  "intake_questions": [
+    {
+      "id": "iapp_intent",
+      "question_en": "Using this module for system privacy-engineering readiness, or for personal IAPP exam prep?",
+      "question_es": "¿Usas este módulo para readiness de ingeniería de privacidad del sistema, o para prep personal de examen IAPP?",
+      "why_en": "This engine evaluates systems only — never issues personal certifications.",
+      "why_es": "Este motor evalúa sistemas — nunca emite certificaciones personales.",
+      "allow_unknown": true
+    },
+    {
+      "id": "focus_cipt_cipm",
+      "question_en": "Primary focus: engineering (CIPT-like), program ops (CIPM-like), or both?",
+      "question_es": "¿Enfoque principal: ingeniería (tipo CIPT), ops de programa (tipo CIPM), o ambos?",
+      "why_en": "Prioritize check families.",
+      "why_es": "Priorizar familias de checks.",
+      "allow_unknown": true
+    },
+    {
+      "id": "jurisdictions_also",
+      "question_en": "Which binding jurisdiction modules are also in this audit run?",
+      "question_es": "¿Qué módulos de jurisdicción vinculante van también en este run?",
+      "why_en": "CIPP bridge — law modules remain authoritative.",
+      "why_es": "Puente CIPP — los módulos de ley siguen siendo autoridad.",
+      "allow_unknown": true
+    },
+    {
+      "id": "dsar_program",
+      "question_en": "Technical DSAR / retention / consent capabilities in place (unknown ok)?",
+      "question_es": "¿Hay capacidades técnicas DSAR / retención / consentimiento (unknown ok)?",
+      "why_en": "Core CIPT/CIPM tech signals.",
+      "why_es": "Señales técnicas centrales CIPT/CIPM.",
+      "allow_unknown": true
+    }
+  ],
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_iapp_no_cert",
+      "title_es": "Este motor no emite certificación IAPP (CIPP/CIPM/CIPT)",
+      "title_en": "This engine does not issue IAPP certification (CIPP/CIPM/CIPT)",
+      "summary_es": "CIPP/CIPM/CIPT son credenciales personales de IAPP — este informe es readiness técnica de sistemas, no certificación.",
+      "summary_en": "CIPP/CIPM/CIPT are personal IAPP credentials — this report is system technical readiness, not certification.",
+      "citation": "https://iapp.org/certify/"
+    },
+    {
+      "id": "remind_iapp_bok_link_only",
+      "title_es": "Bodies of Knowledge IAPP (link_only)",
+      "title_en": "IAPP Bodies of Knowledge (link_only)",
+      "summary_es": "No se reproduce el BoK propietario — estudiar/verificar solo en materiales oficiales IAPP.",
+      "summary_en": "Proprietary BoK is not reproduced — study/verify only via official IAPP materials.",
+      "citation": "IAPP certification BoK — official IAPP"
+    },
+    {
+      "id": "remind_iapp_not_exam",
+      "title_es": "No es preparación ni scoring de examen",
+      "title_en": "Not exam prep or scoring",
+      "summary_es": "No evalúa competencia individual ni predice resultados de examen IAPP.",
+      "summary_en": "Does not assess individual competence or predict IAPP exam results.",
+      "citation": "IAPP exam programs"
+    },
+    {
+      "id": "remind_iapp_law_hierarchy",
+      "title_es": "Jerarquía: ley vinculante > guidance IAPP",
+      "title_en": "Hierarchy: binding law > IAPP guidance",
+      "summary_es": "El cumplimiento legal se evalúa con registry/jurisdictions/ — IAPP es informacional.",
+      "summary_en": "Legal compliance is evaluated with registry/jurisdictions/ — IAPP is informational.",
+      "citation": "Project authority hierarchy"
+    },
+    {
+      "id": "remind_iapp_membership",
+      "title_es": "Membresía / CEUs / renovación",
+      "title_en": "Membership / CEUs / renewal",
+      "summary_es": "Mantenimiento de credenciales IAPP es proceso personal/organizacional externo.",
+      "summary_en": "Maintaining IAPP credentials is an external personal/organizational process.",
+      "citation": "IAPP certify maintenance"
+    },
+    {
+      "id": "remind_iapp_training_content",
+      "title_es": "Contenido de training / awareness",
+      "title_en": "Training / awareness content",
+      "summary_es": "Calidad pedagógica del training no se audita — solo señales técnicas de completion si existen.",
+      "summary_en": "Pedagogical training quality is not audited — only technical completion signals if present.",
+      "citation": "CIPM training themes"
+    },
+    {
+      "id": "remind_iapp_career_advice",
+      "title_es": "Asesoría de carrera profesional",
+      "title_en": "Professional career advice",
+      "summary_es": "Elegir CIPP vs CIPM vs CIPT es decisión personal — fuera de alcance del motor.",
+      "summary_en": "Choosing CIPP vs CIPM vs CIPT is a personal decision — outside the engine's scope.",
+      "citation": "IAPP certification paths"
+    },
+    {
+      "id": "remind_iapp_signals_not_competence",
+      "title_es": "Señales de sistema ≠ competencia certificada",
+      "title_en": "System signals ≠ certified competence",
+      "summary_es": "Hallazgos técnicos no acreditan que una persona esté lista para el examen o certificada.",
+      "summary_en": "Technical findings do not attest that a person is exam-ready or certified.",
+      "citation": "Informational module guardrail"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Informational point-by-point technical readiness only, loosely aligned to public IAPP program themes. This engine does not issue CIPP, CIPM, or CIPT certifications and does not reproduce proprietary IAPP BoK content. Binding privacy obligations require jurisdiction modules. Verify against official IAPP materials."
 }

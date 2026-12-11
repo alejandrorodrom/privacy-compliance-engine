@@ -58,6 +58,32 @@ def validate_module(path: Path, kind: str) -> list[str]:
             errors.append("missing:controls")
         if not data.get("citation"):
             errors.append("missing:citation")
+        if data.get("tech_scope") or data.get("report_mode") == "point_by_point":
+            checks = data.get("tech_checks") or []
+            if len(checks) < 10:
+                errors.append("tech_scope_framework_needs_tech_checks")
+            ctrl_ids = {c.get("id") for c in data.get("controls") or []}
+            for chk in checks:
+                for key in (
+                    "id",
+                    "control_id",
+                    "title_es",
+                    "title_en",
+                    "summary_es",
+                    "summary_en",
+                    "citation",
+                    "evidence_kinds",
+                ):
+                    if not chk.get(key):
+                        errors.append(f"tech_check_missing:{chk.get('id', '?')}:{key}")
+                        break
+                if chk.get("control_id") and chk["control_id"] not in ctrl_ids:
+                    errors.append(f"tech_check_unknown_control:{chk.get('id')}:{chk.get('control_id')}")
+            for rem in data.get("out_of_scope_reminders") or []:
+                for key in ("id", "title_es", "summary_es", "citation"):
+                    if not rem.get(key):
+                        errors.append(f"out_of_scope_reminder_missing:{rem.get('id', '?')}:{key}")
+                        break
     return errors
 
 

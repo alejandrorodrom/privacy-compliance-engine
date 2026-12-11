@@ -16,6 +16,8 @@ Always localize to the chat language. Prefer Spanish templates when the user wri
 
 > Además del set base, ¿sumamos alguno?  
 > 1 CSA CCM · 2 NIST CSF · 3 ISO 29134 · 4 CIS · 5 OECD · 6 ISO 42001 · 7 SOC 2 TSC · 8 CSA CAIQ/STAR ref · **9 Todos** · **10 Ninguno**
+>
+> Nota: los frameworks densificados (p. ej. **ISO/IEC 27701**) generan un **informe punto a punto** por cada check técnico (`report/framework-<id>.md`). Eso es *readiness* de ingeniería — **no** es un certificado ISO/SOC/STAR.
 
 ## Access renew
 

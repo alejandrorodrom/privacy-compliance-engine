@@ -1,24 +1,1117 @@
 {
   "id": "oecd-privacy",
   "display_name": "OECD Privacy Guidelines",
-  "user_label_es": "OECD Privacy Guidelines — principios de alto nivel",
-  "user_label_en": "OECD Privacy Guidelines — high-level privacy principles",
+  "user_label_es": "OECD Privacy Guidelines (2013) — principios de alto nivel",
+  "user_label_en": "OECD Privacy Guidelines (2013) — high-level privacy principles",
   "type": "guidance",
   "canonical_url": "https://www.oecd.org/digital/ieconomy/privacy-guidelines/",
-  "citation": "OECD Privacy Guidelines",
+  "citation": "OECD Guidelines Governing the Protection of Privacy and Transborder Flows of Personal Data (2013) — verify official OECD text",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source": "standards_body",
   "baseline": false,
-  "version": "link-only",
+  "version": "research-v3-tech-scope-point-by-point-oecd2013",
   "version_check_url": "https://www.oecd.org/digital/ieconomy/privacy-guidelines/",
+  "tech_scope": true,
+  "report_mode": "point_by_point",
+  "applicability": "Alcance técnico: señales ingenieriles alineadas a los ocho principios básicos OECD (collection limitation, data quality, purpose specification, use limitation, security safeguards, openness, individual participation, accountability) más señales de flujos transfronterizos. Las Guidelines son soft law / guidance — no sustituyen ley vinculante de jurisdicción. No es certificación. Texto OECD link_only donde aplique. Fuera de alcance: implementación legislativa nacional, enforcement por autoridades y programa de accountability puramente documental.",
   "controls": [
     {
       "id": "oecd:collection-limitation",
-      "title": "Collection limitation",
-      "summary": "OECD collection limitation principle (stub)."
+      "title": "Collection Limitation",
+      "summary": "Limits on collection; lawful/fair means; knowledge/consent hooks (legacy id)."
+    },
+    {
+      "id": "oecd:data-quality",
+      "title": "Data Quality",
+      "summary": "Relevance, accuracy, completeness and currency."
+    },
+    {
+      "id": "oecd:purpose-specification",
+      "title": "Purpose Specification",
+      "summary": "Purpose catalog, capture-time purpose and change versioning."
+    },
+    {
+      "id": "oecd:use-limitation",
+      "title": "Use Limitation",
+      "summary": "Purpose-scoped use, secondary-use gates and disclosure controls."
+    },
+    {
+      "id": "oecd:security-safeguards",
+      "title": "Security Safeguards",
+      "summary": "Access, crypto, logging, backups, vulns and breach detection."
+    },
+    {
+      "id": "oecd:openness",
+      "title": "Openness",
+      "summary": "Notices, controller identity, practice transparency and change comms."
+    },
+    {
+      "id": "oecd:individual-participation",
+      "title": "Individual Participation",
+      "summary": "Access, correction, erasure, request channels and automated-decision flags."
+    },
+    {
+      "id": "oecd:accountability",
+      "title": "Accountability",
+      "summary": "Program-as-code signals, owners, risk tracking, IR and vendor hooks."
+    },
+    {
+      "id": "oecd:transborder",
+      "title": "Transborder flows (tech)",
+      "summary": "Cross-border inventory, transfer safeguards and residency controls."
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+  "tech_checks": [
+    {
+      "id": "oecd-tc-01-collection-minimization-schemas",
+      "control_id": "oecd:collection-limitation",
+      "domain": "collection",
+      "title_es": "Minimización en recolección (schemas/formularios)",
+      "title_en": "Collection minimization (schemas/forms)",
+      "summary_es": "APIs/formularios sin campos personales innecesarios; required vs optional auditado.",
+      "summary_en": "APIs/forms without unnecessary personal fields; required vs optional audited.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Optional fields",
+        "Dead columns",
+        "Form field audit"
+      ]
+    },
+    {
+      "id": "oecd-tc-02-lawful-fair-collection-signals",
+      "control_id": "oecd:collection-limitation",
+      "domain": "collection",
+      "title_es": "Señales de recolección lícita/justa (técnicas)",
+      "title_en": "Lawful/fair collection technical signals",
+      "summary_es": "No scrapers ocultos de PII; recolección solo por canales instrumentados y con propósito.",
+      "summary_en": "No hidden PII scrapers; collection only via instrumented purpose-bound channels.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Documented intake APIs",
+        "No silent trackers beyond disclosure",
+        "Source tags"
+      ]
+    },
+    {
+      "id": "oecd-tc-03-knowledge-consent-hooks",
+      "control_id": "oecd:collection-limitation",
+      "domain": "collection",
+      "title_es": "Hooks de conocimiento / consentimiento en recolección",
+      "title_en": "Knowledge / consent hooks at collection",
+      "summary_es": "Aviso o consentimiento técnico cuando corresponda antes/durante la captura de PII.",
+      "summary_en": "Notice or technical consent when appropriate before/during PII capture.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Just-in-time notice",
+        "Consent gate",
+        "notice_version"
+      ]
+    },
+    {
+      "id": "oecd-tc-04-sensitive-collection-gates",
+      "control_id": "oecd:collection-limitation",
+      "domain": "collection",
+      "title_es": "Gates para recolección de datos sensibles",
+      "title_en": "Gates for sensitive data collection",
+      "summary_es": "Bloqueo o revisión extra para biometría, datos especiales u otros sensibles.",
+      "summary_en": "Block or extra review for biometrics, special data or other sensitive categories.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Sensitive field flags",
+        "PR checklist",
+        "Feature risk tags"
+      ]
+    },
+    {
+      "id": "oecd-tc-05-thirdparty-collection-inventory",
+      "control_id": "oecd:collection-limitation",
+      "domain": "collection",
+      "title_es": "Inventario de recolección vía terceros / SDKs",
+      "title_en": "Third-party / SDK collection inventory",
+      "summary_es": "SDKs y partners que capturan PII inventariados y limitados.",
+      "summary_en": "SDKs and partners capturing PII inventoried and limited.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "SDK list",
+        "CMP vendors",
+        "Egress of collected PII"
+      ]
+    },
+    {
+      "id": "oecd-tc-06-relevance-to-purpose",
+      "control_id": "oecd:data-quality",
+      "domain": "quality",
+      "title_es": "Relevancia de datos respecto a la finalidad",
+      "title_en": "Data relevance to purpose",
+      "summary_es": "Campos/datasets ligados a finalidades; datos huérfanos o irrelevantes detectables.",
+      "summary_en": "Fields/datasets linked to purposes; orphan or irrelevant data detectable.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Purpose tags",
+        "Unused column reports",
+        "Feature→field map"
+      ]
+    },
+    {
+      "id": "oecd-tc-07-accuracy-update-apis",
+      "control_id": "oecd:data-quality",
+      "domain": "quality",
+      "title_es": "APIs / flujos de actualización de exactitud",
+      "title_en": "Accuracy update APIs / flows",
+      "summary_es": "Capacidad técnica de corregir/actualizar datos personales del interesado.",
+      "summary_en": "Technical ability to correct/update a subject's personal data.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Profile update API",
+        "Correction audit",
+        "Source-of-truth sync"
+      ]
+    },
+    {
+      "id": "oecd-tc-08-completeness-validation",
+      "control_id": "oecd:data-quality",
+      "domain": "quality",
+      "title_es": "Validación de completitud donde sea necesaria",
+      "title_en": "Completeness validation where required",
+      "summary_es": "Validación server-side de campos requeridos para el propósito declarado.",
+      "summary_en": "Server-side validation of fields required for the declared purpose.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Schema validation",
+        "Required constraints",
+        "Reject incomplete"
+      ]
+    },
+    {
+      "id": "oecd-tc-09-staleness-freshness-checks",
+      "control_id": "oecd:data-quality",
+      "domain": "quality",
+      "title_es": "Controles de frescura / obsolescencia",
+      "title_en": "Freshness / staleness controls",
+      "summary_es": "TTL o jobs que evitan datos personales obsoletos cuando la finalidad lo exige.",
+      "summary_en": "TTL or jobs preventing stale personal data when purpose requires currency.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "TTL indexes",
+        "Refresh jobs",
+        "Last-verified fields"
+      ]
+    },
+    {
+      "id": "oecd-tc-10-duplicate-identity-resolution",
+      "control_id": "oecd:data-quality",
+      "domain": "quality",
+      "title_es": "Resolución de identidades / duplicados",
+      "title_en": "Identity / duplicate resolution",
+      "summary_es": "Mecanismos para evitar perfiles duplicados inconsistentes del mismo interesado.",
+      "summary_en": "Mechanisms to avoid inconsistent duplicate profiles for the same subject.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Unique constraints",
+        "Merge tools",
+        "Canonical ID"
+      ]
+    },
+    {
+      "id": "oecd-tc-11-purpose-catalog",
+      "control_id": "oecd:purpose-specification",
+      "domain": "purpose",
+      "title_es": "Catálogo de finalidades de tratamiento",
+      "title_en": "Processing purpose catalog",
+      "summary_es": "Finalidades enumeradas y versionadas (código/config), no solo en política.",
+      "summary_en": "Enumerated versioned purposes (code/config), not policy alone.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Purpose enums",
+        "Event taxonomy",
+        "Purpose registry"
+      ]
+    },
+    {
+      "id": "oecd-tc-12-purpose-at-collection",
+      "control_id": "oecd:purpose-specification",
+      "domain": "purpose",
+      "title_es": "Finalidad registrada en el momento de recolección",
+      "title_en": "Purpose recorded at collection time",
+      "summary_es": "Cada captura asocia purpose_id / notice_version en el registro técnico.",
+      "summary_en": "Each capture associates purpose_id / notice_version in the technical record.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "purpose_id field",
+        "Collection provenance",
+        "Notice version"
+      ]
+    },
+    {
+      "id": "oecd-tc-13-purpose-change-versioning",
+      "control_id": "oecd:purpose-specification",
+      "domain": "purpose",
+      "title_es": "Versionado ante cambio de finalidad",
+      "title_en": "Versioning on purpose change",
+      "summary_es": "Cambios de finalidad disparan nueva versión, gate o re-consent técnico.",
+      "summary_en": "Purpose changes trigger a new version, gate or technical re-consent.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Purpose changelog",
+        "Migration ticket",
+        "Re-consent flow"
+      ]
+    },
+    {
+      "id": "oecd-tc-14-incompatible-use-detection",
+      "control_id": "oecd:purpose-specification",
+      "domain": "purpose",
+      "title_es": "Detección de usos incompatibles (señales)",
+      "title_en": "Incompatible-use detection (signals)",
+      "summary_es": "Monitores/reglas que marcan uso de PII fuera de finalidades registradas.",
+      "summary_en": "Monitors/rules flagging PII use outside registered purposes.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Purpose-scoped clients",
+        "Access by purpose",
+        "Anomaly alerts"
+      ]
+    },
+    {
+      "id": "oecd-tc-15-purpose-scoped-access",
+      "control_id": "oecd:use-limitation",
+      "domain": "use",
+      "title_es": "Acceso acotado por finalidad",
+      "title_en": "Purpose-scoped access",
+      "summary_es": "Servicios/roles solo leen PII para finalidades autorizadas.",
+      "summary_en": "Services/roles only read PII for authorized purposes.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Purpose claims/scopes",
+        "Feature gates",
+        "Separate stores"
+      ]
+    },
+    {
+      "id": "oecd-tc-16-secondary-use-gates",
+      "control_id": "oecd:use-limitation",
+      "domain": "use",
+      "title_es": "Gates para usos secundarios",
+      "title_en": "Secondary-use gates",
+      "summary_es": "Analytics/ML/marketing no reutilizan PII sin flag de consentimiento o base técnica.",
+      "summary_en": "Analytics/ML/marketing do not reuse PII without consent flag or technical basis.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Secondary-use allowlist",
+        "Consent check",
+        "Pipeline gates"
+      ]
+    },
+    {
+      "id": "oecd-tc-17-disclosure-controls",
+      "control_id": "oecd:use-limitation",
+      "domain": "use",
+      "title_es": "Controles de divulgación a terceros",
+      "title_en": "Disclosure controls to third parties",
+      "summary_es": "Sharing externo allowlisted, autenticado y auditado.",
+      "summary_en": "External sharing allowlisted, authenticated and audited.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Egress allowlist",
+        "Webhook ACL",
+        "Transfer audit"
+      ]
+    },
+    {
+      "id": "oecd-tc-18-opt-out-suppression",
+      "control_id": "oecd:use-limitation",
+      "domain": "use",
+      "title_es": "Opt-out / supresión técnica",
+      "title_en": "Technical opt-out / suppression",
+      "summary_es": "Supresión propagada tras opt-out a canales de uso secundario.",
+      "summary_en": "Suppression propagated after opt-out to secondary-use channels.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Suppression list",
+        "Unsubscribe sync",
+        "Channel gates"
+      ]
+    },
+    {
+      "id": "oecd-tc-19-internal-reuse-boundaries",
+      "control_id": "oecd:use-limitation",
+      "domain": "use",
+      "title_es": "Fronteras de reutilización interna",
+      "title_en": "Internal reuse boundaries",
+      "summary_es": "Tenants/equipos no cruzan PII entre productos sin control de finalidad.",
+      "summary_en": "Tenants/teams do not cross PII across products without purpose control.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Tenant isolation",
+        "Product-scoped DBs",
+        "Authz tests"
+      ]
+    },
+    {
+      "id": "oecd-tc-20-access-control-pii",
+      "control_id": "oecd:security-safeguards",
+      "domain": "security",
+      "title_es": "Control de acceso a datos personales",
+      "title_en": "Access control to personal data",
+      "summary_es": "IAM/RBAC restringe stores y APIs con PII.",
+      "summary_en": "IAM/RBAC restricts stores and APIs with PII.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Scoped IAM",
+        "No public PII stores",
+        "Authz tests"
+      ]
+    },
+    {
+      "id": "oecd-tc-21-encryption-rest-transit",
+      "control_id": "oecd:security-safeguards",
+      "domain": "security",
+      "title_es": "Cifrado en reposo y en tránsito",
+      "title_en": "Encryption at rest and in transit",
+      "summary_es": "Stores con PII cifrados; TLS hacia backends sensibles.",
+      "summary_en": "PII stores encrypted; TLS toward sensitive backends.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "CMEK",
+        "HTTPS only",
+        "mTLS"
+      ]
+    },
+    {
+      "id": "oecd-tc-22-secret-key-management",
+      "control_id": "oecd:security-safeguards",
+      "domain": "security",
+      "title_es": "Gestión de secretos / claves",
+      "title_en": "Secret / key management",
+      "summary_es": "Secretos fuera del código; rotación y acceso auditado.",
+      "summary_en": "Secrets out of code; rotation and audited access.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Vault/KMS",
+        "No secrets in git",
+        "Rotation"
+      ]
+    },
+    {
+      "id": "oecd-tc-23-logging-integrity-admin",
+      "control_id": "oecd:security-safeguards",
+      "domain": "security",
+      "title_es": "Logging e integridad de accesos admin",
+      "title_en": "Logging and integrity of admin access",
+      "summary_es": "Accesos privilegiados a PII registrados; logs protegidos.",
+      "summary_en": "Privileged PII access logged; logs protected.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Audit logs",
+        "Immutable sink",
+        "Admin trail"
+      ]
+    },
+    {
+      "id": "oecd-tc-24-backup-disposal-protection",
+      "control_id": "oecd:security-safeguards",
+      "domain": "security",
+      "title_es": "Protección de backups y disposición",
+      "title_en": "Backup and disposal protection",
+      "summary_es": "Backups cifrados/restringidos; borrado seguro al decommission.",
+      "summary_en": "Encrypted/restricted backups; secure delete on decommission.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Backup IAM",
+        "Lifecycle delete",
+        "Crypto-erase"
+      ]
+    },
+    {
+      "id": "oecd-tc-25-vuln-patch-pii-systems",
+      "control_id": "oecd:security-safeguards",
+      "domain": "security",
+      "title_es": "Vulnerabilidades / parches en sistemas con PII",
+      "title_en": "Vulnerabilities / patching on PII systems",
+      "summary_es": "Escaneo y remediación priorizada en servicios que procesan datos personales.",
+      "summary_en": "Scanning and prioritized remediation on services processing personal data.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "CVE scan",
+        "Dependabot",
+        "Patch SLAs"
+      ]
+    },
+    {
+      "id": "oecd-tc-26-breach-detection-hooks",
+      "control_id": "oecd:security-safeguards",
+      "domain": "security",
+      "title_es": "Hooks de detección de incidentes / brechas",
+      "title_en": "Incident / breach detection hooks",
+      "summary_es": "Alertas de exfiltración, acceso anómalo o pérdida de integridad de PII.",
+      "summary_en": "Alerts for exfiltration, anomalous access or PII integrity loss.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "SIEM rules",
+        "Anomaly detection",
+        "DLP/egress alerts"
+      ]
+    },
+    {
+      "id": "oecd-tc-27-privacy-notice-versioning",
+      "control_id": "oecd:openness",
+      "domain": "openness",
+      "title_es": "Versionado técnico de avisos de privacidad",
+      "title_en": "Technical privacy notice versioning",
+      "summary_es": "Versión del aviso enlazada en producto y en aceptaciones.",
+      "summary_en": "Notice version linked in product and acceptances.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "notice_version",
+        "CMS privacy pages",
+        "Acceptance logs"
+      ]
+    },
+    {
+      "id": "oecd-tc-28-controller-identity-in-product",
+      "control_id": "oecd:openness",
+      "domain": "openness",
+      "title_es": "Identidad del controlador visible en producto",
+      "title_en": "Controller identity visible in product",
+      "summary_es": "Quién es el controlador (o rol equivalente) expuesto en UI/docs de producto.",
+      "summary_en": "Who the controller (or equivalent role) is exposed in product UI/docs.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Controller name in notice",
+        "Imprint/legal entity field",
+        "Support contact"
+      ]
+    },
+    {
+      "id": "oecd-tc-29-practices-transparency-docs",
+      "control_id": "oecd:openness",
+      "domain": "openness",
+      "title_es": "Documentación técnica de prácticas de datos",
+      "title_en": "Technical documentation of data practices",
+      "summary_es": "Descripción de categorías, finalidades y sharing alineable a la realidad del código.",
+      "summary_en": "Description of categories, purposes and sharing alignable to code reality.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Data map export",
+        "Trust center",
+        "OpenAPI privacy notes"
+      ]
+    },
+    {
+      "id": "oecd-tc-30-policy-change-communication",
+      "control_id": "oecd:openness",
+      "domain": "openness",
+      "title_es": "Comunicación técnica de cambios de políticas",
+      "title_en": "Technical communication of policy changes",
+      "summary_es": "Hooks para notificar cambios materiales de aviso/prácticas a usuarios.",
+      "summary_en": "Hooks to notify users of material notice/practice changes.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Re-consent/banner",
+        "Email job",
+        "In-app notice"
+      ]
+    },
+    {
+      "id": "oecd-tc-31-access-export-api",
+      "control_id": "oecd:individual-participation",
+      "domain": "participation",
+      "title_es": "Acceso / exportación del interesado",
+      "title_en": "Subject access / export",
+      "summary_es": "Endpoint o job que reúne datos del interesado en formato exportable.",
+      "summary_en": "Endpoint or job assembling subject data in an exportable format.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Export API",
+        "Subject aggregator",
+        "Portability format"
+      ]
+    },
+    {
+      "id": "oecd-tc-32-correction-rectification",
+      "control_id": "oecd:individual-participation",
+      "domain": "participation",
+      "title_es": "Rectificación / corrección",
+      "title_en": "Correction / rectification",
+      "summary_es": "Flujo técnico para corregir datos personales inexactos.",
+      "summary_en": "Technical flow to correct inaccurate personal data.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Update API",
+        "Correction audit",
+        "Sync to replicas"
+      ]
+    },
+    {
+      "id": "oecd-tc-33-erasure-deletion",
+      "control_id": "oecd:individual-participation",
+      "domain": "participation",
+      "title_es": "Eliminación / borrado",
+      "title_en": "Erasure / deletion",
+      "summary_es": "Pipeline de borrado/anonimización en stores primarios y réplicas.",
+      "summary_en": "Deletion/anonymization pipeline across primary stores and replicas.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Delete cascade",
+        "Outbox events",
+        "Hard vs soft policy"
+      ]
+    },
+    {
+      "id": "oecd-tc-34-request-channel-tracking",
+      "control_id": "oecd:individual-participation",
+      "domain": "participation",
+      "title_es": "Canal y tracking de solicitudes del interesado",
+      "title_en": "Subject-request channel and tracking",
+      "summary_es": "Form/cola con estado para solicitudes de acceso/corrección/borrado.",
+      "summary_en": "Form/queue with status for access/correction/deletion requests.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Privacy ticket queue",
+        "Status API",
+        "SLA timers"
+      ]
+    },
+    {
+      "id": "oecd-tc-35-identity-verification-for-rights",
+      "control_id": "oecd:individual-participation",
+      "domain": "participation",
+      "title_es": "Verificación de identidad para ejercer derechos",
+      "title_en": "Identity verification to exercise rights",
+      "summary_es": "Authn/verificación antes de liberar o borrar datos del interesado.",
+      "summary_en": "Authn/verification before releasing or deleting subject data.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Auth required",
+        "Step-up MFA",
+        "Proof-of-identity hooks"
+      ]
+    },
+    {
+      "id": "oecd-tc-36-challenge-reason-hooks",
+      "control_id": "oecd:individual-participation",
+      "domain": "participation",
+      "title_es": "Hooks para impugnar / pedir razones (si aplica)",
+      "title_en": "Hooks to challenge / request reasons (if applicable)",
+      "summary_es": "Canal técnico para cuestionar denegaciones o pedir explicación de decisiones automatizadas.",
+      "summary_en": "Technical channel to challenge denials or request explanation of automated decisions.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Appeal ticket type",
+        "Decision explanation API",
+        "Human review queue"
+      ]
+    },
+    {
+      "id": "oecd-tc-37-privacy-program-as-code-signals",
+      "control_id": "oecd:accountability",
+      "domain": "accountability",
+      "title_es": "Señales de programa de privacidad como código",
+      "title_en": "Privacy-program-as-code signals",
+      "summary_es": "Inventario, gates CI y registro de tratamientos que demuestran control operativo.",
+      "summary_en": "Inventory, CI gates and processing registry demonstrating operational control.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Processing registry",
+        "CI privacy checks",
+        "Control evidence index"
+      ]
+    },
+    {
+      "id": "oecd-tc-38-roles-owners-for-pii-systems",
+      "control_id": "oecd:accountability",
+      "domain": "accountability",
+      "title_es": "Roles / owners de sistemas con PII",
+      "title_en": "Roles / owners of PII systems",
+      "summary_es": "Owner técnico y de privacidad etiquetados por servicio/dataset.",
+      "summary_en": "Technical and privacy owners tagged per service/dataset.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "owner labels",
+        "CODEOWNERS",
+        "RACI as code"
+      ]
+    },
+    {
+      "id": "oecd-tc-39-risk-based-controls-tracking",
+      "control_id": "oecd:accountability",
+      "domain": "accountability",
+      "title_es": "Seguimiento de controles basados en riesgo",
+      "title_en": "Risk-based controls tracking",
+      "summary_es": "Riesgos de privacidad ligados a medidas técnicas y estado de cierre.",
+      "summary_en": "Privacy risks linked to technical measures and closure status.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Risk→control map",
+        "Tickets",
+        "Residual risk fields"
+      ]
+    },
+    {
+      "id": "oecd-tc-40-incident-response-privacy",
+      "control_id": "oecd:accountability",
+      "domain": "accountability",
+      "title_es": "Respuesta a incidentes con impacto en privacidad",
+      "title_en": "Incident response with privacy impact",
+      "summary_es": "Runbooks/hooks de contención y notificación ante incidentes de PII.",
+      "summary_en": "Containment and notification runbooks/hooks for PII incidents.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "IR playbooks",
+        "Affected-user query",
+        "Comms templates"
+      ]
+    },
+    {
+      "id": "oecd-tc-41-monitoring-effectiveness",
+      "control_id": "oecd:accountability",
+      "domain": "accountability",
+      "title_es": "Monitoreo de eficacia de salvaguardas",
+      "title_en": "Monitoring safeguard effectiveness",
+      "summary_es": "Métricas/alertas de borrados, consent sync, accesos DSAR, fallos de retención.",
+      "summary_en": "Metrics/alerts for deletions, consent sync, DSAR access, retention failures.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Control KPIs",
+        "Job failure alerts",
+        "Coverage dashboards"
+      ]
+    },
+    {
+      "id": "oecd-tc-42-vendor-accountability-hooks",
+      "control_id": "oecd:accountability",
+      "domain": "accountability",
+      "title_es": "Hooks de accountability con vendors",
+      "title_en": "Vendor accountability hooks",
+      "summary_es": "Inventario de procesadores, mínimo privilegio y evidencias de configuración.",
+      "summary_en": "Processor inventory, least privilege and configuration evidence.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subprocessor registry",
+        "Scoped tokens",
+        "Config attestations"
+      ]
+    },
+    {
+      "id": "oecd-tc-43-cross-border-flow-inventory",
+      "control_id": "oecd:transborder",
+      "domain": "transborder",
+      "title_es": "Inventario de flujos transfronterizos",
+      "title_en": "Transborder flow inventory",
+      "summary_es": "Destinos/regiones fuera de la jurisdicción principal visibles en IaC/catálogo.",
+      "summary_en": "Destinations/regions outside the primary jurisdiction visible in IaC/catalog.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Region tags",
+        "Egress destinations",
+        "Multi-region replicas"
+      ]
+    },
+    {
+      "id": "oecd-tc-44-transfer-safeguard-signals",
+      "control_id": "oecd:transborder",
+      "domain": "transborder",
+      "title_es": "Señales de salvaguardas en transferencias",
+      "title_en": "Transfer safeguard signals",
+      "summary_es": "Cifrado en tránsito, controles de acceso y contratos-as-metadata hacia destinos externos.",
+      "summary_en": "Encryption in transit, access controls and contract-as-metadata toward external destinations.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "TLS to vendors",
+        "Scoped sharing",
+        "Transfer tags"
+      ]
+    },
+    {
+      "id": "oecd-tc-45-data-residency-controls",
+      "control_id": "oecd:transborder",
+      "domain": "transborder",
+      "title_es": "Controles de residencia de datos",
+      "title_en": "Data residency controls",
+      "summary_es": "Restricciones técnicas de región para stores con PII cuando se declaran.",
+      "summary_en": "Technical region restrictions for PII stores when declared.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Region lock",
+        "Policy deny other regions",
+        "Residency tests"
+      ]
+    },
+    {
+      "id": "oecd-tc-46-tracking-telemetry-limits",
+      "control_id": "oecd:collection-limitation",
+      "domain": "collection",
+      "title_es": "Límites a telemetría / tracking con PII",
+      "title_en": "Limits on telemetry / tracking with PII",
+      "summary_es": "Telemetría sin PII innecesaria; allowlist de propiedades de eventos.",
+      "summary_en": "Telemetry without unnecessary PII; allowlisted event properties.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Analytics allowlist",
+        "PII scrubbers",
+        "Event schemas"
+      ]
+    },
+    {
+      "id": "oecd-tc-47-network-segmentation-pii",
+      "control_id": "oecd:security-safeguards",
+      "domain": "security",
+      "title_es": "Segmentación de red para PII",
+      "title_en": "Network segmentation for PII",
+      "summary_es": "Stores/APIs con PII en segmentos restringidos; egress controlado.",
+      "summary_en": "PII stores/APIs in restricted segments; controlled egress.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Private subnets",
+        "Security groups",
+        "Egress gateway"
+      ]
+    },
+    {
+      "id": "oecd-tc-48-subprocessor-transparency",
+      "control_id": "oecd:openness",
+      "domain": "openness",
+      "title_es": "Transparencia de subprocesadores",
+      "title_en": "Subprocessor transparency",
+      "summary_es": "Lista versionada de subprocesadores accesible al equipo/usuarios según política.",
+      "summary_en": "Versioned subprocessor list accessible to team/users per policy.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Subprocessor page",
+        "Vendor registry",
+        "Changelog"
+      ]
+    },
+    {
+      "id": "oecd-tc-49-evidence-index-for-principles",
+      "control_id": "oecd:accountability",
+      "domain": "accountability",
+      "title_es": "Índice de evidencia por principio OECD",
+      "title_en": "Evidence index per OECD principle",
+      "summary_es": "Mapa principio → artefactos técnicos (repo paths, configs, tickets).",
+      "summary_en": "Principle → technical artifacts map (repo paths, configs, tickets).",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "evidence-index.json",
+        "Principle IDs",
+        "Broken-link checks"
+      ]
+    },
+    {
+      "id": "oecd-tc-50-automated-decision-flags",
+      "control_id": "oecd:individual-participation",
+      "domain": "participation",
+      "title_es": "Flags de decisiones automatizadas con efectos",
+      "title_en": "Automated decision flags with effects",
+      "summary_es": "Señales técnicas cuando hay decisión automatizada significativa sobre personas.",
+      "summary_en": "Technical signals when significant automated decisions about people occur.",
+      "citation": "OECD Privacy Guidelines (2013) — verify official OECD text; principle themes as engineering readiness — not a certification / not binding law",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Decision audit log",
+        "Human review gate",
+        "Explanation hook"
+      ]
+    }
+  ],
+  "intake_questions": [
+    {
+      "id": "personal_data_systems",
+      "question_en": "Which systems process personal data in scope?",
+      "question_es": "¿Qué sistemas procesan datos personales en alcance?",
+      "why_en": "Applies OECD principles to concrete systems.",
+      "why_es": "Aplica principios OECD a sistemas concretos.",
+      "allow_unknown": true
+    },
+    {
+      "id": "purposes_known",
+      "question_en": "Are processing purposes enumerated in code/config (unknown ok)?",
+      "question_es": "¿Las finalidades están enumeradas en código/config (unknown ok)?",
+      "why_en": "Purpose specification / use limitation.",
+      "why_es": "Purpose specification / use limitation.",
+      "allow_unknown": true
+    },
+    {
+      "id": "dsar_capabilities",
+      "question_en": "Technical DSAR export/erasure/correction available?",
+      "question_es": "¿Hay DSAR técnico de export/borrado/corrección?",
+      "why_en": "Individual participation.",
+      "why_es": "Individual participation.",
+      "allow_unknown": true
+    },
+    {
+      "id": "cross_border",
+      "question_en": "Any cross-border personal-data flows (unknown ok)?",
+      "question_es": "¿Hay flujos transfronterizos de datos personales (unknown ok)?",
+      "why_en": "Transborder tech signals.",
+      "why_es": "Señales técnicas transfronterizas.",
+      "allow_unknown": true
+    },
+    {
+      "id": "oecd_goal",
+      "question_en": "Using OECD as high-level principles check, or expecting certification-like output?",
+      "question_es": "¿Usas OECD como check de principios de alto nivel, o esperas un output tipo certificación?",
+      "why_en": "This engine never issues certifications; OECD is not a cert scheme.",
+      "why_es": "Este motor no emite certificaciones; OECD no es un esquema de certificación.",
+      "allow_unknown": true
+    }
+  ],
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_oecd_not_cert",
+      "title_es": "OECD Privacy Guidelines no son un esquema de certificación",
+      "title_en": "OECD Privacy Guidelines are not a certification scheme",
+      "summary_es": "Este informe es readiness técnica de principios — no certificación ni sello OECD.",
+      "summary_en": "This report is technical principles readiness — not an OECD certification or seal.",
+      "citation": "OECD Privacy Guidelines — soft law / guidance"
+    },
+    {
+      "id": "remind_oecd_not_law",
+      "title_es": "No sustituyen ley vinculante de jurisdicción",
+      "title_en": "Do not replace binding jurisdictional law",
+      "summary_es": "La jerarquía del proyecto prioriza módulos de jurisdicción vinculante sobre guidance OECD.",
+      "summary_en": "Project hierarchy prioritizes binding jurisdiction modules over OECD guidance.",
+      "citation": "Authority hierarchy: law > guidance"
+    },
+    {
+      "id": "remind_oecd_official_text",
+      "title_es": "Texto oficial OECD",
+      "title_en": "Official OECD text",
+      "summary_es": "Verificar principios y Partes I–III contra el texto oficial OECD 2013 / framework.",
+      "summary_en": "Verify principles and Parts I–III against official OECD 2013 / framework text.",
+      "citation": "https://www.oecd.org/digital/ieconomy/privacy-guidelines/"
+    },
+    {
+      "id": "remind_oecd_accountability_docs",
+      "title_es": "Programa de accountability documental",
+      "title_en": "Documentary accountability programme",
+      "summary_es": "Privacy management programme, oversight y políticas firmadas — más allá de señales as-code.",
+      "summary_en": "Privacy management programme, oversight and signed policies — beyond as-code signals.",
+      "citation": "OECD accountability implementation guidance"
+    },
+    {
+      "id": "remind_oecd_enforcement",
+      "title_es": "Enforcement por autoridades de privacidad",
+      "title_en": "Enforcement by privacy authorities",
+      "summary_es": "Investigaciones y sanciones de PEAs son fuera de alcance de este motor.",
+      "summary_en": "PEA investigations and sanctions are outside this engine's scope.",
+      "citation": "OECD Guidelines — privacy enforcement authorities"
+    },
+    {
+      "id": "remind_oecd_national_law",
+      "title_es": "Implementación en derecho nacional",
+      "title_en": "Implementation in national law",
+      "summary_es": "Cómo cada país incorpora los principios se evalúa con módulos de jurisdicción.",
+      "summary_en": "How each country incorporates the principles is evaluated with jurisdiction modules.",
+      "citation": "OECD Guidelines — national application"
+    },
+    {
+      "id": "remind_oecd_transborder_policy",
+      "title_es": "Política de flujos transfronterizos",
+      "title_en": "Transborder flows policy",
+      "summary_es": "Decisiones de adecuación/contratos de transferencia son legal/governance; aquí solo señales técnicas.",
+      "summary_en": "Adequacy/transfer-contract decisions are legal/governance; here only technical signals.",
+      "citation": "OECD Guidelines — transborder flows"
+    },
+    {
+      "id": "remind_oecd_signals_not_proof",
+      "title_es": "Señales técnicas ≠ cumplimiento de principios",
+      "title_en": "Technical signals ≠ principle compliance",
+      "summary_es": "Los tech checks son leads de investigación — no prueban por sí solos el cumplimiento OECD ni legal.",
+      "summary_en": "Tech checks are investigation leads — they alone do not prove OECD or legal compliance.",
+      "citation": "Project critical rules — investigation aids only"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point technical readiness against OECD Privacy Guidelines principle themes only. OECD Guidelines are not binding law and not a certification scheme. Verify against official OECD text. Binding obligations require jurisdiction modules."
 }

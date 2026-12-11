@@ -35,6 +35,16 @@
     "baseline": { "type": "boolean" },
     "version": { "type": "string" },
     "version_check_url": { "type": "string" },
+    "tech_scope": {
+      "type": "boolean",
+      "description": "When true, module is curated for technical investigation (code/app/infra)."
+    },
+    "report_mode": {
+      "type": "string",
+      "enum": ["summary", "point_by_point"],
+      "description": "point_by_point emits a dedicated per-check framework report on finalize."
+    },
+    "applicability": { "type": "string" },
     "controls": {
       "type": "array",
       "items": {
@@ -44,6 +54,63 @@
           "id": { "type": "string" },
           "title": { "type": "string" },
           "summary": { "type": "string" }
+        }
+      }
+    },
+    "tech_checks": {
+      "type": "array",
+      "description": "Granular technical verification points for point-by-point reports.",
+      "items": {
+        "type": "object",
+        "required": ["id", "control_id", "title_es", "title_en", "summary_es", "summary_en", "citation", "evidence_kinds"],
+        "properties": {
+          "id": { "type": "string" },
+          "control_id": { "type": "string" },
+          "domain": { "type": "string" },
+          "title_es": { "type": "string" },
+          "title_en": { "type": "string" },
+          "summary_es": { "type": "string" },
+          "summary_en": { "type": "string" },
+          "citation": { "type": "string" },
+          "evidence_kinds": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["code", "application", "infrastructure", "process"] },
+            "minItems": 1
+          },
+          "verify_hints": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "intake_prompts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "question_en", "question_es", "why_en", "why_es"],
+        "properties": {
+          "id": { "type": "string" },
+          "question_en": { "type": "string" },
+          "question_es": { "type": "string" },
+          "why_en": { "type": "string" },
+          "why_es": { "type": "string" },
+          "allow_unknown": { "type": "boolean" }
+        }
+      }
+    },
+    "out_of_scope_reminders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title_es", "title_en", "summary_es", "summary_en", "citation"],
+        "properties": {
+          "id": { "type": "string" },
+          "title_es": { "type": "string" },
+          "title_en": { "type": "string" },
+          "summary_es": { "type": "string" },
+          "summary_en": { "type": "string" },
+          "citation": { "type": "string" }
         }
       }
     },

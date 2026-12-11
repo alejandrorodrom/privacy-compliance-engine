@@ -1,29 +1,1091 @@
 {
   "id": "iso27001",
   "display_name": "ISO/IEC 27001",
-  "user_label_es": "ISO/IEC 27001 — sistema de gestión de seguridad de la información",
-  "user_label_en": "ISO/IEC 27001 — information security management system",
+  "user_label_es": "ISO/IEC 27001 — sistema de gestión de seguridad de la información (ISMS)",
+  "user_label_en": "ISO/IEC 27001 — information security management system (ISMS)",
   "type": "guidance",
   "canonical_url": "https://www.iso.org/standard/27001",
-  "citation": "ISO/IEC 27001",
+  "citation": "ISO/IEC 27001 — Information security management — verify official published text",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source": "standards_body",
   "baseline": true,
-  "version": "link-only",
+  "version": "research-v3-tech-scope-point-by-point",
   "version_check_url": "https://www.iso.org/standard/27001",
+  "tech_scope": true,
+  "report_mode": "point_by_point",
+  "applicability": "Alcance técnico: verificación punto a punto de controles ingenieriles alineados a temas públicos de ISO/IEC 27001 (énfasis Annex A tecnológicos). No es auditoría de certificación ni reproduce el texto pagado ISO. Fuera de alcance: SoA documental, risk assessment formal, management review, controles HR/físicos de sitio, organismo de certificación.",
   "controls": [
     {
       "id": "iso27001:access-control",
       "title": "Access control",
-      "summary": "ISMS access control theme (stub)."
+      "summary": "Identity, authentication, authorization and privileged access engineering checks."
     },
     {
       "id": "iso27001:cryptography",
       "title": "Cryptography",
-      "summary": "Cryptographic controls theme (stub)."
+      "summary": "Encryption, key/secret management and crypto configuration checks."
+    },
+    {
+      "id": "iso27001:operations",
+      "title": "Operations security",
+      "summary": "Asset ops, malware/vuln/patch, capacity and secure operations checks."
+    },
+    {
+      "id": "iso27001:network",
+      "title": "Network security",
+      "summary": "Segmentation, egress, edge protection and exposure guardrails."
+    },
+    {
+      "id": "iso27001:logging",
+      "title": "Logging and monitoring",
+      "summary": "Central logging, integrity, admin audit and security alerting."
+    },
+    {
+      "id": "iso27001:development",
+      "title": "Secure development",
+      "summary": "SDLC, CI gates, env separation and application hardening."
+    },
+    {
+      "id": "iso27001:continuity",
+      "title": "Continuity",
+      "summary": "Backup, restore testing and resilience checks."
+    },
+    {
+      "id": "iso27001:supplier",
+      "title": "Supplier / third-party tech",
+      "summary": "Technical supplier inventory, least privilege and egress visibility."
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only. Paid ISO text is link_only."
+  "tech_checks": [
+    {
+      "id": "iso27001-tc-01-asset-inventory",
+      "control_id": "iso27001:operations",
+      "domain": "inventory",
+      "title_es": "Inventario de activos de información",
+      "title_en": "Information asset inventory",
+      "summary_es": "Inventario técnico de sistemas, stores, cuentas cloud y repos que procesan información sensible/PII.",
+      "summary_en": "Technical inventory of systems, stores, cloud accounts and repos processing sensitive/PII information.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "CMDB/service catalog as code",
+        "Cloud resource inventory",
+        "Repo/service ownership tags"
+      ]
+    },
+    {
+      "id": "iso27001-tc-02-data-classification-tags",
+      "control_id": "iso27001:operations",
+      "domain": "inventory",
+      "title_es": "Clasificación / etiquetado técnico de datos",
+      "title_en": "Technical data classification / tagging",
+      "summary_es": "Datasets y campos etiquetados por sensibilidad (p. ej. public/internal/confidential/restricted).",
+      "summary_en": "Datasets and fields tagged by sensitivity (e.g. public/internal/confidential/restricted).",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Schema sensitivity tags",
+        "Bucket labels",
+        "Secret vs PII vs public"
+      ]
+    },
+    {
+      "id": "iso27001-tc-03-identity-lifecycle",
+      "control_id": "iso27001:access-control",
+      "domain": "identity",
+      "title_es": "Ciclo de vida de identidades",
+      "title_en": "Identity lifecycle",
+      "summary_es": "Altas/bajas/cambios de cuentas automatizados o auditables; offboarding revoca acceso.",
+      "summary_en": "Joiner/mover/leaver accounts automated or auditable; offboarding revokes access.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "IdP provisioning",
+        "Deprovision on exit",
+        "No orphan accounts"
+      ]
+    },
+    {
+      "id": "iso27001-tc-04-mfa-admin",
+      "control_id": "iso27001:access-control",
+      "domain": "identity",
+      "title_es": "MFA en cuentas privilegiadas",
+      "title_en": "MFA on privileged accounts",
+      "summary_es": "MFA obligatorio para admin/cloud console/SSH break-glass.",
+      "summary_en": "Mandatory MFA for admin/cloud console/SSH break-glass.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "IdP MFA policy",
+        "Root/account MFA",
+        "Privileged SSO"
+      ]
+    },
+    {
+      "id": "iso27001-tc-05-rbac-least-privilege",
+      "control_id": "iso27001:access-control",
+      "domain": "identity",
+      "title_es": "RBAC / least privilege",
+      "title_en": "RBAC / least privilege",
+      "summary_es": "Roles mínimos por servicio; sin wildcards admin en prod sin justificación.",
+      "summary_en": "Minimal roles per service; no unjustified admin wildcards in prod.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "IAM policy review",
+        "No * on prod data",
+        "Service accounts scoped"
+      ]
+    },
+    {
+      "id": "iso27001-tc-06-privileged-access-jit",
+      "control_id": "iso27001:access-control",
+      "domain": "identity",
+      "title_es": "Acceso privilegiado JIT / break-glass",
+      "title_en": "Privileged JIT / break-glass access",
+      "summary_es": "Elevaciones temporales con MFA, TTL y auditoría.",
+      "summary_en": "Temporary elevations with MFA, TTL and audit.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "JIT roles",
+        "Break-glass runbook as code",
+        "Elevation logs"
+      ]
+    },
+    {
+      "id": "iso27001-tc-07-session-management",
+      "control_id": "iso27001:access-control",
+      "domain": "identity",
+      "title_es": "Gestión de sesiones de aplicación",
+      "title_en": "Application session management",
+      "summary_es": "Timeouts, rotación de sesión, invalidación en logout/cambio de privilegio.",
+      "summary_en": "Timeouts, session rotation, invalidation on logout/privilege change.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "Session TTL",
+        "Secure cookie flags",
+        "Logout revoke"
+      ]
+    },
+    {
+      "id": "iso27001-tc-08-secrets-not-in-repo",
+      "control_id": "iso27001:cryptography",
+      "domain": "secrets",
+      "title_es": "Secretos fuera del código",
+      "title_en": "Secrets out of source",
+      "summary_es": "No hay secretos en git; uso de secret manager / OIDC workload identity.",
+      "summary_en": "No secrets in git; secret manager / OIDC workload identity in use.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Secret scan CI",
+        "Vault/SM refs",
+        "No .env committed"
+      ]
+    },
+    {
+      "id": "iso27001-tc-09-secret-rotation",
+      "control_id": "iso27001:cryptography",
+      "domain": "secrets",
+      "title_es": "Rotación de secretos y claves",
+      "title_en": "Secret and key rotation",
+      "summary_es": "Rotación periódica o automática de API keys, DB passwords y CMKs cuando aplique.",
+      "summary_en": "Periodic or automatic rotation of API keys, DB passwords and CMKs where applicable.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Rotation jobs",
+        "Key versioning",
+        "Expired key alerts"
+      ]
+    },
+    {
+      "id": "iso27001-tc-10-encryption-rest",
+      "control_id": "iso27001:cryptography",
+      "domain": "crypto",
+      "title_es": "Cifrado en reposo",
+      "title_en": "Encryption at rest",
+      "summary_es": "Volúmenes/DB/object storage con cifrado gestionado o CMK.",
+      "summary_en": "Volumes/DB/object storage with managed encryption or CMK.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "EBS/RDS/S3 encryption",
+        "KMS CMK",
+        "Default encrypt on"
+      ]
+    },
+    {
+      "id": "iso27001-tc-11-encryption-transit",
+      "control_id": "iso27001:cryptography",
+      "domain": "crypto",
+      "title_es": "Cifrado en tránsito",
+      "title_en": "Encryption in transit",
+      "summary_es": "TLS en bordes y hops internos que llevan datos sensibles; HSTS donde aplique.",
+      "summary_en": "TLS on edges and internal hops carrying sensitive data; HSTS where applicable.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "HTTPS-only",
+        "TLS DB connections",
+        "No plaintext MQ for sensitive"
+      ]
+    },
+    {
+      "id": "iso27001-tc-12-crypto-config",
+      "control_id": "iso27001:cryptography",
+      "domain": "crypto",
+      "title_es": "Configuración criptográfica moderna",
+      "title_en": "Modern cryptographic configuration",
+      "summary_es": "Suites TLS/algoritmos actualizados; sin protocolos obsoletos en listeners públicos.",
+      "summary_en": "Up-to-date TLS suites/algorithms; no obsolete protocols on public listeners.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "TLS1.2+",
+        "Cipher policy",
+        "Cert validity monitoring"
+      ]
+    },
+    {
+      "id": "iso27001-tc-13-network-segmentation",
+      "control_id": "iso27001:network",
+      "domain": "network",
+      "title_es": "Segmentación de red",
+      "title_en": "Network segmentation",
+      "summary_es": "Prod/no-prod y tiers separados; security groups/policies least privilege.",
+      "summary_en": "Prod/non-prod and tiers separated; least-privilege security groups/policies.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "VPC/subnets",
+        "SG/NACL review",
+        "Private data subnets"
+      ]
+    },
+    {
+      "id": "iso27001-tc-14-egress-control",
+      "control_id": "iso27001:network",
+      "domain": "network",
+      "title_es": "Control de egress",
+      "title_en": "Egress control",
+      "summary_es": "Salida a Internet allowlisted o monitoreada desde workloads con datos sensibles.",
+      "summary_en": "Internet egress allowlisted or monitored from workloads with sensitive data.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Egress gateways",
+        "Deny-by-default",
+        "Destination allowlists"
+      ]
+    },
+    {
+      "id": "iso27001-tc-15-waf-edge",
+      "control_id": "iso27001:network",
+      "domain": "network",
+      "title_es": "Protección de borde (WAF/CDN)",
+      "title_en": "Edge protection (WAF/CDN)",
+      "summary_es": "WAF/CDN/rate-limit delante de apps públicas cuando el riesgo lo justifica.",
+      "summary_en": "WAF/CDN/rate-limit in front of public apps when risk justifies it.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "WAF rules",
+        "Bot/rate limits",
+        "TLS at edge"
+      ]
+    },
+    {
+      "id": "iso27001-tc-16-remote-access",
+      "control_id": "iso27001:network",
+      "domain": "network",
+      "title_es": "Acceso remoto seguro",
+      "title_en": "Secure remote access",
+      "summary_es": "VPN/ZTNA/SSM en lugar de SSH/RDP expuestos públicamente.",
+      "summary_en": "VPN/ZTNA/SSM instead of publicly exposed SSH/RDP.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "No 0.0.0.0/0:22",
+        "Bastion/SSM",
+        "VPN MFA"
+      ]
+    },
+    {
+      "id": "iso27001-tc-17-malware-runtime",
+      "control_id": "iso27001:operations",
+      "domain": "operations",
+      "title_es": "Protección runtime / malware en hosts",
+      "title_en": "Runtime / malware protection on hosts",
+      "summary_es": "Agentes o controles equivalentes en VMs/containers según plataforma.",
+      "summary_en": "Agents or equivalent controls on VMs/containers per platform.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "EDR/agent",
+        "Image scanning",
+        "Admission controllers"
+      ]
+    },
+    {
+      "id": "iso27001-tc-18-vulnerability-scan",
+      "control_id": "iso27001:operations",
+      "domain": "operations",
+      "title_es": "Escaneo de vulnerabilidades",
+      "title_en": "Vulnerability scanning",
+      "summary_es": "Escaneo periódico de imágenes, deps y hosts; tickets con SLA.",
+      "summary_en": "Periodic scanning of images, deps and hosts; tickets with SLA.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Container scan CI",
+        "Dependabot/Snyk",
+        "Host CVE pipeline"
+      ]
+    },
+    {
+      "id": "iso27001-tc-19-patch-pipeline",
+      "control_id": "iso27001:operations",
+      "domain": "operations",
+      "title_es": "Pipeline de parches",
+      "title_en": "Patching pipeline",
+      "summary_es": "Actualización controlada de OS/runtime/libs críticas con evidencia de despliegue.",
+      "summary_en": "Controlled update of critical OS/runtime/libs with deployment evidence.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Base image refresh",
+        "Patch windows",
+        "Immutable rebuilds"
+      ]
+    },
+    {
+      "id": "iso27001-tc-20-backup-encrypted",
+      "control_id": "iso27001:continuity",
+      "domain": "continuity",
+      "title_es": "Backups cifrados y restringidos",
+      "title_en": "Encrypted and restricted backups",
+      "summary_es": "Backups cifrados, acceso IAM mínimo y retención definida.",
+      "summary_en": "Encrypted backups, minimal IAM access and defined retention.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Backup encryption",
+        "Separate backup account/role",
+        "Retention policy"
+      ]
+    },
+    {
+      "id": "iso27001-tc-21-restore-tested",
+      "control_id": "iso27001:continuity",
+      "domain": "continuity",
+      "title_es": "Pruebas de restauración",
+      "title_en": "Restore testing",
+      "summary_es": "Evidencia de restore test reciente (automatizado o documentado en run).",
+      "summary_en": "Evidence of a recent restore test (automated or documented in-run).",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Restore drill logs",
+        "Game-day notes",
+        "RTO/RPO checks"
+      ]
+    },
+    {
+      "id": "iso27001-tc-22-ha-resilience",
+      "control_id": "iso27001:continuity",
+      "domain": "continuity",
+      "title_es": "Resiliencia / multi-AZ",
+      "title_en": "Resilience / multi-AZ",
+      "summary_es": "Servicios críticos con HA o failover definido; healthchecks.",
+      "summary_en": "Critical services with HA or defined failover; healthchecks.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Multi-AZ",
+        "Load balancers",
+        "Health endpoints"
+      ]
+    },
+    {
+      "id": "iso27001-tc-23-central-logging",
+      "control_id": "iso27001:logging",
+      "domain": "logging",
+      "title_es": "Logging centralizado",
+      "title_en": "Centralized logging",
+      "summary_es": "Logs de app/infra/auth enviados a sink central con retención.",
+      "summary_en": "App/infra/auth logs shipped to a central sink with retention.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Log shipper",
+        "SIEM/bucket",
+        "Retention config"
+      ]
+    },
+    {
+      "id": "iso27001-tc-24-security-event-monitoring",
+      "control_id": "iso27001:logging",
+      "domain": "logging",
+      "title_es": "Monitoreo de eventos de seguridad",
+      "title_en": "Security event monitoring",
+      "summary_es": "Alertas por auth fallida, cambios IAM, exposición pública, anomalias.",
+      "summary_en": "Alerts for failed auth, IAM changes, public exposure, anomalies.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "CloudTrail/audit alerts",
+        "GuardDuty-like",
+        "Pager hooks"
+      ]
+    },
+    {
+      "id": "iso27001-tc-25-log-integrity",
+      "control_id": "iso27001:logging",
+      "domain": "logging",
+      "title_es": "Integridad / protección de logs",
+      "title_en": "Log integrity / protection",
+      "summary_es": "Logs protegidos contra alteración (WORM/IAM deny-delete) en lo razonable.",
+      "summary_en": "Logs protected against tampering (WORM/IAM deny-delete) where reasonable.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Immutable log bucket",
+        "Separate log account",
+        "Restricted delete"
+      ]
+    },
+    {
+      "id": "iso27001-tc-26-audit-admin-actions",
+      "control_id": "iso27001:logging",
+      "domain": "logging",
+      "title_es": "Auditoría de acciones administrativas",
+      "title_en": "Administrative action auditing",
+      "summary_es": "Cambios privilegiados (IAM, red, datos) auditados y revisables.",
+      "summary_en": "Privileged changes (IAM, network, data) audited and reviewable.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Cloud audit trail",
+        "Admin action queries",
+        "Break-glass correlation"
+      ]
+    },
+    {
+      "id": "iso27001-tc-27-secure-sdlc",
+      "control_id": "iso27001:development",
+      "domain": "development",
+      "title_es": "SDLC seguro (CI gates)",
+      "title_en": "Secure SDLC (CI gates)",
+      "summary_es": "CI con SAST/secret scan/dependency scan antes de merge/deploy.",
+      "summary_en": "CI with SAST/secret scan/dependency scan before merge/deploy.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "PR required checks",
+        "SAST config",
+        "Secret scanning"
+      ]
+    },
+    {
+      "id": "iso27001-tc-28-dependency-pinning",
+      "control_id": "iso27001:development",
+      "domain": "development",
+      "title_es": "Dependencias pinneadas / lockfiles",
+      "title_en": "Pinned dependencies / lockfiles",
+      "summary_es": "Lockfiles y actualización controlada; sin deps desconocidas en prod.",
+      "summary_en": "Lockfiles and controlled updates; no unknown deps in prod.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "package-lock/poetry.lock",
+        "Renovate policy",
+        "SBOM optional"
+      ]
+    },
+    {
+      "id": "iso27001-tc-29-code-review",
+      "control_id": "iso27001:development",
+      "domain": "development",
+      "title_es": "Code review obligatorio",
+      "title_en": "Mandatory code review",
+      "summary_es": "Cambios a prod requieren review; branch protection.",
+      "summary_en": "Prod changes require review; branch protection.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Required reviewers",
+        "Protected main",
+        "No direct push"
+      ]
+    },
+    {
+      "id": "iso27001-tc-30-separate-envs",
+      "control_id": "iso27001:development",
+      "domain": "development",
+      "title_es": "Separación de entornos",
+      "title_en": "Environment separation",
+      "summary_es": "Cuentas/proyectos separados; secretos y datos de prod no en lower envs.",
+      "summary_en": "Separate accounts/projects; prod secrets/data not in lower envs.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Env accounts",
+        "No prod creds in CI for feature branches",
+        "Masked data"
+      ]
+    },
+    {
+      "id": "iso27001-tc-31-iac-policy",
+      "control_id": "iso27001:development",
+      "domain": "development",
+      "title_es": "Policy-as-code sobre IaC",
+      "title_en": "Policy-as-code on IaC",
+      "summary_es": "Policies que bloquean recursos inseguros (buckets públicos, SG abiertos).",
+      "summary_en": "Policies blocking insecure resources (public buckets, open SGs).",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "OPA/Conftest/Checkov",
+        "CI IaC scan",
+        "Deny public ACL"
+      ]
+    },
+    {
+      "id": "iso27001-tc-32-change-traceability",
+      "control_id": "iso27001:operations",
+      "domain": "operations",
+      "title_es": "Trazabilidad de cambios a prod",
+      "title_en": "Prod change traceability",
+      "summary_es": "Deploys trazables a commit/PR; sin cambios manuales opacos en prod crítico.",
+      "summary_en": "Deploys traceable to commit/PR; no opaque manual changes on critical prod.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "CD audit",
+        "GitOps",
+        "Change tickets linked"
+      ]
+    },
+    {
+      "id": "iso27001-tc-33-clock-sync",
+      "control_id": "iso27001:operations",
+      "domain": "operations",
+      "title_es": "Sincronización de tiempo",
+      "title_en": "Time synchronization",
+      "summary_es": "NTP/chrony o equivalente en hosts que generan logs de seguridad.",
+      "summary_en": "NTP/chrony or equivalent on hosts generating security logs.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "NTP config",
+        "Managed time sync"
+      ]
+    },
+    {
+      "id": "iso27001-tc-34-capacity-monitoring",
+      "control_id": "iso27001:operations",
+      "domain": "operations",
+      "title_es": "Monitoreo de capacidad / saturación",
+      "title_en": "Capacity / saturation monitoring",
+      "summary_es": "Métricas y alertas de CPU/mem/disco/cuotas que eviten caídas por saturación.",
+      "summary_en": "Metrics and alerts for CPU/mem/disk/quotas to avoid saturation outages.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Dashboards",
+        "Quota alerts",
+        "Autoscaling signals"
+      ]
+    },
+    {
+      "id": "iso27001-tc-35-malware-from-uploads",
+      "control_id": "iso27001:operations",
+      "domain": "operations",
+      "title_es": "Controles a archivos subidos",
+      "title_en": "Uploaded-file controls",
+      "summary_es": "Validación de tipo/tamaño, escaneo o aislamiento de uploads de usuarios.",
+      "summary_en": "Type/size validation, scanning or isolation of user uploads.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "application",
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Content-type allowlist",
+        "AV/async scan",
+        "Separate upload bucket"
+      ]
+    },
+    {
+      "id": "iso27001-tc-36-api-authz",
+      "control_id": "iso27001:access-control",
+      "domain": "application",
+      "title_es": "Autorización a nivel de objeto en APIs",
+      "title_en": "Object-level authorization in APIs",
+      "summary_es": "Checks de ownership/authz en recursos; pruebas anti-IDOR.",
+      "summary_en": "Ownership/authz checks on resources; anti-IDOR tests.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Authz middleware",
+        "IDOR tests",
+        "Scoped tokens"
+      ]
+    },
+    {
+      "id": "iso27001-tc-37-input-validation",
+      "control_id": "iso27001:development",
+      "domain": "application",
+      "title_es": "Validación / encoding de entradas",
+      "title_en": "Input validation / encoding",
+      "summary_es": "Validación server-side y encoding de salida para XSS/injection basics.",
+      "summary_en": "Server-side validation and output encoding for basic XSS/injection.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Schema validation",
+        "Parameterized queries",
+        "CSP where web"
+      ]
+    },
+    {
+      "id": "iso27001-tc-38-secure-headers",
+      "control_id": "iso27001:development",
+      "domain": "application",
+      "title_es": "Headers de seguridad web",
+      "title_en": "Web security headers",
+      "summary_es": "CSP/HSTS/X-Frame/Referrer-Policy u equivalentes en front públicos.",
+      "summary_en": "CSP/HSTS/X-Frame/Referrer-Policy or equivalents on public fronts.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Header middleware",
+        "CDN header config",
+        "Scanner check"
+      ]
+    },
+    {
+      "id": "iso27001-tc-39-supplier-integrations",
+      "control_id": "iso27001:supplier",
+      "domain": "supplier",
+      "title_es": "Inventario de proveedores técnicos",
+      "title_en": "Technical supplier inventory",
+      "summary_es": "Lista de SaaS/cloud con acceso a datos/sistemas y scopes concedidos.",
+      "summary_en": "List of SaaS/cloud with data/system access and granted scopes.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Vendor inventory",
+        "OAuth app list",
+        "Shared responsibility notes"
+      ]
+    },
+    {
+      "id": "iso27001-tc-40-supplier-least-privilege",
+      "control_id": "iso27001:supplier",
+      "domain": "supplier",
+      "title_es": "Least privilege hacia proveedores",
+      "title_en": "Least privilege toward suppliers",
+      "summary_es": "Integraciones con permisos mínimos; keys rotables; sin admin global a vendors.",
+      "summary_en": "Integrations with minimal permissions; rotatable keys; no global admin to vendors.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Scoped API keys",
+        "Vendor IAM roles",
+        "Periodic access review automation"
+      ]
+    },
+    {
+      "id": "iso27001-tc-41-supplier-egress-monitor",
+      "control_id": "iso27001:supplier",
+      "domain": "supplier",
+      "title_es": "Monitoreo de datos hacia proveedores",
+      "title_en": "Monitoring of data to suppliers",
+      "summary_es": "Visibilidad de qué PII/datos salen a cada vendor (logs/tags).",
+      "summary_en": "Visibility of which PII/data flows to each vendor (logs/tags).",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Integration tags",
+        "Egress logs",
+        "DLP light"
+      ]
+    },
+    {
+      "id": "iso27001-tc-42-incident-runbooks",
+      "control_id": "iso27001:operations",
+      "domain": "incident",
+      "title_es": "Runbooks técnicos de incidente",
+      "title_en": "Technical incident runbooks",
+      "summary_es": "Playbooks automatizables o versionados para contención (revoke keys, isolate, rotate).",
+      "summary_en": "Automatable or versioned playbooks for containment (revoke keys, isolate, rotate).",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Incident as code",
+        "Revoke scripts",
+        "On-call hooks"
+      ]
+    },
+    {
+      "id": "iso27001-tc-43-incident-detect-alert",
+      "control_id": "iso27001:logging",
+      "domain": "incident",
+      "title_es": "Detección y alerta de incidentes",
+      "title_en": "Incident detection and alerting",
+      "summary_es": "Cadena detect→ticket/page con dueño; cobertura de stores críticos.",
+      "summary_en": "Detect→ticket/page chain with owner; coverage of critical stores.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Alert routes",
+        "Severity mapping",
+        "Dedup rules"
+      ]
+    },
+    {
+      "id": "iso27001-tc-44-public-exposure-guardrails",
+      "control_id": "iso27001:network",
+      "domain": "network",
+      "title_es": "Guardrails anti-exposición pública",
+      "title_en": "Anti-public-exposure guardrails",
+      "summary_es": "Bloqueo de buckets/DBs/SG públicos por policy o detector continuo.",
+      "summary_en": "Block public buckets/DBs/SGs via policy or continuous detector.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Public access block",
+        "CSPM findings",
+        "Deny public ACL"
+      ]
+    },
+    {
+      "id": "iso27001-tc-45-config-baseline",
+      "control_id": "iso27001:operations",
+      "domain": "operations",
+      "title_es": "Baselines de configuración segura",
+      "title_en": "Secure configuration baselines",
+      "summary_es": "Hardening de imágenes/OS/servicios como código (CIS-like) aplicado en build.",
+      "summary_en": "Image/OS/service hardening as code (CIS-like) applied at build.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Hardened golden images",
+        "Benchmarks in CI",
+        "Disabled unused services"
+      ]
+    },
+    {
+      "id": "iso27001-tc-46-mobile-device-signals",
+      "control_id": "iso27001:access-control",
+      "domain": "identity",
+      "title_es": "Señales de postura de dispositivo (si aplica)",
+      "title_en": "Device posture signals (if applicable)",
+      "summary_es": "Si hay acceso corporativo a datos sensibles desde endpoints: posture/MDM o controles equivalentes.",
+      "summary_en": "If corporate access to sensitive data from endpoints: posture/MDM or equivalent controls.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "MDM/compliance signals",
+        "Conditional access",
+        "Managed devices"
+      ]
+    },
+    {
+      "id": "iso27001-tc-47-delete-secure-media",
+      "control_id": "iso27001:operations",
+      "domain": "operations",
+      "title_es": "Borrado seguro de volúmenes/snapshots",
+      "title_en": "Secure deletion of volumes/snapshots",
+      "summary_es": "Lifecycle que elimina o crypto-shreddea medios al fin de uso.",
+      "summary_en": "Lifecycle that deletes or crypto-shreds media at end of use.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Snapshot lifecycle",
+        "CMK disable/schedule",
+        "Disk wipe jobs"
+      ]
+    },
+    {
+      "id": "iso27001-tc-48-dns-email-auth",
+      "control_id": "iso27001:network",
+      "domain": "network",
+      "title_es": "Autenticación de email/DNS (SPF/DKIM/DMARC)",
+      "title_en": "Email/DNS authentication (SPF/DKIM/DMARC)",
+      "summary_es": "Si envías email transaccional/corp: SPF/DKIM/DMARC configurados.",
+      "summary_en": "If you send transactional/corp email: SPF/DKIM/DMARC configured.",
+      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "DNS records",
+        "ESP domain auth",
+        "DMARC policy"
+      ]
+    }
+  ],
+  "intake_prompts": [
+    {
+      "id": "isms_scope",
+      "question_en": "Which systems/environments are in ISMS technical scope for this run?",
+      "question_es": "¿Qué sistemas/entornos entran en el alcance técnico del ISMS en este run?",
+      "why_en": "Bounds point-by-point 27001 evaluation.",
+      "why_es": "Delimita la evaluación punto a punto de 27001.",
+      "allow_unknown": true
+    },
+    {
+      "id": "cloud_stack",
+      "question_en": "Primary cloud/IdP/CI/CD/logging stack?",
+      "question_es": "¿Stack principal de cloud/IdP/CI/CD/logging?",
+      "why_en": "Maps infrastructure tech checks.",
+      "why_es": "Mapea checks de infraestructura.",
+      "allow_unknown": true
+    },
+    {
+      "id": "data_sensitivity",
+      "question_en": "Highest data sensitivity in scope (public / internal / confidential / restricted/PII)?",
+      "question_es": "¿Mayor sensibilidad de datos en alcance (público / interno / confidencial / restringido/PII)?",
+      "why_en": "Drives crypto and access expectations.",
+      "why_es": "Define expectativas de cifrado y acceso.",
+      "allow_unknown": true
+    },
+    {
+      "id": "public_surfaces",
+      "question_en": "Public internet surfaces (web/API/admin)?",
+      "question_es": "¿Superficies públicas a Internet (web/API/admin)?",
+      "why_en": "Maps WAF/edge and exposure checks.",
+      "why_es": "Mapea checks de WAF/borde y exposición.",
+      "allow_unknown": true
+    },
+    {
+      "id": "ci_gates",
+      "question_en": "Which security gates run in CI (SAST, secrets, deps, IaC, image scan)?",
+      "question_es": "¿Qué gates de seguridad corren en CI (SAST, secrets, deps, IaC, image scan)?",
+      "why_en": "Secure SDLC evidence.",
+      "why_es": "Evidencia de SDLC seguro.",
+      "allow_unknown": true
+    },
+    {
+      "id": "backup_dr",
+      "question_en": "Backup/DR approach and last restore test (unknown ok)?",
+      "question_es": "¿Enfoque de backup/DR y última prueba de restore (unknown ok)?",
+      "why_en": "Continuity tech checks.",
+      "why_es": "Checks de continuidad.",
+      "allow_unknown": true
+    },
+    {
+      "id": "suppliers",
+      "question_en": "Critical SaaS/cloud suppliers with system or data access?",
+      "question_es": "¿Proveedores SaaS/cloud críticos con acceso a sistemas o datos?",
+      "why_en": "Supplier technical controls.",
+      "why_es": "Controles técnicos de proveedores.",
+      "allow_unknown": true
+    },
+    {
+      "id": "cert_goal",
+      "question_en": "Preparing for a formal ISO/IEC 27001 certification audit, or technical readiness only?",
+      "question_es": "¿Preparas auditoría formal de certificación ISO/IEC 27001 o solo readiness técnica?",
+      "why_en": "This engine never issues certificates.",
+      "why_es": "Este motor nunca emite certificados.",
+      "allow_unknown": true
+    }
+  ],
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_cert_body_27001",
+      "title_es": "Auditoría de certificación ante organismo acreditado",
+      "title_en": "Certification audit by an accredited body",
+      "summary_es": "Este informe punto a punto es readiness técnica — no sustituye auditoría ni certificado ISO/IEC 27001.",
+      "summary_en": "This point-by-point report is technical readiness — it does not replace an ISO/IEC 27001 audit or certificate.",
+      "citation": "ISO/IEC 27001 certification process — external CB"
+    },
+    {
+      "id": "remind_soa_27001",
+      "title_es": "Declaración de aplicabilidad (SoA) y alcance ISMS",
+      "title_en": "Statement of Applicability (SoA) and ISMS scope",
+      "summary_es": "Definir alcance documental, SoA y exclusiones justificadas de Annex A — gobernanza.",
+      "summary_en": "Define documented scope, SoA and justified Annex A exclusions — governance.",
+      "citation": "ISO/IEC 27001 SoA — verify official text"
+    },
+    {
+      "id": "remind_risk_assessment",
+      "title_es": "Risk assessment / treatment plan documental",
+      "title_en": "Documented risk assessment / treatment plan",
+      "summary_es": "Evaluación y tratamiento de riesgos del ISMS son documentales; aquí solo señales técnicas.",
+      "summary_en": "ISMS risk assessment/treatment is documentary; this run only technical signals.",
+      "citation": "ISO/IEC 27001 risk process — verify official text"
+    },
+    {
+      "id": "remind_policies_isms",
+      "title_es": "Políticas, roles y revisión por la dirección",
+      "title_en": "Policies, roles and management review",
+      "summary_es": "Política de seguridad, roles y management review — fuera del escaneo técnico.",
+      "summary_en": "Security policy, roles and management review — outside the technical scan.",
+      "citation": "ISO/IEC 27001 management-system clauses"
+    },
+    {
+      "id": "remind_hr_physical",
+      "title_es": "Controles de personas y físicos",
+      "title_en": "People and physical controls",
+      "summary_es": "Screening, awareness y seguridad física de sitios — no cubiertos por este motor.",
+      "summary_en": "Screening, awareness and site physical security — not covered by this engine.",
+      "citation": "ISO/IEC 27001 Annex A people/physical themes"
+    },
+    {
+      "id": "remind_internal_audit",
+      "title_es": "Auditoría interna y no conformidades",
+      "title_en": "Internal audit and nonconformities",
+      "summary_es": "Programa de auditoría interna, CAPA y mejora continua — gestión del SG.",
+      "summary_en": "Internal audit program, CAPA and continual improvement — MS governance.",
+      "citation": "ISO management-system practices"
+    },
+    {
+      "id": "remind_legal_contracts",
+      "title_es": "Requisitos legales / contratos con proveedores",
+      "title_en": "Legal requirements / supplier contracts",
+      "summary_es": "Obligaciones legales y contratos de seguridad con suppliers — legal/procurement.",
+      "summary_en": "Legal obligations and supplier security contracts — legal/procurement.",
+      "citation": "ISO/IEC 27001 supplier themes — verify official text"
+    },
+    {
+      "id": "remind_business_continuity_docs",
+      "title_es": "BCP/DRP documentales",
+      "title_en": "Documented BCP/DRP",
+      "summary_es": "Planes de continuidad/DR formales complementan restore tests técnicos.",
+      "summary_en": "Formal continuity/DR plans complement technical restore tests.",
+      "citation": "ISO/IEC 27001 continuity themes — verify official text"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point technical readiness only. Paid ISO text is link_only — verify against official ISO/IEC 27001. This engine does not issue ISO certificates."
 }

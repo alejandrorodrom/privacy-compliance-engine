@@ -6,6 +6,7 @@
    - `report/compliance-report.md`
    - `report/compliance-report.json`
    - `report/compliance-report.es.md` (when user is Spanish)
+   - For each selected framework with `report_mode: point_by_point`: `report/framework-<id>.md` + `.json` (+ `.es.md`)
    - `integrity/checksums.sha256`
 4. Summarize counts to the user in their language with the investigation disclaimer.
 5. Closing chat summary (didactic — always include):
@@ -18,4 +19,5 @@
      - **applied** / **rejected** = cambio ejecutado o rechazado por el usuario
    - Priority gaps in plain language; expand acronyms once (ARCO, DSAR, RNPDP, ANPD, EIPD, etc.).
    - **Fuera de alcance (obligatorio si el módulo trae `out_of_scope_reminders`)**: listar al final como *recomendaciones de seguimiento*, no como findings. Dejar claro que no se evaluaron (gestión, físico, trámites ante la Autoridad, etc.) para que no se olviden.
+   - If frameworks with point-by-point reports were selected: point the user to `report/framework-<id>.md` (every tech check listed). Emphasize readiness ≠ certificate.
    - Reminder: investigation only — not legal advice / not certification.

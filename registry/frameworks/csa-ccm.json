@@ -1,29 +1,1130 @@
 {
   "id": "csa-ccm",
   "display_name": "CSA Cloud Controls Matrix",
-  "user_label_es": "CSA CCM — controles de seguridad y privacidad en la nube",
-  "user_label_en": "CSA CCM — cloud security and privacy controls",
+  "user_label_es": "CSA CCM v4 — controles de seguridad y privacidad en la nube",
+  "user_label_en": "CSA CCM v4 — cloud security and privacy controls",
   "type": "guidance",
   "canonical_url": "https://cloudsecurityalliance.org/research/cloud-controls-matrix",
-  "citation": "CSA CCM",
+  "citation": "CSA Cloud Controls Matrix v4/v4.1 — verify official CSA text (link_only); not STAR certification",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source": "standards_body",
   "baseline": false,
-  "version": "link-only",
+  "version": "research-v3-tech-scope-point-by-point-ccm4",
   "version_check_url": "https://cloudsecurityalliance.org/research/cloud-controls-matrix",
+  "tech_scope": true,
+  "report_mode": "point_by_point",
+  "applicability": "Alcance técnico: verificación punto a punto de señales ingenieriles alineadas a dominios técnicos del CSA CCM v4/v4.1 (AIS, BCR, CCC, CEK, DSP, IAM, IPY, IVS, LOG, SEF, STA, TVM, UEM). No emite CSA STAR Level 1/2 ni reproduce los ~197–207 controles oficiales uno a uno. Texto CSA es link_only. Fuera de alcance: A&A audit formal, DCS físico de datacenter, HRS screening/awareness, GRC documental y attestation STAR.",
   "controls": [
     {
-      "id": "csa-ccm:iam",
-      "title": "IAM domain",
-      "summary": "Identity and access management domain (stub)."
+      "id": "csa-ccm:ais",
+      "title": "AIS Application & interface security",
+      "summary": "Secure SDLC, APIs and application hardening."
+    },
+    {
+      "id": "csa-ccm:bcr",
+      "title": "BCR Continuity & resilience",
+      "summary": "Backups, DR testing and HA design."
+    },
+    {
+      "id": "csa-ccm:ccc",
+      "title": "CCC Change & configuration",
+      "summary": "Change pipelines, IaC baselines and env separation."
     },
     {
       "id": "csa-ccm:cek",
-      "title": "CEK domain",
-      "summary": "Encryption and key management domain (stub)."
+      "title": "CEK Cryptography & keys",
+      "summary": "Encryption and key/secret lifecycle (legacy id)."
+    },
+    {
+      "id": "csa-ccm:dsp",
+      "title": "DSP Data security & privacy",
+      "summary": "Classification, flows, retention and privacy-by-design signals."
+    },
+    {
+      "id": "csa-ccm:iam",
+      "title": "IAM Identity & access",
+      "summary": "Identity lifecycle, MFA, RBAC and workload identity (legacy id)."
+    },
+    {
+      "id": "csa-ccm:ipy",
+      "title": "IPY Interoperability & portability",
+      "summary": "Export/portability and exit migration hooks."
+    },
+    {
+      "id": "csa-ccm:ivs",
+      "title": "IVS Infrastructure & virtualization",
+      "summary": "Segmentation, isolation, hardening and egress."
+    },
+    {
+      "id": "csa-ccm:log",
+      "title": "LOG Logging & monitoring",
+      "summary": "Audit logs, central monitoring, integrity and alerting."
+    },
+    {
+      "id": "csa-ccm:sef",
+      "title": "SEF Incident & forensics",
+      "summary": "Incident response, evidence and notification hooks."
+    },
+    {
+      "id": "csa-ccm:sta",
+      "title": "STA Supply chain",
+      "summary": "Subprocessors, third-party privilege and artifact supply chain."
+    },
+    {
+      "id": "csa-ccm:tvm",
+      "title": "TVM Threat & vulnerability",
+      "summary": "Scanning, patching and threat detection."
+    },
+    {
+      "id": "csa-ccm:uem",
+      "title": "UEM Endpoint management",
+      "summary": "Managed endpoint posture for cloud access."
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only. Does not issue CSA STAR."
+  "tech_checks": [
+    {
+      "id": "csa-ccm-tc-01-secure-sdlc-gates",
+      "control_id": "csa-ccm:ais",
+      "domain": "ais",
+      "title_es": "Gates de seguridad en SDLC / CI",
+      "title_en": "Secure SDLC / CI gates",
+      "summary_es": "SAST/SCA/secret scan requeridos antes de merge/deploy a cloud.",
+      "summary_en": "SAST/SCA/secret scan required before merge/deploy to cloud.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "CI security jobs",
+        "Required checks",
+        "Secret scanning"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-02-api-interface-security",
+      "control_id": "csa-ccm:ais",
+      "domain": "ais",
+      "title_es": "Seguridad de APIs / interfaces",
+      "title_en": "API / interface security",
+      "summary_es": "APIs autenticadas, rate-limited y sin exposición excesiva de datos.",
+      "summary_en": "APIs authenticated, rate-limited and without excessive data exposure.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "API auth defaults",
+        "Rate limits",
+        "Schema validation"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-03-input-output-hardening",
+      "control_id": "csa-ccm:ais",
+      "domain": "ais",
+      "title_es": "Hardening de input/output de aplicaciones cloud",
+      "title_en": "Cloud application input/output hardening",
+      "summary_es": "Validación server-side, encoding y protección injection en apps desplegadas.",
+      "summary_en": "Server-side validation, encoding and injection protection in deployed apps.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Parameterized queries",
+        "Output encoding",
+        "WAF rules"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-04-backup-automation",
+      "control_id": "csa-ccm:bcr",
+      "domain": "bcr",
+      "title_es": "Backups automatizados en cloud",
+      "title_en": "Automated cloud backups",
+      "summary_es": "Backups programados de stores/servicios críticos en alcance.",
+      "summary_en": "Scheduled backups of critical in-scope stores/services.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Snapshot schedules",
+        "Cross-region copy",
+        "Backup catalog"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-05-restore-dr-testing",
+      "control_id": "csa-ccm:bcr",
+      "domain": "bcr",
+      "title_es": "Pruebas de restore / DR",
+      "title_en": "Restore / DR testing",
+      "summary_es": "Evidencia de restore o failover cloud testado periódicamente.",
+      "summary_en": "Evidence of periodically tested cloud restore or failover.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Restore drills",
+        "Failover tests",
+        "Game days"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-06-multi-az-resilience",
+      "control_id": "csa-ccm:bcr",
+      "domain": "bcr",
+      "title_es": "Resiliencia multi-AZ / diseño HA",
+      "title_en": "Multi-AZ resilience / HA design",
+      "summary_es": "Workloads críticos con redundancia multi-AZ o equivalente.",
+      "summary_en": "Critical workloads with multi-AZ redundancy or equivalent.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Multi-AZ",
+        "Health checks",
+        "Autoscaling"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-07-change-pipeline",
+      "control_id": "csa-ccm:ccc",
+      "domain": "ccc",
+      "title_es": "Pipeline de cambios controlados",
+      "title_en": "Controlled change pipeline",
+      "summary_es": "Cambios a prod vía CI/CD con revisión; deploys auditables.",
+      "summary_en": "Prod changes via reviewed CI/CD; auditable deploys.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "PR required",
+        "Protected branches",
+        "Deploy audit"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-08-config-baselines-iac",
+      "control_id": "csa-ccm:ccc",
+      "domain": "ccc",
+      "title_es": "Baselines de configuración / IaC",
+      "title_en": "Configuration baselines / IaC",
+      "summary_es": "Infra y config versionadas; drift detectable.",
+      "summary_en": "Infra and config versioned; drift detectable.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Terraform/Pulumi",
+        "GitOps",
+        "Drift alerts"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-09-env-separation",
+      "control_id": "csa-ccm:ccc",
+      "domain": "ccc",
+      "title_es": "Separación de entornos cloud",
+      "title_en": "Cloud environment separation",
+      "summary_es": "Cuentas/proyectos dev-stage-prod separados; secretos aislados.",
+      "summary_en": "Separated dev-stage-prod accounts/projects; isolated secrets.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Env-scoped accounts",
+        "Separate credentials",
+        "No prod data in non-prod"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-10-encryption-at-rest",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "Cifrado en reposo",
+      "title_en": "Encryption at rest",
+      "summary_es": "Stores sensibles cifrados (gestionado o CMEK/CMK).",
+      "summary_en": "Sensitive stores encrypted (managed or CMEK/CMK).",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Volume/object encryption",
+        "CMEK",
+        "Encrypted backups"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-11-encryption-in-transit",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "Cifrado en tránsito",
+      "title_en": "Encryption in transit",
+      "summary_es": "TLS en bordes y hacia backends sensibles.",
+      "summary_en": "TLS at edges and toward sensitive backends.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "HTTPS only",
+        "mTLS",
+        "TLS policy"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-12-key-lifecycle",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "Ciclo de vida de claves / secretos",
+      "title_en": "Key / secret lifecycle",
+      "summary_es": "Claves en KMS/HSM o vault; rotación y acceso auditado; sin secretos en código.",
+      "summary_en": "Keys in KMS/HSM or vault; rotation and audited access; no secrets in code.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "KMS/Vault",
+        "Rotation",
+        "No secrets in git"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-13-crypto-algorithms",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "Algoritmos / protocolos criptográficos modernos",
+      "title_en": "Modern cryptographic algorithms / protocols",
+      "summary_es": "TLS y cifrado con suites modernas; sin protocolos obsoletos expuestos.",
+      "summary_en": "TLS and encryption with modern suites; no obsolete protocols exposed.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "TLS 1.2+",
+        "Strong ciphers",
+        "No MD5/SHA1 for security"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-14-data-classification-tags",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "Clasificación / etiquetado de datos",
+      "title_en": "Data classification / tagging",
+      "summary_es": "Datasets y stores etiquetados por sensibilidad/PII.",
+      "summary_en": "Datasets and stores tagged by sensitivity/PII.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Sensitivity labels",
+        "Schema tags",
+        "Bucket classification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-15-data-flow-inventory",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "Inventario de flujos de datos en cloud",
+      "title_en": "Cloud data-flow inventory",
+      "summary_es": "Flujos entre servicios, regiones y terceros visibles o as-code.",
+      "summary_en": "Flows among services, regions and third parties visible or as-code.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Architecture edges",
+        "Egress catalog",
+        "Region tags"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-16-retention-disposal",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "Retención y disposición de datos",
+      "title_en": "Data retention and disposal",
+      "summary_es": "Lifecycle/TTL y borrado seguro al fin de retención o decommission.",
+      "summary_en": "Lifecycle/TTL and secure delete at end of retention or decommission.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Object lifecycle",
+        "TTL indexes",
+        "Crypto-erase"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-17-privacy-by-design-signals",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "Señales de privacy-by-design técnicas",
+      "title_en": "Technical privacy-by-design signals",
+      "summary_es": "Minimización, seudonimización o purpose tags en pipelines de datos.",
+      "summary_en": "Minimization, pseudonymization or purpose tags in data pipelines.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Field minimization",
+        "Tokenization",
+        "Purpose enums"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-18-identity-lifecycle",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "Ciclo de vida de identidades cloud",
+      "title_en": "Cloud identity lifecycle",
+      "summary_es": "Altas/bajas auditables; offboarding revoca acceso a cuentas cloud.",
+      "summary_en": "Auditable joiner/leaver; offboarding revokes cloud account access.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "IdP/SCIM",
+        "Deprovision",
+        "No orphan IAM users"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-19-mfa-privileged",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "MFA en acceso privilegiado / consolas",
+      "title_en": "MFA for privileged / console access",
+      "summary_es": "Consolas cloud y accesos admin con MFA o equivalente.",
+      "summary_en": "Cloud consoles and admin access with MFA or equivalent.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Root/console MFA",
+        "IdP MFA",
+        "Break-glass MFA"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-20-least-privilege-rbac",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "Mínimo privilegio / RBAC cloud",
+      "title_en": "Cloud least privilege / RBAC",
+      "summary_es": "Roles con alcance mínimo; sin wildcards amplios en prod.",
+      "summary_en": "Roles with minimal scope; no broad wildcards in prod.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Scoped IAM",
+        "Deny-by-default",
+        "Access reviews"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-21-privileged-access-management",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "Gestión de acceso privilegiado",
+      "title_en": "Privileged access management",
+      "summary_es": "Admin JIT/vaulted; segregación de deberes donde aplique.",
+      "summary_en": "JIT/vaulted admin; segregation of duties where applicable.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "PAM/JIT",
+        "Named admins",
+        "SoD roles"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-22-service-identities",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "Identidades de servicio / workload identity",
+      "title_en": "Service / workload identities",
+      "summary_es": "Workloads con identidades propias (IRSA/WIF/etc.); sin keys largas en clear.",
+      "summary_en": "Workloads with own identities (IRSA/WIF/etc.); no long-lived keys in clear.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Workload identity",
+        "Short-lived creds",
+        "No static keys in images"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-23-data-export-portability",
+      "control_id": "csa-ccm:ipy",
+      "domain": "ipy",
+      "title_es": "Exportación / portabilidad de datos",
+      "title_en": "Data export / portability",
+      "summary_es": "Capacidad técnica de exportar datos del cliente en formatos usables.",
+      "summary_en": "Technical ability to export customer data in usable formats.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Export APIs",
+        "Backup export",
+        "Documented formats"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-24-exit-migration-hooks",
+      "control_id": "csa-ccm:ipy",
+      "domain": "ipy",
+      "title_es": "Hooks técnicos de salida / migración",
+      "title_en": "Technical exit / migration hooks",
+      "summary_es": "Procedimientos IaC/runbooks para migrar o apagar sin lock-in opaco.",
+      "summary_en": "IaC/runbooks to migrate or shut down without opaque lock-in.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "IaC portable modules",
+        "Data dump jobs",
+        "DNS cutover runbooks"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-25-network-segmentation",
+      "control_id": "csa-ccm:ivs",
+      "domain": "ivs",
+      "title_es": "Segmentación de red / VPC",
+      "title_en": "Network / VPC segmentation",
+      "summary_es": "Segmentos privados para stores/APIs; separación de tiers.",
+      "summary_en": "Private segments for stores/APIs; tier separation.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Private subnets",
+        "Security groups",
+        "Service mesh"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-26-boundary-exposure",
+      "control_id": "csa-ccm:ivs",
+      "domain": "ivs",
+      "title_es": "Control de exposición / frontera",
+      "title_en": "Exposure / boundary control",
+      "summary_es": "Servicios públicos limitados; WAF/ACL; sin admin ports abiertos.",
+      "summary_en": "Limited public services; WAF/ACL; no open admin ports.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "WAF",
+        "SG/NACL",
+        "No 22/3389 public"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-27-workload-isolation",
+      "control_id": "csa-ccm:ivs",
+      "domain": "ivs",
+      "title_es": "Aislamiento de workloads / tenancy",
+      "title_en": "Workload / tenancy isolation",
+      "summary_es": "Aislamiento entre tenants/workloads (namespaces, accounts, policies).",
+      "summary_en": "Isolation among tenants/workloads (namespaces, accounts, policies).",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Namespace isolation",
+        "Separate accounts",
+        "Network policies"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-28-hypervisor-container-hardening",
+      "control_id": "csa-ccm:ivs",
+      "domain": "ivs",
+      "title_es": "Hardening de contenedores / plataformas",
+      "title_en": "Container / platform hardening",
+      "summary_es": "Imágenes mínimas, non-root, admission policies y runtime seguro.",
+      "summary_en": "Minimal images, non-root, admission policies and secure runtime.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Non-root containers",
+        "Admission controllers",
+        "Readonly rootfs"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-29-egress-control",
+      "control_id": "csa-ccm:ivs",
+      "domain": "ivs",
+      "title_es": "Control de egress desde workloads",
+      "title_en": "Egress control from workloads",
+      "summary_es": "Salida a Internet allowlisted/restringida desde workloads sensibles.",
+      "summary_en": "Internet egress allowlisted/restricted from sensitive workloads.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Egress gateways",
+        "Allowlists",
+        "Deny default egress"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-30-audit-logging-enabled",
+      "control_id": "csa-ccm:log",
+      "domain": "log",
+      "title_es": "Audit logging habilitado",
+      "title_en": "Audit logging enabled",
+      "summary_es": "Logs de API cloud, auth y admin activos en cuentas en alcance.",
+      "summary_en": "Cloud API, auth and admin logs active on in-scope accounts.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "CloudTrail-like",
+        "Auth logs",
+        "Admin events"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-31-central-monitoring",
+      "control_id": "csa-ccm:log",
+      "domain": "log",
+      "title_es": "Monitoreo / sink central de logs",
+      "title_en": "Central log monitoring / sink",
+      "summary_es": "Logs centralizados, retenidos y consultables para detección.",
+      "summary_en": "Centralized, retained and queryable logs for detection.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Log sink/SIEM",
+        "Retention",
+        "Restricted access"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-32-log-integrity",
+      "control_id": "csa-ccm:log",
+      "domain": "log",
+      "title_es": "Integridad de logs",
+      "title_en": "Log integrity",
+      "summary_es": "Protección contra alteración (immutable/object lock) donde aplique.",
+      "summary_en": "Tamper protection (immutable/object lock) where applicable.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Immutable log store",
+        "WORM",
+        "Separate log account"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-33-security-alerting",
+      "control_id": "csa-ccm:log",
+      "domain": "log",
+      "title_es": "Alertas de seguridad operativas",
+      "title_en": "Operational security alerting",
+      "summary_es": "Reglas que alertan accesos anómalos, fallos de auth y cambios críticos.",
+      "summary_en": "Rules alerting on anomalous access, auth failures and critical changes.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "SIEM rules",
+        "GuardDuty-like",
+        "On-call routing"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-34-incident-detection-response",
+      "control_id": "csa-ccm:sef",
+      "domain": "sef",
+      "title_es": "Detección y respuesta a incidentes",
+      "title_en": "Incident detection and response",
+      "summary_es": "Pipeline de alertas, severidad y runbooks de contención cloud.",
+      "summary_en": "Alert pipeline, severity and cloud containment runbooks.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "On-call",
+        "Quarantine tags",
+        "Key revoke"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-35-forensics-evidence",
+      "control_id": "csa-ccm:sef",
+      "domain": "sef",
+      "title_es": "Evidencia / forense cloud ligera",
+      "title_en": "Light cloud forensics / evidence",
+      "summary_es": "Snapshots y logs capturables e inmutables durante incidente.",
+      "summary_en": "Snapshots and logs capturable and immutable during an incident.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Volume snapshots",
+        "Evidence bucket",
+        "Log freeze"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-36-breach-notification-hooks",
+      "control_id": "csa-ccm:sef",
+      "domain": "sef",
+      "title_es": "Hooks de notificación de incidentes",
+      "title_en": "Incident notification hooks",
+      "summary_es": "Plantillas/jobs para comunicar incidentes a stakeholders cuando aplique.",
+      "summary_en": "Templates/jobs to communicate incidents to stakeholders when applicable.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Comms templates",
+        "Status hooks",
+        "Affected-user query"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-37-subprocessor-inventory",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "Inventario de subprocesadores / proveedores cloud",
+      "title_en": "Subprocessor / cloud provider inventory",
+      "summary_es": "CSP, SaaS y partners con acceso a datos/sistema inventariados.",
+      "summary_en": "CSPs, SaaS and partners with data/system access inventoried.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Vendor list",
+        "SDK inventory",
+        "Egress catalog"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-38-thirdparty-least-privilege",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "Mínimo privilegio a terceros",
+      "title_en": "Third-party least privilege",
+      "summary_es": "Integraciones con alcance mínimo, rotación y audit trail.",
+      "summary_en": "Integrations with minimal scope, rotation and audit trail.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Scoped OAuth",
+        "Rotatable keys",
+        "IP restrict"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-39-artifact-supply-chain",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "Cadena de suministro de artefactos",
+      "title_en": "Artifact supply chain",
+      "summary_es": "Imágenes/deps escaneadas; provenance/firma cuando sea factible.",
+      "summary_en": "Images/deps scanned; provenance/signing when feasible.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Image scan",
+        "SBOM",
+        "Cosign/sigstore"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-40-vulnerability-scanning",
+      "control_id": "csa-ccm:tvm",
+      "domain": "tvm",
+      "title_es": "Escaneo de vulnerabilidades cloud/workloads",
+      "title_en": "Cloud / workload vulnerability scanning",
+      "summary_es": "Hosts, imágenes y deps escaneados en ritmo definido.",
+      "summary_en": "Hosts, images and deps scanned on a defined cadence.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "CVE scanners",
+        "Registry scan",
+        "CSPM"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-41-patch-remediation",
+      "control_id": "csa-ccm:tvm",
+      "domain": "tvm",
+      "title_es": "Remediación / parches",
+      "title_en": "Patch remediation",
+      "summary_es": "Hallazgos priorizados con SLA y tickets trazables.",
+      "summary_en": "Prioritized findings with SLA and traceable tickets.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Patch SLA",
+        "Dependabot",
+        "Ticket linkage"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-42-threat-detection-services",
+      "control_id": "csa-ccm:tvm",
+      "domain": "tvm",
+      "title_es": "Servicios de detección de amenazas",
+      "title_en": "Threat detection services",
+      "summary_es": "Detección gestionada o reglas equivalentes (malware, anomalías IAM).",
+      "summary_en": "Managed detection or equivalent rules (malware, IAM anomalies).",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Threat detection service",
+        "EDR where used",
+        "Anomaly rules"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-43-managed-endpoint-posture",
+      "control_id": "csa-ccm:uem",
+      "domain": "uem",
+      "title_es": "Postura de endpoints gestionados con acceso cloud",
+      "title_en": "Managed endpoint posture for cloud access",
+      "summary_es": "Device posture/MDM o ZTNA antes de acceso a consolas/datos cloud.",
+      "summary_en": "Device posture/MDM or ZTNA before access to cloud consoles/data.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "MDM compliance",
+        "ZTNA posture",
+        "Device certs"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-44-endpoint-disk-encryption",
+      "control_id": "csa-ccm:uem",
+      "domain": "uem",
+      "title_es": "Cifrado de disco en endpoints administrados",
+      "title_en": "Disk encryption on managed endpoints",
+      "summary_es": "Endpoints administrados con disk encryption exigido por política.",
+      "summary_en": "Managed endpoints with policy-enforced disk encryption.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "MDM disk encryption",
+        "FileVault/BitLocker policy"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-45-public-access-blocks",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "Bloqueo de acceso público a stores",
+      "title_en": "Public access blocks on stores",
+      "summary_es": "Buckets/DB públicos denegados por defecto; excepciones trazables.",
+      "summary_en": "Public buckets/DBs denied by default; traceable exceptions.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Public access block",
+        "CSPM public findings",
+        "Exception tickets"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-46-customer-data-isolation",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "Aislamiento de datos de clientes",
+      "title_en": "Customer data isolation",
+      "summary_es": "Separación lógica/física entre tenants de datos de clientes.",
+      "summary_en": "Logical/physical separation among customer-data tenants.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Tenant_id enforcement",
+        "Separate schemas/accounts",
+        "Authz tests"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-47-capacity-monitoring",
+      "control_id": "csa-ccm:ivs",
+      "domain": "ivs",
+      "title_es": "Monitoreo de capacidad / límites cloud",
+      "title_en": "Capacity / cloud limits monitoring",
+      "summary_es": "Cuotas, saturación y autoscaling observados y alertados.",
+      "summary_en": "Quotas, saturation and autoscaling observed and alerted.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Quota alarms",
+        "Autoscaling metrics",
+        "Saturation alerts"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-48-time-sync-signals",
+      "control_id": "csa-ccm:log",
+      "domain": "log",
+      "title_es": "Sincronización de tiempo en sistemas",
+      "title_en": "System time synchronization",
+      "summary_es": "NTP/chrony o time sync cloud habilitado para correlación de logs.",
+      "summary_en": "NTP/chrony or cloud time sync enabled for log correlation.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "NTP/chrony",
+        "Cloud time sync",
+        "Clock skew alerts"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-49-secrets-not-in-images",
+      "control_id": "csa-ccm:ais",
+      "domain": "ais",
+      "title_es": "Secretos fuera de imágenes / repos",
+      "title_en": "Secrets out of images / repos",
+      "summary_es": "Sin credenciales embebidas en imágenes Docker o repositorios.",
+      "summary_en": "No credentials embedded in Docker images or repositories.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Secret scan",
+        "Runtime secret inject",
+        "No .env in images"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-50-ssrm-shared-responsibility-signals",
+      "control_id": "csa-ccm:sef",
+      "domain": "sef",
+      "title_es": "Señales de responsabilidad compartida (SSRM)",
+      "title_en": "Shared responsibility (SSRM) signals",
+      "summary_es": "Documentación/as-code de qué controles son CSP vs CSC en el stack usado.",
+      "summary_en": "Docs/as-code of which controls are CSP vs CSC for the stack in use.",
+      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "SSRM matrix as code",
+        "Provider control mappings",
+        "CSC checklist"
+      ]
+    }
+  ],
+  "intake_questions": [
+    {
+      "id": "cloud_providers",
+      "question_en": "Which cloud providers/accounts are in scope?",
+      "question_es": "¿Qué proveedores/cuentas cloud están en alcance?",
+      "why_en": "CCM is cloud-stack scoped; SSRM depends on CSP vs CSC.",
+      "why_es": "CCM es por stack cloud; SSRM depende de CSP vs CSC.",
+      "allow_unknown": true
+    },
+    {
+      "id": "iam_mfa",
+      "question_en": "Cloud console MFA and workload identity posture?",
+      "question_es": "¿Postura MFA de consola cloud e identidades de workload?",
+      "why_en": "IAM domain.",
+      "why_es": "Dominio IAM.",
+      "allow_unknown": true
+    },
+    {
+      "id": "encryption_kms",
+      "question_en": "Encryption at rest/in transit and KMS/vault usage?",
+      "question_es": "¿Cifrado en reposo/tránsito y uso de KMS/vault?",
+      "why_en": "CEK domain.",
+      "why_es": "Dominio CEK.",
+      "allow_unknown": true
+    },
+    {
+      "id": "logging_detection",
+      "question_en": "Cloud audit logs + central detection (unknown ok)?",
+      "question_es": "¿Audit logs cloud + detección central (unknown ok)?",
+      "why_en": "LOG / SEF.",
+      "why_es": "LOG / SEF.",
+      "allow_unknown": true
+    },
+    {
+      "id": "backup_dr",
+      "question_en": "Backups/DR and last restore test?",
+      "question_es": "¿Backups/DR y última prueba de restore?",
+      "why_en": "BCR domain.",
+      "why_es": "Dominio BCR.",
+      "allow_unknown": true
+    },
+    {
+      "id": "star_goal",
+      "question_en": "Pursuing CSA STAR Level 1/2, or technical CCM readiness only?",
+      "question_es": "¿Buscas CSA STAR Level 1/2, o solo readiness técnica CCM?",
+      "why_en": "This engine never issues STAR certifications.",
+      "why_es": "Este motor nunca emite certificaciones STAR.",
+      "allow_unknown": true
+    }
+  ],
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_ccm_star_cert",
+      "title_es": "Certificación CSA STAR (Level 1/2)",
+      "title_en": "CSA STAR certification (Level 1/2)",
+      "summary_es": "Este informe es readiness técnica CCM — no emite ni sustituye certificación STAR ni attestation.",
+      "summary_en": "This report is CCM technical readiness — it does not issue or replace STAR certification or attestation.",
+      "citation": "CSA STAR program"
+    },
+    {
+      "id": "remind_ccm_paid_text",
+      "title_es": "Texto oficial CCM (link_only)",
+      "title_en": "Official CCM text (link_only)",
+      "summary_es": "Controles CCM completos (~197–207) están en publicaciones CSA — verificar contra el texto oficial.",
+      "summary_en": "Full CCM controls (~197–207) are in CSA publications — verify against official text.",
+      "citation": "https://cloudsecurityalliance.org/research/cloud-controls-matrix"
+    },
+    {
+      "id": "remind_ccm_aa_grc",
+      "title_es": "A&A / GRC documentales",
+      "title_en": "Documentary A&A / GRC",
+      "summary_es": "Audit formal, políticas GRC y assurance program — fuera del escaneo técnico.",
+      "summary_en": "Formal audit, GRC policies and assurance program — outside the technical scan.",
+      "citation": "CCM A&A and GRC domains"
+    },
+    {
+      "id": "remind_ccm_dcs_physical",
+      "title_es": "DCS seguridad física de datacenter",
+      "title_en": "DCS datacenter physical security",
+      "summary_es": "Controles físicos/ambientales de sitios CSP — responsabilidad típica del proveedor; no escaneados aquí.",
+      "summary_en": "CSP site physical/environmental controls — typically provider responsibility; not scanned here.",
+      "citation": "CCM DCS domain"
+    },
+    {
+      "id": "remind_ccm_hrs",
+      "title_es": "HRS personas / screening / awareness",
+      "title_en": "HRS people / screening / awareness",
+      "summary_es": "Screening, acuerdos laborales y training — fuera de alcance técnico.",
+      "summary_en": "Screening, employment agreements and training — outside technical scope.",
+      "citation": "CCM HRS domain"
+    },
+    {
+      "id": "remind_ccm_ssrm",
+      "title_es": "Matriz de responsabilidad compartida (SSRM)",
+      "title_en": "Shared Security Responsibility Model (SSRM)",
+      "summary_es": "Definir CSP vs CSC por control es gobernanza del engagement — complementar con matriz oficial del proveedor.",
+      "summary_en": "Defining CSP vs CSC per control is engagement governance — complement with the provider's official matrix.",
+      "citation": "CCM / CSA SSRM guidance"
+    },
+    {
+      "id": "remind_ccm_caiq",
+      "title_es": "CAIQ / cuestionario STAR",
+      "title_en": "CAIQ / STAR questionnaire",
+      "summary_es": "Respuestas CAIQ y self-assessment STAR Level 1 son artefacto aparte (módulo csa-caiq si se usa).",
+      "summary_en": "CAIQ answers and STAR Level 1 self-assessment are a separate artifact (csa-caiq module if used).",
+      "citation": "CSA CAIQ"
+    },
+    {
+      "id": "remind_ccm_contracts",
+      "title_es": "Contratos cloud / DPA con proveedores",
+      "title_en": "Cloud contracts / DPAs with providers",
+      "summary_es": "Cláusulas contractuales y DPA — legal/procurement, no solo señales técnicas STA.",
+      "summary_en": "Contractual clauses and DPAs — legal/procurement, not STA technical signals alone.",
+      "citation": "CCM STA contractual themes"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point technical readiness only against CSA CCM themes. Does not issue CSA STAR. Official CCM text is link_only — verify against CSA publications."
 }

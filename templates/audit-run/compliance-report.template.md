@@ -38,4 +38,8 @@
 
 ## Recordatorios fuera de alcance (no olvidar)
 
-- Temas de gestión / físico / trámites **no evaluados** en este run técnico (ver `out_of_scope_reminders` del módulo).
+- Temas de gestión / físico / trámites / certificación formal **no evaluados** en este run técnico (ver `out_of_scope_reminders`).
+
+## Informes punto a punto (frameworks)
+
+- Ver `report/framework-<id>.md` cuando el framework tiene `report_mode: point_by_point` (readiness técnica, no certificado).

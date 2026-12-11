@@ -1,29 +1,1144 @@
 {
   "id": "asvs",
   "display_name": "OWASP ASVS",
-  "user_label_es": "OWASP ASVS — verificación de seguridad de aplicaciones",
-  "user_label_en": "OWASP ASVS — application security verification",
+  "user_label_es": "OWASP ASVS 5.0 — verificación de seguridad de aplicaciones",
+  "user_label_en": "OWASP ASVS 5.0 — application security verification",
   "type": "guidance",
   "canonical_url": "https://github.com/OWASP/ASVS",
-  "citation": "OWASP Application Security Verification Standard",
+  "citation": "OWASP Application Security Verification Standard 5.0 — verify official GitHub/PDF",
   "review_status": "unverified",
   "redistribution": "mirror_ok",
   "update_policy": "latest",
   "source": "owasp_official_skill",
   "baseline": true,
-  "version": "check-remote",
+  "version": "research-v3-tech-scope-point-by-point-asvs5",
   "version_check_url": "https://api.github.com/repos/OWASP/ASVS/releases/latest",
+  "tech_scope": true,
+  "report_mode": "point_by_point",
+  "applicability": "Alcance técnico: verificación punto a punto de controles de seguridad de aplicación alineados a capítulos ASVS 5.0 (V1–V16 representativos; V17 WebRTC bajo demanda). No certifica ASVS ni cubre los ~350 requisitos oficiales uno a uno. Fuera de alcance: selección formal de nivel L1/L2/L3, pentest manual completo y evidencia de evaluación externa.",
   "controls": [
     {
-      "id": "asvs:v5-data-protection",
-      "title": "Data protection",
-      "summary": "ASVS data protection related requirements (stub)."
+      "id": "asvs:v5-encoding",
+      "title": "V1 Encoding and sanitization",
+      "summary": "Injection prevention, output encoding, safe deserialization."
+    },
+    {
+      "id": "asvs:v5-validation",
+      "title": "V2 Validation and business logic",
+      "summary": "Server-side validation and business-logic abuse prevention."
+    },
+    {
+      "id": "asvs:v5-frontend",
+      "title": "V3 Web frontend security",
+      "summary": "CSP/HSTS/cookies/CSRF and browser security mechanisms."
+    },
+    {
+      "id": "asvs:v5-api",
+      "title": "V4 API and web service",
+      "summary": "API auth defaults, rate limits, mass-assignment, WS/GraphQL."
+    },
+    {
+      "id": "asvs:v5-files",
+      "title": "V5 File handling",
+      "summary": "Upload allowlists and isolated storage."
     },
     {
       "id": "asvs:v5-auth",
-      "title": "Authentication",
-      "summary": "ASVS authentication requirements (stub)."
+      "title": "V6 Authentication",
+      "summary": "Password storage, MFA, brute-force, recovery (legacy id asvs:v5-auth)."
+    },
+    {
+      "id": "asvs:v5-session",
+      "title": "V7 Session management",
+      "summary": "Session rotation, timeout, server-side revocation."
+    },
+    {
+      "id": "asvs:v5-authorization",
+      "title": "V8 Authorization",
+      "summary": "Object/function-level authz, CORS, IDOR tests."
+    },
+    {
+      "id": "asvs:v5-tokens",
+      "title": "V9 Self-contained tokens",
+      "summary": "JWT validation and client token storage patterns."
+    },
+    {
+      "id": "asvs:v5-oauth",
+      "title": "V10 OAuth and OIDC",
+      "summary": "PKCE and redirect URI allowlists."
+    },
+    {
+      "id": "asvs:v5-crypto",
+      "title": "V11 Cryptography",
+      "summary": "Modern crypto and key management in applications."
+    },
+    {
+      "id": "asvs:v5-communication",
+      "title": "V12 Secure communication",
+      "summary": "TLS at edges and to sensitive backends."
+    },
+    {
+      "id": "asvs:v5-configuration",
+      "title": "V13 Configuration",
+      "summary": "Hardened defaults, no debug/secrets in frontend."
+    },
+    {
+      "id": "asvs:v5-data-protection",
+      "title": "V14 Data protection",
+      "summary": "PII minimization, encryption, cache, delete/export (legacy id asvs:v5-data-protection)."
+    },
+    {
+      "id": "asvs:v5-architecture",
+      "title": "V15 Secure coding and architecture",
+      "summary": "Architecture signals, dependency scanning, SSRF."
+    },
+    {
+      "id": "asvs:v5-logging",
+      "title": "V16 Security logging and error handling",
+      "summary": "Security logs, redaction, generic errors."
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only."
+  "tech_checks": [
+    {
+      "id": "asvs-tc-01-parameterized-queries",
+      "control_id": "asvs:v5-encoding",
+      "domain": "V1",
+      "title_es": "Consultas parametrizadas / anti-SQLi",
+      "title_en": "Parameterized queries / anti-SQLi",
+      "summary_es": "Acceso a DB vía prepared statements/ORM seguro; sin concatenar input en SQL.",
+      "summary_en": "DB access via prepared statements/safe ORM; no input concatenation in SQL.",
+      "citation": "OWASP ASVS 5.0 V1 Encoding — verify official text",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "ORM/query builders",
+        "No string-built SQL",
+        "SQLi tests"
+      ]
+    },
+    {
+      "id": "asvs-tc-02-output-encoding",
+      "control_id": "asvs:v5-encoding",
+      "domain": "V1",
+      "title_es": "Output encoding contextual",
+      "title_en": "Contextual output encoding",
+      "summary_es": "Encoding/escaping al renderizar en HTML/JS/URL según contexto (templates auto-escape).",
+      "summary_en": "Encoding/escaping when rendering HTML/JS/URL by context (auto-escaping templates).",
+      "citation": "OWASP ASVS 5.0 V1 Encoding — verify official text",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Auto-escape templates",
+        "No raw HTML unsanitized",
+        "XSS tests"
+      ]
+    },
+    {
+      "id": "asvs-tc-03-safe-deserialization",
+      "control_id": "asvs:v5-encoding",
+      "domain": "V1",
+      "title_es": "Deserialización segura",
+      "title_en": "Safe deserialization",
+      "summary_es": "No deserializar objetos no confiables de forma insegura; allowlists/formatos seguros (JSON).",
+      "summary_en": "No insecure deserialization of untrusted objects; allowlists/safe formats (JSON).",
+      "citation": "OWASP ASVS 5.0 V1 Encoding — verify official text",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "JSON over pickle/java serialization",
+        "Schema validation"
+      ]
+    },
+    {
+      "id": "asvs-tc-04-server-side-validation",
+      "control_id": "asvs:v5-validation",
+      "domain": "V2",
+      "title_es": "Validación server-side de inputs",
+      "title_en": "Server-side input validation",
+      "summary_es": "Validación en servidor de tipos/rangos/formatos; no confiar solo en cliente.",
+      "summary_en": "Server-side validation of types/ranges/formats; do not trust client alone.",
+      "citation": "OWASP ASVS 5.0 V2 Validation — verify official text",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Schema validators",
+        "DTO validation",
+        "Reject unknown fields"
+      ]
+    },
+    {
+      "id": "asvs-tc-05-business-logic-limits",
+      "control_id": "asvs:v5-validation",
+      "domain": "V2",
+      "title_es": "Límites de lógica de negocio",
+      "title_en": "Business-logic limits",
+      "summary_es": "Rate/quantity/state checks anti-abuso (replay, step-skip, race).",
+      "summary_en": "Anti-abuse rate/quantity/state checks (replay, step-skip, race).",
+      "citation": "OWASP ASVS 5.0 V2 Validation — verify official text",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Idempotency keys",
+        "State machine guards",
+        "Rate limits"
+      ]
+    },
+    {
+      "id": "asvs-tc-06-csp-headers",
+      "control_id": "asvs:v5-frontend",
+      "domain": "V3",
+      "title_es": "Content-Security-Policy",
+      "title_en": "Content-Security-Policy",
+      "summary_es": "CSP (u headers equivalentes) en respuestas web para limitar XSS/injection de scripts.",
+      "summary_en": "CSP (or equivalent headers) on web responses to limit script XSS/injection.",
+      "citation": "OWASP ASVS 5.0 V3 Web Frontend — verify official text",
+      "evidence_kinds": [
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "CSP header",
+        "Nonce/hash",
+        "Report-Only then enforce"
+      ]
+    },
+    {
+      "id": "asvs-tc-07-hsts-security-headers",
+      "control_id": "asvs:v5-frontend",
+      "domain": "V3",
+      "title_es": "HSTS y headers de seguridad",
+      "title_en": "HSTS and security headers",
+      "summary_es": "HSTS, X-Frame-Options/frame-ancestors, Referrer-Policy u equivalentes.",
+      "summary_en": "HSTS, X-Frame-Options/frame-ancestors, Referrer-Policy or equivalents.",
+      "citation": "OWASP ASVS 5.0 V3 Web Frontend — verify official text",
+      "evidence_kinds": [
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Header middleware",
+        "CDN config",
+        "Scanner"
+      ]
+    },
+    {
+      "id": "asvs-tc-08-cookie-flags",
+      "control_id": "asvs:v5-frontend",
+      "domain": "V3",
+      "title_es": "Flags seguros en cookies",
+      "title_en": "Secure cookie flags",
+      "summary_es": "Cookies sensibles con Secure, HttpOnly, SameSite adecuado; prefijos __Host-/__Secure- cuando aplique.",
+      "summary_en": "Sensitive cookies with Secure, HttpOnly, appropriate SameSite; __Host-/__Secure- prefixes when applicable.",
+      "citation": "OWASP ASVS 5.0 V3 Web Frontend — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "Set-Cookie audit",
+        "Session cookie flags"
+      ]
+    },
+    {
+      "id": "asvs-tc-09-csrf-protections",
+      "control_id": "asvs:v5-frontend",
+      "domain": "V3",
+      "title_es": "Protección CSRF / origin",
+      "title_en": "CSRF / origin protection",
+      "summary_es": "Tokens CSRF, SameSite, o verificación Origin/Fetch metadata en mutaciones web.",
+      "summary_en": "CSRF tokens, SameSite, or Origin/Fetch-metadata checks on web mutations.",
+      "citation": "OWASP ASVS 5.0 V3 Web Frontend — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "CSRF middleware",
+        "Origin allowlist",
+        "SameSite=Lax/Strict"
+      ]
+    },
+    {
+      "id": "asvs-tc-10-api-authn-required",
+      "control_id": "asvs:v5-api",
+      "domain": "V4",
+      "title_es": "APIs autenticadas por defecto",
+      "title_en": "APIs authenticated by default",
+      "summary_es": "Endpoints sensibles requieren auth; deny-by-default en routers.",
+      "summary_en": "Sensitive endpoints require auth; deny-by-default on routers.",
+      "citation": "OWASP ASVS 5.0 V4 API — verify official text",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Auth middleware global",
+        "OpenAPI security",
+        "Unauth probe tests"
+      ]
+    },
+    {
+      "id": "asvs-tc-11-api-rate-limit",
+      "control_id": "asvs:v5-api",
+      "domain": "V4",
+      "title_es": "Rate limiting de API",
+      "title_en": "API rate limiting",
+      "summary_es": "Límites por IP/usuario/cliente en endpoints públicos y de auth.",
+      "summary_en": "Per-IP/user/client limits on public and auth endpoints.",
+      "citation": "OWASP ASVS 5.0 V4 API — verify official text",
+      "evidence_kinds": [
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Gateway limits",
+        "Login throttle",
+        "429 responses"
+      ]
+    },
+    {
+      "id": "asvs-tc-12-api-mass-assignment",
+      "control_id": "asvs:v5-api",
+      "domain": "V4",
+      "title_es": "Anti mass-assignment",
+      "title_en": "Anti mass-assignment",
+      "summary_es": "Allowlist de campos en write DTOs; no bind de request body completo a modelos.",
+      "summary_en": "Allowlisted fields on write DTOs; no full request-body bind to models.",
+      "citation": "OWASP ASVS 5.0 V4 API — verify official text",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Explicit serializers",
+        "Forbidden field tests"
+      ]
+    },
+    {
+      "id": "asvs-tc-13-upload-allowlist",
+      "control_id": "asvs:v5-files",
+      "domain": "V5",
+      "title_es": "Allowlist de tipos/tamaño de upload",
+      "title_en": "Upload type/size allowlist",
+      "summary_es": "Validar content-type/extensión/tamaño; rechazar ejecutables peligrosos.",
+      "summary_en": "Validate content-type/extension/size; reject dangerous executables.",
+      "citation": "OWASP ASVS 5.0 V5 File Handling — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "MIME sniffing caution",
+        "Max size",
+        "Extension allowlist"
+      ]
+    },
+    {
+      "id": "asvs-tc-14-upload-storage-isolation",
+      "control_id": "asvs:v5-files",
+      "domain": "V5",
+      "title_es": "Almacenamiento aislado de uploads",
+      "title_en": "Isolated upload storage",
+      "summary_es": "Uploads fuera de webroot; nombres no predecibles; sin ejecución en bucket.",
+      "summary_en": "Uploads outside webroot; non-predictable names; no execution in bucket.",
+      "citation": "OWASP ASVS 5.0 V5 File Handling — verify official text",
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Separate bucket",
+        "Random keys",
+        "Block public ACL"
+      ]
+    },
+    {
+      "id": "asvs-tc-15-password-storage",
+      "control_id": "asvs:v5-auth",
+      "domain": "V6",
+      "title_es": "Almacenamiento seguro de contraseñas",
+      "title_en": "Secure password storage",
+      "summary_es": "Hash moderno (argon2/bcrypt/scrypt) con salt; sin plaintext/MD5/SHA1.",
+      "summary_en": "Modern hash (argon2/bcrypt/scrypt) with salt; no plaintext/MD5/SHA1.",
+      "citation": "OWASP ASVS 5.0 V6 Authentication — verify official text",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Password hasher config",
+        "Migration from weak hashes"
+      ]
+    },
+    {
+      "id": "asvs-tc-16-auth-brute-force",
+      "control_id": "asvs:v5-auth",
+      "domain": "V6",
+      "title_es": "Anti fuerza bruta en login",
+      "title_en": "Login brute-force protection",
+      "summary_es": "Lockout/backoff/CAPTCHA/rate-limit en autenticación.",
+      "summary_en": "Lockout/backoff/CAPTCHA/rate-limit on authentication.",
+      "citation": "OWASP ASVS 5.0 V6 Authentication — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "Failed login counters",
+        "IP+account throttle"
+      ]
+    },
+    {
+      "id": "asvs-tc-17-mfa-available",
+      "control_id": "asvs:v5-auth",
+      "domain": "V6",
+      "title_es": "MFA disponible para cuentas sensibles",
+      "title_en": "MFA available for sensitive accounts",
+      "summary_es": "MFA (TOTP/WebAuthn/etc.) para admin o cuentas de alto riesgo.",
+      "summary_en": "MFA (TOTP/WebAuthn/etc.) for admin or high-risk accounts.",
+      "citation": "OWASP ASVS 5.0 V6 Authentication — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "MFA enrollment",
+        "Admin require MFA"
+      ]
+    },
+    {
+      "id": "asvs-tc-18-credential-recovery",
+      "control_id": "asvs:v5-auth",
+      "domain": "V6",
+      "title_es": "Recuperación de credenciales segura",
+      "title_en": "Secure credential recovery",
+      "summary_es": "Reset por token de un solo uso, corto TTL, sin filtrar existencia de cuenta de forma abusiva.",
+      "summary_en": "Reset via single-use short-TTL token; avoid abusive account-existence leaks.",
+      "citation": "OWASP ASVS 5.0 V6 Authentication — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "One-time tokens",
+        "Generic responses",
+        "Invalidate after use"
+      ]
+    },
+    {
+      "id": "asvs-tc-19-session-rotation",
+      "control_id": "asvs:v5-session",
+      "domain": "V7",
+      "title_es": "Rotación de sesión en login",
+      "title_en": "Session rotation on login",
+      "summary_es": "Nuevo session id tras autenticación; invalidar sesión previa cuando corresponda.",
+      "summary_en": "New session id after authentication; invalidate prior session when appropriate.",
+      "citation": "OWASP ASVS 5.0 V7 Session — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "Regenerate session",
+        "Logout revoke"
+      ]
+    },
+    {
+      "id": "asvs-tc-20-session-timeout",
+      "control_id": "asvs:v5-session",
+      "domain": "V7",
+      "title_es": "Timeout de sesión idle/absoluto",
+      "title_en": "Idle/absolute session timeout",
+      "summary_es": "Expiración idle y/o absoluta configurable; re-auth para acciones sensibles.",
+      "summary_en": "Configurable idle and/or absolute expiry; re-auth for sensitive actions.",
+      "citation": "OWASP ASVS 5.0 V7 Session — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "TTL config",
+        "Step-up auth"
+      ]
+    },
+    {
+      "id": "asvs-tc-21-session-server-side",
+      "control_id": "asvs:v5-session",
+      "domain": "V7",
+      "title_es": "Estado de sesión invalidable server-side",
+      "title_en": "Server-side revocable session state",
+      "summary_es": "Sesiones en store server-side o denylist de tokens para logout/compromiso.",
+      "summary_en": "Server-side session store or token denylist for logout/compromise.",
+      "citation": "OWASP ASVS 5.0 V7 Session — verify official text",
+      "evidence_kinds": [
+        "application",
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Redis sessions",
+        "Token revoke list"
+      ]
+    },
+    {
+      "id": "asvs-tc-22-object-level-authz",
+      "control_id": "asvs:v5-authorization",
+      "domain": "V8",
+      "title_es": "Autorización a nivel de objeto (anti-IDOR)",
+      "title_en": "Object-level authorization (anti-IDOR)",
+      "summary_es": "Verificar ownership/permiso por recurso en cada acceso; tests IDOR.",
+      "summary_en": "Verify ownership/permission per resource on every access; IDOR tests.",
+      "citation": "OWASP ASVS 5.0 V8 Authorization — verify official text",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Authz checks",
+        "IDOR test suite"
+      ]
+    },
+    {
+      "id": "asvs-tc-23-function-level-authz",
+      "control_id": "asvs:v5-authorization",
+      "domain": "V8",
+      "title_es": "Autorización a nivel de función/admin",
+      "title_en": "Function-level / admin authorization",
+      "summary_es": "Rutas admin y acciones privilegiadas con RBAC explícito; deny default.",
+      "summary_en": "Admin routes and privileged actions with explicit RBAC; deny default.",
+      "citation": "OWASP ASVS 5.0 V8 Authorization — verify official text",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Role guards",
+        "Admin route tests"
+      ]
+    },
+    {
+      "id": "asvs-tc-24-cors-restrictive",
+      "control_id": "asvs:v5-authorization",
+      "domain": "V8",
+      "title_es": "CORS restrictivo",
+      "title_en": "Restrictive CORS",
+      "summary_es": "Origins allowlisted; sin Access-Control-Allow-Origin: * en APIs con credenciales.",
+      "summary_en": "Allowlisted origins; no ACAO:* on credentialed APIs.",
+      "citation": "OWASP ASVS 5.0 V8 Authorization — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "CORS config",
+        "Credentialed requests check"
+      ]
+    },
+    {
+      "id": "asvs-tc-25-jwt-validation",
+      "control_id": "asvs:v5-tokens",
+      "domain": "V9",
+      "title_es": "Validación fuerte de JWT/tokens",
+      "title_en": "Strong JWT/token validation",
+      "summary_es": "Verificar firma, iss/aud/exp; rechazar alg=none y claves débiles.",
+      "summary_en": "Verify signature, iss/aud/exp; reject alg=none and weak keys.",
+      "citation": "OWASP ASVS 5.0 V9 Tokens — verify official text",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "JWT library config",
+        "Audience checks"
+      ]
+    },
+    {
+      "id": "asvs-tc-26-token-storage",
+      "control_id": "asvs:v5-tokens",
+      "domain": "V9",
+      "title_es": "Almacenamiento seguro de tokens en cliente",
+      "title_en": "Safe client token storage",
+      "summary_es": "Evitar tokens de larga vida en localStorage si hay XSS; preferir patrones HttpOnly/BFF.",
+      "summary_en": "Avoid long-lived tokens in localStorage under XSS risk; prefer HttpOnly/BFF patterns.",
+      "citation": "OWASP ASVS 5.0 V9 Tokens — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "Cookie vs storage choice",
+        "Short-lived access tokens"
+      ]
+    },
+    {
+      "id": "asvs-tc-27-oauth-pkce",
+      "control_id": "asvs:v5-oauth",
+      "domain": "V10",
+      "title_es": "OAuth con PKCE (apps públicas)",
+      "title_en": "OAuth with PKCE (public apps)",
+      "summary_es": "Authorization code + PKCE; sin implicit flow inseguro.",
+      "summary_en": "Authorization code + PKCE; no insecure implicit flow.",
+      "citation": "OWASP ASVS 5.0 V10 OAuth/OIDC — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "PKCE enabled",
+        "No response_type=token"
+      ]
+    },
+    {
+      "id": "asvs-tc-28-oauth-redirect-allowlist",
+      "control_id": "asvs:v5-oauth",
+      "domain": "V10",
+      "title_es": "Redirect URI allowlist",
+      "title_en": "Redirect URI allowlist",
+      "summary_es": "Redirect URIs exactas/allowlisted; sin open redirect.",
+      "summary_en": "Exact/allowlisted redirect URIs; no open redirect.",
+      "citation": "OWASP ASVS 5.0 V10 OAuth/OIDC — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "Redirect allowlist",
+        "Open-redirect tests"
+      ]
+    },
+    {
+      "id": "asvs-tc-29-modern-crypto",
+      "control_id": "asvs:v5-crypto",
+      "domain": "V11",
+      "title_es": "Criptografía moderna en app",
+      "title_en": "Modern application cryptography",
+      "summary_es": "Algoritmos actualizados; sin crypto casera; libs mantenidas.",
+      "summary_en": "Up-to-date algorithms; no home-grown crypto; maintained libs.",
+      "citation": "OWASP ASVS 5.0 V11 Cryptography — verify official text",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Crypto lib choices",
+        "Forbidden MD5/SHA1 for security"
+      ]
+    },
+    {
+      "id": "asvs-tc-30-key-management",
+      "control_id": "asvs:v5-crypto",
+      "domain": "V11",
+      "title_es": "Gestión de claves/secretos de app",
+      "title_en": "App key/secret management",
+      "summary_es": "Claves fuera del repo; rotación; separación por entorno.",
+      "summary_en": "Keys out of repo; rotation; per-environment separation.",
+      "citation": "OWASP ASVS 5.0 V11 Cryptography — verify official text",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "KMS/Vault",
+        "Env separation"
+      ]
+    },
+    {
+      "id": "asvs-tc-31-tls-enforced",
+      "control_id": "asvs:v5-communication",
+      "domain": "V12",
+      "title_es": "TLS obligatorio en bordes",
+      "title_en": "TLS enforced at edges",
+      "summary_es": "HTTPS-only; redirección HTTP→HTTPS; certificados válidos.",
+      "summary_en": "HTTPS-only; HTTP→HTTPS redirect; valid certificates.",
+      "citation": "OWASP ASVS 5.0 V12 Secure Communication — verify official text",
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "HTTPS listeners",
+        "HSTS",
+        "Cert monitor"
+      ]
+    },
+    {
+      "id": "asvs-tc-32-tls-backend",
+      "control_id": "asvs:v5-communication",
+      "domain": "V12",
+      "title_es": "TLS hacia backends sensibles",
+      "title_en": "TLS to sensitive backends",
+      "summary_es": "Conexiones a DB/colas/APIs internas con TLS cuando transportan datos sensibles.",
+      "summary_en": "Connections to DB/queues/internal APIs use TLS when carrying sensitive data.",
+      "citation": "OWASP ASVS 5.0 V12 Secure Communication — verify official text",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "TLS DB URLs",
+        "mTLS optional"
+      ]
+    },
+    {
+      "id": "asvs-tc-33-no-debug-prod",
+      "control_id": "asvs:v5-configuration",
+      "domain": "V13",
+      "title_es": "Sin debug/stacktraces en producción",
+      "title_en": "No debug/stacktraces in production",
+      "summary_es": "DEBUG off; errores genéricos al cliente; detalle solo en logs internos.",
+      "summary_en": "DEBUG off; generic client errors; detail only in internal logs.",
+      "citation": "OWASP ASVS 5.0 V13 Configuration — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "Env flags",
+        "Error middleware"
+      ]
+    },
+    {
+      "id": "asvs-tc-34-security-headers-defaults",
+      "control_id": "asvs:v5-configuration",
+      "domain": "V13",
+      "title_es": "Defaults seguros de plataforma",
+      "title_en": "Secure platform defaults",
+      "summary_es": "Config base endurecida (métodos HTTP, directory listing off, etc.).",
+      "summary_en": "Hardened base config (HTTP methods, directory listing off, etc.).",
+      "citation": "OWASP ASVS 5.0 V13 Configuration — verify official text",
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Server defaults",
+        "Method allowlist"
+      ]
+    },
+    {
+      "id": "asvs-tc-35-secrets-not-in-frontend",
+      "control_id": "asvs:v5-configuration",
+      "domain": "V13",
+      "title_es": "Sin secretos en frontend/bundles",
+      "title_en": "No secrets in frontend/bundles",
+      "summary_es": "API keys privadas/credenciales no embebidas en JS público.",
+      "summary_en": "Private API keys/credentials not embedded in public JS.",
+      "citation": "OWASP ASVS 5.0 V13 Configuration — verify official text",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Bundle scan",
+        "Public env allowlist"
+      ]
+    },
+    {
+      "id": "asvs-tc-36-pii-minimization",
+      "control_id": "asvs:v5-data-protection",
+      "domain": "V14",
+      "title_es": "Minimización de PII en app",
+      "title_en": "PII minimization in app",
+      "summary_es": "Solo campos necesarios; PII no en logs/URLs/referrers.",
+      "summary_en": "Only needed fields; PII not in logs/URLs/referrers.",
+      "citation": "OWASP ASVS 5.0 V14 Data Protection — verify official text",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "Log redaction",
+        "No PII querystrings"
+      ]
+    },
+    {
+      "id": "asvs-tc-37-sensitive-data-transit-rest",
+      "control_id": "asvs:v5-data-protection",
+      "domain": "V14",
+      "title_es": "PII/secretos cifrados tránsito/reposo",
+      "title_en": "PII/secrets encrypted in transit/rest",
+      "summary_es": "Cifrado en tránsito y en reposo para datos sensibles manejados por la app.",
+      "summary_en": "Encryption in transit and at rest for sensitive data handled by the app.",
+      "citation": "OWASP ASVS 5.0 V14 Data Protection — verify official text",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "TLS",
+        "DB/volume encryption"
+      ]
+    },
+    {
+      "id": "asvs-tc-38-cache-control-sensitive",
+      "control_id": "asvs:v5-data-protection",
+      "domain": "V14",
+      "title_es": "Cache-Control en respuestas sensibles",
+      "title_en": "Cache-Control on sensitive responses",
+      "summary_es": "Respuestas con PII/session: no-store/private según caso.",
+      "summary_en": "Responses with PII/session: no-store/private as appropriate.",
+      "citation": "OWASP ASVS 5.0 V14 Data Protection — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "Cache-Control headers",
+        "CDN bypass for private"
+      ]
+    },
+    {
+      "id": "asvs-tc-39-secure-deletion-exports",
+      "control_id": "asvs:v5-data-protection",
+      "domain": "V14",
+      "title_es": "Borrado/export controlado de datos de usuario",
+      "title_en": "Controlled user-data delete/export",
+      "summary_es": "Flujos técnicos de borrado/export con authz fuerte (base para DSAR).",
+      "summary_en": "Technical delete/export flows with strong authz (DSAR foundation).",
+      "citation": "OWASP ASVS 5.0 V14 Data Protection — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "Delete account",
+        "Export endpoint authz"
+      ]
+    },
+    {
+      "id": "asvs-tc-40-threat-model-signals",
+      "control_id": "asvs:v5-architecture",
+      "domain": "V15",
+      "title_es": "Señales de arquitectura segura / threat model",
+      "title_en": "Secure architecture / threat-model signals",
+      "summary_es": "Límites de confianza documentados en código/ADR; componentes expuestos identificados.",
+      "summary_en": "Trust boundaries documented in code/ADRs; exposed components identified.",
+      "citation": "OWASP ASVS 5.0 V15 Architecture — verify official text",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "ADR security notes",
+        "Service boundary diagram refs"
+      ]
+    },
+    {
+      "id": "asvs-tc-41-dependency-scanning",
+      "control_id": "asvs:v5-architecture",
+      "domain": "V15",
+      "title_es": "Escaneo de dependencias",
+      "title_en": "Dependency scanning",
+      "summary_es": "CI escanea CVEs de deps; policy de actualización.",
+      "summary_en": "CI scans dependency CVEs; update policy.",
+      "citation": "OWASP ASVS 5.0 V15 Architecture — verify official text",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Dependabot/Snyk",
+        "Lockfiles"
+      ]
+    },
+    {
+      "id": "asvs-tc-42-ssrf-protections",
+      "control_id": "asvs:v5-architecture",
+      "domain": "V15",
+      "title_es": "Protecciones SSRF",
+      "title_en": "SSRF protections",
+      "summary_es": "Allowlist de destinos al fetch server-side; bloqueo de metadata IPs.",
+      "summary_en": "Allowlist destinations for server-side fetch; block metadata IPs.",
+      "citation": "OWASP ASVS 5.0 V15 Architecture — verify official text",
+      "evidence_kinds": [
+        "code",
+        "application"
+      ],
+      "verify_hints": [
+        "URL allowlist",
+        "Block 169.254.169.254"
+      ]
+    },
+    {
+      "id": "asvs-tc-43-security-logging",
+      "control_id": "asvs:v5-logging",
+      "domain": "V16",
+      "title_es": "Logging de eventos de seguridad",
+      "title_en": "Security event logging",
+      "summary_es": "Login fail/success, cambios de privilegio, acceso admin registrados.",
+      "summary_en": "Login fail/success, privilege changes, admin access logged.",
+      "citation": "OWASP ASVS 5.0 V16 Logging — verify official text",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Auth audit log",
+        "Admin action log"
+      ]
+    },
+    {
+      "id": "asvs-tc-44-no-secrets-in-logs",
+      "control_id": "asvs:v5-logging",
+      "domain": "V16",
+      "title_es": "Sin secretos/PII excesiva en logs",
+      "title_en": "No secrets/excessive PII in logs",
+      "summary_es": "Redaction de passwords/tokens/PII en logs y traces.",
+      "summary_en": "Redact passwords/tokens/PII in logs and traces.",
+      "citation": "OWASP ASVS 5.0 V16 Logging — verify official text",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Logger filters",
+        "APM scrubbing"
+      ]
+    },
+    {
+      "id": "asvs-tc-45-generic-errors",
+      "control_id": "asvs:v5-logging",
+      "domain": "V16",
+      "title_es": "Mensajes de error genéricos al cliente",
+      "title_en": "Generic client error messages",
+      "summary_es": "No filtrar stack traces ni detalles internos al usuario final.",
+      "summary_en": "Do not leak stack traces or internal details to end users.",
+      "citation": "OWASP ASVS 5.0 V16 Logging — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "Error handler",
+        "Prod error pages"
+      ]
+    },
+    {
+      "id": "asvs-tc-46-password-change-reauth",
+      "control_id": "asvs:v5-auth",
+      "domain": "V6",
+      "title_es": "Re-auth en cambio de password/email",
+      "title_en": "Re-auth on password/email change",
+      "summary_es": "Operaciones sensibles requieren reautenticación o step-up.",
+      "summary_en": "Sensitive operations require re-authentication or step-up.",
+      "citation": "OWASP ASVS 5.0 V6 Authentication — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "Step-up challenge",
+        "Confirm password"
+      ]
+    },
+    {
+      "id": "asvs-tc-47-idor-tests-ci",
+      "control_id": "asvs:v5-authorization",
+      "domain": "V8",
+      "title_es": "Pruebas automatizadas anti-IDOR",
+      "title_en": "Automated anti-IDOR tests",
+      "summary_es": "Suite CI que intenta acceder a recursos de otro usuario y espera 401/403.",
+      "summary_en": "CI suite attempting cross-user resource access expecting 401/403.",
+      "citation": "OWASP ASVS 5.0 V8 Authorization — verify official text",
+      "evidence_kinds": [
+        "code"
+      ],
+      "verify_hints": [
+        "Integration authz tests",
+        "Two-user fixtures"
+      ]
+    },
+    {
+      "id": "asvs-tc-48-graphql-batch-limits",
+      "control_id": "asvs:v5-api",
+      "domain": "V4",
+      "title_es": "Límites GraphQL/batch (si aplica)",
+      "title_en": "GraphQL/batch limits (if applicable)",
+      "summary_es": "Si hay GraphQL/batch: profundidad/coste/batch size limitados.",
+      "summary_en": "If GraphQL/batch: depth/cost/batch size limited.",
+      "citation": "OWASP ASVS 5.0 V4 API — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "Query depth limit",
+        "Persisted queries"
+      ]
+    },
+    {
+      "id": "asvs-tc-49-websocket-authz",
+      "control_id": "asvs:v5-api",
+      "domain": "V4",
+      "title_es": "Authz en WebSockets (si aplica)",
+      "title_en": "WebSocket authz (if applicable)",
+      "summary_es": "Canales WS autenticados y autorizados; sin upgrade anónimo a datos sensibles.",
+      "summary_en": "WS channels authenticated and authorized; no anonymous upgrade to sensitive data.",
+      "citation": "OWASP ASVS 5.0 V4 API — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "WS auth handshake",
+        "Topic ACL"
+      ]
+    },
+    {
+      "id": "asvs-tc-50-content-type-enforcement",
+      "control_id": "asvs:v5-api",
+      "domain": "V4",
+      "title_es": "Content-Type enforcement",
+      "title_en": "Content-Type enforcement",
+      "summary_es": "Rechazar content-types inesperados; evitar content sniffing abusivo.",
+      "summary_en": "Reject unexpected content-types; avoid abusive content sniffing.",
+      "citation": "OWASP ASVS 5.0 V4 API — verify official text",
+      "evidence_kinds": [
+        "application",
+        "code"
+      ],
+      "verify_hints": [
+        "Content-Type allowlist",
+        "X-Content-Type-Options"
+      ]
+    }
+  ],
+  "intake_prompts": [
+    {
+      "id": "app_type",
+      "question_en": "App type in scope (web UI, API-only, mobile BFF, GraphQL, WebSocket)?",
+      "question_es": "¿Tipo de app en alcance (web UI, solo API, mobile BFF, GraphQL, WebSocket)?",
+      "why_en": "ASVS chapters apply differently (e.g. V3 frontend vs API-only).",
+      "why_es": "Los capítulos ASVS aplican distinto (p. ej. V3 frontend vs solo API).",
+      "allow_unknown": true
+    },
+    {
+      "id": "asvs_level",
+      "question_en": "Target ASVS verification ambition (L1 baseline / L2 standard / L3 high)? Unknown ok.",
+      "question_es": "¿Ambición de verificación ASVS (L1 baseline / L2 estándar / L3 alto)? Unknown ok.",
+      "why_en": "Scopes depth of evidence expected.",
+      "why_es": "Delimita la profundidad de evidencia esperada.",
+      "allow_unknown": true
+    },
+    {
+      "id": "auth_model",
+      "question_en": "Auth model (sessions, JWT, OAuth/OIDC, API keys)?",
+      "question_es": "¿Modelo de auth (sesiones, JWT, OAuth/OIDC, API keys)?",
+      "why_en": "Maps V6–V10 checks.",
+      "why_es": "Mapea checks V6–V10.",
+      "allow_unknown": true
+    },
+    {
+      "id": "public_endpoints",
+      "question_en": "Main public endpoints and admin surfaces?",
+      "question_es": "¿Endpoints públicos principales y superficies admin?",
+      "why_en": "Prioritizes authz/rate-limit/CSRF checks.",
+      "why_es": "Prioriza checks de authz/rate-limit/CSRF.",
+      "allow_unknown": true
+    },
+    {
+      "id": "uploads",
+      "question_en": "Do users upload files?",
+      "question_es": "¿Los usuarios suben archivos?",
+      "why_en": "Enables V5 file-handling checks.",
+      "why_es": "Activa checks V5 de archivos.",
+      "allow_unknown": true
+    },
+    {
+      "id": "pii_in_app",
+      "question_en": "Does the app handle PII/secrets in requests, logs, or exports?",
+      "question_es": "¿La app maneja PII/secretos en requests, logs o exports?",
+      "why_en": "Maps V14 data-protection checks.",
+      "why_es": "Mapea checks V14 de data protection.",
+      "allow_unknown": true
+    },
+    {
+      "id": "ci_security",
+      "question_en": "CI security tests present (SAST, deps, authz/IDOR tests)?",
+      "question_es": "¿Hay tests de seguridad en CI (SAST, deps, authz/IDOR)?",
+      "why_en": "Engineering evidence for several ASVS themes.",
+      "why_es": "Evidencia de ingeniería para varios temas ASVS.",
+      "allow_unknown": true
+    },
+    {
+      "id": "asvs_goal",
+      "question_en": "Using ASVS as a verification checklist only, or mapping toward a formal assessment?",
+      "question_es": "¿Usas ASVS solo como checklist de verificación o rumbo a una evaluación formal?",
+      "why_en": "This engine does not certify ASVS compliance.",
+      "why_es": "Este motor no certifica cumplimiento ASVS.",
+      "allow_unknown": true
+    }
+  ],
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_asvs_not_cert",
+      "title_es": "ASVS no es un certificado emitido por este motor",
+      "title_en": "ASVS is not a certificate issued by this engine",
+      "summary_es": "El informe punto a punto es readiness/verificación técnica — no es certificación OWASP ni sello ASVS.",
+      "summary_en": "The point-by-point report is technical readiness/verification — not an OWASP certification or ASVS seal.",
+      "citation": "OWASP ASVS — Assessment and Certification chapter"
+    },
+    {
+      "id": "remind_level_selection",
+      "title_es": "Selección de nivel L1/L2/L3 y capítulos aplicables",
+      "title_en": "L1/L2/L3 level selection and applicable chapters",
+      "summary_es": "Definir nivel objetivo y excluir capítulos no aplicables (p. ej. WebRTC, frontend) con justificación.",
+      "summary_en": "Define target level and exclude non-applicable chapters (e.g. WebRTC, frontend) with justification.",
+      "citation": "OWASP ASVS 5.0 — What is the ASVS"
+    },
+    {
+      "id": "remind_full_req_coverage",
+      "title_es": "Cobertura completa de ~350 requisitos ASVS",
+      "title_en": "Full coverage of ~350 ASVS requirements",
+      "summary_es": "Este módulo densifica checks ingenieriles representativos; no sustituye el checklist oficial requisito por requisito.",
+      "summary_en": "This module densifies representative engineering checks; it does not replace the official requirement-by-requirement checklist.",
+      "citation": "OWASP ASVS 5.0 official requirements"
+    },
+    {
+      "id": "remind_manual_pentest",
+      "title_es": "Pruebas manuales / pentest",
+      "title_en": "Manual testing / pentest",
+      "summary_es": "Algunos requisitos ASVS requieren prueba manual o pentest; el escaneo de código no basta.",
+      "summary_en": "Some ASVS requirements need manual testing or pentest; code scan alone is insufficient.",
+      "citation": "OWASP ASVS assessment guidance"
+    },
+    {
+      "id": "remind_webrtc_oauth_chapters",
+      "title_es": "Capítulos condicionales (WebRTC / OAuth avanzado)",
+      "title_en": "Conditional chapters (WebRTC / advanced OAuth)",
+      "summary_es": "Si usas WebRTC u OAuth avanzado, ampliar verificación con el capítulo oficial completo.",
+      "summary_en": "If you use WebRTC or advanced OAuth, expand verification with the full official chapter.",
+      "citation": "OWASP ASVS 5.0 V10 / V17"
+    },
+    {
+      "id": "remind_secure_sdlc_process",
+      "title_es": "Proceso SDLC seguro (no solo CI)",
+      "title_en": "Secure SDLC process (not only CI)",
+      "summary_es": "Threat modeling, security champions y review de diseño son proceso — fuera de este informe técnico.",
+      "summary_en": "Threat modeling, security champions and design review are process — outside this technical report.",
+      "citation": "OWASP ASVS / SAMM complementary practices"
+    },
+    {
+      "id": "remind_third_party_components",
+      "title_es": "Componentes de terceros y SBOM",
+      "title_en": "Third-party components and SBOM",
+      "summary_es": "Inventario formal de componentes y respuesta a CVEs — gobernanza además del scan CI.",
+      "summary_en": "Formal component inventory and CVE response — governance beyond CI scanning.",
+      "citation": "OWASP ASVS V15 themes"
+    },
+    {
+      "id": "remind_evidence_pack",
+      "title_es": "Paquete de evidencia para evaluadores",
+      "title_en": "Evidence pack for assessors",
+      "summary_es": "Si vas a evaluación formal, preparar evidencias mapeadas al ID de requisito ASVS oficial.",
+      "summary_en": "For formal assessment, prepare evidence mapped to official ASVS requirement IDs.",
+      "citation": "OWASP ASVS assessment practices"
+    }
+  ],
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point technical readiness only. Verify against official OWASP ASVS 5.0. This engine does not issue ASVS certificates."
 }

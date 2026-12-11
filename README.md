@@ -19,6 +19,17 @@ Spanish guide: [`README.es.md`](README.es.md)
 2. Guidance frameworks (baseline ISO 27701/27001, NIST PF, ASVS)  
 3. Platform plus checks  
 
+## Requirements
+
+| Runtime | Version | Notes |
+|---|---|---|
+| **Python** | **≥ 3.10** | Scripts, collectors, tests. **Stdlib only** — no `pip install` for the engine itself. |
+| **Node.js** | **≥ 20** | Only if you build/run the MCP server (`mcp-server/`). See `mcp-server/package.json`. |
+
+Optional CLIs (aws, gcloud, doctl, etc.) are used by collectors when you declare those platforms; they are not Python package dependencies.
+
+Declared in [`pyproject.toml`](pyproject.toml) (`requires-python`).
+
 ## Quick start
 
 ```bash
@@ -37,9 +48,7 @@ python3 skills/global-privacy-compliance-auditor/scripts/privacy_inventory.py \
   --root . --output /tmp/privacy-inventory.json
 
 # Install skill once at user level (do NOT install into the audited app repo)
-python3 scripts/install_skill.py --agent cursor
-python3 scripts/install_skill.py --agent vscode-copilot
-python3 scripts/install_skill.py --agent windsurf
+python3 scripts/install_skill.py --agent cursor          # or: vscode-copilot | claude-code | codex | windsurf
 # Then open any target repo and ask for the audit; keep audit-runs/ in this engine clone
 
 # MCP
@@ -78,6 +87,20 @@ Missing country → GitHub issue template + optional standards mode. See `.githu
 | `windsurf` | `~/.config/devin/skills`, `~/.agents/skills` | `.devin/skills`, `.agents/skills`, `.windsurf/skills` |
 
 Details + MCP: `adapters/<agent>/`. `--scope project` only for this monorepo or an explicit local skill checkout.
+
+### `install_skill.py` flags
+
+| Flag | Default | Notes |
+|---|---|---|
+| `--agent` | *(required)* | `cursor`, `vscode-copilot`, `claude-code`, `codex`, `windsurf` |
+| `--scope` | `user` | `user` or `project` |
+| `--project-root` | `.` | Only with `--scope project` |
+| `--force` | off | Overwrite if the skill folder already exists |
+| `--ensure-gitignore` / `--no-ensure-gitignore` | on | Only with `--scope project` |
+
+```bash
+python3 scripts/install_skill.py --help
+```
 
 ## Hard limits
 

@@ -1,0 +1,16 @@
+[project]
+name = "privacy-compliance-engine"
+version = "0.1.0"
+description = "Portable privacy compliance audit scaffold (skill + registry + collectors). Not legal advice or certification."
+readme = "README.md"
+requires-python = ">=3.10"
+# Engine scripts and collectors use the Python standard library only.
+# MCP server dependencies live under mcp-server/package.json (Node.js >= 20).
+dependencies = []
+
+[project.optional-dependencies]
+# Reserved for future tooling; keep empty so installs stay stdlib-only.
+dev = []
+
+[tool.unittest]
+# Run: python3 -m unittest discover -s tests -v

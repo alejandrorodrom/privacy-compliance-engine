@@ -19,6 +19,17 @@ Guía en inglés: [`README.md`](README.md)
 2. Estándares de guidance (baseline)  
 3. Checks de plataforma (plus técnico)
 
+## Requisitos
+
+| Runtime | Versión | Notas |
+|---|---|---|
+| **Python** | **≥ 3.10** | Scripts, collectors, tests. **Solo stdlib** — no hace falta `pip install` para el engine. |
+| **Node.js** | **≥ 20** | Solo si compilas/ejecutas el MCP (`mcp-server/`). Ver `mcp-server/package.json`. |
+
+CLIs opcionales (aws, gcloud, doctl, etc.) las usan los collectors si declaras esas plataformas; no son dependencias pip.
+
+Declarado en [`pyproject.toml`](pyproject.toml) (`requires-python`).
+
 ## Arranque rápido
 
 ```bash
@@ -28,9 +39,7 @@ python3 scripts/check_normative_versions.py --update
 python3 scripts/write_audit_artifact.py demo
 
 # Instala el skill una vez a nivel usuario (NO dentro del repo auditado)
-python3 scripts/install_skill.py --agent cursor
-python3 scripts/install_skill.py --agent vscode-copilot
-python3 scripts/install_skill.py --agent windsurf
+python3 scripts/install_skill.py --agent cursor          # o: vscode-copilot | claude-code | codex | windsurf
 # Luego abre cualquier repo objetivo y pide la auditoría; deja audit-runs/ en este clone del engine
 
 cd mcp-server && npm install && npm run build
@@ -88,6 +97,20 @@ Tú configuras CLI/login en tu máquina. El skill solo comprueba si hay sesión 
 | `windsurf` | `~/.config/devin/skills`, `~/.agents/skills` | `.devin/skills`, `.agents/skills`, `.windsurf/skills` |
 
 Detalle + MCP: `adapters/<agent>/`. `--scope project` solo para este monorepo o un checkout local explícito del skill.
+
+### Flags de `install_skill.py`
+
+| Flag | Default | Notas |
+|---|---|---|
+| `--agent` | *(obligatorio)* | `cursor`, `vscode-copilot`, `claude-code`, `codex`, `windsurf` |
+| `--scope` | `user` | `user` o `project` |
+| `--project-root` | `.` | Solo con `--scope project` |
+| `--force` | off | Sobrescribe si la carpeta del skill ya existe |
+| `--ensure-gitignore` / `--no-ensure-gitignore` | on | Solo con `--scope project` |
+
+```bash
+python3 scripts/install_skill.py --help
+```
 
 ## Límites
 

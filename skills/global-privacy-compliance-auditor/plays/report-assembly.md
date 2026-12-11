@@ -3,12 +3,12 @@
 1. Ensure findings/remediations/changes indexes exist.
 2. Run `python3 scripts/write_audit_artifact.py finalize --run-dir <dir>`.
 3. Confirm presence of:
-   - `report/compliance-report.md`
+   - `report/compliance-report.md` (canonical English)
    - `report/compliance-report.json`
-   - `report/compliance-report.es.md` (when user is Spanish)
+   - `report/compliance-report.es.md` (Spanish localization)
    - For each selected framework with `report_mode: point_by_point`: `report/framework-<id>.md` + `.json` (+ `.es.md`)
    - `integrity/checksums.sha256`
-4. Summarize counts to the user in their language with the investigation disclaimer.
+4. Summarize counts to the user in their chat language with the investigation disclaimer (chat may be Spanish; artifacts stay English-first).
 5. Closing chat summary (didactic — always include):
    - Scope line: module id + human name, obligation count evaluated vs module total, note if module is `research-stub` / partial coverage.
    - Counts with **one-line gloss** (do not dump jargon alone):

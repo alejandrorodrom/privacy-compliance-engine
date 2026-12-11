@@ -1,25 +1,25 @@
-# Informe punto a punto — `<framework_display_name>`
+# Point-by-point report — `<framework_display_name>`
 
 **Framework:** `<framework_id>`  
 **Checks:** `<n>`
 
 > Investigation artifact only. Not legal advice. Not ISO/SOC/STAR certification.
 
-## Conteos
+## Counts
 
 - pass / fail / gap / suggested / not_evaluated
 
-## Checks técnicos
+## Technical checks
 
-### `[status]` `<title_es>`
+### `[status]` `<title_en>`
 
 - **id:** `<tech_check_id>`
 - **control:** `<control_id>`
-- **dominio:** `<domain>`
-- **qué verificar:** …
-- **pistas:** …
-- **cita:** …
+- **domain:** `<domain>`
+- **what to verify:** …
+- **hints:** …
+- **citation:** …
 
-## Fuera de alcance (certificación / gestión)
+## Out of scope (certification / management)
 
-- Temas de SoA, organismo certificador, management review, etc. (ver `out_of_scope_reminders`).
+- SoA topics, certification body, management review, etc. (see `out_of_scope_reminders`).

@@ -10,7 +10,7 @@ Spanish guide: [`README.es.md`](README.es.md)
 - Registry: jurisdictions, frameworks (ISO/NIST/ASVS baseline + optionals), platforms
 - Read-only inventory scanner + MCP stdio server
 - Collectors (high + medium vendors) that probe **user-owned** CLI sessions without capturing secrets
-- Audit-run artifacts under `audit-runs/` ending in an **Informe de cumplimiento**
+- Audit-run artifacts under `audit-runs/` ending in a **compliance report**
 - Adapters: Copilot, Windsurf, Cursor, Codex, Claude Code
 
 ## Authority order

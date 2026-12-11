@@ -192,8 +192,56 @@ def write_framework_point_by_point_reports(run_dir: Path, framework_ids: list[st
         }
         write_json(run_dir / "report" / f"framework-{fid}.json", payload)
 
+        rem = mod.get("out_of_scope_reminders") or []
+        en_lines = _framework_md_lines(
+            display_name=mod.get("display_name") or fid,
+            fid=fid,
+            rows=rows,
+            counts=counts,
+            reminders=rem,
+            lang="en",
+        )
+        es_lines = _framework_md_lines(
+            display_name=mod.get("display_name") or fid,
+            fid=fid,
+            rows=rows,
+            counts=counts,
+            reminders=rem,
+            lang="es",
+        )
+        (run_dir / "report" / f"framework-{fid}.md").write_text("\n".join(en_lines) + "\n", encoding="utf-8")
+        (run_dir / "report" / f"framework-{fid}.es.md").write_text("\n".join(es_lines) + "\n", encoding="utf-8")
+        summaries.append(
+            {
+                "framework_id": fid,
+                "total_checks": len(rows),
+                "counts": counts,
+                "report_md": f"report/framework-{fid}.md",
+                "report_json": f"report/framework-{fid}.json",
+            }
+        )
+    return summaries
+
+
+def _pick_lang(item: dict, field: str, lang: str) -> str:
+    """Prefer language-specific field; fall back to the other locale, then empty."""
+    primary = f"{field}_{lang}"
+    fallback = f"{field}_es" if lang == "en" else f"{field}_en"
+    return (item.get(primary) or item.get(fallback) or item.get(field) or "") if item else ""
+
+
+def _framework_md_lines(
+    *,
+    display_name: str,
+    fid: str,
+    rows: list[dict],
+    counts: dict,
+    reminders: list,
+    lang: str,
+) -> list[str]:
+    if lang == "es":
         lines = [
-            f"# Informe punto a punto — {mod.get('display_name') or fid}",
+            f"# Informe punto a punto — {display_name}",
             "",
             f"**Framework:** `{fid}`  ",
             f"**Checks:** {len(rows)}  ",
@@ -210,43 +258,66 @@ def write_framework_point_by_point_reports(run_dir: Path, framework_ids: list[st
             "## Checks técnicos",
             "",
         ]
-        for r in rows:
-            title = r.get("title_es") or r.get("title_en") or r["id"]
-            lines.append(f"### [{r['status']}] {title}")
-            lines.append(f"- **id:** `{r['id']}`")
-            lines.append(f"- **control:** `{r.get('control_id')}`")
-            if r.get("domain"):
-                lines.append(f"- **dominio:** {r['domain']}")
-            lines.append(f"- **qué verificar:** {r.get('summary_es') or r.get('summary_en')}")
-            if r.get("verify_hints"):
-                lines.append("- **pistas:** " + "; ".join(r["verify_hints"]))
-            lines.append(f"- **cita:** {r.get('citation')}")
-            lines.append("")
-        rem = mod.get("out_of_scope_reminders") or []
-        lines.append("## Fuera de alcance (certificación / gestión)")
+        labels = {
+            "domain": "dominio",
+            "verify": "qué verificar",
+            "hints": "pistas",
+            "citation": "cita",
+            "oos": "## Fuera de alcance (certificación / gestión)",
+            "no_rem": "- (sin recordatorios)",
+        }
+    else:
+        lines = [
+            f"# Point-by-point report — {display_name}",
+            "",
+            f"**Framework:** `{fid}`  ",
+            f"**Checks:** {len(rows)}  ",
+            "",
+            f"> {DISCLAIMER}",
+            "",
+            "## Counts",
+            f"- pass: {counts['pass']}",
+            f"- fail: {counts['fail']}",
+            f"- gap: {counts['gap']}",
+            f"- suggested: {counts['suggested']}",
+            f"- not_evaluated: {counts['not_evaluated']} — no finding mapped to this check yet",
+            "",
+            "## Technical checks",
+            "",
+        ]
+        labels = {
+            "domain": "domain",
+            "verify": "what to verify",
+            "hints": "hints",
+            "citation": "citation",
+            "oos": "## Out of scope (certification / management)",
+            "no_rem": "- (no reminders)",
+        }
+    for r in rows:
+        title = _pick_lang(r, "title", lang) or r["id"]
+        lines.append(f"### [{r['status']}] {title}")
+        lines.append(f"- **id:** `{r['id']}`")
+        lines.append(f"- **control:** `{r.get('control_id')}`")
+        if r.get("domain"):
+            lines.append(f"- **{labels['domain']}:** {r['domain']}")
+        lines.append(f"- **{labels['verify']}:** {_pick_lang(r, 'summary', lang)}")
+        if r.get("verify_hints"):
+            lines.append(f"- **{labels['hints']}:** " + "; ".join(r["verify_hints"]))
+        lines.append(f"- **{labels['citation']}:** {r.get('citation')}")
         lines.append("")
-        if rem:
-            for item in rem:
-                lines.append(
-                    f"- **{item.get('title_es') or item.get('title_en')}** — "
-                    f"{item.get('summary_es') or item.get('summary_en')} "
-                    f"({item.get('citation', '')})"
-                )
-        else:
-            lines.append("- (sin recordatorios)")
-        lines.append("")
-        (run_dir / "report" / f"framework-{fid}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-        (run_dir / "report" / f"framework-{fid}.es.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-        summaries.append(
-            {
-                "framework_id": fid,
-                "total_checks": len(rows),
-                "counts": counts,
-                "report_md": f"report/framework-{fid}.md",
-                "report_json": f"report/framework-{fid}.json",
-            }
-        )
-    return summaries
+    lines.append(labels["oos"])
+    lines.append("")
+    if reminders:
+        for item in reminders:
+            lines.append(
+                f"- **{_pick_lang(item, 'title', lang)}** — "
+                f"{_pick_lang(item, 'summary', lang)} "
+                f"({item.get('citation', '')})"
+            )
+    else:
+        lines.append(labels["no_rem"])
+    lines.append("")
+    return lines
 
 
 def finalize_report(run_dir: Path) -> None:
@@ -285,23 +356,45 @@ def finalize_report(run_dir: Path) -> None:
     }
     write_json(run_dir / "report" / "compliance-report.json", report)
 
-    changes_section = (
-        "\n".join(f"- {c.get('id')}: {c.get('summary', '')}" for c in changes_idx.get("items", []))
-        or "- Ningún cambio aplicado"
+    findings_lines = (
+        "\n".join(f"- [{f.get('status')}] {f.get('title')}" for f in findings)
+        or None
     )
-    if reminders:
-        reminders_section = "\n".join(
-            f"- **{r.get('title_es') or r.get('title_en') or r.get('id')}** — "
-            f"{r.get('summary_es') or r.get('summary_en') or ''} "
-            f"({r.get('citation', 'ver módulo')})"
-            for r in reminders
+    risks_lines = "\n".join(f"- {r}" for r in report["risks"]) or None
+    rem_lines = (
+        "\n".join(f"- {r.get('id')}: {r.get('title', '')}" for r in rem_idx.get("items", []))
+        or None
+    )
+    fw_lines = (
+        "\n".join(
+            f"- **{fr['framework_id']}**: {fr['total_checks']} checks → `{fr['report_md']}` "
+            f"(pass={fr['counts'].get('pass', 0)}, fail={fr['counts'].get('fail', 0)}, "
+            f"gap={fr['counts'].get('gap', 0)}, not_evaluated={fr['counts'].get('not_evaluated', 0)})"
+            for fr in framework_reports
         )
-    else:
-        reminders_section = (
-            "- (sin recordatorios fuera de alcance en los módulos cargados; "
-            "si el módulo es solo técnico, confirma temas de gestión/físico con legal/compliance)"
-        )
-    md = f"""# Informe de cumplimiento
+        or None
+    )
+    changes_items = changes_idx.get("items", [])
+
+    def _compliance_md(lang: str) -> str:
+        if lang == "es":
+            changes_section = (
+                "\n".join(f"- {c.get('id')}: {c.get('summary', '')}" for c in changes_items)
+                or "- Ningún cambio aplicado"
+            )
+            if reminders:
+                reminders_section = "\n".join(
+                    f"- **{_pick_lang(r, 'title', 'es') or r.get('id')}** — "
+                    f"{_pick_lang(r, 'summary', 'es')} "
+                    f"({r.get('citation', 'ver módulo')})"
+                    for r in reminders
+                )
+            else:
+                reminders_section = (
+                    "- (sin recordatorios fuera de alcance en los módulos cargados; "
+                    "si el módulo es solo técnico, confirma temas de gestión/físico con legal/compliance)"
+                )
+            return f"""# Informe de cumplimiento
 
 **Run:** {manifest['run_id']}  
 **Modo:** {manifest['mode']}
@@ -309,16 +402,16 @@ def finalize_report(run_dir: Path) -> None:
 > {DISCLAIMER}
 
 ## Hallazgos
-{chr(10).join(f"- [{f.get('status')}] {f.get('title')}" for f in findings) or '- (sin hallazgos registrados)'}
+{findings_lines or '- (sin hallazgos registrados)'}
 
 ## Evidencias
 - Ver carpetas `code/`, `platforms/`, `intake/` de este run.
 
 ## Riesgos
-{chr(10).join(f"- {r}" for r in report['risks']) or '- (sin riesgos registrados)'}
+{risks_lines or '- (sin riesgos registrados)'}
 
 ## Remediaciones
-{chr(10).join(f"- {r.get('id')}: {r.get('title', '')}" for r in rem_idx.get('items', [])) or '- (sin remediaciones)'}
+{rem_lines or '- (sin remediaciones)'}
 
 ## Cambios aceptados / aplicados
 {changes_section}
@@ -338,15 +431,76 @@ Estos temas **no se evaluaron** en este run técnico. Son recomendaciones de seg
 {reminders_section}
 
 ## Informes punto a punto (frameworks / certificaciones-guidance)
-{chr(10).join(f"- **{fr['framework_id']}**: {fr['total_checks']} checks → `{fr['report_md']}` (pass={fr['counts'].get('pass',0)}, fail={fr['counts'].get('fail',0)}, gap={fr['counts'].get('gap',0)}, not_evaluated={fr['counts'].get('not_evaluated',0)})" for fr in framework_reports) or '- (ningún framework con report_mode=point_by_point en este run)'}
+{fw_lines or '- (ningún framework con report_mode=point_by_point en este run)'}
 
 ## Cómo leer este informe
 - Es un artefacto de **investigación técnica**, no asesoría legal ni certificación ISO/SOC/STAR.
 - Los hallazgos cubren las obligaciones/checks del módulo cargado y la evidencia disponible; un conteo bajo no implica “norma completa revisada” si el módulo o el alcance del run son parciales.
 - Los informes `framework-*.md` detallan **cada check técnico** del estándar seleccionado (readiness), no un certificado.
 """
-    (run_dir / "report" / "compliance-report.md").write_text(md, encoding="utf-8")
-    (run_dir / "report" / "compliance-report.es.md").write_text(md, encoding="utf-8")
+        changes_section = (
+            "\n".join(f"- {c.get('id')}: {c.get('summary', '')}" for c in changes_items)
+            or "- No changes applied"
+        )
+        if reminders:
+            reminders_section = "\n".join(
+                f"- **{_pick_lang(r, 'title', 'en') or r.get('id')}** — "
+                f"{_pick_lang(r, 'summary', 'en')} "
+                f"({r.get('citation', 'see module')})"
+                for r in reminders
+            )
+        else:
+            reminders_section = (
+                "- (no out-of-scope reminders in loaded modules; "
+                "if the module is tech-only, confirm management/physical topics with legal/compliance)"
+            )
+        return f"""# Compliance report
+
+**Run:** {manifest['run_id']}  
+**Mode:** {manifest['mode']}
+
+> {DISCLAIMER}
+
+## Findings
+{findings_lines or '- (no findings recorded)'}
+
+## Evidence
+- See this run's `code/`, `platforms/`, and `intake/` folders.
+
+## Risks
+{risks_lines or '- (no risks recorded)'}
+
+## Remediations
+{rem_lines or '- (no remediations)'}
+
+## Accepted / applied changes
+{changes_section}
+
+## Counts
+- evaluated: {counts['evaluated']}
+- pass: {counts['pass']} — reasonable evidence for the control
+- fail: {counts['fail']} — evidence against the control
+- gap/not_collected: {counts['gap']} — missing or not collected evidence (not a sanction)
+- suggested: {counts['suggested']} — proposed remediation, not applied
+- applied: {counts['applied']} — change executed in this run
+- rejected: {counts['rejected']} — change rejected by the user
+
+## Out-of-scope reminders (do not forget)
+These topics were **not evaluated** in this technical run. They are follow-up recommendations (management / physical / filings / formal certification), not code findings:
+
+{reminders_section}
+
+## Point-by-point framework reports
+{fw_lines or '- (no framework with report_mode=point_by_point in this run)'}
+
+## How to read this report
+- This is a **technical investigation** artifact, not legal advice or ISO/SOC/STAR certification.
+- Findings cover loaded module obligations/checks and available evidence; a low count does not mean “full standard reviewed” if the module or run scope is partial.
+- `framework-*.md` reports list **every technical check** for the selected standard (readiness), not a certificate.
+"""
+
+    (run_dir / "report" / "compliance-report.md").write_text(_compliance_md("en"), encoding="utf-8")
+    (run_dir / "report" / "compliance-report.es.md").write_text(_compliance_md("es"), encoding="utf-8")
 
     # checksums
     lines = []

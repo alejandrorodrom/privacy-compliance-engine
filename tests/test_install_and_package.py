@@ -222,9 +222,12 @@ class AuditArtifactTests(unittest.TestCase):
                     (run_dir / "report" / "compliance-report.json").read_text(encoding="utf-8")
                 )
                 self.assertGreaterEqual(len(report.get("out_of_scope_reminders") or []), 5)
-                md = (run_dir / "report" / "compliance-report.es.md").read_text(encoding="utf-8")
-                self.assertIn("Recordatorios fuera de alcance", md)
-                self.assertIn(needle, md)
+                md_en = (run_dir / "report" / "compliance-report.md").read_text(encoding="utf-8")
+                md_es = (run_dir / "report" / "compliance-report.es.md").read_text(encoding="utf-8")
+                self.assertIn("Out-of-scope reminders", md_en)
+                self.assertIn("Recordatorios fuera de alcance", md_es)
+                self.assertIn(needle, md_en)
+                self.assertIn(needle, md_es)
 
     def test_framework_point_by_point_report(self) -> None:
         for framework_id, check_id, min_checks in (
@@ -297,8 +300,13 @@ class AuditArtifactTests(unittest.TestCase):
                     (run_dir / "report" / "compliance-report.json").read_text(encoding="utf-8")
                 )
                 self.assertTrue(main.get("framework_point_by_point"))
-                md = (run_dir / "report" / "compliance-report.es.md").read_text(encoding="utf-8")
-                self.assertIn("Informes punto a punto", md)
+                md_en = (run_dir / "report" / "compliance-report.md").read_text(encoding="utf-8")
+                md_es = (run_dir / "report" / "compliance-report.es.md").read_text(encoding="utf-8")
+                self.assertIn("Point-by-point framework reports", md_en)
+                self.assertIn("Informes punto a punto", md_es)
+                fw_md = fw_md.read_text(encoding="utf-8")
+                self.assertIn("Point-by-point report", fw_md)
+                self.assertNotIn("Informe punto a punto", fw_md)
                 self.assertTrue(
                     any(
                         "certific" in ((r.get("summary_es") or "") + (r.get("title_es") or "")).lower()

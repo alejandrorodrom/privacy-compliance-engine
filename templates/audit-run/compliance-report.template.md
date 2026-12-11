@@ -1,45 +1,45 @@
-# Informe de cumplimiento
+# Compliance report
 
 **Run:** `<run_id>`  
-**Modo:** `<jurisdiction|global_standards|combined>`
+**Mode:** `<jurisdiction|global_standards|combined>`
 
 > Investigation artifact only. Not legal advice. Not ISO/SOC/STAR certification.
 
-## Hallazgos
+## Findings
 
 - …
 
-## Evidencias
+## Evidence
 
 - …
 
-## Riesgos
+## Risks
 
 - …
 
-## Remediaciones
+## Remediations
 
 - …
 
-## Cambios aceptados / aplicados
+## Accepted / applied changes
 
-- Ningún cambio aplicado
+- No changes applied
 
-## Conteos
+## Counts
 
-- evaluados / pass / fail / gap / suggested / applied / rejected
+- evaluated / pass / fail / gap / suggested / applied / rejected
 
-### Glosa rápida
-- **pass** — evidencia razonable del control
-- **fail** — evidencia en contra
-- **gap / not_collected** — falta evidencia o no se recolectó (no es sanción)
-- **suggested** — remediación propuesta, sin aplicar
-- **applied / rejected** — cambio ejecutado o rechazado por el usuario
+### Quick gloss
+- **pass** — reasonable evidence for the control
+- **fail** — evidence against the control
+- **gap / not_collected** — missing or not collected evidence (not a sanction)
+- **suggested** — proposed remediation, not applied
+- **applied / rejected** — change executed or rejected by the user
 
-## Recordatorios fuera de alcance (no olvidar)
+## Out-of-scope reminders (do not forget)
 
-- Temas de gestión / físico / trámites / certificación formal **no evaluados** en este run técnico (ver `out_of_scope_reminders`).
+- Management / physical / filings / formal certification topics **not evaluated** in this technical run (see `out_of_scope_reminders`).
 
-## Informes punto a punto (frameworks)
+## Point-by-point framework reports
 
-- Ver `report/framework-<id>.md` cuando el framework tiene `report_mode: point_by_point` (readiness técnica, no certificado).
+- See `report/framework-<id>.md` when the framework has `report_mode: point_by_point` (technical readiness, not a certificate).

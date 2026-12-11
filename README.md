@@ -36,9 +36,11 @@ python3 scripts/write_audit_artifact.py demo
 python3 skills/global-privacy-compliance-auditor/scripts/privacy_inventory.py \
   --root . --output /tmp/privacy-inventory.json
 
-# Install skill for Copilot or Windsurf
-python3 scripts/install_skill.py --agent vscode-copilot --scope project --project-root .
-python3 scripts/install_skill.py --agent windsurf --scope project --project-root .
+# Install skill once at user level (do NOT install into the audited app repo)
+python3 scripts/install_skill.py --agent cursor
+python3 scripts/install_skill.py --agent vscode-copilot
+python3 scripts/install_skill.py --agent windsurf
+# Then open any target repo and ask for the audit; keep audit-runs/ in this engine clone
 
 # MCP
 cd mcp-server && npm install && npm run build
@@ -56,6 +58,26 @@ Ask first (didactic prompts in the user’s language):
 3. **combined** — law + baseline (+ optional extras)
 
 Missing country → GitHub issue template + optional standards mode. See `.github/ISSUE_TEMPLATE/suggest-jurisdiction-module.yml`.
+
+## Skill location vs audit target
+
+| Piece | Where |
+|---|---|
+| Skill install | **User scope (default)** — paths each vendor documents (see table below). Never into the audited app. |
+| Registry / collectors / MCP / `audit-runs/` | This engine clone |
+| App under review | Read-only target; no skill/install writes |
+
+`python3 scripts/install_skill.py --agent <name>` writes into **all** documented dirs for that agent:
+
+| `--agent` | User paths (default) | Project paths (advanced) |
+|---|---|---|
+| `cursor` | `~/.agents/skills`, `~/.cursor/skills` | `.agents/skills`, `.cursor/skills` |
+| `vscode-copilot` | `~/.copilot/skills`, `~/.agents/skills` | `.github/skills` |
+| `claude-code` | `~/.claude/skills` | `.claude/skills` |
+| `codex` | `~/.agents/skills`, `~/.codex/skills` | `.agents/skills`, `.codex/skills` |
+| `windsurf` | `~/.config/devin/skills`, `~/.agents/skills` | `.devin/skills`, `.agents/skills`, `.windsurf/skills` |
+
+Details + MCP: `adapters/<agent>/`. `--scope project` only for this monorepo or an explicit local skill checkout.
 
 ## Hard limits
 

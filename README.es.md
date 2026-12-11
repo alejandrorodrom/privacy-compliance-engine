@@ -27,8 +27,11 @@ python3 scripts/fetch_normative_sources.py
 python3 scripts/check_normative_versions.py --update
 python3 scripts/write_audit_artifact.py demo
 
-python3 scripts/install_skill.py --agent vscode-copilot --scope project --project-root .
-python3 scripts/install_skill.py --agent windsurf --scope project --project-root .
+# Instala el skill una vez a nivel usuario (NO dentro del repo auditado)
+python3 scripts/install_skill.py --agent cursor
+python3 scripts/install_skill.py --agent vscode-copilot
+python3 scripts/install_skill.py --agent windsurf
+# Luego abre cualquier repo objetivo y pide la auditoría; deja audit-runs/ en este clone del engine
 
 cd mcp-server && npm install && npm run build
 python3 scripts/package_release.py
@@ -65,6 +68,26 @@ python3 scripts/validate_normative_catalog.py
 ## Accesos a plataformas
 
 Tú configuras CLI/login en tu máquina. El skill solo comprueba si hay sesión usable y, con tu permiso de alcance, corre checks read-only. Sin acceso → `not_collected` y sigue el resto del análisis. En producción, cada cambio se confirma uno a uno.
+
+## Dónde vive el skill vs el target
+
+| Pieza | Dónde |
+|---|---|
+| Install del skill | **Nivel usuario (default)** — rutas que documenta cada vendor (tabla abajo). Nunca dentro de la app auditada. |
+| Registry / collectors / MCP / `audit-runs/` | Este clone del engine |
+| App bajo revisión | Target solo lectura; cero writes de skill/install |
+
+`python3 scripts/install_skill.py --agent <nombre>` escribe en **todas** las carpetas documentadas de ese agente:
+
+| `--agent` | User (default) | Project (avanzado) |
+|---|---|---|
+| `cursor` | `~/.agents/skills`, `~/.cursor/skills` | `.agents/skills`, `.cursor/skills` |
+| `vscode-copilot` | `~/.copilot/skills`, `~/.agents/skills` | `.github/skills` |
+| `claude-code` | `~/.claude/skills` | `.claude/skills` |
+| `codex` | `~/.agents/skills`, `~/.codex/skills` | `.agents/skills`, `.codex/skills` |
+| `windsurf` | `~/.config/devin/skills`, `~/.agents/skills` | `.devin/skills`, `.agents/skills`, `.windsurf/skills` |
+
+Detalle + MCP: `adapters/<agent>/`. `--scope project` solo para este monorepo o un checkout local explícito del skill.
 
 ## Límites
 

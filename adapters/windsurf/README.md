@@ -1,45 +1,42 @@
 # Adapter: Windsurf / Devin Local
 
-First-party paths (skills + MCP). Primary install uses Windsurf workspace skills; Devin Local paths are documented for compatibility.
+Devin Desktop / Devin Local (successor surface for Windsurf Cascade). Prefer a **global/user** skill install so audited product repos stay free of skill folders.
 
-## Skills paths
+Official skill scopes ([Devin Local customizations](https://docs.windsurf.com/windsurf/cascade/skills)):
 
-| Scope | Path |
+| Scope | Paths (Devin Local docs) |
 |---|---|
-| **Primary (project)** | `.windsurf/skills/<name>/SKILL.md` |
-| Also read | `.agents/skills/` (compat) |
-| Global Windsurf | `~/.codeium/windsurf/skills/` |
-| Devin Local (global) | `~/.config/devin/skills/` |
-| Devin Local (project) | `.devin/skills/` |
+| **Global (recommended)** | `~/.config/devin/skills/`, `~/.agents/skills/` |
+| Workspace (advanced) | `.devin/skills/`, `.agents/skills/`, legacy `.windsurf/skills/` |
 
-## Install
+## Happy path (recommended)
 
 ```bash
-python3 scripts/install_skill.py --agent windsurf --scope project --project-root <your-app-repo>
+python3 scripts/install_skill.py --agent windsurf
+# → ~/.config/devin/skills/… and ~/.agents/skills/… (Devin Local docs)
 ```
 
-→ `<repo>/.windsurf/skills/global-privacy-compliance-auditor/`
+Open any app repo and request the audit. Do **not** copy the skill into the audit target.
 
-User/global Windsurf:
+| Piece | Where |
+|---|---|
+| Skill | `~/.config/devin/skills/…` y `~/.agents/skills/…` |
+| Registry / collectors / `audit-runs/` | Engine clone |
+| Audit target | App repo — read-only for install |
+
+## Project scope (advanced)
 
 ```bash
-python3 scripts/install_skill.py --agent windsurf --scope user --force
+python3 scripts/install_skill.py --agent windsurf --scope project --project-root .
 ```
 
-→ `~/.codeium/windsurf/skills/global-privacy-compliance-auditor/`
-
-Optional Devin project mirror (manual copy if needed):
-
-```bash
-mkdir -p <repo>/.devin/skills
-cp -R skills/global-privacy-compliance-auditor <repo>/.devin/skills/
-```
+→ `./.devin/skills/…`, `./.agents/skills/…` y legacy `./.windsurf/skills/…` (todas en docs). Gitignore salvo `--no-ensure-gitignore`.
 
 ## MCP config examples
 
 Build MCP first: `cd mcp-server && npm install && npm run build`.
 
-**Windsurf editor** — `~/.codeium/windsurf/mcp_config.json`:
+**Devin Local (user)** — `~/.config/devin/mcp_config.json` (`cwd` = **engine**):
 
 ```json
 {
@@ -54,13 +51,15 @@ Build MCP first: `cd mcp-server && npm install && npm run build`.
 }
 ```
 
-**Devin / Cortex** — `~/.config/devin/mcp_config.json` and/or project `.devin/mcp_config.json` (same `mcpServers` shape).
+**Project** — `.devin/mcp_config.json` (or `.devin/mcp_config.local.json` for local-only).
+
+Legacy Windsurf editor path `~/.codeium/windsurf/mcp_config.json` may still work on older builds; prefer `~/.config/devin/mcp_config.json`.
 
 ## Manual checklist
 
-1. Skill appears under `.windsurf/skills/…` (and optionally `.agents/skills/`).
-2. Cascade/MCP can invoke `list_catalog` / `scan_repository_privacy_signals`.
-3. No secrets written into `audit-runs/`.
+1. Skill appears under `~/.config/devin/skills/…` (Customize → Skills).
+2. Agent can invoke `list_catalog` / `scan_repository_privacy_signals` via MCP with engine `cwd`.
+3. No secrets written into `audit-runs/`; keep runs under the engine root.
 4. Close a demo run with `python3 scripts/write_audit_artifact.py demo`.
 
 Investigation aid only — not certification or legal opinion.

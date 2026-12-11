@@ -1,17 +1,30 @@
 # Adapter: Claude Code
 
-## Install skill
+## Happy path (recommended)
 
 ```bash
-python3 scripts/install_skill.py --agent claude-code --scope project --project-root <your-app-repo>
+python3 scripts/install_skill.py --agent claude-code
+# --scope user (default) → ~/.claude/skills/global-privacy-compliance-auditor/
 ```
 
-→ `<repo>/.claude/skills/global-privacy-compliance-auditor/`
+Install once at user level; then audit any repo without copying the skill into it.
 
-User scope: `~/.claude/skills/…`
+| Piece | Where |
+|---|---|
+| Skill | `~/.claude/skills/…` |
+| Registry / collectors / `audit-runs/` | Engine clone |
+| Audit target | App repo — read-only for install |
 
 ## MCP
 
-Build the TypeScript server, then add a stdio MCP entry to Claude Code’s MCP config pointing at `mcp-server/dist/index.js`.
+Build the TypeScript server, then add a stdio MCP entry pointing at `mcp-server/dist/index.js` with **`cwd` = engine root**.
+
+## Project scope (advanced)
+
+```bash
+python3 scripts/install_skill.py --agent claude-code --scope project --project-root .
+```
+
+→ `./.claude/skills/…` (gitignore updated unless `--no-ensure-gitignore`). Do not use project scope on an audit-only target.
 
 Investigation aid only — not legal advice or certification.

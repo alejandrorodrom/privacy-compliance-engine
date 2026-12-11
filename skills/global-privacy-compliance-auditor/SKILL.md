@@ -15,7 +15,7 @@ Engineering investigation skill. **Not legal advice. Not ISO/SOC/STAR certificat
 ## Critical rules (inline — never skip)
 
 1. Authority order: **binding law modules** → **guidance frameworks** → **platform checks** (plus only).
-2. Default **read-only**. Suggest remediations without write permission. In **production**, confirm **each** change before apply; otherwise suggest only.
+2. Default **read-only**. Suggest remediations without write permission. In **production**, confirm **each** change before apply; otherwise suggest only. Do **not** install or copy this skill into the audit target; skill / registry / collectors / `audit-runs/` live in the engine clone (or user-level skill install). Scan the target with `--root` / MCP only.
 3. **Never** read, echo, store, alter, or renew secrets/tokens/passwords. Access is user-side only. If access missing: ask to renew CLI login; if declined, record `not_collected` and continue.
 4. Do not invent jurisdiction modules. Offer GitHub suggest link + optional standards mode.
 5. Code signals ≠ processing proof. Missing evidence ≠ automatic non-compliance.

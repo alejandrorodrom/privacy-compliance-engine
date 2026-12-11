@@ -14,13 +14,35 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class InstallAndPackageTests(unittest.TestCase):
+    def test_default_scope_is_user(self) -> None:
+        help_proc = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "install_skill.py"), "--help"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(help_proc.returncode, 0, help_proc.stderr)
+        self.assertIn("user (default)", help_proc.stdout)
+
     def test_install_vscode_copilot_and_windsurf(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             project = Path(tmp)
-            for agent, rel in [
-                ("vscode-copilot", ".github/skills/global-privacy-compliance-auditor"),
-                ("windsurf", ".windsurf/skills/global-privacy-compliance-auditor"),
-                ("cursor", ".agents/skills/global-privacy-compliance-auditor"),
+            for agent, rel, ignore_needle in [
+                (
+                    "vscode-copilot",
+                    ".github/skills/global-privacy-compliance-auditor",
+                    ".github/skills/",
+                ),
+                (
+                    "windsurf",
+                    ".devin/skills/global-privacy-compliance-auditor",
+                    ".devin/",
+                ),
+                (
+                    "cursor",
+                    ".agents/skills/global-privacy-compliance-auditor",
+                    ".agents/",
+                ),
             ]:
                 proc = subprocess.run(
                     [
@@ -38,11 +60,79 @@ class InstallAndPackageTests(unittest.TestCase):
                     text=True,
                     check=False,
                 )
-                self.assertEqual(proc.returncode, 0, proc.stderr)
+                self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+                self.assertIn("WARNING", proc.stdout)
                 skill_md = project / rel / "SKILL.md"
                 self.assertTrue(skill_md.is_file(), f"missing {skill_md}")
-            compat = project / ".agents/skills/global-privacy-compliance-auditor/SKILL.md"
-            self.assertTrue(compat.is_file(), "windsurf should mirror into .agents/skills")
+                gitignore = (project / ".gitignore").read_text(encoding="utf-8")
+                self.assertIn(ignore_needle, gitignore)
+            # Cursor docs list both .agents/skills and .cursor/skills.
+            self.assertTrue(
+                (project / ".cursor/skills/global-privacy-compliance-auditor/SKILL.md").is_file()
+            )
+            # Devin Local / Windsurf docs list .devin, .agents, and legacy .windsurf.
+            self.assertTrue(
+                (project / ".agents/skills/global-privacy-compliance-auditor/SKILL.md").is_file()
+            )
+            self.assertTrue(
+                (project / ".windsurf/skills/global-privacy-compliance-auditor/SKILL.md").is_file()
+            )
+
+    def test_user_scope_does_not_touch_project_root(self) -> None:
+        import os
+
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            fake_home = project / "fake-home"
+            env = os.environ.copy()
+            env["HOME"] = str(fake_home)
+            cases = [
+                ("cursor", fake_home / ".agents" / "skills"),
+                ("vscode-copilot", fake_home / ".copilot" / "skills"),
+                ("claude-code", fake_home / ".claude" / "skills"),
+                ("codex", fake_home / ".agents" / "skills"),
+                ("windsurf", fake_home / ".config" / "devin" / "skills"),
+            ]
+            for agent, user_skills in cases:
+                with self.subTest(agent=agent):
+                    proc = subprocess.run(
+                        [
+                            sys.executable,
+                            str(ROOT / "scripts" / "install_skill.py"),
+                            "--agent",
+                            agent,
+                            "--force",
+                        ],
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                        cwd=str(project),
+                        env=env,
+                    )
+                    self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+                    self.assertTrue(
+                        (user_skills / "global-privacy-compliance-auditor" / "SKILL.md").is_file()
+                    )
+                    self.assertFalse((project / ".agents").exists())
+                    self.assertFalse((project / ".github" / "skills").exists())
+                    self.assertFalse((project / ".devin").exists())
+                    self.assertIn("Do not re-run install against the audit target", proc.stdout)
+                    # Extra paths each vendor also documents for the same scope.
+                    also_documented = {
+                        "cursor": fake_home / ".cursor" / "skills",
+                        "codex": fake_home / ".codex" / "skills",
+                        "vscode-copilot": fake_home / ".agents" / "skills",
+                        "windsurf": fake_home / ".agents" / "skills",
+                    }
+                    if agent in also_documented:
+                        self.assertTrue(
+                            (
+                                also_documented[agent]
+                                / "global-privacy-compliance-auditor"
+                                / "SKILL.md"
+                            ).is_file(),
+                            f"missing documented user path for {agent}",
+                        )
 
     def test_package_release_creates_three_zips(self) -> None:
         proc = subprocess.run(

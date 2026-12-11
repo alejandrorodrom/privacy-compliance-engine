@@ -1,890 +1,1057 @@
 {
   "id": "iso27701",
   "display_name": "ISO/IEC 27701",
-  "user_label_es": "ISO/IEC 27701 — sistema de gestión de información de privacidad (PIMS)",
-  "user_label_en": "ISO/IEC 27701 — privacy information management system (PIMS)",
+  "user_label_es": "ISO/IEC 27701 — Annex A/B 1:1 (PIMS)",
+  "user_label_en": "ISO/IEC 27701 — Annex A/B 1:1 (PIMS)",
   "type": "guidance",
   "canonical_url": "https://www.iso.org/standard/71670.html",
-  "citation": "ISO/IEC 27701 — Privacy information management — verify official published text",
+  "citation": "ISO/IEC 27701 Annex A/B — 1:1 PIMS privacy control titles (link_only)",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source": "standards_body",
   "baseline": true,
-  "version": "research-v3-tech-scope-point-by-point",
+  "version": "research-v4-1to1-27701-annex",
   "version_check_url": "https://www.iso.org/standard/71670.html",
   "tech_scope": true,
   "report_mode": "point_by_point",
-  "applicability": "Alcance técnico: verificación punto a punto de controles ingenieriles alineados a temas públicos de ISO/IEC 27701 (controller/processor). No es auditoría de certificación ni reproduce el texto pagado ISO. Fuera de alcance: SoA documental, management review, organismo de certificación, capacitación formal y contratos legales.",
+  "applicability": "Alcance 1:1 Annex A/B privacy-specific: un tech_check por control de controlador/procesador (51 controles). Los controles base de ISO/IEC 27001 se cubren en el módulo iso27001. No es certificado. Texto ISO link_only.",
   "controls": [
     {
-      "id": "iso27701:privacy-management",
-      "title": "Privacy management / PIMS",
-      "summary": "Privacy information management themes (governance + technical implementation signals)."
+      "id": "iso27701:controller",
+      "title": "Annex A PII controller",
+      "summary": "ISO/IEC 27701 Annex A controls for PII controllers."
     },
     {
-      "id": "iso27701:pii-controllers",
-      "title": "PII controller guidance",
-      "summary": "Controller-oriented privacy engineering checks."
+      "id": "iso27701:processor",
+      "title": "Annex B PII processor",
+      "summary": "ISO/IEC 27701 Annex B controls for PII processors."
     },
     {
-      "id": "iso27701:pii-processors",
-      "title": "PII processor guidance",
-      "summary": "Processor-oriented technical binding and isolation checks."
+      "id": "iso27701:pii-inventory",
+      "title": "PII inventory (legacy)",
+      "summary": "Legacy mapping id retained for compatibility."
     }
   ],
   "tech_checks": [
     {
-      "id": "iso27701-tc-01-pii-inventory",
-      "control_id": "iso27701:privacy-management",
-      "domain": "inventory",
-      "title_es": "Inventario técnico de PII",
-      "title_en": "Technical PII inventory",
-      "summary_es": "Existe inventario accionable (esquemas, stores, logs, colas, analytics) de dónde vive PII/SPI.",
-      "summary_en": "Actionable inventory (schemas, stores, logs, queues, analytics) of where PII/SPI lives.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
+      "id": "iso27701-tc-a-7-2-1",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.2.1: Identify and document purpose",
+      "title_en": "A.7.2.1: Identify and document purpose",
+      "summary_es": "ISO/IEC 27701 A.7.2.1 — Identify and document purpose",
+      "summary_en": "ISO/IEC 27701 A.7.2.1 — Identify and document purpose",
+      "citation": "ISO/IEC 27701 A.7.2.1 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "code",
         "application",
         "infrastructure"
       ],
       "verify_hints": [
-        "Map DB tables/collections with personal fields",
-        "List object-storage prefixes holding PII",
-        "Flag PII in logs/telemetry configs"
+        "Control A.7.2.1",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
       ]
     },
     {
-      "id": "iso27701-tc-02-data-flow-map",
-      "control_id": "iso27701:privacy-management",
-      "domain": "inventory",
-      "title_es": "Mapa de flujos de PII",
-      "title_en": "PII data-flow map",
-      "summary_es": "Flujos documentados en arquitectura/código: ingreso → procesamiento → almacenamiento → egress.",
-      "summary_en": "Documented flows in architecture/code: ingress → processing → storage → egress.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
+      "id": "iso27701-tc-a-7-2-2",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.2.2: Identify lawful basis",
+      "title_en": "A.7.2.2: Identify lawful basis",
+      "summary_es": "ISO/IEC 27701 A.7.2.2 — Identify lawful basis",
+      "summary_en": "ISO/IEC 27701 A.7.2.2 — Identify lawful basis",
+      "citation": "ISO/IEC 27701 A.7.2.2 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "code",
         "application",
         "infrastructure"
       ],
       "verify_hints": [
-        "Sequence diagrams or OpenAPI with PII fields",
-        "Queue/topic producers-consumers for PII",
-        "Third-party egress endpoints"
+        "Control A.7.2.2",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
       ]
     },
     {
-      "id": "iso27701-tc-03-purpose-binding",
-      "control_id": "iso27701:pii-controllers",
-      "domain": "purpose",
-      "title_es": "Amarrado de finalidad en producto",
-      "title_en": "Purpose binding in product",
-      "summary_es": "Finalidades de tratamiento modeladas en flags/config; no hay captura genérica sin purpose.",
-      "summary_en": "Processing purposes modeled in flags/config; no generic capture without purpose.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Purpose enum/config per collection point",
-        "Feature flags gating secondary uses"
-      ]
-    },
-    {
-      "id": "iso27701-tc-04-lawful-basis-signals",
-      "control_id": "iso27701:pii-controllers",
-      "domain": "purpose",
-      "title_es": "Señales de base/hipótesis de tratamiento",
-      "title_en": "Lawful-basis / processing hypothesis signals",
-      "summary_es": "El producto registra o etiqueta la hipótesis de tratamiento por dataset/flujo (consent, contract, etc.).",
-      "summary_en": "Product records or tags the processing hypothesis per dataset/flow (consent, contract, etc.).",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Metadata column basis/purpose",
-        "Consent vs contract paths separated"
-      ]
-    },
-    {
-      "id": "iso27701-tc-05-consent-capture",
-      "control_id": "iso27701:pii-controllers",
-      "domain": "consent",
-      "title_es": "Captura demostrable de consentimiento",
-      "title_en": "Demonstrable consent capture",
-      "summary_es": "Consentimiento granular, accionable, con prueba persistida (quién/qué/cuándo/versión de aviso).",
-      "summary_en": "Granular actionable consent with persisted proof (who/what/when/notice version).",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "application",
-        "code"
-      ],
-      "verify_hints": [
-        "Consent store schema",
-        "Notice version id stored",
-        "Separate toggles per purpose"
-      ]
-    },
-    {
-      "id": "iso27701-tc-06-consent-withdraw",
-      "control_id": "iso27701:pii-controllers",
-      "domain": "consent",
-      "title_es": "Retiro de consentimiento operable",
-      "title_en": "Operable consent withdrawal",
-      "summary_es": "Retiro tan fácil como darlo; propaga a jobs, SDKs y partners downstream.",
-      "summary_en": "Withdrawal as easy as giving consent; propagates to jobs, SDKs and downstream partners.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "application",
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Withdraw API/UI",
-        "Downstream webhook/partner sync",
-        "Job respects consent flag"
-      ]
-    },
-    {
-      "id": "iso27701-tc-07-notice-transparency",
-      "control_id": "iso27701:pii-controllers",
-      "domain": "transparency",
-      "title_es": "Aviso de privacidad en puntos de recolección",
-      "title_en": "Privacy notice at collection points",
-      "summary_es": "Notice accesible en UI/app en o antes de recolectar PII; categorías y finalidades visibles.",
-      "summary_en": "Accessible notice in UI/app at or before collecting PII; categories and purposes visible.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "application"
-      ],
-      "verify_hints": [
-        "Link/modal before signup forms",
-        "In-app privacy center"
-      ]
-    },
-    {
-      "id": "iso27701-tc-08-minimization-fields",
-      "control_id": "iso27701:pii-controllers",
-      "domain": "minimization",
-      "title_es": "Minimización de campos",
-      "title_en": "Field minimization",
-      "summary_es": "Formularios/APIs solo piden campos necesarios; sin PII opcional “por si acaso” en defaults.",
-      "summary_en": "Forms/APIs request only needed fields; no optional PII ‘just in case’ by default.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Required vs optional field audit",
-        "DTO/schema review"
-      ]
-    },
-    {
-      "id": "iso27701-tc-09-minimization-logs",
-      "control_id": "iso27701:privacy-management",
-      "domain": "minimization",
-      "title_es": "Minimización en logs y telemetría",
-      "title_en": "Minimization in logs and telemetry",
-      "summary_es": "Logs/debug/APM no vuelcan PII en claro; hay redaction/scrubbing.",
-      "summary_en": "Logs/debug/APM do not dump cleartext PII; redaction/scrubbing present.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Logger redaction middleware",
-        "Telemetry deny-lists",
-        "Sample log review"
-      ]
-    },
-    {
-      "id": "iso27701-tc-10-special-categories",
-      "control_id": "iso27701:pii-controllers",
-      "domain": "special",
-      "title_es": "Controles para categorías especiales / SPI",
-      "title_en": "Special-category / SPI controls",
-      "summary_es": "SPI detectada, segregada, cifrada y con acceso reforzado.",
-      "summary_en": "SPI detected, segregated, encrypted and with hardened access.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
+      "id": "iso27701-tc-a-7-2-3",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.2.3: Determine when and how consent is to be obtained",
+      "title_en": "A.7.2.3: Determine when and how consent is to be obtained",
+      "summary_es": "ISO/IEC 27701 A.7.2.3 — Determine when and how consent is to be obtained",
+      "summary_en": "ISO/IEC 27701 A.7.2.3 — Determine when and how consent is to be obtained",
+      "citation": "ISO/IEC 27701 A.7.2.3 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "code",
         "application",
         "infrastructure"
       ],
       "verify_hints": [
-        "SPI field tags",
-        "Separate vault/schema",
-        "Stricter IAM roles"
+        "Control A.7.2.3",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
       ]
     },
     {
-      "id": "iso27701-tc-11-children",
-      "control_id": "iso27701:pii-controllers",
-      "domain": "children",
-      "title_es": "Protecciones técnicas para menores",
-      "title_en": "Technical protections for children",
-      "summary_es": "Age-gating / parental consent cuando el servicio es likely used by children; defaults protectores.",
-      "summary_en": "Age-gating / parental consent when service is likely used by children; protective defaults.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "application",
-        "code"
-      ],
-      "verify_hints": [
-        "Age gate",
-        "Parental consent flow",
-        "Restricted marketing flags"
-      ]
-    },
-    {
-      "id": "iso27701-tc-12-accuracy-correction",
-      "control_id": "iso27701:pii-controllers",
-      "domain": "rights",
-      "title_es": "Exactitud y corrección técnica",
-      "title_en": "Accuracy and technical correction",
-      "summary_es": "API/UI de corrección; propagación a replicas/caches/downstream.",
-      "summary_en": "Correction API/UI; propagation to replicas/caches/downstream.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "application",
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "PATCH profile endpoints",
-        "Cache invalidation on update"
-      ]
-    },
-    {
-      "id": "iso27701-tc-13-access-dsar",
-      "control_id": "iso27701:pii-controllers",
-      "domain": "rights",
-      "title_es": "Canal técnico de acceso (DSAR)",
-      "title_en": "Technical access channel (DSAR)",
-      "summary_es": "Export/acceso de PII del titular autenticado; cobertura multi-store.",
-      "summary_en": "Authenticated subject PII export/access; multi-store coverage.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "application",
-        "code"
-      ],
-      "verify_hints": [
-        "DSAR export job",
-        "Identity verification step",
-        "Store crawl list"
-      ]
-    },
-    {
-      "id": "iso27701-tc-14-erasure",
-      "control_id": "iso27701:pii-controllers",
-      "domain": "rights",
-      "title_es": "Supresión / borrado técnico",
-      "title_en": "Erasure / technical deletion",
-      "summary_es": "Borrado o anonimización enforceable en stores primarios, índices y backups según diseño.",
-      "summary_en": "Enforceable deletion or anonymization across primary stores, indexes and backups by design.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
+      "id": "iso27701-tc-a-7-2-4",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.2.4: Obtain and record consent",
+      "title_en": "A.7.2.4: Obtain and record consent",
+      "summary_es": "ISO/IEC 27701 A.7.2.4 — Obtain and record consent",
+      "summary_en": "ISO/IEC 27701 A.7.2.4 — Obtain and record consent",
+      "citation": "ISO/IEC 27701 A.7.2.4 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "code",
         "application",
         "infrastructure"
       ],
       "verify_hints": [
-        "Delete cascade",
-        "Anonymization job",
-        "Backup tombstone strategy"
+        "Control A.7.2.4",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
       ]
     },
     {
-      "id": "iso27701-tc-15-restriction-flag",
-      "control_id": "iso27701:pii-controllers",
-      "domain": "rights",
-      "title_es": "Restricción / bloqueo de tratamiento",
-      "title_en": "Restriction / processing freeze",
-      "summary_es": "Flag técnico que suspende procesamiento no esencial mientras se resuelve un request.",
-      "summary_en": "Technical flag suspending non-essential processing while a request is resolved.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "application",
-        "code"
-      ],
-      "verify_hints": [
-        "processing_restricted flag",
-        "Job skip condition"
-      ]
-    },
-    {
-      "id": "iso27701-tc-16-portability",
-      "control_id": "iso27701:pii-controllers",
-      "domain": "rights",
-      "title_es": "Portabilidad en formato estructurado",
-      "title_en": "Portability in structured format",
-      "summary_es": "Export machine-readable (JSON/CSV) de datos aportados/observados cuando aplique.",
-      "summary_en": "Machine-readable export (JSON/CSV) of provided/observed data where applicable.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "application",
-        "code"
-      ],
-      "verify_hints": [
-        "Export endpoint",
-        "Schema documentation"
-      ]
-    },
-    {
-      "id": "iso27701-tc-17-objection-marketing",
-      "control_id": "iso27701:pii-controllers",
-      "domain": "rights",
-      "title_es": "Oposición / opt-out de marketing",
-      "title_en": "Objection / marketing opt-out",
-      "summary_es": "Opt-out inmediato en pipelines de marketing/ads; honorado en ESP/pixels.",
-      "summary_en": "Immediate opt-out in marketing/ads pipelines; honored in ESP/pixels.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "application",
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Unsubscribe webhook",
-        "Suppress list",
-        "Pixel gating"
-      ]
-    },
-    {
-      "id": "iso27701-tc-18-automated-decisions",
-      "control_id": "iso27701:pii-controllers",
-      "domain": "rights",
-      "title_es": "Decisiones automatizadas / perfiles",
-      "title_en": "Automated decisions / profiling",
-      "summary_es": "Trazabilidad del modelo/reglas; intervención humana operable; explicación de lógica a nivel técnico.",
-      "summary_en": "Model/rules traceability; operable human intervention; technical-level logic explanation.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "application",
-        "code"
-      ],
-      "verify_hints": [
-        "Decision audit log",
-        "Human review queue",
-        "Model version stored"
-      ]
-    },
-    {
-      "id": "iso27701-tc-19-retention-ttl",
-      "control_id": "iso27701:privacy-management",
-      "domain": "retention",
-      "title_es": "TTL / jobs de retención",
-      "title_en": "TTL / retention jobs",
-      "summary_es": "Retención por dataset alineada a finalidad; jobs de purga automáticos.",
-      "summary_en": "Per-dataset retention aligned to purpose; automated purge jobs.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "TTL policies",
-        "Cron/queue purge workers",
-        "Retention config as code"
-      ]
-    },
-    {
-      "id": "iso27701-tc-20-privacy-by-design",
-      "control_id": "iso27701:privacy-management",
-      "domain": "design",
-      "title_es": "Privacy by design en SDLC",
-      "title_en": "Privacy by design in SDLC",
-      "summary_es": "Checks de privacidad en diseño/CI (lint de PII, review gates) antes de producción.",
-      "summary_en": "Privacy checks in design/CI (PII lint, review gates) before production.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "CI privacy checks",
-        "PR template privacy section",
-        "Secret/PII scanners"
-      ]
-    },
-    {
-      "id": "iso27701-tc-21-privacy-by-default",
-      "control_id": "iso27701:privacy-management",
-      "domain": "design",
-      "title_es": "Privacy by default",
-      "title_en": "Privacy by default",
-      "summary_es": "Defaults del producto: mínimo sharing, mínimo tracking, consentimiento off para usos no esenciales.",
-      "summary_en": "Product defaults: minimal sharing, minimal tracking, consent off for non-essential uses.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "application",
-        "code"
-      ],
-      "verify_hints": [
-        "Default feature flags",
-        "Cookie defaults",
-        "Share defaults"
-      ]
-    },
-    {
-      "id": "iso27701-tc-22-iam",
-      "control_id": "iso27701:privacy-management",
-      "domain": "security",
-      "title_es": "IAM / autenticación-autorización sobre PII",
-      "title_en": "IAM / authn-authz over PII",
-      "summary_es": "Acceso a sistemas con PII con identidad fuerte, RBAC/ABAC y least privilege.",
-      "summary_en": "Access to PII systems with strong identity, RBAC/ABAC and least privilege.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
+      "id": "iso27701-tc-a-7-2-5",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.2.5: Privacy impact assessment",
+      "title_en": "A.7.2.5: Privacy impact assessment",
+      "summary_es": "ISO/IEC 27701 A.7.2.5 — Privacy impact assessment",
+      "summary_en": "ISO/IEC 27701 A.7.2.5 — Privacy impact assessment",
+      "citation": "ISO/IEC 27701 A.7.2.5 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "code",
         "application",
         "infrastructure"
       ],
       "verify_hints": [
-        "MFA for admin",
-        "Role bindings",
-        "No shared admin accounts"
+        "Control A.7.2.5",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
       ]
     },
     {
-      "id": "iso27701-tc-23-encryption-rest",
-      "control_id": "iso27701:privacy-management",
-      "domain": "security",
-      "title_es": "Cifrado en reposo",
-      "title_en": "Encryption at rest",
-      "summary_es": "Stores con PII cifrados (disco/KMS/app-level para SPI).",
-      "summary_en": "PII stores encrypted (disk/KMS/app-level for SPI).",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "KMS CMK",
-        "DB TDE / volume encryption",
-        "Field-level crypto for SPI"
-      ]
-    },
-    {
-      "id": "iso27701-tc-24-encryption-transit",
-      "control_id": "iso27701:privacy-management",
-      "domain": "security",
-      "title_es": "Cifrado en tránsito",
-      "title_en": "Encryption in transit",
-      "summary_es": "TLS obligatorio en APIs, DB links y colas que transportan PII.",
-      "summary_en": "Mandatory TLS for APIs, DB links and queues carrying PII.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "HTTPS-only",
-        "mTLS where needed",
-        "No plaintext internal PII hops"
-      ]
-    },
-    {
-      "id": "iso27701-tc-25-secrets-mgmt",
-      "control_id": "iso27701:privacy-management",
-      "domain": "security",
-      "title_es": "Gestión de secretos",
-      "title_en": "Secrets management",
-      "summary_es": "Secretos fuera del repo; rotación; vault/secret store.",
-      "summary_en": "Secrets out of repo; rotation; vault/secret store.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "No secrets in git",
-        "Secret manager refs",
-        "Rotation policy"
-      ]
-    },
-    {
-      "id": "iso27701-tc-26-audit-logs",
-      "control_id": "iso27701:privacy-management",
-      "domain": "security",
-      "title_es": "Audit logs de acceso a PII",
-      "title_en": "PII access audit logs",
-      "summary_es": "Registro de quién accedió/cambió PII; retención controlada; sin PII excesiva en el propio log.",
-      "summary_en": "Who accessed/changed PII is logged; controlled retention; no excessive PII in the log itself.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Access audit trail",
-        "Immutable log sink",
-        "Log retention policy"
-      ]
-    },
-    {
-      "id": "iso27701-tc-27-anti-exfil",
-      "control_id": "iso27701:privacy-management",
-      "domain": "security",
-      "title_es": "Anti-exfiltración / egress control",
-      "title_en": "Anti-exfiltration / egress control",
-      "summary_es": "Controles de egress, DLP ligero o allowlists para destinos que reciben PII.",
-      "summary_en": "Egress controls, light DLP or allowlists for destinations receiving PII.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "Network policies",
-        "API allowlists",
-        "Bucket public-block"
-      ]
-    },
-    {
-      "id": "iso27701-tc-28-backup-controls",
-      "control_id": "iso27701:privacy-management",
-      "domain": "security",
-      "title_es": "Backups con controles de privacidad",
-      "title_en": "Backups with privacy controls",
-      "summary_es": "Backups cifrados, acceso restringido y alineados a borrado/retención.",
-      "summary_en": "Encrypted backups, restricted access, aligned to deletion/retention.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Backup encryption",
-        "Restore access IAM",
-        "Retention of backups"
-      ]
-    },
-    {
-      "id": "iso27701-tc-29-secure-disposal",
-      "control_id": "iso27701:privacy-management",
-      "domain": "retention",
-      "title_es": "Disposición segura de medios/datos",
-      "title_en": "Secure disposal of media/data",
-      "summary_es": "Borrado seguro de volúmenes, snapshots y datasets al fin de vida.",
-      "summary_en": "Secure wipe/delete of volumes, snapshots and datasets at end of life.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "Snapshot lifecycle",
-        "Crypto-shredding keys",
-        "Disk wipe procedures as code"
-      ]
-    },
-    {
-      "id": "iso27701-tc-30-env-segregation",
-      "control_id": "iso27701:privacy-management",
-      "domain": "security",
-      "title_es": "Segregación de entornos",
-      "title_en": "Environment segregation",
-      "summary_es": "Prod separado de no-prod; PII real no en dev/staging sin controles equivalentes.",
-      "summary_en": "Prod separated from non-prod; real PII not in dev/staging without equivalent controls.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "Separate accounts/projects",
-        "Synthetic data in lower envs",
-        "Data masking pipelines"
-      ]
-    },
-    {
-      "id": "iso27701-tc-31-processor-bindings",
-      "control_id": "iso27701:pii-processors",
-      "domain": "processors",
-      "title_es": "Bindings técnicos con encargados",
-      "title_en": "Technical bindings with processors",
-      "summary_es": "Integraciones con processors limitadas a instrucciones/purpose; scopes OAuth mínimos.",
-      "summary_en": "Processor integrations limited to instructions/purpose; minimal OAuth scopes.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "application",
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "Least-privilege API keys",
-        "Purpose tags on integrations",
-        "No secondary use flags"
-      ]
-    },
-    {
-      "id": "iso27701-tc-32-subprocessor-inventory",
-      "control_id": "iso27701:pii-processors",
-      "domain": "processors",
-      "title_es": "Inventario de subencargados / SaaS",
-      "title_en": "Sub-processor / SaaS inventory",
-      "summary_es": "Lista viva de SaaS que tratan PII con región y datos compartidos.",
-      "summary_en": "Living list of SaaS processing PII with region and shared data.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "infrastructure",
-        "application"
-      ],
-      "verify_hints": [
-        "Vendor inventory file",
-        "SBOM/services catalog",
-        "Region tags"
-      ]
-    },
-    {
-      "id": "iso27701-tc-33-processor-delete-assist",
-      "control_id": "iso27701:pii-processors",
-      "domain": "processors",
-      "title_es": "Asistencia técnica a borrado/DSAR en processors",
-      "title_en": "Technical delete/DSAR assistance via processors",
-      "summary_es": "Capacidad de pedir borrado/export a processors vía API/runbook automatizable.",
-      "summary_en": "Ability to request delete/export from processors via API/automatable runbook.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "application",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Vendor delete APIs",
-        "Orchestrated DSAR workflow"
-      ]
-    },
-    {
-      "id": "iso27701-tc-34-transfer-map",
-      "control_id": "iso27701:privacy-management",
-      "domain": "transfers",
-      "title_es": "Mapa de transferencias / regiones",
-      "title_en": "Transfer / region map",
-      "summary_es": "Regiones cloud y destinos cross-border inventariados para PII.",
-      "summary_en": "Cloud regions and cross-border destinations inventoried for PII.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "infrastructure",
-        "application",
-        "code"
-      ],
-      "verify_hints": [
-        "Region config",
-        "CDN/origin map",
-        "Vendor region docs as refs"
-      ]
-    },
-    {
-      "id": "iso27701-tc-35-transfer-safeguards-signals",
-      "control_id": "iso27701:privacy-management",
-      "domain": "transfers",
-      "title_es": "Señales de salvaguardas de transferencia",
-      "title_en": "Transfer-safeguard signals",
-      "summary_es": "Config/contratos reflejados en despliegue (regiones allowlisted, SCC/IDTA flags en vendor config).",
-      "summary_en": "Config/contracts reflected in deployment (allowlisted regions, SCC/IDTA flags in vendor config).",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "infrastructure",
-        "application"
-      ],
-      "verify_hints": [
-        "Region allowlist",
-        "Vendor compliance tags",
-        "No unrestricted global replication"
-      ]
-    },
-    {
-      "id": "iso27701-tc-36-incident-detect",
-      "control_id": "iso27701:privacy-management",
-      "domain": "breach",
-      "title_es": "Detección de incidentes que afectan PII",
-      "title_en": "Detection of incidents affecting PII",
-      "summary_es": "Alertas por acceso anómalo, exfiltración o exposición de stores con PII.",
-      "summary_en": "Alerts for anomalous access, exfiltration or exposure of PII stores.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "infrastructure",
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "SIEM rules",
-        "Anomaly alerts",
-        "Public bucket detectors"
-      ]
-    },
-    {
-      "id": "iso27701-tc-37-incident-escalate",
-      "control_id": "iso27701:privacy-management",
-      "domain": "breach",
-      "title_es": "Escalamiento técnico de incidentes",
-      "title_en": "Technical incident escalation",
-      "summary_es": "Runbooks/automatismos que escalan a on-call/privacy con contexto de datasets afectados.",
-      "summary_en": "Runbooks/automation escalating to on-call/privacy with affected-dataset context.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "infrastructure",
-        "application"
-      ],
-      "verify_hints": [
-        "PagerDuty/OpsGenie hooks",
-        "Incident ticket template fields"
-      ]
-    },
-    {
-      "id": "iso27701-tc-38-breach-record-signals",
-      "control_id": "iso27701:privacy-management",
-      "domain": "breach",
-      "title_es": "Registro técnico de security breaches",
-      "title_en": "Technical security-breach records",
-      "summary_es": "Sistema para registrar incidentes (naturaleza, PI, alcance) — base para reporting formal.",
-      "summary_en": "System to record incidents (nature, PI, scope) — basis for formal reporting.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "application",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Incident DB",
-        "Postmortem store",
-        "Mandatory fields"
-      ]
-    },
-    {
-      "id": "iso27701-tc-39-test-data",
-      "control_id": "iso27701:privacy-management",
-      "domain": "minimization",
-      "title_es": "Datos de prueba sin PII real",
-      "title_en": "Test data without real PII",
-      "summary_es": "CI/tests usan fixtures sintéticos/enmascarados; no dumps de prod en CI.",
-      "summary_en": "CI/tests use synthetic/masked fixtures; no prod dumps in CI.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Synthetic fixtures",
-        "Masked ETL",
-        "CI secret scan for dumps"
-      ]
-    },
-    {
-      "id": "iso27701-tc-40-api-authz-pii",
-      "control_id": "iso27701:pii-controllers",
-      "domain": "security",
-      "title_es": "Autorización en APIs que exponen PII",
-      "title_en": "Authorization on APIs exposing PII",
-      "summary_es": "Object-level authz; no IDOR sobre recursos con PII.",
-      "summary_en": "Object-level authz; no IDOR on PII resources.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Authz tests",
-        "Owner checks",
-        "ASVS-aligned API tests"
-      ]
-    },
-    {
-      "id": "iso27701-tc-41-admin-breakglass",
-      "control_id": "iso27701:privacy-management",
-      "domain": "security",
-      "title_es": "Break-glass admin controlado",
-      "title_en": "Controlled admin break-glass",
-      "summary_es": "Acceso admin excepcional con MFA, logging y caducidad.",
-      "summary_en": "Exceptional admin access with MFA, logging and expiry.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "JIT access",
-        "Break-glass role TTL",
-        "Audit of elevations"
-      ]
-    },
-    {
-      "id": "iso27701-tc-42-config-as-code",
-      "control_id": "iso27701:privacy-management",
-      "domain": "design",
-      "title_es": "Controles de privacidad como código",
-      "title_en": "Privacy controls as code",
-      "summary_es": "Retención, regiones, consent defaults y IAM definidos en IaC/config versionada.",
-      "summary_en": "Retention, regions, consent defaults and IAM defined in versioned IaC/config.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "Terraform/Pulumi privacy modules",
-        "Policy-as-code"
-      ]
-    },
-    {
-      "id": "iso27701-tc-43-monitoring-integrity",
-      "control_id": "iso27701:privacy-management",
-      "domain": "security",
-      "title_es": "Integridad y disponibilidad de sistemas con PII",
-      "title_en": "Integrity and availability of PII systems",
-      "summary_es": "Backups restaurables, healthchecks y controles anti-tampering en stores críticos.",
-      "summary_en": "Restorable backups, healthchecks and anti-tampering on critical stores.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Restore tests",
-        "Integrity monitoring",
-        "HA config"
-      ]
-    },
-    {
-      "id": "iso27701-tc-44-cookie-trackers",
-      "control_id": "iso27701:pii-controllers",
-      "domain": "consent",
-      "title_es": "Cookies / trackers no esenciales",
-      "title_en": "Non-essential cookies / trackers",
-      "summary_es": "Trackers no esenciales bloqueados hasta consentimiento; CMP cableado al runtime.",
-      "summary_en": "Non-essential trackers blocked until consent; CMP wired into runtime.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
-      "evidence_kinds": [
-        "application",
-        "code"
-      ],
-      "verify_hints": [
-        "CMP before tags",
-        "Tag manager consent gates"
-      ]
-    },
-    {
-      "id": "iso27701-tc-45-pseudonymization",
-      "control_id": "iso27701:privacy-management",
-      "domain": "minimization",
-      "title_es": "Seudonimización donde reduzca riesgo",
-      "title_en": "Pseudonymization where it reduces risk",
-      "summary_es": "IDs seudónimos, tokens o hashing con salt para analytics/uso interno cuando baste.",
-      "summary_en": "Pseudonymous IDs, tokens or salted hashing for analytics/internal use when sufficient.",
-      "citation": "ISO/IEC 27701 — verify official published text (link_only)",
+      "id": "iso27701-tc-a-7-2-6",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.2.6: Contracts with PII processors",
+      "title_en": "A.7.2.6: Contracts with PII processors",
+      "summary_es": "ISO/IEC 27701 A.7.2.6 — Contracts with PII processors",
+      "summary_en": "ISO/IEC 27701 A.7.2.6 — Contracts with PII processors",
+      "citation": "ISO/IEC 27701 A.7.2.6 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "code",
         "application",
         "infrastructure"
       ],
       "verify_hints": [
-        "Tokenization service",
-        "Analytics without raw email",
-        "Separate lookup vault"
+        "Control A.7.2.6",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-2-7",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.2.7: Joint PII controller",
+      "title_en": "A.7.2.7: Joint PII controller",
+      "summary_es": "ISO/IEC 27701 A.7.2.7 — Joint PII controller",
+      "summary_en": "ISO/IEC 27701 A.7.2.7 — Joint PII controller",
+      "citation": "ISO/IEC 27701 A.7.2.7 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.2.7",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-2-8",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.2.8: Records related to processing PII",
+      "title_en": "A.7.2.8: Records related to processing PII",
+      "summary_es": "ISO/IEC 27701 A.7.2.8 — Records related to processing PII",
+      "summary_en": "ISO/IEC 27701 A.7.2.8 — Records related to processing PII",
+      "citation": "ISO/IEC 27701 A.7.2.8 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.2.8",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-3-1",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.3.1: Determining and fulfilling obligations to PII principals",
+      "title_en": "A.7.3.1: Determining and fulfilling obligations to PII principals",
+      "summary_es": "ISO/IEC 27701 A.7.3.1 — Determining and fulfilling obligations to PII principals",
+      "summary_en": "ISO/IEC 27701 A.7.3.1 — Determining and fulfilling obligations to PII principals",
+      "citation": "ISO/IEC 27701 A.7.3.1 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.3.1",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-3-10",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.3.10: Automated decision making",
+      "title_en": "A.7.3.10: Automated decision making",
+      "summary_es": "ISO/IEC 27701 A.7.3.10 — Automated decision making",
+      "summary_en": "ISO/IEC 27701 A.7.3.10 — Automated decision making",
+      "citation": "ISO/IEC 27701 A.7.3.10 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.3.10",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-3-2",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.3.2: Determining information for PII principals",
+      "title_en": "A.7.3.2: Determining information for PII principals",
+      "summary_es": "ISO/IEC 27701 A.7.3.2 — Determining information for PII principals",
+      "summary_en": "ISO/IEC 27701 A.7.3.2 — Determining information for PII principals",
+      "citation": "ISO/IEC 27701 A.7.3.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.3.2",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-3-3",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.3.3: Providing information to PII principals",
+      "title_en": "A.7.3.3: Providing information to PII principals",
+      "summary_es": "ISO/IEC 27701 A.7.3.3 — Providing information to PII principals",
+      "summary_en": "ISO/IEC 27701 A.7.3.3 — Providing information to PII principals",
+      "citation": "ISO/IEC 27701 A.7.3.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.3.3",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-3-4",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.3.4: Providing mechanism to modify or withdraw consent",
+      "title_en": "A.7.3.4: Providing mechanism to modify or withdraw consent",
+      "summary_es": "ISO/IEC 27701 A.7.3.4 — Providing mechanism to modify or withdraw consent",
+      "summary_en": "ISO/IEC 27701 A.7.3.4 — Providing mechanism to modify or withdraw consent",
+      "citation": "ISO/IEC 27701 A.7.3.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.3.4",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-3-5",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.3.5: Providing mechanism to object to PII processing",
+      "title_en": "A.7.3.5: Providing mechanism to object to PII processing",
+      "summary_es": "ISO/IEC 27701 A.7.3.5 — Providing mechanism to object to PII processing",
+      "summary_en": "ISO/IEC 27701 A.7.3.5 — Providing mechanism to object to PII processing",
+      "citation": "ISO/IEC 27701 A.7.3.5 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.3.5",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-3-6",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.3.6: Access, correction and/or erasure",
+      "title_en": "A.7.3.6: Access, correction and/or erasure",
+      "summary_es": "ISO/IEC 27701 A.7.3.6 — Access, correction and/or erasure",
+      "summary_en": "ISO/IEC 27701 A.7.3.6 — Access, correction and/or erasure",
+      "citation": "ISO/IEC 27701 A.7.3.6 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.3.6",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-3-7",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.3.7: PII controllers' obligations to inform third parties",
+      "title_en": "A.7.3.7: PII controllers' obligations to inform third parties",
+      "summary_es": "ISO/IEC 27701 A.7.3.7 — PII controllers' obligations to inform third parties",
+      "summary_en": "ISO/IEC 27701 A.7.3.7 — PII controllers' obligations to inform third parties",
+      "citation": "ISO/IEC 27701 A.7.3.7 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.3.7",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-3-8",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.3.8: Providing copy of PII processed",
+      "title_en": "A.7.3.8: Providing copy of PII processed",
+      "summary_es": "ISO/IEC 27701 A.7.3.8 — Providing copy of PII processed",
+      "summary_en": "ISO/IEC 27701 A.7.3.8 — Providing copy of PII processed",
+      "citation": "ISO/IEC 27701 A.7.3.8 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.3.8",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-3-9",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.3.9: Handling requests",
+      "title_en": "A.7.3.9: Handling requests",
+      "summary_es": "ISO/IEC 27701 A.7.3.9 — Handling requests",
+      "summary_en": "ISO/IEC 27701 A.7.3.9 — Handling requests",
+      "citation": "ISO/IEC 27701 A.7.3.9 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.3.9",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-4-1",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.4.1: Limit collection",
+      "title_en": "A.7.4.1: Limit collection",
+      "summary_es": "ISO/IEC 27701 A.7.4.1 — Limit collection",
+      "summary_en": "ISO/IEC 27701 A.7.4.1 — Limit collection",
+      "citation": "ISO/IEC 27701 A.7.4.1 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.4.1",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-4-2",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.4.2: Limit processing",
+      "title_en": "A.7.4.2: Limit processing",
+      "summary_es": "ISO/IEC 27701 A.7.4.2 — Limit processing",
+      "summary_en": "ISO/IEC 27701 A.7.4.2 — Limit processing",
+      "citation": "ISO/IEC 27701 A.7.4.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.4.2",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-4-3",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.4.3: Accuracy and quality",
+      "title_en": "A.7.4.3: Accuracy and quality",
+      "summary_es": "ISO/IEC 27701 A.7.4.3 — Accuracy and quality",
+      "summary_en": "ISO/IEC 27701 A.7.4.3 — Accuracy and quality",
+      "citation": "ISO/IEC 27701 A.7.4.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.4.3",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-4-4",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.4.4: PII minimization objectives",
+      "title_en": "A.7.4.4: PII minimization objectives",
+      "summary_es": "ISO/IEC 27701 A.7.4.4 — PII minimization objectives",
+      "summary_en": "ISO/IEC 27701 A.7.4.4 — PII minimization objectives",
+      "citation": "ISO/IEC 27701 A.7.4.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.4.4",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-4-5",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.4.5: PII de-identification and deletion at the end of processing",
+      "title_en": "A.7.4.5: PII de-identification and deletion at the end of processing",
+      "summary_es": "ISO/IEC 27701 A.7.4.5 — PII de-identification and deletion at the end of processing",
+      "summary_en": "ISO/IEC 27701 A.7.4.5 — PII de-identification and deletion at the end of processing",
+      "citation": "ISO/IEC 27701 A.7.4.5 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.4.5",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-4-6",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.4.6: Temporary files",
+      "title_en": "A.7.4.6: Temporary files",
+      "summary_es": "ISO/IEC 27701 A.7.4.6 — Temporary files",
+      "summary_en": "ISO/IEC 27701 A.7.4.6 — Temporary files",
+      "citation": "ISO/IEC 27701 A.7.4.6 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.4.6",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-4-7",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.4.7: Retention",
+      "title_en": "A.7.4.7: Retention",
+      "summary_es": "ISO/IEC 27701 A.7.4.7 — Retention",
+      "summary_en": "ISO/IEC 27701 A.7.4.7 — Retention",
+      "citation": "ISO/IEC 27701 A.7.4.7 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.4.7",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-4-8",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.4.8: Disposal",
+      "title_en": "A.7.4.8: Disposal",
+      "summary_es": "ISO/IEC 27701 A.7.4.8 — Disposal",
+      "summary_en": "ISO/IEC 27701 A.7.4.8 — Disposal",
+      "citation": "ISO/IEC 27701 A.7.4.8 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.4.8",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-4-9",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.4.9: PII transmission controls",
+      "title_en": "A.7.4.9: PII transmission controls",
+      "summary_es": "ISO/IEC 27701 A.7.4.9 — PII transmission controls",
+      "summary_en": "ISO/IEC 27701 A.7.4.9 — PII transmission controls",
+      "citation": "ISO/IEC 27701 A.7.4.9 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.4.9",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-5-1",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.5.1: Secure transmission between organizations? Identify basis for transfers",
+      "title_en": "A.7.5.1: Secure transmission between organizations? Identify basis for transfers",
+      "summary_es": "ISO/IEC 27701 A.7.5.1 — Secure transmission between organizations? Identify basis for transfers",
+      "summary_en": "ISO/IEC 27701 A.7.5.1 — Secure transmission between organizations? Identify basis for transfers",
+      "citation": "ISO/IEC 27701 A.7.5.1 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.5.1",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-5-2",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.5.2: Countries and international organizations to which PII can be transferred",
+      "title_en": "A.7.5.2: Countries and international organizations to which PII can be transferred",
+      "summary_es": "ISO/IEC 27701 A.7.5.2 — Countries and international organizations to which PII can be transferred",
+      "summary_en": "ISO/IEC 27701 A.7.5.2 — Countries and international organizations to which PII can be transferred",
+      "citation": "ISO/IEC 27701 A.7.5.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.5.2",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-5-3",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.5.3: Records of PII disclosures to third parties",
+      "title_en": "A.7.5.3: Records of PII disclosures to third parties",
+      "summary_es": "ISO/IEC 27701 A.7.5.3 — Records of PII disclosures to third parties",
+      "summary_en": "ISO/IEC 27701 A.7.5.3 — Records of PII disclosures to third parties",
+      "citation": "ISO/IEC 27701 A.7.5.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.5.3",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-a-7-5-4",
+      "control_id": "iso27701:controller",
+      "domain": "controller",
+      "title_es": "A.7.5.4: Records of transfers of PII",
+      "title_en": "A.7.5.4: Records of transfers of PII",
+      "summary_es": "ISO/IEC 27701 A.7.5.4 — Records of transfers of PII",
+      "summary_en": "ISO/IEC 27701 A.7.5.4 — Records of transfers of PII",
+      "citation": "ISO/IEC 27701 A.7.5.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A.7.5.4",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-2-1",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.2.1: Customer agreement",
+      "title_en": "B.8.2.1: Customer agreement",
+      "summary_es": "ISO/IEC 27701 B.8.2.1 — Customer agreement",
+      "summary_en": "ISO/IEC 27701 B.8.2.1 — Customer agreement",
+      "citation": "ISO/IEC 27701 B.8.2.1 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.2.1",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-2-2",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.2.2: Organization's purposes",
+      "title_en": "B.8.2.2: Organization's purposes",
+      "summary_es": "ISO/IEC 27701 B.8.2.2 — Organization's purposes",
+      "summary_en": "ISO/IEC 27701 B.8.2.2 — Organization's purposes",
+      "citation": "ISO/IEC 27701 B.8.2.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.2.2",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-2-3",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.2.3: Marketing and advertising use",
+      "title_en": "B.8.2.3: Marketing and advertising use",
+      "summary_es": "ISO/IEC 27701 B.8.2.3 — Marketing and advertising use",
+      "summary_en": "ISO/IEC 27701 B.8.2.3 — Marketing and advertising use",
+      "citation": "ISO/IEC 27701 B.8.2.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.2.3",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-2-4",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.2.4: Infringing instruction",
+      "title_en": "B.8.2.4: Infringing instruction",
+      "summary_es": "ISO/IEC 27701 B.8.2.4 — Infringing instruction",
+      "summary_en": "ISO/IEC 27701 B.8.2.4 — Infringing instruction",
+      "citation": "ISO/IEC 27701 B.8.2.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.2.4",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-2-5",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.2.5: Customer obligations",
+      "title_en": "B.8.2.5: Customer obligations",
+      "summary_es": "ISO/IEC 27701 B.8.2.5 — Customer obligations",
+      "summary_en": "ISO/IEC 27701 B.8.2.5 — Customer obligations",
+      "citation": "ISO/IEC 27701 B.8.2.5 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.2.5",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-2-6",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.2.6: Records related to processing PII",
+      "title_en": "B.8.2.6: Records related to processing PII",
+      "summary_es": "ISO/IEC 27701 B.8.2.6 — Records related to processing PII",
+      "summary_en": "ISO/IEC 27701 B.8.2.6 — Records related to processing PII",
+      "citation": "ISO/IEC 27701 B.8.2.6 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.2.6",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-3-1",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.3.1: Obligations to PII principals",
+      "title_en": "B.8.3.1: Obligations to PII principals",
+      "summary_es": "ISO/IEC 27701 B.8.3.1 — Obligations to PII principals",
+      "summary_en": "ISO/IEC 27701 B.8.3.1 — Obligations to PII principals",
+      "citation": "ISO/IEC 27701 B.8.3.1 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.3.1",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-3-2",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.3.2: Obligations to assist the customer for PII principal rights",
+      "title_en": "B.8.3.2: Obligations to assist the customer for PII principal rights",
+      "summary_es": "ISO/IEC 27701 B.8.3.2 — Obligations to assist the customer for PII principal rights",
+      "summary_en": "ISO/IEC 27701 B.8.3.2 — Obligations to assist the customer for PII principal rights",
+      "citation": "ISO/IEC 27701 B.8.3.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.3.2",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-3-3",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.3.3: Privacy by design and by default for assisting customer? Providing information to customer for privacy notices",
+      "title_en": "B.8.3.3: Privacy by design and by default for assisting customer? Providing information to customer for privacy notices",
+      "summary_es": "ISO/IEC 27701 B.8.3.3 — Privacy by design and by default for assisting customer? Providing information to customer for privacy notices",
+      "summary_en": "ISO/IEC 27701 B.8.3.3 — Privacy by design and by default for assisting customer? Providing information to customer for privacy notices",
+      "citation": "ISO/IEC 27701 B.8.3.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.3.3",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-4-1",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.4.1: Temporary files",
+      "title_en": "B.8.4.1: Temporary files",
+      "summary_es": "ISO/IEC 27701 B.8.4.1 — Temporary files",
+      "summary_en": "ISO/IEC 27701 B.8.4.1 — Temporary files",
+      "citation": "ISO/IEC 27701 B.8.4.1 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.4.1",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-4-2",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.4.2: Return, transfer or disposal of PII",
+      "title_en": "B.8.4.2: Return, transfer or disposal of PII",
+      "summary_es": "ISO/IEC 27701 B.8.4.2 — Return, transfer or disposal of PII",
+      "summary_en": "ISO/IEC 27701 B.8.4.2 — Return, transfer or disposal of PII",
+      "citation": "ISO/IEC 27701 B.8.4.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.4.2",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-4-3",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.4.3: PII transmission controls",
+      "title_en": "B.8.4.3: PII transmission controls",
+      "summary_es": "ISO/IEC 27701 B.8.4.3 — PII transmission controls",
+      "summary_en": "ISO/IEC 27701 B.8.4.3 — PII transmission controls",
+      "citation": "ISO/IEC 27701 B.8.4.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.4.3",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-5-1",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.5.1: Basis for transfer of PII between jurisdictions",
+      "title_en": "B.8.5.1: Basis for transfer of PII between jurisdictions",
+      "summary_es": "ISO/IEC 27701 B.8.5.1 — Basis for transfer of PII between jurisdictions",
+      "summary_en": "ISO/IEC 27701 B.8.5.1 — Basis for transfer of PII between jurisdictions",
+      "citation": "ISO/IEC 27701 B.8.5.1 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.5.1",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-5-2",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.5.2: Countries and international organizations to which PII can be transferred",
+      "title_en": "B.8.5.2: Countries and international organizations to which PII can be transferred",
+      "summary_es": "ISO/IEC 27701 B.8.5.2 — Countries and international organizations to which PII can be transferred",
+      "summary_en": "ISO/IEC 27701 B.8.5.2 — Countries and international organizations to which PII can be transferred",
+      "citation": "ISO/IEC 27701 B.8.5.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.5.2",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-5-3",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.5.3: Records of PII disclosure to third parties",
+      "title_en": "B.8.5.3: Records of PII disclosure to third parties",
+      "summary_es": "ISO/IEC 27701 B.8.5.3 — Records of PII disclosure to third parties",
+      "summary_en": "ISO/IEC 27701 B.8.5.3 — Records of PII disclosure to third parties",
+      "citation": "ISO/IEC 27701 B.8.5.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.5.3",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-5-4",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.5.4: Notification of PII disclosure requests",
+      "title_en": "B.8.5.4: Notification of PII disclosure requests",
+      "summary_es": "ISO/IEC 27701 B.8.5.4 — Notification of PII disclosure requests",
+      "summary_en": "ISO/IEC 27701 B.8.5.4 — Notification of PII disclosure requests",
+      "citation": "ISO/IEC 27701 B.8.5.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.5.4",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-5-5",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.5.5: Legally binding PII disclosures",
+      "title_en": "B.8.5.5: Legally binding PII disclosures",
+      "summary_es": "ISO/IEC 27701 B.8.5.5 — Legally binding PII disclosures",
+      "summary_en": "ISO/IEC 27701 B.8.5.5 — Legally binding PII disclosures",
+      "citation": "ISO/IEC 27701 B.8.5.5 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.5.5",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-5-6",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.5.6: Disclosure of PII to third parties",
+      "title_en": "B.8.5.6: Disclosure of PII to third parties",
+      "summary_es": "ISO/IEC 27701 B.8.5.6 — Disclosure of PII to third parties",
+      "summary_en": "ISO/IEC 27701 B.8.5.6 — Disclosure of PII to third parties",
+      "citation": "ISO/IEC 27701 B.8.5.6 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.5.6",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-5-7",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.5.7: Sub-contracted PII processing",
+      "title_en": "B.8.5.7: Sub-contracted PII processing",
+      "summary_es": "ISO/IEC 27701 B.8.5.7 — Sub-contracted PII processing",
+      "summary_en": "ISO/IEC 27701 B.8.5.7 — Sub-contracted PII processing",
+      "citation": "ISO/IEC 27701 B.8.5.7 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.5.7",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
+      ]
+    },
+    {
+      "id": "iso27701-tc-b-8-5-8",
+      "control_id": "iso27701:processor",
+      "domain": "processor",
+      "title_es": "B.8.5.8: Change of country of processing",
+      "title_en": "B.8.5.8: Change of country of processing",
+      "summary_es": "ISO/IEC 27701 B.8.5.8 — Change of country of processing",
+      "summary_en": "ISO/IEC 27701 B.8.5.8 — Change of country of processing",
+      "citation": "ISO/IEC 27701 B.8.5.8 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "application",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control B.8.5.8",
+        "Verify against official ISO/IEC 27701",
+        "PIMS extends ISO/IEC 27001 — also run iso27001 module"
       ]
     }
   ],
@@ -1020,5 +1187,5 @@
       "citation": "ISO management-system practices"
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point technical readiness only. Paid ISO text is link_only — verify against official ISO/IEC 27701. This engine does not issue ISO certificates."
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point 1:1 against ISO/IEC 27701 Annex A/B control titles. Paid ISO text is link_only. This engine does not issue ISO certificates."
 }

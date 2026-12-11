@@ -1,1001 +1,747 @@
 {
   "id": "iso29134",
   "display_name": "ISO/IEC 29134",
-  "user_label_es": "ISO/IEC 29134 — evaluaciones de impacto en privacidad (PIA/DPIA)",
-  "user_label_en": "ISO/IEC 29134 — privacy impact assessment (PIA/DPIA)",
+  "user_label_es": "ISO/IEC 29134:2023 — proceso PIA 1:1 (cláusulas; no certifica)",
+  "user_label_en": "ISO/IEC 29134:2023 — PIA process 1:1 (clauses; not a certification)",
   "type": "guidance",
-  "canonical_url": "https://www.iso.org/standard/77302.html",
-  "citation": "ISO/IEC 29134 — Guidelines for privacy impact assessment — verify official published text (link_only)",
+  "canonical_url": "https://www.iso.org/standard/86012.html",
+  "citation": "ISO/IEC 29134:2023 — 1:1 clause titles from official Contents (link_only); not a certification",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source": "standards_body",
   "baseline": false,
-  "version": "research-v3-tech-scope-point-by-point-29134",
-  "version_check_url": "https://www.iso.org/standard/77302.html",
+  "version": "research-v4-1to1-iso29134-2023",
+  "version_check_url": "https://www.iso.org/standard/86012.html",
   "tech_scope": true,
   "report_mode": "point_by_point",
-  "applicability": "Alcance técnico: señales ingenieriles que soportan un proceso PIA alineado a temas públicos de ISO/IEC 29134 (umbral, alcance, flujos de PII, requisitos, riesgo, tratamiento técnico, informe versionado y refresco ante cambios). No redacta la PIA legal completa ni es certificación. Texto ISO es link_only. Fuera de alcance: dictamen de necesidad legal de DPIA, consulta formal a autoridad, escalas de impacto organizacionales firmadas por la dirección y publicación obligatoria del informe.",
+  "applicability": "Alcance técnico 1:1: un tech_check por cada cláusula de proceso/informe listada en el Contents oficial de ISO/IEC 29134:2023 (35 cláusulas 5.x–7.x). No redacta la PIA legal completa ni dictamina necesidad de DPIA. Texto ISO link_only. Fuera de alcance: consulta formal a autoridad, escalas normativas completas (Anexos A–D) y certificación.",
   "controls": [
+    {
+      "id": "iso29134:prepare",
+      "title": "Preparing grounds for PIA",
+      "summary": "ISO/IEC 29134:2023 clause 5."
+    },
+    {
+      "id": "iso29134:process",
+      "title": "PIA process general",
+      "summary": "ISO/IEC 29134:2023 clause 6.1."
+    },
     {
       "id": "iso29134:pia",
       "title": "PIA threshold / initiation",
-      "summary": "Threshold criteria, high-risk flags and early gates (legacy id)."
+      "summary": "ISO/IEC 29134:2023 clause 6.2."
     },
     {
       "id": "iso29134:scope",
-      "title": "PIA scope & description",
-      "summary": "System boundary, initiative description and exclusions."
+      "title": "PIA scope & preparation",
+      "summary": "ISO/IEC 29134:2023 clause 6.3."
     },
     {
       "id": "iso29134:stakeholders",
       "title": "Stakeholder engagement hooks",
-      "summary": "Consultation routing and recorded feedback."
+      "summary": "Legacy id; see 6.3.4 / 7.3.4."
     },
     {
       "id": "iso29134:flows",
-      "title": "PII flow identification",
-      "summary": "PII catalog, flows, purposes, recipients, regions, retention."
+      "title": "Perform PIA / PII flows",
+      "summary": "ISO/IEC 29134:2023 clause 6.4."
     },
     {
       "id": "iso29134:requirements",
       "title": "Privacy safeguarding requirements",
-      "summary": "Minimization, basis tags, NFRs and rights support."
+      "summary": "Legacy id; see 6.4.3 / 7.4."
     },
     {
       "id": "iso29134:risk",
       "title": "Privacy risk assessment",
-      "summary": "Threats, scores, existing controls and residual risk."
+      "summary": "ISO/IEC 29134:2023 clauses 6.4.4 / 7.5."
     },
     {
       "id": "iso29134:treatment",
       "title": "Technical risk treatment",
-      "summary": "Access, crypto, logs, retention, DSAR, purpose limits, vendors."
+      "summary": "Legacy id; see 6.4.5 / 6.5.3 / 7.6."
     },
     {
       "id": "iso29134:treatment-plan",
       "title": "Treatment plan tracking",
-      "summary": "Ticketed actions, verification, metrics and compensating controls."
+      "summary": "Legacy id; see 7.6."
     },
     {
       "id": "iso29134:report",
       "title": "PIA report artifacts",
-      "summary": "Versioned report, public summary hook and risk appendix."
+      "summary": "ISO/IEC 29134:2023 clause 7."
     },
     {
       "id": "iso29134:review",
       "title": "Review & change reflection",
-      "summary": "Periodic refresh, change triggers and audit trail."
+      "summary": "ISO/IEC 29134:2023 clause 6.5."
     }
   ],
   "tech_checks": [
     {
-      "id": "iso29134-tc-01-pia-trigger-criteria-as-code",
+      "id": "iso29134-tc-5-1",
+      "control_id": "iso29134:prepare",
+      "domain": "prepare",
+      "title_es": "5.1: Benefits of carrying out a PIA",
+      "title_en": "5.1: Benefits of carrying out a PIA",
+      "summary_es": "ISO/IEC 29134:2023 cl. 5.1 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 5.1 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 5.1 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Clause 5.1",
+        "Benefits of carrying out a PIA",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-5-2",
+      "control_id": "iso29134:prepare",
+      "domain": "prepare",
+      "title_es": "5.2: Objectives of PIA reporting",
+      "title_en": "5.2: Objectives of PIA reporting",
+      "summary_es": "ISO/IEC 29134:2023 cl. 5.2 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 5.2 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 5.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Clause 5.2",
+        "Objectives of PIA reporting",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-5-3",
+      "control_id": "iso29134:prepare",
+      "domain": "prepare",
+      "title_es": "5.3: Accountability to conduct a PIA",
+      "title_en": "5.3: Accountability to conduct a PIA",
+      "summary_es": "ISO/IEC 29134:2023 cl. 5.3 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 5.3 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 5.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Clause 5.3",
+        "Accountability to conduct a PIA",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-5-4",
+      "control_id": "iso29134:prepare",
+      "domain": "prepare",
+      "title_es": "5.4: Scale of a PIA",
+      "title_en": "5.4: Scale of a PIA",
+      "summary_es": "ISO/IEC 29134:2023 cl. 5.4 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 5.4 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 5.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Clause 5.4",
+        "Scale of a PIA",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-6-1",
+      "control_id": "iso29134:process",
+      "domain": "process",
+      "title_es": "6.1: General (PIA process)",
+      "title_en": "6.1: General (PIA process)",
+      "summary_es": "ISO/IEC 29134:2023 cl. 6.1 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 6.1 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 6.1 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Clause 6.1",
+        "General (PIA process)",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-6-2",
       "control_id": "iso29134:pia",
       "domain": "threshold",
-      "title_es": "Criterios de umbral PIA como código/checklist",
-      "title_en": "PIA threshold criteria as code/checklist",
-      "summary_es": "Reglas técnicas que marcan cuándo un cambio/proyecto requiere PIA (PII nuevo, profiling, etc.).",
-      "summary_en": "Technical rules flagging when a change/project needs a PIA (new PII, profiling, etc.).",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
+      "title_es": "6.2: Determine whether a PIA is necessary (threshold analysis)",
+      "title_en": "6.2: Determine whether a PIA is necessary (threshold analysis)",
+      "summary_es": "ISO/IEC 29134:2023 cl. 6.2 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 6.2 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 6.2 — verify official ISO text (link_only)",
       "evidence_kinds": [
+        "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Threshold checklist",
-        "CI label pia-required",
-        "Feature risk flags"
+        "Clause 6.2",
+        "Determine whether a PIA is necessary (threshold analysis)",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
       ]
     },
     {
-      "id": "iso29134-tc-02-high-risk-processing-flags",
-      "control_id": "iso29134:pia",
-      "domain": "threshold",
-      "title_es": "Flags de tratamientos de alto riesgo",
-      "title_en": "High-risk processing flags",
-      "summary_es": "Señales de biometría, scoring, geolocalización continua, menores u otros usos sensibles.",
-      "summary_en": "Signals of biometrics, scoring, continuous geolocation, children or other sensitive uses.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Use-case enums",
-        "Sensitive SDK detection",
-        "Risk tags"
-      ]
-    },
-    {
-      "id": "iso29134-tc-03-early-lifecycle-gate",
-      "control_id": "iso29134:pia",
-      "domain": "threshold",
-      "title_es": "Gate temprano de PIA en el ciclo de vida",
-      "title_en": "Early lifecycle PIA gate",
-      "summary_es": "Bloqueo o ticket obligatorio de PIA antes de merge/deploy de features con PII material.",
-      "summary_en": "Mandatory PIA ticket/block before merge/deploy of features with material PII.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "PR checklist",
-        "Required status",
-        "Ticket link field"
-      ]
-    },
-    {
-      "id": "iso29134-tc-04-process-system-boundary",
+      "id": "iso29134-tc-6-3-1",
       "control_id": "iso29134:scope",
-      "domain": "scope",
-      "title_es": "Frontera del proceso/sistema evaluado",
-      "title_en": "Assessed process/system boundary",
-      "summary_es": "Servicios, stores y cuentas en alcance de la PIA inventariados.",
-      "summary_en": "Services, stores and accounts in PIA scope inventoried.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
+      "domain": "preparation",
+      "title_es": "6.3.1: Set up the PIA team and provide it with direction",
+      "title_en": "6.3.1: Set up the PIA team and provide it with direction",
+      "summary_es": "ISO/IEC 29134:2023 cl. 6.3.1 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 6.3.1 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 6.3.1 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Scope YAML",
-        "Service tags",
-        "Account list"
+        "Clause 6.3.1",
+        "Set up the PIA team and provide it with direction",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
       ]
     },
     {
-      "id": "iso29134-tc-05-initiative-description-as-code",
+      "id": "iso29134-tc-6-3-2",
       "control_id": "iso29134:scope",
-      "domain": "scope",
-      "title_es": "Descripción técnica de la iniciativa",
-      "title_en": "Technical description of the initiative",
-      "summary_es": "README/spec de qué se construye, propósito y componentes que procesan PII.",
-      "summary_en": "README/spec of what is built, purpose and components processing PII.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
+      "domain": "preparation",
+      "title_es": "6.3.2: Prepare a PIA plan and determine the necessary resources",
+      "title_en": "6.3.2: Prepare a PIA plan and determine the necessary resources",
+      "summary_es": "ISO/IEC 29134:2023 cl. 6.3.2 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 6.3.2 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 6.3.2 — verify official ISO text (link_only)",
       "evidence_kinds": [
+        "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "spec.md",
-        "Architecture overview",
-        "Purpose statement"
+        "Clause 6.3.2",
+        "Prepare a PIA plan and determine the necessary resources",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
       ]
     },
     {
-      "id": "iso29134-tc-06-pia-metadata-registry",
+      "id": "iso29134-tc-6-3-3",
       "control_id": "iso29134:scope",
-      "domain": "scope",
-      "title_es": "Registro de metadatos de PIA por iniciativa",
-      "title_en": "PIA metadata registry per initiative",
-      "summary_es": "ID de PIA, owner, fechas, estado y enlace a evidencia versionados.",
-      "summary_en": "Versioned PIA id, owner, dates, status and evidence link.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "pia-registry.json",
-        "Status field",
-        "Owner label"
-      ]
-    },
-    {
-      "id": "iso29134-tc-07-stakeholder-contact-hooks",
-      "control_id": "iso29134:stakeholders",
-      "domain": "stakeholders",
-      "title_es": "Hooks de contacto con stakeholders",
-      "title_en": "Stakeholder contact hooks",
-      "summary_es": "Lista técnica de roles a consultar (seguridad, legal, producto, DPO si existe).",
-      "summary_en": "Technical list of roles to consult (security, legal, product, DPO if any).",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "RACI as code",
-        "Reviewer groups",
-        "CODEOWNERS privacy"
-      ]
-    },
-    {
-      "id": "iso29134-tc-08-consultation-record-links",
-      "control_id": "iso29134:stakeholders",
-      "domain": "stakeholders",
-      "title_es": "Registro enlazable de consultas",
-      "title_en": "Linkable consultation records",
-      "summary_es": "Tickets/PRs que documentan feedback de stakeholders en la PIA.",
-      "summary_en": "Tickets/PRs documenting stakeholder feedback in the PIA.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "Linked issues",
-        "Review comments",
-        "Sign-off checklist"
-      ]
-    },
-    {
-      "id": "iso29134-tc-09-pii-element-catalog",
-      "control_id": "iso29134:flows",
-      "domain": "flows",
-      "title_es": "Catálogo de elementos de PII",
-      "title_en": "PII element catalog",
-      "summary_es": "Campos/categorías de PII en esquemas y eventos inventariados.",
-      "summary_en": "PII fields/categories in schemas and events inventoried.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Schema annotations",
-        "PII tags",
-        "Event taxonomy"
-      ]
-    },
-    {
-      "id": "iso29134-tc-10-data-flow-diagram-as-code",
-      "control_id": "iso29134:flows",
-      "domain": "flows",
-      "title_es": "Flujos de PII (diagrama/as-code)",
-      "title_en": "PII flows (diagram/as-code)",
-      "summary_es": "Flujos entre servicios, colas, regiones y terceros representados.",
-      "summary_en": "Flows among services, queues, regions and third parties represented.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "DFD as code",
-        "OpenTelemetry edges",
-        "IaC peer refs"
-      ]
-    },
-    {
-      "id": "iso29134-tc-11-purpose-per-flow",
-      "control_id": "iso29134:flows",
-      "domain": "flows",
-      "title_es": "Finalidad por flujo / dataset",
-      "title_en": "Purpose per flow / dataset",
-      "summary_es": "Finalidades de tratamiento etiquetadas en configs o catálogo de datos.",
-      "summary_en": "Processing purposes tagged in configs or data catalog.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Purpose enums",
-        "Dataset purpose field",
-        "Feature flags by purpose"
-      ]
-    },
-    {
-      "id": "iso29134-tc-12-recipients-thirdparties",
-      "control_id": "iso29134:flows",
-      "domain": "flows",
-      "title_es": "Destinatarios / terceros en flujos",
-      "title_en": "Recipients / third parties in flows",
-      "summary_es": "Destinos externos de PII inventariados (SaaS, APIs, subprocessors).",
-      "summary_en": "External PII destinations inventoried (SaaS, APIs, subprocessors).",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Egress catalog",
-        "Vendor SDK list",
-        "Webhook allowlist"
-      ]
-    },
-    {
-      "id": "iso29134-tc-13-cross-border-region-signals",
-      "control_id": "iso29134:flows",
-      "domain": "flows",
-      "title_es": "Señales de transferencia / región",
-      "title_en": "Transfer / region signals",
-      "summary_es": "Regiones de despliegue y réplicas visibles en IaC para la PIA.",
-      "summary_en": "Deployment regions and replicas visible in IaC for the PIA.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Region tags",
-        "Multi-region DBs",
-        "CDN origins"
-      ]
-    },
-    {
-      "id": "iso29134-tc-14-retention-per-store",
-      "control_id": "iso29134:flows",
-      "domain": "flows",
-      "title_es": "Retención por almacén / dataset",
-      "title_en": "Retention per store / dataset",
-      "summary_es": "TTL/lifecycle por store documentado o configurado.",
-      "summary_en": "TTL/lifecycle per store documented or configured.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
+      "domain": "preparation",
+      "title_es": "6.3.3: Describe what is being assessed",
+      "title_en": "6.3.3: Describe what is being assessed",
+      "summary_es": "ISO/IEC 29134:2023 cl. 6.3.3 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 6.3.3 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 6.3.3 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Lifecycle policies",
-        "TTL indexes",
-        "Retention registry"
+        "Clause 6.3.3",
+        "Describe what is being assessed",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
       ]
     },
     {
-      "id": "iso29134-tc-15-necessity-minimization-signals",
-      "control_id": "iso29134:requirements",
-      "domain": "requirements",
-      "title_es": "Señales de necesidad / minimización",
-      "title_en": "Necessity / minimization signals",
-      "summary_es": "Campos opcionales eliminables; no recolectar PII de más en DTOs/APIs.",
-      "summary_en": "Removable optional fields; do not over-collect PII in DTOs/APIs.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Required vs optional",
-        "Dead columns",
-        "Form audit"
-      ]
-    },
-    {
-      "id": "iso29134-tc-16-lawful-basis-purpose-tags",
-      "control_id": "iso29134:requirements",
-      "domain": "requirements",
-      "title_es": "Etiquetas de base / justificación + finalidad",
-      "title_en": "Lawful-basis / justification + purpose tags",
-      "summary_es": "Pares finalidad/base asociados a flujos (señal técnica, no dictamen legal).",
-      "summary_en": "Purpose/basis pairs associated to flows (technical signal, not legal opinion).",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "lawful_basis fields",
-        "Consent vs contract flags",
-        "Purpose+basis map"
-      ]
-    },
-    {
-      "id": "iso29134-tc-17-privacy-requirements-in-specs",
-      "control_id": "iso29134:requirements",
-      "domain": "requirements",
-      "title_es": "Requisitos de privacidad en specs técnicas",
-      "title_en": "Privacy requirements in technical specs",
-      "summary_es": "Requisitos no funcionales de privacidad versionados (cifrado, retención, acceso).",
-      "summary_en": "Versioned non-functional privacy requirements (encryption, retention, access).",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "NFR section",
-        "Privacy acceptance criteria",
-        "Threat model notes"
-      ]
-    },
-    {
-      "id": "iso29134-tc-18-rights-support-requirements",
-      "control_id": "iso29134:requirements",
-      "domain": "requirements",
-      "title_es": "Requisitos técnicos de derechos del interesado",
-      "title_en": "Technical data-subject rights requirements",
-      "summary_es": "Export/borrado/rectificación previstos en diseño de la iniciativa.",
-      "summary_en": "Export/erasure/rectification planned in initiative design.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "DSAR hooks",
-        "Delete design",
-        "Correction API"
-      ]
-    },
-    {
-      "id": "iso29134-tc-19-threat-vulnerability-register",
-      "control_id": "iso29134:risk",
-      "domain": "risk",
-      "title_es": "Registro técnico de amenazas / vulnerabilidades PII",
-      "title_en": "Technical threat / PII vulnerability register",
-      "summary_es": "Amenazas (acceso indebido, alteración, pérdida) ligadas a componentes.",
-      "summary_en": "Threats (unauthorized access, alteration, loss) linked to components.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "Risk register as code",
-        "STRIDE-privacy notes",
-        "Component mapping"
-      ]
-    },
-    {
-      "id": "iso29134-tc-20-likelihood-impact-fields",
-      "control_id": "iso29134:risk",
-      "domain": "risk",
-      "title_es": "Campos de likelihood / impact por riesgo",
-      "title_en": "Likelihood / impact fields per risk",
-      "summary_es": "Escalas y valores por riesgo almacenados de forma trazable.",
-      "summary_en": "Scales and values per risk stored in a traceable way.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "risk.csv/json",
-        "Score fields",
-        "Scale legend"
-      ]
-    },
-    {
-      "id": "iso29134-tc-21-existing-controls-inventory",
-      "control_id": "iso29134:risk",
-      "domain": "risk",
-      "title_es": "Inventario de controles existentes relevantes",
-      "title_en": "Inventory of relevant existing controls",
-      "summary_es": "Controles técnicos ya desplegados mapeados a riesgos de la PIA.",
-      "summary_en": "Already-deployed technical controls mapped to PIA risks.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Control→risk map",
-        "CCM/ISO refs",
-        "Config evidence paths"
-      ]
-    },
-    {
-      "id": "iso29134-tc-22-residual-risk-tracking",
-      "control_id": "iso29134:risk",
-      "domain": "risk",
-      "title_es": "Seguimiento de riesgo residual",
-      "title_en": "Residual risk tracking",
-      "summary_es": "Riesgo residual y aceptación temporal ticketed con expiry.",
-      "summary_en": "Residual risk and temporary acceptance ticketed with expiry.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "Residual score",
-        "Acceptance tickets",
-        "Expiry dates"
-      ]
-    },
-    {
-      "id": "iso29134-tc-23-access-control-pii",
-      "control_id": "iso29134:treatment",
-      "domain": "treatment",
-      "title_es": "Tratamiento: control de acceso a PII",
-      "title_en": "Treatment: access control to PII",
-      "summary_es": "IAM/RBAC restringe stores y APIs con PII en la iniciativa.",
-      "summary_en": "IAM/RBAC restricts stores and APIs with PII in the initiative.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
+      "id": "iso29134-tc-6-3-4",
+      "control_id": "iso29134:scope",
+      "domain": "preparation",
+      "title_es": "6.3.4: Stakeholder engagement",
+      "title_en": "6.3.4: Stakeholder engagement",
+      "summary_es": "ISO/IEC 29134:2023 cl. 6.3.4 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 6.3.4 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 6.3.4 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Scoped IAM",
-        "Authz tests",
-        "No public PII stores"
+        "Clause 6.3.4",
+        "Stakeholder engagement",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
       ]
     },
     {
-      "id": "iso29134-tc-24-encryption-pii",
-      "control_id": "iso29134:treatment",
-      "domain": "treatment",
-      "title_es": "Tratamiento: cifrado de PII",
-      "title_en": "Treatment: PII encryption",
-      "summary_es": "Cifrado en reposo/tránsito para datos personales de la iniciativa.",
-      "summary_en": "Encryption at rest/in transit for the initiative's personal data.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "CMEK",
-        "TLS",
-        "Field encryption where used"
-      ]
-    },
-    {
-      "id": "iso29134-tc-25-logging-minimization",
-      "control_id": "iso29134:treatment",
-      "domain": "treatment",
-      "title_es": "Tratamiento: minimización en logs",
-      "title_en": "Treatment: log minimization",
-      "summary_es": "Logs/traces sin PII/secretos innecesarios; redaction configurada.",
-      "summary_en": "Logs/traces without unnecessary PII/secrets; redaction configured.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
+      "id": "iso29134-tc-6-4-1",
+      "control_id": "iso29134:flows",
+      "domain": "perform",
+      "title_es": "6.4.1: Identify information flows of PII",
+      "title_en": "6.4.1: Identify information flows of PII",
+      "summary_es": "ISO/IEC 29134:2023 cl. 6.4.1 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 6.4.1 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 6.4.1 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "code",
         "infrastructure"
       ],
       "verify_hints": [
-        "Log scrubbers",
-        "Allowlisted fields",
-        "APM filters"
+        "Clause 6.4.1",
+        "Identify information flows of PII",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
       ]
     },
     {
-      "id": "iso29134-tc-26-retention-erasure-jobs",
-      "control_id": "iso29134:treatment",
-      "domain": "treatment",
-      "title_es": "Tratamiento: retención / borrado",
-      "title_en": "Treatment: retention / erasure",
-      "summary_es": "Jobs TTL/borrado o anonimización alineados al tratamiento planificado.",
-      "summary_en": "TTL/erasure or anonymization jobs aligned to planned treatment.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
+      "id": "iso29134-tc-6-4-2",
+      "control_id": "iso29134:flows",
+      "domain": "perform",
+      "title_es": "6.4.2: Analyse the implications of the use case",
+      "title_en": "6.4.2: Analyse the implications of the use case",
+      "summary_es": "ISO/IEC 29134:2023 cl. 6.4.2 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 6.4.2 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 6.4.2 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "code",
         "infrastructure"
       ],
       "verify_hints": [
-        "TTL",
-        "Delete pipeline",
-        "Lifecycle policies"
+        "Clause 6.4.2",
+        "Analyse the implications of the use case",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
       ]
     },
     {
-      "id": "iso29134-tc-27-pseudonymization-tokenization",
-      "control_id": "iso29134:treatment",
-      "domain": "treatment",
-      "title_es": "Tratamiento: seudonimización / tokenización",
-      "title_en": "Treatment: pseudonymization / tokenization",
-      "summary_es": "IDs tokenizados o separados de identidad directa cuando el riesgo lo pide.",
-      "summary_en": "Tokenized IDs or separation from direct identity when risk requires.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Token vault",
-        "HMAC IDs",
-        "Separate ID store"
-      ]
-    },
-    {
-      "id": "iso29134-tc-28-purpose-limitation-enforcement",
-      "control_id": "iso29134:treatment",
-      "domain": "treatment",
-      "title_es": "Tratamiento: limitación de finalidad",
-      "title_en": "Treatment: purpose limitation",
-      "summary_es": "Uso de PII acotado por finalidad en código (no reutilizar sin control).",
-      "summary_en": "PII use bounded by purpose in code (no uncontrolled reuse).",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Purpose-scoped clients",
-        "Feature gates",
-        "Separate stores"
-      ]
-    },
-    {
-      "id": "iso29134-tc-29-dsar-export-erasure",
-      "control_id": "iso29134:treatment",
-      "domain": "treatment",
-      "title_es": "Tratamiento: export / borrado del interesado",
-      "title_en": "Treatment: subject export / erasure",
-      "summary_es": "Pipelines técnicos de acceso/exportación y eliminación para la iniciativa.",
-      "summary_en": "Technical access/export and deletion pipelines for the initiative.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Export API",
-        "Delete cascade",
-        "Subject aggregator"
-      ]
-    },
-    {
-      "id": "iso29134-tc-30-consent-preference-hooks",
-      "control_id": "iso29134:treatment",
-      "domain": "treatment",
-      "title_es": "Tratamiento: consentimiento / preferencias",
-      "title_en": "Treatment: consent / preferences",
-      "summary_es": "Preferencias versionadas consultables si el tratamiento depende de ellas.",
-      "summary_en": "Versioned queryable preferences if processing depends on them.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Consent store",
-        "CMP integration",
-        "Preference API"
-      ]
-    },
-    {
-      "id": "iso29134-tc-31-thirdparty-least-privilege",
-      "control_id": "iso29134:treatment",
-      "domain": "treatment",
-      "title_es": "Tratamiento: mínimo privilegio a terceros",
-      "title_en": "Treatment: third-party least privilege",
-      "summary_es": "Integraciones con alcance mínimo y rotación hacia destinatarios de PII.",
-      "summary_en": "Minimal-scope rotatable integrations toward PII recipients.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "Scoped OAuth",
-        "Key rotation",
-        "Egress allowlist"
-      ]
-    },
-    {
-      "id": "iso29134-tc-32-monitoring-alerting-pii",
-      "control_id": "iso29134:treatment",
-      "domain": "treatment",
-      "title_es": "Tratamiento: monitoreo/alertas sobre PII",
-      "title_en": "Treatment: monitoring/alerting on PII",
-      "summary_es": "Alertas de acceso anómalo, exfiltración o fallos de borrado.",
-      "summary_en": "Alerts for anomalous access, exfiltration or deletion failures.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "SIEM rules",
-        "Export quotas",
-        "Deletion job alerts"
-      ]
-    },
-    {
-      "id": "iso29134-tc-33-treatment-actions-tickets",
-      "control_id": "iso29134:treatment-plan",
-      "domain": "treatment-plan",
-      "title_es": "Acciones de tratamiento en tickets trazables",
-      "title_en": "Treatment actions in traceable tickets",
-      "summary_es": "Cada medida del plan con owner, due date y enlace a PR/config.",
-      "summary_en": "Each plan measure with owner, due date and PR/config link.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "Treatment board",
-        "Linked PRs",
-        "Due dates"
-      ]
-    },
-    {
-      "id": "iso29134-tc-34-implementation-verification",
-      "control_id": "iso29134:treatment-plan",
-      "domain": "treatment-plan",
-      "title_es": "Verificación de implementación de medidas",
-      "title_en": "Verification of measure implementation",
-      "summary_es": "Evidencia de que el control técnico quedó desplegado (test, config, screenshot meta).",
-      "summary_en": "Evidence the technical control was deployed (test, config, screenshot meta).",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
+      "id": "iso29134-tc-6-4-3",
+      "control_id": "iso29134:flows",
+      "domain": "perform",
+      "title_es": "6.4.3: Determine the relevant privacy safeguarding requirements",
+      "title_en": "6.4.3: Determine the relevant privacy safeguarding requirements",
+      "summary_es": "ISO/IEC 29134:2023 cl. 6.4.3 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 6.4.3 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 6.4.3 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "code",
         "infrastructure"
       ],
       "verify_hints": [
-        "Test evidence",
-        "Config diff",
-        "Deploy audit"
+        "Clause 6.4.3",
+        "Determine the relevant privacy safeguarding requirements",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
       ]
     },
     {
-      "id": "iso29134-tc-35-effectiveness-metrics",
-      "control_id": "iso29134:treatment-plan",
-      "domain": "treatment-plan",
-      "title_es": "Métricas de eficacia de medidas",
-      "title_en": "Measure effectiveness metrics",
-      "summary_es": "Telemetría que muestra que la medida opera (p. ej. tasa de borrado, MFA coverage).",
-      "summary_en": "Telemetry showing the measure operates (e.g. deletion rate, MFA coverage).",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "infrastructure",
-        "application"
-      ],
-      "verify_hints": [
-        "Control KPIs",
-        "Coverage dashboards",
-        "Failed-job alerts"
-      ]
-    },
-    {
-      "id": "iso29134-tc-36-pia-report-artifact-path",
-      "control_id": "iso29134:report",
-      "domain": "report",
-      "title_es": "Artefacto de informe PIA versionado",
-      "title_en": "Versioned PIA report artifact",
-      "summary_es": "Informe o paquete PIA en repo/storage con versión y hash.",
-      "summary_en": "PIA report or pack in repo/storage with version and hash.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "reports/pia/",
-        "Version tag",
-        "Checksum"
-      ]
-    },
-    {
-      "id": "iso29134-tc-37-public-summary-hook",
-      "control_id": "iso29134:report",
-      "domain": "report",
-      "title_es": "Hook de resumen público (si aplica)",
-      "title_en": "Public summary hook (if applicable)",
-      "summary_es": "Resumen no sensible publicable o enlazable cuando la organización lo decida.",
-      "summary_en": "Non-sensitive publishable/linkable summary when the organization decides.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
+      "id": "iso29134-tc-6-4-4",
+      "control_id": "iso29134:flows",
+      "domain": "perform",
+      "title_es": "6.4.4: Assess privacy risk",
+      "title_en": "6.4.4: Assess privacy risk",
+      "summary_es": "ISO/IEC 29134:2023 cl. 6.4.4 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 6.4.4 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 6.4.4 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "code",
-        "application"
+        "infrastructure"
       ],
       "verify_hints": [
-        "Public summary md",
-        "Trust center link",
-        "Redaction checklist"
+        "Clause 6.4.4",
+        "Assess privacy risk",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
       ]
     },
     {
-      "id": "iso29134-tc-38-risk-treatment-appendix",
-      "control_id": "iso29134:report",
-      "domain": "report",
-      "title_es": "Apéndice técnico de riesgos y tratamiento",
-      "title_en": "Technical risks and treatment appendix",
-      "summary_es": "Tabla riesgos→controles→estado exportable junto al informe.",
-      "summary_en": "Exportable risks→controls→status table alongside the report.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
+      "id": "iso29134-tc-6-4-5",
+      "control_id": "iso29134:flows",
+      "domain": "perform",
+      "title_es": "6.4.5: Prepare for treating privacy risks",
+      "title_en": "6.4.5: Prepare for treating privacy risks",
+      "summary_es": "ISO/IEC 29134:2023 cl. 6.4.5 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 6.4.5 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 6.4.5 — verify official ISO text (link_only)",
       "evidence_kinds": [
-        "code"
+        "code",
+        "infrastructure"
       ],
       "verify_hints": [
-        "Appendix JSON/CSV",
-        "Status column",
-        "Evidence links"
+        "Clause 6.4.5",
+        "Prepare for treating privacy risks",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
       ]
     },
     {
-      "id": "iso29134-tc-39-periodic-pia-refresh",
+      "id": "iso29134-tc-6-5-1",
       "control_id": "iso29134:review",
-      "domain": "review",
-      "title_es": "Refresco periódico de PIA",
-      "title_en": "Periodic PIA refresh",
-      "summary_es": "Cadencia o job que recuerda revisar PIAs vigentes.",
-      "summary_en": "Cadence or job reminding to review live PIAs.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Review calendar",
-        "Expiry alerts",
-        "Stale PIA detector"
-      ]
-    },
-    {
-      "id": "iso29134-tc-40-change-triggered-update",
-      "control_id": "iso29134:review",
-      "domain": "review",
-      "title_es": "Actualización de PIA por cambio significativo",
-      "title_en": "PIA update on significant change",
-      "summary_es": "Triggers cuando cambian modelo de datos, terceros, región o finalidad.",
-      "summary_en": "Triggers when data model, third parties, region or purpose change.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Schema diff alerts",
-        "Vendor change PR label",
-        "Region change hooks"
-      ]
-    },
-    {
-      "id": "iso29134-tc-41-audit-trail-of-pia-updates",
-      "control_id": "iso29134:review",
-      "domain": "review",
-      "title_es": "Audit trail de actualizaciones de PIA",
-      "title_en": "Audit trail of PIA updates",
-      "summary_es": "Historial git/tickets de cambios al informe y al registro de riesgos.",
-      "summary_en": "Git/ticket history of changes to the report and risk register.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "Git history",
-        "Changelog",
-        "Signed-off reviews"
-      ]
-    },
-    {
-      "id": "iso29134-tc-42-data-subject-types",
-      "control_id": "iso29134:flows",
-      "domain": "flows",
-      "title_es": "Tipos de interesados modelados",
-      "title_en": "Modeled data-subject types",
-      "summary_es": "Roles/tipos de persona distinguibles en el modelo de datos de la iniciativa.",
-      "summary_en": "Distinguishable person roles/types in the initiative data model.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Subject type enums",
-        "Tenant vs user",
-        "Employee vs customer"
-      ]
-    },
-    {
-      "id": "iso29134-tc-43-architecture-privacy-leads",
-      "control_id": "iso29134:risk",
-      "domain": "risk",
-      "title_es": "Leads de privacidad desde arquitectura",
-      "title_en": "Privacy leads from architecture",
-      "summary_es": "Hallazgos de diseño (logs con PII, data lake compartido, tenancy débil) como inputs de riesgo.",
-      "summary_en": "Design findings (PII in logs, shared data lake, weak tenancy) as risk inputs.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Shared tenancy",
-        "Wide events",
-        "Public buckets"
-      ]
-    },
-    {
-      "id": "iso29134-tc-44-secure-defaults-in-templates",
-      "control_id": "iso29134:treatment",
-      "domain": "treatment",
-      "title_es": "Defaults seguros en plantillas de la iniciativa",
-      "title_en": "Secure defaults in initiative templates",
-      "summary_es": "Plantillas IaC/app con deny-by-default para PII.",
-      "summary_en": "IaC/app templates deny-by-default for PII.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
+      "domain": "follow-up",
+      "title_es": "6.5.1: Prepare the report",
+      "title_en": "6.5.1: Prepare the report",
+      "summary_es": "ISO/IEC 29134:2023 cl. 6.5.1 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 6.5.1 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 6.5.1 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Secure modules",
-        "Default private",
-        "Policy checks"
+        "Clause 6.5.1",
+        "Prepare the report",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
       ]
     },
     {
-      "id": "iso29134-tc-45-env-separation-prod-pii",
-      "control_id": "iso29134:treatment",
-      "domain": "treatment",
-      "title_es": "Separación de entornos / PII de prod",
-      "title_en": "Environment separation / prod PII",
-      "summary_es": "No PII real de prod en non-prod sin ofuscación.",
-      "summary_en": "No real prod PII in non-prod without obfuscation.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
+      "id": "iso29134-tc-6-5-2",
+      "control_id": "iso29134:review",
+      "domain": "follow-up",
+      "title_es": "6.5.2: Publication",
+      "title_en": "6.5.2: Publication",
+      "summary_es": "ISO/IEC 29134:2023 cl. 6.5.2 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 6.5.2 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 6.5.2 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Masked ETL",
-        "Synthetic fixtures",
-        "Env-scoped creds"
+        "Clause 6.5.2",
+        "Publication",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
       ]
     },
     {
-      "id": "iso29134-tc-46-dpo-privacy-role-routing",
-      "control_id": "iso29134:stakeholders",
-      "domain": "stakeholders",
-      "title_es": "Routing a rol de privacidad / DPO (si existe)",
-      "title_en": "Routing to privacy role / DPO (if any)",
-      "summary_es": "Asignación automática de revisores de privacidad en PRs de alto riesgo.",
-      "summary_en": "Automatic assignment of privacy reviewers on high-risk PRs.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
+      "id": "iso29134-tc-6-5-3",
+      "control_id": "iso29134:review",
+      "domain": "follow-up",
+      "title_es": "6.5.3: Implement privacy risk treatment plans",
+      "title_en": "6.5.3: Implement privacy risk treatment plans",
+      "summary_es": "ISO/IEC 29134:2023 cl. 6.5.3 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 6.5.3 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 6.5.3 — verify official ISO text (link_only)",
       "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Clause 6.5.3",
+        "Implement privacy risk treatment plans",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-6-5-4",
+      "control_id": "iso29134:review",
+      "domain": "follow-up",
+      "title_es": "6.5.4: Review and/or audit of the PIA",
+      "title_en": "6.5.4: Review and/or audit of the PIA",
+      "summary_es": "ISO/IEC 29134:2023 cl. 6.5.4 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 6.5.4 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 6.5.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "CODEOWNERS privacy",
-        "Reviewer bots",
-        "Label routing"
+        "Clause 6.5.4",
+        "Review and/or audit of the PIA",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
       ]
     },
     {
-      "id": "iso29134-tc-47-evidence-pack-redaction",
+      "id": "iso29134-tc-6-5-5",
+      "control_id": "iso29134:review",
+      "domain": "follow-up",
+      "title_es": "6.5.5: Reflect changes to the process",
+      "title_en": "6.5.5: Reflect changes to the process",
+      "summary_es": "ISO/IEC 29134:2023 cl. 6.5.5 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 6.5.5 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 6.5.5 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Clause 6.5.5",
+        "Reflect changes to the process",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-7-1",
       "control_id": "iso29134:report",
       "domain": "report",
-      "title_es": "Redacción de secretos en paquete de evidencia PIA",
-      "title_en": "Secret redaction in PIA evidence pack",
-      "summary_es": "Evidencias sin secretos/PII innecesaria antes de compartir el informe.",
-      "summary_en": "Evidence without secrets/unnecessary PII before sharing the report.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
+      "title_es": "7.1: PIA report — General",
+      "title_en": "7.1: PIA report — General",
+      "summary_es": "ISO/IEC 29134:2023 cl. 7.1 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 7.1 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 7.1 — verify official ISO text (link_only)",
       "evidence_kinds": [
+        "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Redaction checklist",
-        "Secret scan on pack",
-        "Sanitized exports"
+        "Clause 7.1",
+        "PIA report — General",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
       ]
     },
     {
-      "id": "iso29134-tc-48-out-of-scope-exclusions-recorded",
-      "control_id": "iso29134:scope",
-      "domain": "scope",
-      "title_es": "Exclusiones de alcance registradas",
-      "title_en": "Recorded out-of-scope exclusions",
-      "summary_es": "Qué sistemas/flujos quedan fuera de esta PIA y por qué (trazable).",
-      "summary_en": "Which systems/flows are outside this PIA and why (traceable).",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
+      "id": "iso29134-tc-7-2",
+      "control_id": "iso29134:report",
+      "domain": "report",
+      "title_es": "7.2: Report structure",
+      "title_en": "7.2: Report structure",
+      "summary_es": "ISO/IEC 29134:2023 cl. 7.2 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 7.2 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 7.2 — verify official ISO text (link_only)",
       "evidence_kinds": [
+        "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "exclusions.md",
-        "Justification field",
-        "Owner"
+        "Clause 7.2",
+        "Report structure",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
       ]
     },
     {
-      "id": "iso29134-tc-49-compensating-controls-noted",
-      "control_id": "iso29134:treatment-plan",
-      "domain": "treatment-plan",
-      "title_es": "Controles compensatorios anotados",
-      "title_en": "Noted compensating controls",
-      "summary_es": "Si un control ideal no aplica, compensatorio técnico documentado.",
-      "summary_en": "If an ideal control does not apply, technical compensating control documented.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
+      "id": "iso29134-tc-7-3-1",
+      "control_id": "iso29134:report",
+      "domain": "report-scope",
+      "title_es": "7.3.1: Process under evaluation",
+      "title_en": "7.3.1: Process under evaluation",
+      "summary_es": "ISO/IEC 29134:2023 cl. 7.3.1 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 7.3.1 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 7.3.1 — verify official ISO text (link_only)",
       "evidence_kinds": [
+        "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Compensating field",
-        "Linked config",
-        "Review date"
+        "Clause 7.3.1",
+        "Process under evaluation",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
       ]
     },
     {
-      "id": "iso29134-tc-50-screening-questionnaire-automation",
-      "control_id": "iso29134:pia",
-      "domain": "threshold",
-      "title_es": "Automatización de cuestionario de screening PIA",
-      "title_en": "Automated PIA screening questionnaire",
-      "summary_es": "Formulario/CLI que captura respuestas de umbral y abre ticket PIA si aplica.",
-      "summary_en": "Form/CLI capturing threshold answers and opening a PIA ticket if needed.",
-      "citation": "ISO/IEC 29134 — Privacy impact assessment guidance — verify official ISO text (link_only); tech evidence for PIA process — not a certification",
+      "id": "iso29134-tc-7-3-2",
+      "control_id": "iso29134:report",
+      "domain": "report-scope",
+      "title_es": "7.3.2: Risk criteria",
+      "title_en": "7.3.2: Risk criteria",
+      "summary_es": "ISO/IEC 29134:2023 cl. 7.3.2 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 7.3.2 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 7.3.2 — verify official ISO text (link_only)",
       "evidence_kinds": [
+        "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Screening form",
-        "Bot opens ticket",
-        "Answer archive"
+        "Clause 7.3.2",
+        "Risk criteria",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-7-3-3",
+      "control_id": "iso29134:report",
+      "domain": "report-scope",
+      "title_es": "7.3.3: Resources and people involved",
+      "title_en": "7.3.3: Resources and people involved",
+      "summary_es": "ISO/IEC 29134:2023 cl. 7.3.3 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 7.3.3 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 7.3.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Clause 7.3.3",
+        "Resources and people involved",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-7-3-4",
+      "control_id": "iso29134:report",
+      "domain": "report-scope",
+      "title_es": "7.3.4: Stakeholder consultation",
+      "title_en": "7.3.4: Stakeholder consultation",
+      "summary_es": "ISO/IEC 29134:2023 cl. 7.3.4 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 7.3.4 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 7.3.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Clause 7.3.4",
+        "Stakeholder consultation",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-7-4",
+      "control_id": "iso29134:report",
+      "domain": "report",
+      "title_es": "7.4: Privacy requirements",
+      "title_en": "7.4: Privacy requirements",
+      "summary_es": "ISO/IEC 29134:2023 cl. 7.4 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 7.4 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 7.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Clause 7.4",
+        "Privacy requirements",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-7-5-1",
+      "control_id": "iso29134:risk",
+      "domain": "report-risk",
+      "title_es": "7.5.1: Risk sources",
+      "title_en": "7.5.1: Risk sources",
+      "summary_es": "ISO/IEC 29134:2023 cl. 7.5.1 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 7.5.1 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 7.5.1 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Clause 7.5.1",
+        "Risk sources",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-7-5-2",
+      "control_id": "iso29134:risk",
+      "domain": "report-risk",
+      "title_es": "7.5.2: Threats and their likelihood",
+      "title_en": "7.5.2: Threats and their likelihood",
+      "summary_es": "ISO/IEC 29134:2023 cl. 7.5.2 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 7.5.2 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 7.5.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Clause 7.5.2",
+        "Threats and their likelihood",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-7-5-3",
+      "control_id": "iso29134:risk",
+      "domain": "report-risk",
+      "title_es": "7.5.3: Consequences and their level of impact",
+      "title_en": "7.5.3: Consequences and their level of impact",
+      "summary_es": "ISO/IEC 29134:2023 cl. 7.5.3 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 7.5.3 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 7.5.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Clause 7.5.3",
+        "Consequences and their level of impact",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-7-5-4",
+      "control_id": "iso29134:risk",
+      "domain": "report-risk",
+      "title_es": "7.5.4: Risk evaluation",
+      "title_en": "7.5.4: Risk evaluation",
+      "summary_es": "ISO/IEC 29134:2023 cl. 7.5.4 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 7.5.4 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 7.5.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Clause 7.5.4",
+        "Risk evaluation",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-7-5-5",
+      "control_id": "iso29134:risk",
+      "domain": "report-risk",
+      "title_es": "7.5.5: Compliance analysis",
+      "title_en": "7.5.5: Compliance analysis",
+      "summary_es": "ISO/IEC 29134:2023 cl. 7.5.5 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 7.5.5 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 7.5.5 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Clause 7.5.5",
+        "Compliance analysis",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-7-6",
+      "control_id": "iso29134:report",
+      "domain": "report",
+      "title_es": "7.6: Risk treatment plan",
+      "title_en": "7.6: Risk treatment plan",
+      "summary_es": "ISO/IEC 29134:2023 cl. 7.6 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 7.6 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 7.6 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Clause 7.6",
+        "Risk treatment plan",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-7-7",
+      "control_id": "iso29134:report",
+      "domain": "report",
+      "title_es": "7.7: Conclusion and decisions",
+      "title_en": "7.7: Conclusion and decisions",
+      "summary_es": "ISO/IEC 29134:2023 cl. 7.7 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 7.7 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 7.7 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Clause 7.7",
+        "Conclusion and decisions",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
+      ]
+    },
+    {
+      "id": "iso29134-tc-7-8",
+      "control_id": "iso29134:report",
+      "domain": "report",
+      "title_es": "7.8: PIA public summary",
+      "title_en": "7.8: PIA public summary",
+      "summary_es": "ISO/IEC 29134:2023 cl. 7.8 — evidencia de readiness técnica/proceso PIA; texto ISO link_only.",
+      "summary_en": "ISO/IEC 29134:2023 cl. 7.8 — technical/process PIA readiness evidence; ISO text link_only.",
+      "citation": "ISO/IEC 29134:2023 clause 7.8 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Clause 7.8",
+        "PIA public summary",
+        "Map engineering artifacts to PIA process; not a legal DPIA opinion"
       ]
     }
   ],
@@ -1107,5 +853,5 @@
       "citation": "Project critical rules — investigation aids only"
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point technical evidence readiness for PIA processes inspired by ISO/IEC 29134 themes. Paid ISO text is link_only — verify against official ISO/IEC 29134. This engine does not issue certificates or legal DPIA opinions."
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point 1:1 against ISO/IEC 29134:2023 clause titles (link_only)."
 }

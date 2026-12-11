@@ -1,1030 +1,3010 @@
 {
   "id": "cis-controls",
   "display_name": "CIS Controls",
-  "user_label_es": "CIS Controls v8.1 — defensas técnicas prioritarias",
-  "user_label_en": "CIS Controls v8.1 — prioritized technical defenses",
+  "user_label_es": "CIS Controls v8.1 — Safeguards 1:1",
+  "user_label_en": "CIS Controls v8.1 — Safeguards 1:1",
   "type": "guidance",
   "canonical_url": "https://www.cisecurity.org/controls",
-  "citation": "CIS Controls v8.1 — verify official CIS text (link_only); tech-scope readiness only",
+  "citation": "CIS Controls v8.1 — 1:1 safeguards (titles from public listings; verify official CIS text, link_only)",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source": "standards_body",
   "baseline": false,
-  "version": "research-v3-tech-scope-point-by-point-cis81",
+  "version": "research-v4-1to1-cis81",
   "version_check_url": "https://www.cisecurity.org/controls",
   "tech_scope": true,
   "report_mode": "point_by_point",
-  "applicability": "Alcance técnico: verificación punto a punto de señales ingenieriles alineadas a CIS Controls v8.1 (énfasis Safeguards implementables en código/infra; IG1–IG3 representativo, no los 153 Safeguards uno a uno). No es certificación CIS ni evaluación formal de Implementation Group. Texto CIS es link_only — verificar Safeguards oficiales. Fuera de alcance: Control 14 (awareness/training documental), governance puramente organizacional y pruebas físicas de sitio.",
+  "applicability": "Alcance 1:1: un tech_check por cada Safeguard CIS Controls v8.1 (153 safeguards). Control 14 (awareness) es mayormente documental. Texto CIS es link_only — verificar Safeguards oficiales. No asigna IG ni certifica.",
   "controls": [
     {
       "id": "cis:inventory",
-      "title": "CIS 1 Enterprise asset inventory",
-      "summary": "Inventory and control of enterprise assets (legacy id cis:inventory)."
+      "title": "CIS 1 Inventory and Control of Enterprise Assets",
+      "summary": "CIS Controls v8.1 Control 1 safeguards."
     },
     {
-      "id": "cis:software",
-      "title": "CIS 2 Software assets",
-      "summary": "Inventory and control of software assets."
+      "id": "cis:c02",
+      "title": "CIS 2 Inventory and Control of Software Assets",
+      "summary": "CIS Controls v8.1 Control 2 safeguards."
     },
     {
-      "id": "cis:data",
-      "title": "CIS 3 Data protection",
-      "summary": "Sensitive data inventory, access, crypto, retention."
+      "id": "cis:c03",
+      "title": "CIS 3 Data Protection",
+      "summary": "CIS Controls v8.1 Control 3 safeguards."
     },
     {
-      "id": "cis:secure-config",
-      "title": "CIS 4 Secure configuration",
-      "summary": "Hardening baselines and config drift control."
+      "id": "cis:c04",
+      "title": "CIS 4 Secure Configuration of Enterprise Assets and Software",
+      "summary": "CIS Controls v8.1 Control 4 safeguards."
     },
     {
-      "id": "cis:accounts",
-      "title": "CIS 5 Account management",
-      "summary": "Account inventory, lifecycle and admin separation."
+      "id": "cis:c05",
+      "title": "CIS 5 Account Management",
+      "summary": "CIS Controls v8.1 Control 5 safeguards."
     },
     {
-      "id": "cis:access",
-      "title": "CIS 6 Access control",
-      "summary": "MFA, least privilege and service auth."
+      "id": "cis:c06",
+      "title": "CIS 6 Access Control Management",
+      "summary": "CIS Controls v8.1 Control 6 safeguards."
     },
     {
-      "id": "cis:vuln",
-      "title": "CIS 7 Vulnerability management",
-      "summary": "Scanning, patching and exception tracking."
+      "id": "cis:c07",
+      "title": "CIS 7 Continuous Vulnerability Management",
+      "summary": "CIS Controls v8.1 Control 7 safeguards."
     },
     {
-      "id": "cis:logging",
-      "title": "CIS 8 Audit log management",
-      "summary": "Collection, centralization, protection and alerting."
+      "id": "cis:c08",
+      "title": "CIS 8 Audit Log Management",
+      "summary": "CIS Controls v8.1 Control 8 safeguards."
     },
     {
-      "id": "cis:email-web",
-      "title": "CIS 9 Email and browser",
-      "summary": "Email auth DNS and browser/web hardening signals."
+      "id": "cis:c09",
+      "title": "CIS 9 Email and Web Browser Protections",
+      "summary": "CIS Controls v8.1 Control 9 safeguards."
     },
     {
-      "id": "cis:malware",
-      "title": "CIS 10 Malware defenses",
-      "summary": "Endpoint and workload malware defenses."
+      "id": "cis:c10",
+      "title": "CIS 10 Malware Defenses",
+      "summary": "CIS Controls v8.1 Control 10 safeguards."
     },
     {
-      "id": "cis:recovery",
-      "title": "CIS 11 Data recovery",
-      "summary": "Backups, protection and restore testing."
+      "id": "cis:c11",
+      "title": "CIS 11 Data Recovery",
+      "summary": "CIS Controls v8.1 Control 11 safeguards."
     },
     {
-      "id": "cis:network-infra",
-      "title": "CIS 12 Network infrastructure",
-      "summary": "Network inventory, admin access and hardening."
+      "id": "cis:c12",
+      "title": "CIS 12 Network Infrastructure Management",
+      "summary": "CIS Controls v8.1 Control 12 safeguards."
     },
     {
-      "id": "cis:network-monitor",
-      "title": "CIS 13 Network monitoring",
-      "summary": "Flow logs, IDS signals and egress control."
+      "id": "cis:c13",
+      "title": "CIS 13 Network Monitoring and Defense",
+      "summary": "CIS Controls v8.1 Control 13 safeguards."
     },
     {
-      "id": "cis:providers",
-      "title": "CIS 15 Service providers",
-      "summary": "Provider inventory and least privilege."
+      "id": "cis:c14",
+      "title": "CIS 14 Security Awareness and Skills Training",
+      "summary": "CIS Controls v8.1 Control 14 safeguards."
     },
     {
-      "id": "cis:appsec",
-      "title": "CIS 16 Application security",
-      "summary": "SDLC gates, dependencies and app hardening."
+      "id": "cis:c15",
+      "title": "CIS 15 Service Provider Management",
+      "summary": "CIS Controls v8.1 Control 15 safeguards."
     },
     {
-      "id": "cis:incident",
-      "title": "CIS 17 Incident response",
-      "summary": "Detection routing and containment playbooks."
+      "id": "cis:c16",
+      "title": "CIS 16 Application Software Security",
+      "summary": "CIS Controls v8.1 Control 16 safeguards."
     },
     {
-      "id": "cis:pentest",
-      "title": "CIS 18 Penetration testing",
-      "summary": "Security testing cadence and finding closure."
+      "id": "cis:c17",
+      "title": "CIS 17 Incident Response Management",
+      "summary": "CIS Controls v8.1 Control 17 safeguards."
+    },
+    {
+      "id": "cis:c18",
+      "title": "CIS 18 Penetration Testing",
+      "summary": "CIS Controls v8.1 Control 18 safeguards."
     }
   ],
   "tech_checks": [
     {
-      "id": "cis-tc-01-enterprise-asset-inventory",
+      "id": "cis-tc-1-1",
       "control_id": "cis:inventory",
-      "domain": "assets",
-      "title_es": "Inventario de activos empresariales",
-      "title_en": "Enterprise asset inventory",
-      "summary_es": "Inventario técnico de hosts, VMs, contenedores, cuentas cloud y dispositivos en alcance.",
-      "summary_en": "Technical inventory of hosts, VMs, containers, cloud accounts and in-scope devices.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "domain": "cis-01",
+      "title_es": "CIS 1.1: Establish and Maintain Detailed Enterprise Asset Inventory",
+      "title_en": "CIS 1.1: Establish and Maintain Detailed Enterprise Asset Inventory",
+      "summary_es": "CIS Controls v8.1 Safeguard 1.1 — Establish and Maintain Detailed Enterprise Asset Inventory",
+      "summary_en": "CIS Controls v8.1 Safeguard 1.1 — Establish and Maintain Detailed Enterprise Asset Inventory",
+      "citation": "CIS Controls v8.1 Safeguard 1.1 — verify official CIS text (link_only)",
       "evidence_kinds": [
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "CMDB/as-code",
-        "Cloud resource inventory",
-        "Ownership tags"
+        "Safeguard 1.1",
+        "Control 1: Inventory and Control of Enterprise Assets",
+        "Verify against official CIS Safeguard text"
       ]
     },
     {
-      "id": "cis-tc-02-unauthorized-asset-detection",
+      "id": "cis-tc-1-2",
       "control_id": "cis:inventory",
-      "domain": "assets",
-      "title_es": "Detección de activos no autorizados",
-      "title_en": "Unauthorized asset detection",
-      "summary_es": "Señales de activos desconocidos en red/cloud frente al inventario aprobado.",
-      "summary_en": "Signals of unknown network/cloud assets versus the approved inventory.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "domain": "cis-01",
+      "title_es": "CIS 1.2: Address Unauthorized Assets",
+      "title_en": "CIS 1.2: Address Unauthorized Assets",
+      "summary_es": "CIS Controls v8.1 Safeguard 1.2 — Address Unauthorized Assets",
+      "summary_en": "CIS Controls v8.1 Safeguard 1.2 — Address Unauthorized Assets",
+      "citation": "CIS Controls v8.1 Safeguard 1.2 — verify official CIS text (link_only)",
       "evidence_kinds": [
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "ASM/discovery",
-        "DHCP/cloud drift",
-        "Untracked resource alerts"
+        "Safeguard 1.2",
+        "Control 1: Inventory and Control of Enterprise Assets",
+        "Verify against official CIS Safeguard text"
       ]
     },
     {
-      "id": "cis-tc-03-asset-ownership",
+      "id": "cis-tc-1-3",
       "control_id": "cis:inventory",
-      "domain": "assets",
-      "title_es": "Propiedad / responsable de cada activo",
-      "title_en": "Ownership / accountable party per asset",
-      "summary_es": "Tags de owner/team en servicios y recursos críticos.",
-      "summary_en": "Owner/team tags on critical services and resources.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "domain": "cis-01",
+      "title_es": "CIS 1.3: Utilize an Active Discovery Tool",
+      "title_en": "CIS 1.3: Utilize an Active Discovery Tool",
+      "summary_es": "CIS Controls v8.1 Safeguard 1.3 — Utilize an Active Discovery Tool",
+      "summary_en": "CIS Controls v8.1 Safeguard 1.3 — Utilize an Active Discovery Tool",
+      "citation": "CIS Controls v8.1 Safeguard 1.3 — verify official CIS text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "owner labels",
-        "CODEOWNERS",
-        "Service catalog"
+        "Safeguard 1.3",
+        "Control 1: Inventory and Control of Enterprise Assets",
+        "Verify against official CIS Safeguard text"
       ]
     },
     {
-      "id": "cis-tc-04-software-inventory",
-      "control_id": "cis:software",
-      "domain": "software",
-      "title_es": "Inventario de software / paquetes",
-      "title_en": "Software / package inventory",
-      "summary_es": "Lockfiles, imágenes y paquetes instalados inventariados por servicio.",
-      "summary_en": "Lockfiles, images and installed packages inventoried per service.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "SBOM",
-        "package lock",
-        "Image SBOM"
-      ]
-    },
-    {
-      "id": "cis-tc-05-unauthorized-software",
-      "control_id": "cis:software",
-      "domain": "software",
-      "title_es": "Software no autorizado / no soportado",
-      "title_en": "Unauthorized / unsupported software",
-      "summary_es": "Allowlists o detección de paquetes/imágenes no aprobados o EOL.",
-      "summary_en": "Allowlists or detection of unapproved or EOL packages/images.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "id": "cis-tc-1-4",
+      "control_id": "cis:inventory",
+      "domain": "cis-01",
+      "title_es": "CIS 1.4: Use Dynamic Host Configuration Protocol (DHCP) Logging to Update Enterprise Asset Inventory",
+      "title_en": "CIS 1.4: Use Dynamic Host Configuration Protocol (DHCP) Logging to Update Enterprise Asset Inventory",
+      "summary_es": "CIS Controls v8.1 Safeguard 1.4 — Use Dynamic Host Configuration Protocol (DHCP) Logging to Update Enterprise Asset Inventory",
+      "summary_en": "CIS Controls v8.1 Safeguard 1.4 — Use Dynamic Host Configuration Protocol (DHCP) Logging to Update Enterprise Asset Inventory",
+      "citation": "CIS Controls v8.1 Safeguard 1.4 — verify official CIS text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Allowlisted base images",
-        "EOL scanners",
-        "Policy deny"
+        "Safeguard 1.4",
+        "Control 1: Inventory and Control of Enterprise Assets",
+        "Verify against official CIS Safeguard text"
       ]
     },
     {
-      "id": "cis-tc-06-supported-software-only",
-      "control_id": "cis:software",
-      "domain": "software",
-      "title_es": "Solo software soportado / parcheable",
-      "title_en": "Supported / patchable software only",
-      "summary_es": "Runtime y libs en versiones con soporte de seguridad activo.",
-      "summary_en": "Runtimes and libs on versions with active security support.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Version pins",
-        "Distroless/minimal",
-        "Support-window checks"
-      ]
-    },
-    {
-      "id": "cis-tc-07-sensitive-data-inventory",
-      "control_id": "cis:data",
-      "domain": "data",
-      "title_es": "Inventario de datos sensibles",
-      "title_en": "Sensitive data inventory",
-      "summary_es": "Datasets/campos sensibles (PII, secretos, confidential) etiquetados.",
-      "summary_en": "Sensitive datasets/fields (PII, secrets, confidential) tagged.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Schema tags",
-        "Bucket labels",
-        "PII scanners"
-      ]
-    },
-    {
-      "id": "cis-tc-08-data-access-control",
-      "control_id": "cis:data",
-      "domain": "data",
-      "title_es": "Control de acceso a datos sensibles",
-      "title_en": "Access control for sensitive data",
-      "summary_es": "IAM/RBAC restringe lectura/escritura de stores sensibles.",
-      "summary_en": "IAM/RBAC restricts read/write on sensitive stores.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "id": "cis-tc-1-5",
+      "control_id": "cis:inventory",
+      "domain": "cis-01",
+      "title_es": "CIS 1.5: Use a Passive Asset Discovery Tool",
+      "title_en": "CIS 1.5: Use a Passive Asset Discovery Tool",
+      "summary_es": "CIS Controls v8.1 Safeguard 1.5 — Use a Passive Asset Discovery Tool",
+      "summary_en": "CIS Controls v8.1 Safeguard 1.5 — Use a Passive Asset Discovery Tool",
+      "citation": "CIS Controls v8.1 Safeguard 1.5 — verify official CIS text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "DB IAM",
-        "Bucket policies",
-        "No public sensitive stores"
+        "Safeguard 1.5",
+        "Control 1: Inventory and Control of Enterprise Assets",
+        "Verify against official CIS Safeguard text"
       ]
     },
     {
-      "id": "cis-tc-09-encryption-at-rest-transit",
-      "control_id": "cis:data",
-      "domain": "data",
-      "title_es": "Cifrado en reposo y en tránsito",
-      "title_en": "Encryption at rest and in transit",
-      "summary_es": "Stores sensibles cifrados; TLS en bordes y backends sensibles.",
-      "summary_en": "Sensitive stores encrypted; TLS at edges and sensitive backends.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "id": "cis-tc-2-1",
+      "control_id": "cis:c02",
+      "domain": "cis-02",
+      "title_es": "CIS 2.1: Establish and Maintain a Software Inventory",
+      "title_en": "CIS 2.1: Establish and Maintain a Software Inventory",
+      "summary_es": "CIS Controls v8.1 Safeguard 2.1 — Establish and Maintain a Software Inventory",
+      "summary_en": "CIS Controls v8.1 Safeguard 2.1 — Establish and Maintain a Software Inventory",
+      "citation": "CIS Controls v8.1 Safeguard 2.1 — verify official CIS text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "CMEK/volume encryption",
-        "HTTPS only",
-        "mTLS"
+        "Safeguard 2.1",
+        "Control 2: Inventory and Control of Software Assets",
+        "Verify against official CIS Safeguard text"
       ]
     },
     {
-      "id": "cis-tc-10-data-retention-disposal",
-      "control_id": "cis:data",
-      "domain": "data",
-      "title_es": "Retención y disposición de datos",
-      "title_en": "Data retention and disposal",
-      "summary_es": "TTL/lifecycle y borrado seguro al fin de retención o decommission.",
-      "summary_en": "TTL/lifecycle and secure delete at end of retention or decommission.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "id": "cis-tc-2-2",
+      "control_id": "cis:c02",
+      "domain": "cis-02",
+      "title_es": "CIS 2.2: Ensure Authorized Software is Currently Supported",
+      "title_en": "CIS 2.2: Ensure Authorized Software is Currently Supported",
+      "summary_es": "CIS Controls v8.1 Safeguard 2.2 — Ensure Authorized Software is Currently Supported",
+      "summary_en": "CIS Controls v8.1 Safeguard 2.2 — Ensure Authorized Software is Currently Supported",
+      "citation": "CIS Controls v8.1 Safeguard 2.2 — verify official CIS text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Lifecycle policies",
-        "TTL indexes",
-        "Crypto-erase"
+        "Safeguard 2.2",
+        "Control 2: Inventory and Control of Software Assets",
+        "Verify against official CIS Safeguard text"
       ]
     },
     {
-      "id": "cis-tc-11-log-data-minimization",
-      "control_id": "cis:data",
-      "domain": "data",
-      "title_es": "Minimización de datos sensibles en logs",
-      "title_en": "Sensitive data minimization in logs",
-      "summary_es": "Logs/traces sin secretos ni PII innecesaria.",
-      "summary_en": "Logs/traces without secrets or unnecessary PII.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Log scrubbers",
-        "Allowlisted fields",
-        "APM filters"
-      ]
-    },
-    {
-      "id": "cis-tc-12-hardening-baselines",
-      "control_id": "cis:secure-config",
-      "domain": "config",
-      "title_es": "Baselines de configuración segura",
-      "title_en": "Secure configuration baselines",
-      "summary_es": "Imágenes/hosts endurecidos; defaults inseguros deshabilitados.",
-      "summary_en": "Hardened images/hosts; insecure defaults disabled.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "CIS-like images",
-        "Benchmarks",
-        "Minimal OS"
-      ]
-    },
-    {
-      "id": "cis-tc-13-config-drift-detection",
-      "control_id": "cis:secure-config",
-      "domain": "config",
-      "title_es": "Detección de drift de configuración",
-      "title_en": "Configuration drift detection",
-      "summary_es": "Drift respecto a IaC/baseline alertado y corregible.",
-      "summary_en": "Drift from IaC/baseline alerted and remediable.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "id": "cis-tc-2-3",
+      "control_id": "cis:c02",
+      "domain": "cis-02",
+      "title_es": "CIS 2.3: Address Unauthorized Software",
+      "title_en": "CIS 2.3: Address Unauthorized Software",
+      "summary_es": "CIS Controls v8.1 Safeguard 2.3 — Address Unauthorized Software",
+      "summary_en": "CIS Controls v8.1 Safeguard 2.3 — Address Unauthorized Software",
+      "citation": "CIS Controls v8.1 Safeguard 2.3 — verify official CIS text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "GitOps drift",
-        "CSPM",
-        "Config checksum"
+        "Safeguard 2.3",
+        "Control 2: Inventory and Control of Software Assets",
+        "Verify against official CIS Safeguard text"
       ]
     },
     {
-      "id": "cis-tc-14-secure-defaults-as-code",
-      "control_id": "cis:secure-config",
-      "domain": "config",
-      "title_es": "Defaults seguros como código",
-      "title_en": "Secure defaults as code",
-      "summary_es": "Plantillas IaC/Helm con seguridad por defecto (no open SG, no public buckets).",
-      "summary_en": "IaC/Helm templates secure-by-default (no open SG, no public buckets).",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "id": "cis-tc-2-4",
+      "control_id": "cis:c02",
+      "domain": "cis-02",
+      "title_es": "CIS 2.4: Utilize Automated Software Inventory Tools",
+      "title_en": "CIS 2.4: Utilize Automated Software Inventory Tools",
+      "summary_es": "CIS Controls v8.1 Safeguard 2.4 — Utilize Automated Software Inventory Tools",
+      "summary_en": "CIS Controls v8.1 Safeguard 2.4 — Utilize Automated Software Inventory Tools",
+      "citation": "CIS Controls v8.1 Safeguard 2.4 — verify official CIS text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Terraform modules",
-        "Policy checks",
-        "Default deny"
+        "Safeguard 2.4",
+        "Control 2: Inventory and Control of Software Assets",
+        "Verify against official CIS Safeguard text"
       ]
     },
     {
-      "id": "cis-tc-15-account-inventory",
-      "control_id": "cis:accounts",
-      "domain": "accounts",
-      "title_es": "Inventario de cuentas",
-      "title_en": "Account inventory",
-      "summary_es": "Cuentas humanas y de servicio inventariadas; dormidas detectables.",
-      "summary_en": "Human and service accounts inventoried; dormant accounts detectable.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "IdP user export",
-        "Service account list",
-        "Last-login signals"
-      ]
-    },
-    {
-      "id": "cis-tc-16-joiner-mover-leaver",
-      "control_id": "cis:accounts",
-      "domain": "accounts",
-      "title_es": "Altas / bajas / cambios de cuentas",
-      "title_en": "Joiner / mover / leaver account lifecycle",
-      "summary_es": "Offboarding revoca acceso; cuentas huérfanas evitadas.",
-      "summary_en": "Offboarding revokes access; orphan accounts avoided.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "id": "cis-tc-2-5",
+      "control_id": "cis:c02",
+      "domain": "cis-02",
+      "title_es": "CIS 2.5: Allowlist Authorized Software",
+      "title_en": "CIS 2.5: Allowlist Authorized Software",
+      "summary_es": "CIS Controls v8.1 Safeguard 2.5 — Allowlist Authorized Software",
+      "summary_en": "CIS Controls v8.1 Safeguard 2.5 — Allowlist Authorized Software",
+      "citation": "CIS Controls v8.1 Safeguard 2.5 — verify official CIS text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "IdP deprovision",
-        "SCIM",
-        "Access review exports"
+        "Safeguard 2.5",
+        "Control 2: Inventory and Control of Software Assets",
+        "Verify against official CIS Safeguard text"
       ]
     },
     {
-      "id": "cis-tc-17-admin-account-separation",
-      "control_id": "cis:accounts",
-      "domain": "accounts",
-      "title_es": "Separación de cuentas administrativas",
-      "title_en": "Administrative account separation",
-      "summary_es": "Cuentas admin distintas de uso diario; sin shared root permanente.",
-      "summary_en": "Admin accounts separate from daily use; no standing shared root.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Named admins",
-        "JIT/PAM",
-        "No shared root"
-      ]
-    },
-    {
-      "id": "cis-tc-18-mfa-required",
-      "control_id": "cis:access",
-      "domain": "access",
-      "title_es": "MFA en accesos remotos y admin",
-      "title_en": "MFA for remote and admin access",
-      "summary_es": "MFA (o equivalente) en VPN/consolas y apps externas sensibles.",
-      "summary_en": "MFA (or equivalent) on VPN/consoles and sensitive external apps.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "IdP MFA",
-        "Cloud MFA",
-        "App MFA"
-      ]
-    },
-    {
-      "id": "cis-tc-19-rbac-least-privilege",
-      "control_id": "cis:access",
-      "domain": "access",
-      "title_es": "RBAC / mínimo privilegio",
-      "title_en": "RBAC / least privilege",
-      "summary_es": "Roles con alcance mínimo; permisos revisables.",
-      "summary_en": "Roles with minimal scope; reviewable permissions.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "id": "cis-tc-2-6",
+      "control_id": "cis:c02",
+      "domain": "cis-02",
+      "title_es": "CIS 2.6: Allowlist Authorized Libraries",
+      "title_en": "CIS 2.6: Allowlist Authorized Libraries",
+      "summary_es": "CIS Controls v8.1 Safeguard 2.6 — Allowlist Authorized Libraries",
+      "summary_en": "CIS Controls v8.1 Safeguard 2.6 — Allowlist Authorized Libraries",
+      "citation": "CIS Controls v8.1 Safeguard 2.6 — verify official CIS text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Scoped IAM",
-        "Deny-by-default",
-        "Access reviews"
+        "Safeguard 2.6",
+        "Control 2: Inventory and Control of Software Assets",
+        "Verify against official CIS Safeguard text"
       ]
     },
     {
-      "id": "cis-tc-20-service-to-service-auth",
-      "control_id": "cis:access",
-      "domain": "access",
-      "title_es": "Autenticación servicio-a-servicio",
-      "title_en": "Service-to-service authentication",
-      "summary_es": "Llamadas internas autenticadas (mTLS/JWT); sin trust de red sola.",
-      "summary_en": "Internal calls authenticated (mTLS/JWT); no network-only trust.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "mTLS",
-        "Service tokens",
-        "Mesh authz"
-      ]
-    },
-    {
-      "id": "cis-tc-21-vulnerability-scanning",
-      "control_id": "cis:vuln",
-      "domain": "vuln",
-      "title_es": "Escaneo continuo de vulnerabilidades",
-      "title_en": "Continuous vulnerability scanning",
-      "summary_es": "Hosts, contenedores y deps escaneados en ritmo definido.",
-      "summary_en": "Hosts, containers and deps scanned on a defined cadence.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "id": "cis-tc-2-7",
+      "control_id": "cis:c02",
+      "domain": "cis-02",
+      "title_es": "CIS 2.7: Allowlist Authorized Scripts",
+      "title_en": "CIS 2.7: Allowlist Authorized Scripts",
+      "summary_es": "CIS Controls v8.1 Safeguard 2.7 — Allowlist Authorized Scripts",
+      "summary_en": "CIS Controls v8.1 Safeguard 2.7 — Allowlist Authorized Scripts",
+      "citation": "CIS Controls v8.1 Safeguard 2.7 — verify official CIS text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "CVE scanners",
-        "Image scan in CI",
-        "CSPM"
+        "Safeguard 2.7",
+        "Control 2: Inventory and Control of Software Assets",
+        "Verify against official CIS Safeguard text"
       ]
     },
     {
-      "id": "cis-tc-22-patch-remediation-sla",
-      "control_id": "cis:vuln",
-      "domain": "vuln",
-      "title_es": "Remediación / parches con SLA",
-      "title_en": "Patch remediation with SLA",
-      "summary_es": "Hallazgos priorizados con fechas de remediación trazables.",
-      "summary_en": "Prioritized findings with traceable remediation due dates.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "id": "cis-tc-3-1",
+      "control_id": "cis:c03",
+      "domain": "cis-03",
+      "title_es": "CIS 3.1: Establish and Maintain a Data Management Process",
+      "title_en": "CIS 3.1: Establish and Maintain a Data Management Process",
+      "summary_es": "CIS Controls v8.1 Safeguard 3.1 — Establish and Maintain a Data Management Process",
+      "summary_en": "CIS Controls v8.1 Safeguard 3.1 — Establish and Maintain a Data Management Process",
+      "citation": "CIS Controls v8.1 Safeguard 3.1 — verify official CIS text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Ticket SLA",
-        "Dependabot/renovate",
-        "Patch windows"
+        "Safeguard 3.1",
+        "Control 3: Data Protection",
+        "Verify against official CIS Safeguard text"
       ]
     },
     {
-      "id": "cis-tc-23-vuln-exception-tracking",
-      "control_id": "cis:vuln",
-      "domain": "vuln",
-      "title_es": "Excepciones de vulnerabilidades trazables",
-      "title_en": "Traceable vulnerability exceptions",
-      "summary_es": "Aceptación de riesgo temporal documentada/ticketed con expiry.",
-      "summary_en": "Temporary risk acceptance documented/ticketed with expiry.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Exception tickets",
-        "Expiry dates",
-        "Compensating controls notes"
-      ]
-    },
-    {
-      "id": "cis-tc-24-audit-log-collection",
-      "control_id": "cis:logging",
-      "domain": "logging",
-      "title_es": "Recolección de audit logs",
-      "title_en": "Audit log collection",
-      "summary_es": "Logs de auth, admin, borde y sistemas críticos habilitados.",
-      "summary_en": "Auth, admin, edge and critical-system logs enabled.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Cloud audit",
-        "Auth logs",
-        "App audit events"
-      ]
-    },
-    {
-      "id": "cis-tc-25-central-log-sink",
-      "control_id": "cis:logging",
-      "domain": "logging",
-      "title_es": "Sink central de logs",
-      "title_en": "Central log sink",
-      "summary_es": "Logs enviados a almacén central consultable.",
-      "summary_en": "Logs sent to a queryable central store.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "SIEM/log platform",
-        "Retention configured",
-        "Access restricted"
-      ]
-    },
-    {
-      "id": "cis-tc-26-log-protection-retention",
-      "control_id": "cis:logging",
-      "domain": "logging",
-      "title_es": "Protección y retención de logs",
-      "title_en": "Log protection and retention",
-      "summary_es": "Logs protegidos contra alteración y retenidos el periodo definido.",
-      "summary_en": "Logs protected against tampering and retained for the defined period.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Immutable storage",
-        "WORM/object lock",
-        "Retention policy"
-      ]
-    },
-    {
-      "id": "cis-tc-27-log-review-alerting",
-      "control_id": "cis:logging",
-      "domain": "logging",
-      "title_es": "Revisión / alertas sobre logs de seguridad",
-      "title_en": "Review / alerting on security logs",
-      "summary_es": "Reglas que alertan sobre eventos de seguridad relevantes.",
-      "summary_en": "Rules alerting on relevant security events.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "SIEM rules",
-        "Failed-auth alerts",
-        "Admin-action alerts"
-      ]
-    },
-    {
-      "id": "cis-tc-28-email-auth-dns",
-      "control_id": "cis:email-web",
-      "domain": "email-web",
-      "title_es": "Autenticación de correo (SPF/DKIM/DMARC)",
-      "title_en": "Email authentication (SPF/DKIM/DMARC)",
-      "summary_es": "Registros DNS de autenticación de dominio de correo configurados.",
-      "summary_en": "Email domain authentication DNS records configured.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "SPF",
-        "DKIM",
-        "DMARC policy"
-      ]
-    },
-    {
-      "id": "cis-tc-29-web-content-filtering-signals",
-      "control_id": "cis:email-web",
-      "domain": "email-web",
-      "title_es": "Señales de filtrado web / browser hardening",
-      "title_en": "Web filtering / browser hardening signals",
-      "summary_es": "Controles técnicos de navegación o políticas de browser en flotas gestionadas.",
-      "summary_en": "Technical browsing controls or browser policies on managed fleets.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Secure browser policies",
-        "URL filtering",
-        "Extension allowlists"
-      ]
-    },
-    {
-      "id": "cis-tc-30-malware-defense-endpoints",
-      "control_id": "cis:malware",
-      "domain": "malware",
-      "title_es": "Defensas antimalware en endpoints relevantes",
-      "title_en": "Malware defenses on relevant endpoints",
-      "summary_es": "EDR/AV o equivalente en hosts administrados en alcance.",
-      "summary_en": "EDR/AV or equivalent on managed in-scope hosts.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "EDR agents",
-        "Central console",
-        "Alert routing"
-      ]
-    },
-    {
-      "id": "cis-tc-31-runtime-container-security",
-      "control_id": "cis:malware",
-      "domain": "malware",
-      "title_es": "Seguridad runtime de contenedores / workloads",
-      "title_en": "Container / workload runtime security",
-      "summary_es": "Controles runtime o admission que bloquean comportamientos maliciosos.",
-      "summary_en": "Runtime or admission controls blocking malicious behaviors.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Admission policies",
-        "Runtime sensors",
-        "Readonly rootfs"
-      ]
-    },
-    {
-      "id": "cis-tc-32-automated-backups",
-      "control_id": "cis:recovery",
-      "domain": "recovery",
-      "title_es": "Backups automatizados",
-      "title_en": "Automated backups",
-      "summary_es": "Backups programados de datos/sistemas críticos.",
-      "summary_en": "Scheduled backups of critical data/systems.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Backup schedules",
-        "Cross-region copy",
-        "Backup catalog"
-      ]
-    },
-    {
-      "id": "cis-tc-33-backup-protection",
-      "control_id": "cis:recovery",
-      "domain": "recovery",
-      "title_es": "Protección de backups",
-      "title_en": "Backup protection",
-      "summary_es": "Backups cifrados, acceso restringido e idealmente offline/immutable.",
-      "summary_en": "Encrypted, access-restricted and ideally offline/immutable backups.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Backup IAM",
-        "Immutability",
-        "Encryption"
-      ]
-    },
-    {
-      "id": "cis-tc-34-restore-testing",
-      "control_id": "cis:recovery",
-      "domain": "recovery",
-      "title_es": "Pruebas de restore",
-      "title_en": "Restore testing",
-      "summary_es": "Evidencia de restore testado periódicamente.",
-      "summary_en": "Evidence of periodically tested restores.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Restore drill logs",
-        "Game days",
-        "Verified RPO"
-      ]
-    },
-    {
-      "id": "cis-tc-35-network-diagram-as-code",
-      "control_id": "cis:network-infra",
-      "domain": "network",
-      "title_es": "Diagrama / inventario de infraestructura de red",
-      "title_en": "Network infrastructure diagram / inventory",
-      "summary_es": "Segmentos, gateways y peers documentados o generados desde IaC.",
-      "summary_en": "Segments, gateways and peers documented or generated from IaC.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "VPC diagrams",
-        "IaC modules",
-        "Route tables as code"
-      ]
-    },
-    {
-      "id": "cis-tc-36-secure-admin-network-access",
-      "control_id": "cis:network-infra",
-      "domain": "network",
-      "title_es": "Administración segura de red",
-      "title_en": "Secure network administration",
-      "summary_es": "Admin de dispositivos/cloud networking autenticado y no expuesto públicamente.",
-      "summary_en": "Network device/cloud networking admin authenticated and not publicly exposed.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "No public admin ports",
-        "Bastion/ZTNA",
-        "MFA admin"
-      ]
-    },
-    {
-      "id": "cis-tc-37-network-device-hardening",
-      "control_id": "cis:network-infra",
-      "domain": "network",
-      "title_es": "Hardening de infraestructura de red",
-      "title_en": "Network infrastructure hardening",
-      "summary_es": "SG/NACL/firewall con deny-by-default; reglas mínimas.",
-      "summary_en": "SG/NACL/firewall deny-by-default; minimal rules.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Default deny",
-        "Least-open ports",
-        "IaC firewall rules"
-      ]
-    },
-    {
-      "id": "cis-tc-38-network-flow-logging",
-      "control_id": "cis:network-monitor",
-      "domain": "network",
-      "title_es": "Logging de flujos de red",
-      "title_en": "Network flow logging",
-      "summary_es": "Flow logs / DNS / proxy logs habilitados en segmentos críticos.",
-      "summary_en": "Flow/DNS/proxy logs enabled on critical segments.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "VPC flow logs",
-        "DNS query logs",
-        "Proxy logs"
-      ]
-    },
-    {
-      "id": "cis-tc-39-intrusion-detection-signals",
-      "control_id": "cis:network-monitor",
-      "domain": "network",
-      "title_es": "Señales IDS/IPS / detección de intrusiones",
-      "title_en": "IDS/IPS / intrusion detection signals",
-      "summary_es": "Detección de tráfico malicioso o anómalo en borde/red.",
-      "summary_en": "Detection of malicious or anomalous traffic at edge/network.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "IDS/IPS",
-        "WAF anomaly",
-        "Threat intel blocks"
-      ]
-    },
-    {
-      "id": "cis-tc-40-egress-control",
-      "control_id": "cis:network-monitor",
-      "domain": "network",
-      "title_es": "Control de egress",
-      "title_en": "Egress control",
-      "summary_es": "Salida a Internet restringida/allowlisted desde workloads sensibles.",
-      "summary_en": "Internet egress restricted/allowlisted from sensitive workloads.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Egress gateways",
-        "Allowlists",
-        "Deny default egress"
-      ]
-    },
-    {
-      "id": "cis-tc-41-service-provider-inventory",
-      "control_id": "cis:providers",
-      "domain": "providers",
-      "title_es": "Inventario de service providers",
-      "title_en": "Service provider inventory",
-      "summary_es": "Proveedores con acceso a datos/plataformas inventariados.",
-      "summary_en": "Providers with data/platform access inventoried.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Vendor SDK list",
-        "Subprocessor registry",
-        "Egress catalog"
-      ]
-    },
-    {
-      "id": "cis-tc-42-provider-least-privilege",
-      "control_id": "cis:providers",
-      "domain": "providers",
-      "title_es": "Mínimo privilegio a providers",
-      "title_en": "Least privilege for providers",
-      "summary_es": "Integraciones de terceros con alcance mínimo y rotables.",
-      "summary_en": "Third-party integrations with minimal scope and rotatable.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "id": "cis-tc-3-2",
+      "control_id": "cis:c03",
+      "domain": "cis-03",
+      "title_es": "CIS 3.2: Establish and Maintain a Data Inventory",
+      "title_en": "CIS 3.2: Establish and Maintain a Data Inventory",
+      "summary_es": "CIS Controls v8.1 Safeguard 3.2 — Establish and Maintain a Data Inventory",
+      "summary_en": "CIS Controls v8.1 Safeguard 3.2 — Establish and Maintain a Data Inventory",
+      "citation": "CIS Controls v8.1 Safeguard 3.2 — verify official CIS text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Scoped OAuth",
-        "Key rotation",
-        "IP restrict"
+        "Safeguard 3.2",
+        "Control 3: Data Protection",
+        "Verify against official CIS Safeguard text"
       ]
     },
     {
-      "id": "cis-tc-43-secure-sdlc-ci-gates",
-      "control_id": "cis:appsec",
-      "domain": "appsec",
-      "title_es": "Gates de AppSec en CI/CD",
-      "title_en": "AppSec gates in CI/CD",
-      "summary_es": "SAST/SCA/secret scan como checks requeridos antes de merge/deploy.",
-      "summary_en": "SAST/SCA/secret scan as required checks before merge/deploy.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "CI security jobs",
-        "Required status checks",
-        "Secret scanning"
-      ]
-    },
-    {
-      "id": "cis-tc-44-dependency-management",
-      "control_id": "cis:appsec",
-      "domain": "appsec",
-      "title_es": "Gestión de dependencias de aplicación",
-      "title_en": "Application dependency management",
-      "summary_es": "Dependencias pinneadas, escaneadas y actualizadas con proceso.",
-      "summary_en": "Dependencies pinned, scanned and updated with a process.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "Lockfiles",
-        "SCA",
-        "Renovate/Dependabot"
-      ]
-    },
-    {
-      "id": "cis-tc-45-input-output-hardening",
-      "control_id": "cis:appsec",
-      "domain": "appsec",
-      "title_es": "Hardening de input/output de aplicaciones",
-      "title_en": "Application input/output hardening",
-      "summary_es": "Validación server-side, encoding de salida y protección injection.",
-      "summary_en": "Server-side validation, output encoding and injection protection.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Parameterized queries",
-        "Schema validation",
-        "CSP where web"
-      ]
-    },
-    {
-      "id": "cis-tc-46-env-separation-app",
-      "control_id": "cis:appsec",
-      "domain": "appsec",
-      "title_es": "Separación de entornos de aplicación",
-      "title_en": "Application environment separation",
-      "summary_es": "Dev/stage/prod separados; sin secretos/datos de prod en non-prod.",
-      "summary_en": "Dev/stage/prod separated; no prod secrets/data in non-prod.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "id": "cis-tc-3-3",
+      "control_id": "cis:c03",
+      "domain": "cis-03",
+      "title_es": "CIS 3.3: Configure Data Access Control Lists",
+      "title_en": "CIS 3.3: Configure Data Access Control Lists",
+      "summary_es": "CIS Controls v8.1 Safeguard 3.3 — Configure Data Access Control Lists",
+      "summary_en": "CIS Controls v8.1 Safeguard 3.3 — Configure Data Access Control Lists",
+      "citation": "CIS Controls v8.1 Safeguard 3.3 — verify official CIS text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Env-scoped creds",
-        "Masked data",
-        "Protected prod deploys"
+        "Safeguard 3.3",
+        "Control 3: Data Protection",
+        "Verify against official CIS Safeguard text"
       ]
     },
     {
-      "id": "cis-tc-47-incident-detection-routing",
-      "control_id": "cis:incident",
-      "domain": "incident",
-      "title_es": "Detección y routing de incidentes",
-      "title_en": "Incident detection and routing",
-      "summary_es": "Alertas de seguridad con severidad y on-call definidos.",
-      "summary_en": "Security alerts with defined severity and on-call.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "On-call schedules",
-        "Severity taxonomy",
-        "Pager integration"
-      ]
-    },
-    {
-      "id": "cis-tc-48-containment-playbooks",
-      "control_id": "cis:incident",
-      "domain": "incident",
-      "title_es": "Playbooks técnicos de contención",
-      "title_en": "Technical containment playbooks",
-      "summary_es": "Hooks para aislar hosts, revocar tokens y bloquear IoCs.",
-      "summary_en": "Hooks to isolate hosts, revoke tokens and block IoCs.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "id": "cis-tc-3-4",
+      "control_id": "cis:c03",
+      "domain": "cis-03",
+      "title_es": "CIS 3.4: Enforce Data Retention",
+      "title_en": "CIS 3.4: Enforce Data Retention",
+      "summary_es": "CIS Controls v8.1 Safeguard 3.4 — Enforce Data Retention",
+      "summary_en": "CIS Controls v8.1 Safeguard 3.4 — Enforce Data Retention",
+      "citation": "CIS Controls v8.1 Safeguard 3.4 — verify official CIS text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Quarantine",
-        "Key revoke",
-        "WAF emergency rules"
+        "Safeguard 3.4",
+        "Control 3: Data Protection",
+        "Verify against official CIS Safeguard text"
       ]
     },
     {
-      "id": "cis-tc-49-security-testing-cadence",
-      "control_id": "cis:pentest",
-      "domain": "pentest",
-      "title_es": "Cadencia de pruebas de seguridad",
-      "title_en": "Security testing cadence",
-      "summary_es": "Evidencia de pentest/DAST/bug bounty o ejercicios periódicos.",
-      "summary_en": "Evidence of periodic pentest/DAST/bug bounty or exercises.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
+      "id": "cis-tc-3-5",
+      "control_id": "cis:c03",
+      "domain": "cis-03",
+      "title_es": "CIS 3.5: Securely Dispose of Data",
+      "title_en": "CIS 3.5: Securely Dispose of Data",
+      "summary_es": "CIS Controls v8.1 Safeguard 3.5 — Securely Dispose of Data",
+      "summary_en": "CIS Controls v8.1 Safeguard 3.5 — Securely Dispose of Data",
+      "citation": "CIS Controls v8.1 Safeguard 3.5 — verify official CIS text (link_only)",
       "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Pentest reports meta",
-        "DAST in CI",
-        "Bug bounty program"
-      ]
-    },
-    {
-      "id": "cis-tc-50-finding-remediation-loop",
-      "control_id": "cis:pentest",
-      "domain": "pentest",
-      "title_es": "Cierre de hallazgos de pruebas de seguridad",
-      "title_en": "Security-test finding remediation loop",
-      "summary_es": "Hallazgos de pentest/DAST ticketed hasta remediación verificada.",
-      "summary_en": "Pentest/DAST findings ticketed through verified remediation.",
-      "citation": "CIS Controls v8.1 — verify official CIS text (link_only); representative tech safeguards — not CIS certification",
-      "evidence_kinds": [
+        "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Linked fix PRs",
-        "Retest evidence",
-        "SLA on findings"
+        "Safeguard 3.5",
+        "Control 3: Data Protection",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-3-6",
+      "control_id": "cis:c03",
+      "domain": "cis-03",
+      "title_es": "CIS 3.6: Encrypt Data on End-User Devices",
+      "title_en": "CIS 3.6: Encrypt Data on End-User Devices",
+      "summary_es": "CIS Controls v8.1 Safeguard 3.6 — Encrypt Data on End-User Devices",
+      "summary_en": "CIS Controls v8.1 Safeguard 3.6 — Encrypt Data on End-User Devices",
+      "citation": "CIS Controls v8.1 Safeguard 3.6 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 3.6",
+        "Control 3: Data Protection",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-3-7",
+      "control_id": "cis:c03",
+      "domain": "cis-03",
+      "title_es": "CIS 3.7: Establish and Maintain a Data Classification Scheme",
+      "title_en": "CIS 3.7: Establish and Maintain a Data Classification Scheme",
+      "summary_es": "CIS Controls v8.1 Safeguard 3.7 — Establish and Maintain a Data Classification Scheme",
+      "summary_en": "CIS Controls v8.1 Safeguard 3.7 — Establish and Maintain a Data Classification Scheme",
+      "citation": "CIS Controls v8.1 Safeguard 3.7 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 3.7",
+        "Control 3: Data Protection",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-3-8",
+      "control_id": "cis:c03",
+      "domain": "cis-03",
+      "title_es": "CIS 3.8: Document Data Flows",
+      "title_en": "CIS 3.8: Document Data Flows",
+      "summary_es": "CIS Controls v8.1 Safeguard 3.8 — Document Data Flows",
+      "summary_en": "CIS Controls v8.1 Safeguard 3.8 — Document Data Flows",
+      "citation": "CIS Controls v8.1 Safeguard 3.8 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 3.8",
+        "Control 3: Data Protection",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-3-9",
+      "control_id": "cis:c03",
+      "domain": "cis-03",
+      "title_es": "CIS 3.9: Encrypt Data on Removable Media",
+      "title_en": "CIS 3.9: Encrypt Data on Removable Media",
+      "summary_es": "CIS Controls v8.1 Safeguard 3.9 — Encrypt Data on Removable Media",
+      "summary_en": "CIS Controls v8.1 Safeguard 3.9 — Encrypt Data on Removable Media",
+      "citation": "CIS Controls v8.1 Safeguard 3.9 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 3.9",
+        "Control 3: Data Protection",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-3-10",
+      "control_id": "cis:c03",
+      "domain": "cis-03",
+      "title_es": "CIS 3.10: Encrypt Sensitive Data in Transit",
+      "title_en": "CIS 3.10: Encrypt Sensitive Data in Transit",
+      "summary_es": "CIS Controls v8.1 Safeguard 3.10 — Encrypt Sensitive Data in Transit",
+      "summary_en": "CIS Controls v8.1 Safeguard 3.10 — Encrypt Sensitive Data in Transit",
+      "citation": "CIS Controls v8.1 Safeguard 3.10 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 3.10",
+        "Control 3: Data Protection",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-3-11",
+      "control_id": "cis:c03",
+      "domain": "cis-03",
+      "title_es": "CIS 3.11: Encrypt Sensitive Data at Rest",
+      "title_en": "CIS 3.11: Encrypt Sensitive Data at Rest",
+      "summary_es": "CIS Controls v8.1 Safeguard 3.11 — Encrypt Sensitive Data at Rest",
+      "summary_en": "CIS Controls v8.1 Safeguard 3.11 — Encrypt Sensitive Data at Rest",
+      "citation": "CIS Controls v8.1 Safeguard 3.11 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 3.11",
+        "Control 3: Data Protection",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-3-12",
+      "control_id": "cis:c03",
+      "domain": "cis-03",
+      "title_es": "CIS 3.12: Segment Data Processing and Storage Based on Sensitivity",
+      "title_en": "CIS 3.12: Segment Data Processing and Storage Based on Sensitivity",
+      "summary_es": "CIS Controls v8.1 Safeguard 3.12 — Segment Data Processing and Storage Based on Sensitivity",
+      "summary_en": "CIS Controls v8.1 Safeguard 3.12 — Segment Data Processing and Storage Based on Sensitivity",
+      "citation": "CIS Controls v8.1 Safeguard 3.12 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 3.12",
+        "Control 3: Data Protection",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-3-13",
+      "control_id": "cis:c03",
+      "domain": "cis-03",
+      "title_es": "CIS 3.13: Deploy a Data Loss Prevention Solution",
+      "title_en": "CIS 3.13: Deploy a Data Loss Prevention Solution",
+      "summary_es": "CIS Controls v8.1 Safeguard 3.13 — Deploy a Data Loss Prevention Solution",
+      "summary_en": "CIS Controls v8.1 Safeguard 3.13 — Deploy a Data Loss Prevention Solution",
+      "citation": "CIS Controls v8.1 Safeguard 3.13 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 3.13",
+        "Control 3: Data Protection",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-3-14",
+      "control_id": "cis:c03",
+      "domain": "cis-03",
+      "title_es": "CIS 3.14: Log Sensitive Data Access",
+      "title_en": "CIS 3.14: Log Sensitive Data Access",
+      "summary_es": "CIS Controls v8.1 Safeguard 3.14 — Log Sensitive Data Access",
+      "summary_en": "CIS Controls v8.1 Safeguard 3.14 — Log Sensitive Data Access",
+      "citation": "CIS Controls v8.1 Safeguard 3.14 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 3.14",
+        "Control 3: Data Protection",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-4-1",
+      "control_id": "cis:c04",
+      "domain": "cis-04",
+      "title_es": "CIS 4.1: Establish and Maintain a Secure Configuration Process",
+      "title_en": "CIS 4.1: Establish and Maintain a Secure Configuration Process",
+      "summary_es": "CIS Controls v8.1 Safeguard 4.1 — Establish and Maintain a Secure Configuration Process",
+      "summary_en": "CIS Controls v8.1 Safeguard 4.1 — Establish and Maintain a Secure Configuration Process",
+      "citation": "CIS Controls v8.1 Safeguard 4.1 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 4.1",
+        "Control 4: Secure Configuration of Enterprise Assets and Software",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-4-2",
+      "control_id": "cis:c04",
+      "domain": "cis-04",
+      "title_es": "CIS 4.2: Establish and Maintain a Secure Configuration Process for Network Infrastructure",
+      "title_en": "CIS 4.2: Establish and Maintain a Secure Configuration Process for Network Infrastructure",
+      "summary_es": "CIS Controls v8.1 Safeguard 4.2 — Establish and Maintain a Secure Configuration Process for Network Infrastructure",
+      "summary_en": "CIS Controls v8.1 Safeguard 4.2 — Establish and Maintain a Secure Configuration Process for Network Infrastructure",
+      "citation": "CIS Controls v8.1 Safeguard 4.2 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 4.2",
+        "Control 4: Secure Configuration of Enterprise Assets and Software",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-4-3",
+      "control_id": "cis:c04",
+      "domain": "cis-04",
+      "title_es": "CIS 4.3: Configure Automatic Session Locking on Enterprise Assets",
+      "title_en": "CIS 4.3: Configure Automatic Session Locking on Enterprise Assets",
+      "summary_es": "CIS Controls v8.1 Safeguard 4.3 — Configure Automatic Session Locking on Enterprise Assets",
+      "summary_en": "CIS Controls v8.1 Safeguard 4.3 — Configure Automatic Session Locking on Enterprise Assets",
+      "citation": "CIS Controls v8.1 Safeguard 4.3 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 4.3",
+        "Control 4: Secure Configuration of Enterprise Assets and Software",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-4-4",
+      "control_id": "cis:c04",
+      "domain": "cis-04",
+      "title_es": "CIS 4.4: Implement and Manage a Firewall on Servers",
+      "title_en": "CIS 4.4: Implement and Manage a Firewall on Servers",
+      "summary_es": "CIS Controls v8.1 Safeguard 4.4 — Implement and Manage a Firewall on Servers",
+      "summary_en": "CIS Controls v8.1 Safeguard 4.4 — Implement and Manage a Firewall on Servers",
+      "citation": "CIS Controls v8.1 Safeguard 4.4 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 4.4",
+        "Control 4: Secure Configuration of Enterprise Assets and Software",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-4-5",
+      "control_id": "cis:c04",
+      "domain": "cis-04",
+      "title_es": "CIS 4.5: Implement and Manage a Firewall on End-User Devices",
+      "title_en": "CIS 4.5: Implement and Manage a Firewall on End-User Devices",
+      "summary_es": "CIS Controls v8.1 Safeguard 4.5 — Implement and Manage a Firewall on End-User Devices",
+      "summary_en": "CIS Controls v8.1 Safeguard 4.5 — Implement and Manage a Firewall on End-User Devices",
+      "citation": "CIS Controls v8.1 Safeguard 4.5 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 4.5",
+        "Control 4: Secure Configuration of Enterprise Assets and Software",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-4-6",
+      "control_id": "cis:c04",
+      "domain": "cis-04",
+      "title_es": "CIS 4.6: Securely Manage Enterprise Assets and Software",
+      "title_en": "CIS 4.6: Securely Manage Enterprise Assets and Software",
+      "summary_es": "CIS Controls v8.1 Safeguard 4.6 — Securely Manage Enterprise Assets and Software",
+      "summary_en": "CIS Controls v8.1 Safeguard 4.6 — Securely Manage Enterprise Assets and Software",
+      "citation": "CIS Controls v8.1 Safeguard 4.6 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 4.6",
+        "Control 4: Secure Configuration of Enterprise Assets and Software",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-4-7",
+      "control_id": "cis:c04",
+      "domain": "cis-04",
+      "title_es": "CIS 4.7: Manage Default Accounts on Enterprise Assets and Software",
+      "title_en": "CIS 4.7: Manage Default Accounts on Enterprise Assets and Software",
+      "summary_es": "CIS Controls v8.1 Safeguard 4.7 — Manage Default Accounts on Enterprise Assets and Software",
+      "summary_en": "CIS Controls v8.1 Safeguard 4.7 — Manage Default Accounts on Enterprise Assets and Software",
+      "citation": "CIS Controls v8.1 Safeguard 4.7 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 4.7",
+        "Control 4: Secure Configuration of Enterprise Assets and Software",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-4-8",
+      "control_id": "cis:c04",
+      "domain": "cis-04",
+      "title_es": "CIS 4.8: Uninstall or Disable Unnecessary Services on Enterprise Assets and Software",
+      "title_en": "CIS 4.8: Uninstall or Disable Unnecessary Services on Enterprise Assets and Software",
+      "summary_es": "CIS Controls v8.1 Safeguard 4.8 — Uninstall or Disable Unnecessary Services on Enterprise Assets and Software",
+      "summary_en": "CIS Controls v8.1 Safeguard 4.8 — Uninstall or Disable Unnecessary Services on Enterprise Assets and Software",
+      "citation": "CIS Controls v8.1 Safeguard 4.8 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 4.8",
+        "Control 4: Secure Configuration of Enterprise Assets and Software",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-4-9",
+      "control_id": "cis:c04",
+      "domain": "cis-04",
+      "title_es": "CIS 4.9: Configure Trusted DNS Servers on Enterprise Assets",
+      "title_en": "CIS 4.9: Configure Trusted DNS Servers on Enterprise Assets",
+      "summary_es": "CIS Controls v8.1 Safeguard 4.9 — Configure Trusted DNS Servers on Enterprise Assets",
+      "summary_en": "CIS Controls v8.1 Safeguard 4.9 — Configure Trusted DNS Servers on Enterprise Assets",
+      "citation": "CIS Controls v8.1 Safeguard 4.9 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 4.9",
+        "Control 4: Secure Configuration of Enterprise Assets and Software",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-4-10",
+      "control_id": "cis:c04",
+      "domain": "cis-04",
+      "title_es": "CIS 4.10: Enforce Automatic Device Lockout on Portable End-User Devices",
+      "title_en": "CIS 4.10: Enforce Automatic Device Lockout on Portable End-User Devices",
+      "summary_es": "CIS Controls v8.1 Safeguard 4.10 — Enforce Automatic Device Lockout on Portable End-User Devices",
+      "summary_en": "CIS Controls v8.1 Safeguard 4.10 — Enforce Automatic Device Lockout on Portable End-User Devices",
+      "citation": "CIS Controls v8.1 Safeguard 4.10 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 4.10",
+        "Control 4: Secure Configuration of Enterprise Assets and Software",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-4-11",
+      "control_id": "cis:c04",
+      "domain": "cis-04",
+      "title_es": "CIS 4.11: Enforce Remote Wipe Capability on Portable End-User Devices",
+      "title_en": "CIS 4.11: Enforce Remote Wipe Capability on Portable End-User Devices",
+      "summary_es": "CIS Controls v8.1 Safeguard 4.11 — Enforce Remote Wipe Capability on Portable End-User Devices",
+      "summary_en": "CIS Controls v8.1 Safeguard 4.11 — Enforce Remote Wipe Capability on Portable End-User Devices",
+      "citation": "CIS Controls v8.1 Safeguard 4.11 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 4.11",
+        "Control 4: Secure Configuration of Enterprise Assets and Software",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-4-12",
+      "control_id": "cis:c04",
+      "domain": "cis-04",
+      "title_es": "CIS 4.12: Separate Enterprise Workspaces on Mobile End-User Devices",
+      "title_en": "CIS 4.12: Separate Enterprise Workspaces on Mobile End-User Devices",
+      "summary_es": "CIS Controls v8.1 Safeguard 4.12 — Separate Enterprise Workspaces on Mobile End-User Devices",
+      "summary_en": "CIS Controls v8.1 Safeguard 4.12 — Separate Enterprise Workspaces on Mobile End-User Devices",
+      "citation": "CIS Controls v8.1 Safeguard 4.12 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 4.12",
+        "Control 4: Secure Configuration of Enterprise Assets and Software",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-5-1",
+      "control_id": "cis:c05",
+      "domain": "cis-05",
+      "title_es": "CIS 5.1: Establish and Maintain an Inventory of Accounts",
+      "title_en": "CIS 5.1: Establish and Maintain an Inventory of Accounts",
+      "summary_es": "CIS Controls v8.1 Safeguard 5.1 — Establish and Maintain an Inventory of Accounts",
+      "summary_en": "CIS Controls v8.1 Safeguard 5.1 — Establish and Maintain an Inventory of Accounts",
+      "citation": "CIS Controls v8.1 Safeguard 5.1 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 5.1",
+        "Control 5: Account Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-5-2",
+      "control_id": "cis:c05",
+      "domain": "cis-05",
+      "title_es": "CIS 5.2: Use Unique Passwords",
+      "title_en": "CIS 5.2: Use Unique Passwords",
+      "summary_es": "CIS Controls v8.1 Safeguard 5.2 — Use Unique Passwords",
+      "summary_en": "CIS Controls v8.1 Safeguard 5.2 — Use Unique Passwords",
+      "citation": "CIS Controls v8.1 Safeguard 5.2 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 5.2",
+        "Control 5: Account Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-5-3",
+      "control_id": "cis:c05",
+      "domain": "cis-05",
+      "title_es": "CIS 5.3: Disable Dormant Accounts",
+      "title_en": "CIS 5.3: Disable Dormant Accounts",
+      "summary_es": "CIS Controls v8.1 Safeguard 5.3 — Disable Dormant Accounts",
+      "summary_en": "CIS Controls v8.1 Safeguard 5.3 — Disable Dormant Accounts",
+      "citation": "CIS Controls v8.1 Safeguard 5.3 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 5.3",
+        "Control 5: Account Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-5-4",
+      "control_id": "cis:c05",
+      "domain": "cis-05",
+      "title_es": "CIS 5.4: Restrict Administrator Privileges to Dedicated Administrator Accounts",
+      "title_en": "CIS 5.4: Restrict Administrator Privileges to Dedicated Administrator Accounts",
+      "summary_es": "CIS Controls v8.1 Safeguard 5.4 — Restrict Administrator Privileges to Dedicated Administrator Accounts",
+      "summary_en": "CIS Controls v8.1 Safeguard 5.4 — Restrict Administrator Privileges to Dedicated Administrator Accounts",
+      "citation": "CIS Controls v8.1 Safeguard 5.4 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 5.4",
+        "Control 5: Account Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-5-5",
+      "control_id": "cis:c05",
+      "domain": "cis-05",
+      "title_es": "CIS 5.5: Establish and Maintain an Inventory of Service Accounts",
+      "title_en": "CIS 5.5: Establish and Maintain an Inventory of Service Accounts",
+      "summary_es": "CIS Controls v8.1 Safeguard 5.5 — Establish and Maintain an Inventory of Service Accounts",
+      "summary_en": "CIS Controls v8.1 Safeguard 5.5 — Establish and Maintain an Inventory of Service Accounts",
+      "citation": "CIS Controls v8.1 Safeguard 5.5 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 5.5",
+        "Control 5: Account Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-5-6",
+      "control_id": "cis:c05",
+      "domain": "cis-05",
+      "title_es": "CIS 5.6: Centralize Account Management",
+      "title_en": "CIS 5.6: Centralize Account Management",
+      "summary_es": "CIS Controls v8.1 Safeguard 5.6 — Centralize Account Management",
+      "summary_en": "CIS Controls v8.1 Safeguard 5.6 — Centralize Account Management",
+      "citation": "CIS Controls v8.1 Safeguard 5.6 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 5.6",
+        "Control 5: Account Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-6-1",
+      "control_id": "cis:c06",
+      "domain": "cis-06",
+      "title_es": "CIS 6.1: Establish an Access Granting Process",
+      "title_en": "CIS 6.1: Establish an Access Granting Process",
+      "summary_es": "CIS Controls v8.1 Safeguard 6.1 — Establish an Access Granting Process",
+      "summary_en": "CIS Controls v8.1 Safeguard 6.1 — Establish an Access Granting Process",
+      "citation": "CIS Controls v8.1 Safeguard 6.1 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 6.1",
+        "Control 6: Access Control Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-6-2",
+      "control_id": "cis:c06",
+      "domain": "cis-06",
+      "title_es": "CIS 6.2: Establish an Access Revoking Process",
+      "title_en": "CIS 6.2: Establish an Access Revoking Process",
+      "summary_es": "CIS Controls v8.1 Safeguard 6.2 — Establish an Access Revoking Process",
+      "summary_en": "CIS Controls v8.1 Safeguard 6.2 — Establish an Access Revoking Process",
+      "citation": "CIS Controls v8.1 Safeguard 6.2 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 6.2",
+        "Control 6: Access Control Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-6-3",
+      "control_id": "cis:c06",
+      "domain": "cis-06",
+      "title_es": "CIS 6.3: Require MFA for Externally-Exposed Applications",
+      "title_en": "CIS 6.3: Require MFA for Externally-Exposed Applications",
+      "summary_es": "CIS Controls v8.1 Safeguard 6.3 — Require MFA for Externally-Exposed Applications",
+      "summary_en": "CIS Controls v8.1 Safeguard 6.3 — Require MFA for Externally-Exposed Applications",
+      "citation": "CIS Controls v8.1 Safeguard 6.3 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 6.3",
+        "Control 6: Access Control Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-6-4",
+      "control_id": "cis:c06",
+      "domain": "cis-06",
+      "title_es": "CIS 6.4: Require MFA for Remote Network Access",
+      "title_en": "CIS 6.4: Require MFA for Remote Network Access",
+      "summary_es": "CIS Controls v8.1 Safeguard 6.4 — Require MFA for Remote Network Access",
+      "summary_en": "CIS Controls v8.1 Safeguard 6.4 — Require MFA for Remote Network Access",
+      "citation": "CIS Controls v8.1 Safeguard 6.4 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 6.4",
+        "Control 6: Access Control Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-6-5",
+      "control_id": "cis:c06",
+      "domain": "cis-06",
+      "title_es": "CIS 6.5: Require MFA for Administrative Access",
+      "title_en": "CIS 6.5: Require MFA for Administrative Access",
+      "summary_es": "CIS Controls v8.1 Safeguard 6.5 — Require MFA for Administrative Access",
+      "summary_en": "CIS Controls v8.1 Safeguard 6.5 — Require MFA for Administrative Access",
+      "citation": "CIS Controls v8.1 Safeguard 6.5 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 6.5",
+        "Control 6: Access Control Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-6-6",
+      "control_id": "cis:c06",
+      "domain": "cis-06",
+      "title_es": "CIS 6.6: Establish and Maintain an Inventory of Authentication and Authorization Systems",
+      "title_en": "CIS 6.6: Establish and Maintain an Inventory of Authentication and Authorization Systems",
+      "summary_es": "CIS Controls v8.1 Safeguard 6.6 — Establish and Maintain an Inventory of Authentication and Authorization Systems",
+      "summary_en": "CIS Controls v8.1 Safeguard 6.6 — Establish and Maintain an Inventory of Authentication and Authorization Systems",
+      "citation": "CIS Controls v8.1 Safeguard 6.6 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 6.6",
+        "Control 6: Access Control Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-6-7",
+      "control_id": "cis:c06",
+      "domain": "cis-06",
+      "title_es": "CIS 6.7: Centralize Access Control",
+      "title_en": "CIS 6.7: Centralize Access Control",
+      "summary_es": "CIS Controls v8.1 Safeguard 6.7 — Centralize Access Control",
+      "summary_en": "CIS Controls v8.1 Safeguard 6.7 — Centralize Access Control",
+      "citation": "CIS Controls v8.1 Safeguard 6.7 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 6.7",
+        "Control 6: Access Control Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-6-8",
+      "control_id": "cis:c06",
+      "domain": "cis-06",
+      "title_es": "CIS 6.8: Define and Maintain Role-Based Access Control",
+      "title_en": "CIS 6.8: Define and Maintain Role-Based Access Control",
+      "summary_es": "CIS Controls v8.1 Safeguard 6.8 — Define and Maintain Role-Based Access Control",
+      "summary_en": "CIS Controls v8.1 Safeguard 6.8 — Define and Maintain Role-Based Access Control",
+      "citation": "CIS Controls v8.1 Safeguard 6.8 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 6.8",
+        "Control 6: Access Control Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-7-1",
+      "control_id": "cis:c07",
+      "domain": "cis-07",
+      "title_es": "CIS 7.1: Establish and Maintain a Vulnerability Management Process",
+      "title_en": "CIS 7.1: Establish and Maintain a Vulnerability Management Process",
+      "summary_es": "CIS Controls v8.1 Safeguard 7.1 — Establish and Maintain a Vulnerability Management Process",
+      "summary_en": "CIS Controls v8.1 Safeguard 7.1 — Establish and Maintain a Vulnerability Management Process",
+      "citation": "CIS Controls v8.1 Safeguard 7.1 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 7.1",
+        "Control 7: Continuous Vulnerability Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-7-2",
+      "control_id": "cis:c07",
+      "domain": "cis-07",
+      "title_es": "CIS 7.2: Establish and Maintain a Remediation Process",
+      "title_en": "CIS 7.2: Establish and Maintain a Remediation Process",
+      "summary_es": "CIS Controls v8.1 Safeguard 7.2 — Establish and Maintain a Remediation Process",
+      "summary_en": "CIS Controls v8.1 Safeguard 7.2 — Establish and Maintain a Remediation Process",
+      "citation": "CIS Controls v8.1 Safeguard 7.2 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 7.2",
+        "Control 7: Continuous Vulnerability Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-7-3",
+      "control_id": "cis:c07",
+      "domain": "cis-07",
+      "title_es": "CIS 7.3: Perform Automated Operating System Patch Management",
+      "title_en": "CIS 7.3: Perform Automated Operating System Patch Management",
+      "summary_es": "CIS Controls v8.1 Safeguard 7.3 — Perform Automated Operating System Patch Management",
+      "summary_en": "CIS Controls v8.1 Safeguard 7.3 — Perform Automated Operating System Patch Management",
+      "citation": "CIS Controls v8.1 Safeguard 7.3 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 7.3",
+        "Control 7: Continuous Vulnerability Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-7-4",
+      "control_id": "cis:c07",
+      "domain": "cis-07",
+      "title_es": "CIS 7.4: Perform Automated Application Patch Management",
+      "title_en": "CIS 7.4: Perform Automated Application Patch Management",
+      "summary_es": "CIS Controls v8.1 Safeguard 7.4 — Perform Automated Application Patch Management",
+      "summary_en": "CIS Controls v8.1 Safeguard 7.4 — Perform Automated Application Patch Management",
+      "citation": "CIS Controls v8.1 Safeguard 7.4 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 7.4",
+        "Control 7: Continuous Vulnerability Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-7-5",
+      "control_id": "cis:c07",
+      "domain": "cis-07",
+      "title_es": "CIS 7.5: Perform Automated Vulnerability Scans of Internal Enterprise Assets",
+      "title_en": "CIS 7.5: Perform Automated Vulnerability Scans of Internal Enterprise Assets",
+      "summary_es": "CIS Controls v8.1 Safeguard 7.5 — Perform Automated Vulnerability Scans of Internal Enterprise Assets",
+      "summary_en": "CIS Controls v8.1 Safeguard 7.5 — Perform Automated Vulnerability Scans of Internal Enterprise Assets",
+      "citation": "CIS Controls v8.1 Safeguard 7.5 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 7.5",
+        "Control 7: Continuous Vulnerability Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-7-6",
+      "control_id": "cis:c07",
+      "domain": "cis-07",
+      "title_es": "CIS 7.6: Perform Automated Vulnerability Scans of Externally-Exposed Enterprise Assets",
+      "title_en": "CIS 7.6: Perform Automated Vulnerability Scans of Externally-Exposed Enterprise Assets",
+      "summary_es": "CIS Controls v8.1 Safeguard 7.6 — Perform Automated Vulnerability Scans of Externally-Exposed Enterprise Assets",
+      "summary_en": "CIS Controls v8.1 Safeguard 7.6 — Perform Automated Vulnerability Scans of Externally-Exposed Enterprise Assets",
+      "citation": "CIS Controls v8.1 Safeguard 7.6 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 7.6",
+        "Control 7: Continuous Vulnerability Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-7-7",
+      "control_id": "cis:c07",
+      "domain": "cis-07",
+      "title_es": "CIS 7.7: Remediate Detected Vulnerabilities",
+      "title_en": "CIS 7.7: Remediate Detected Vulnerabilities",
+      "summary_es": "CIS Controls v8.1 Safeguard 7.7 — Remediate Detected Vulnerabilities",
+      "summary_en": "CIS Controls v8.1 Safeguard 7.7 — Remediate Detected Vulnerabilities",
+      "citation": "CIS Controls v8.1 Safeguard 7.7 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 7.7",
+        "Control 7: Continuous Vulnerability Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-8-1",
+      "control_id": "cis:c08",
+      "domain": "cis-08",
+      "title_es": "CIS 8.1: Establish and Maintain an Audit Log Management Process",
+      "title_en": "CIS 8.1: Establish and Maintain an Audit Log Management Process",
+      "summary_es": "CIS Controls v8.1 Safeguard 8.1 — Establish and Maintain an Audit Log Management Process",
+      "summary_en": "CIS Controls v8.1 Safeguard 8.1 — Establish and Maintain an Audit Log Management Process",
+      "citation": "CIS Controls v8.1 Safeguard 8.1 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 8.1",
+        "Control 8: Audit Log Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-8-2",
+      "control_id": "cis:c08",
+      "domain": "cis-08",
+      "title_es": "CIS 8.2: Collect Audit Logs",
+      "title_en": "CIS 8.2: Collect Audit Logs",
+      "summary_es": "CIS Controls v8.1 Safeguard 8.2 — Collect Audit Logs",
+      "summary_en": "CIS Controls v8.1 Safeguard 8.2 — Collect Audit Logs",
+      "citation": "CIS Controls v8.1 Safeguard 8.2 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 8.2",
+        "Control 8: Audit Log Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-8-3",
+      "control_id": "cis:c08",
+      "domain": "cis-08",
+      "title_es": "CIS 8.3: Ensure Adequate Audit Log Storage",
+      "title_en": "CIS 8.3: Ensure Adequate Audit Log Storage",
+      "summary_es": "CIS Controls v8.1 Safeguard 8.3 — Ensure Adequate Audit Log Storage",
+      "summary_en": "CIS Controls v8.1 Safeguard 8.3 — Ensure Adequate Audit Log Storage",
+      "citation": "CIS Controls v8.1 Safeguard 8.3 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 8.3",
+        "Control 8: Audit Log Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-8-4",
+      "control_id": "cis:c08",
+      "domain": "cis-08",
+      "title_es": "CIS 8.4: Standardize Time Synchronization",
+      "title_en": "CIS 8.4: Standardize Time Synchronization",
+      "summary_es": "CIS Controls v8.1 Safeguard 8.4 — Standardize Time Synchronization",
+      "summary_en": "CIS Controls v8.1 Safeguard 8.4 — Standardize Time Synchronization",
+      "citation": "CIS Controls v8.1 Safeguard 8.4 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 8.4",
+        "Control 8: Audit Log Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-8-5",
+      "control_id": "cis:c08",
+      "domain": "cis-08",
+      "title_es": "CIS 8.5: Collect Detailed Audit Logs",
+      "title_en": "CIS 8.5: Collect Detailed Audit Logs",
+      "summary_es": "CIS Controls v8.1 Safeguard 8.5 — Collect Detailed Audit Logs",
+      "summary_en": "CIS Controls v8.1 Safeguard 8.5 — Collect Detailed Audit Logs",
+      "citation": "CIS Controls v8.1 Safeguard 8.5 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 8.5",
+        "Control 8: Audit Log Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-8-6",
+      "control_id": "cis:c08",
+      "domain": "cis-08",
+      "title_es": "CIS 8.6: Collect DNS Query Audit Logs",
+      "title_en": "CIS 8.6: Collect DNS Query Audit Logs",
+      "summary_es": "CIS Controls v8.1 Safeguard 8.6 — Collect DNS Query Audit Logs",
+      "summary_en": "CIS Controls v8.1 Safeguard 8.6 — Collect DNS Query Audit Logs",
+      "citation": "CIS Controls v8.1 Safeguard 8.6 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 8.6",
+        "Control 8: Audit Log Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-8-7",
+      "control_id": "cis:c08",
+      "domain": "cis-08",
+      "title_es": "CIS 8.7: Collect URL Request Audit Logs",
+      "title_en": "CIS 8.7: Collect URL Request Audit Logs",
+      "summary_es": "CIS Controls v8.1 Safeguard 8.7 — Collect URL Request Audit Logs",
+      "summary_en": "CIS Controls v8.1 Safeguard 8.7 — Collect URL Request Audit Logs",
+      "citation": "CIS Controls v8.1 Safeguard 8.7 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 8.7",
+        "Control 8: Audit Log Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-8-8",
+      "control_id": "cis:c08",
+      "domain": "cis-08",
+      "title_es": "CIS 8.8: Collect Command-Line Audit Logs",
+      "title_en": "CIS 8.8: Collect Command-Line Audit Logs",
+      "summary_es": "CIS Controls v8.1 Safeguard 8.8 — Collect Command-Line Audit Logs",
+      "summary_en": "CIS Controls v8.1 Safeguard 8.8 — Collect Command-Line Audit Logs",
+      "citation": "CIS Controls v8.1 Safeguard 8.8 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 8.8",
+        "Control 8: Audit Log Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-8-9",
+      "control_id": "cis:c08",
+      "domain": "cis-08",
+      "title_es": "CIS 8.9: Centralize Audit Logs",
+      "title_en": "CIS 8.9: Centralize Audit Logs",
+      "summary_es": "CIS Controls v8.1 Safeguard 8.9 — Centralize Audit Logs",
+      "summary_en": "CIS Controls v8.1 Safeguard 8.9 — Centralize Audit Logs",
+      "citation": "CIS Controls v8.1 Safeguard 8.9 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 8.9",
+        "Control 8: Audit Log Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-8-10",
+      "control_id": "cis:c08",
+      "domain": "cis-08",
+      "title_es": "CIS 8.10: Retain Audit Logs",
+      "title_en": "CIS 8.10: Retain Audit Logs",
+      "summary_es": "CIS Controls v8.1 Safeguard 8.10 — Retain Audit Logs",
+      "summary_en": "CIS Controls v8.1 Safeguard 8.10 — Retain Audit Logs",
+      "citation": "CIS Controls v8.1 Safeguard 8.10 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 8.10",
+        "Control 8: Audit Log Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-8-11",
+      "control_id": "cis:c08",
+      "domain": "cis-08",
+      "title_es": "CIS 8.11: Conduct Audit Log Reviews",
+      "title_en": "CIS 8.11: Conduct Audit Log Reviews",
+      "summary_es": "CIS Controls v8.1 Safeguard 8.11 — Conduct Audit Log Reviews",
+      "summary_en": "CIS Controls v8.1 Safeguard 8.11 — Conduct Audit Log Reviews",
+      "citation": "CIS Controls v8.1 Safeguard 8.11 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 8.11",
+        "Control 8: Audit Log Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-8-12",
+      "control_id": "cis:c08",
+      "domain": "cis-08",
+      "title_es": "CIS 8.12: Collect Service Provider Logs",
+      "title_en": "CIS 8.12: Collect Service Provider Logs",
+      "summary_es": "CIS Controls v8.1 Safeguard 8.12 — Collect Service Provider Logs",
+      "summary_en": "CIS Controls v8.1 Safeguard 8.12 — Collect Service Provider Logs",
+      "citation": "CIS Controls v8.1 Safeguard 8.12 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 8.12",
+        "Control 8: Audit Log Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-9-1",
+      "control_id": "cis:c09",
+      "domain": "cis-09",
+      "title_es": "CIS 9.1: Ensure Use of Only Fully Supported Browsers and Email Clients",
+      "title_en": "CIS 9.1: Ensure Use of Only Fully Supported Browsers and Email Clients",
+      "summary_es": "CIS Controls v8.1 Safeguard 9.1 — Ensure Use of Only Fully Supported Browsers and Email Clients",
+      "summary_en": "CIS Controls v8.1 Safeguard 9.1 — Ensure Use of Only Fully Supported Browsers and Email Clients",
+      "citation": "CIS Controls v8.1 Safeguard 9.1 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 9.1",
+        "Control 9: Email and Web Browser Protections",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-9-2",
+      "control_id": "cis:c09",
+      "domain": "cis-09",
+      "title_es": "CIS 9.2: Use DNS Filtering Services",
+      "title_en": "CIS 9.2: Use DNS Filtering Services",
+      "summary_es": "CIS Controls v8.1 Safeguard 9.2 — Use DNS Filtering Services",
+      "summary_en": "CIS Controls v8.1 Safeguard 9.2 — Use DNS Filtering Services",
+      "citation": "CIS Controls v8.1 Safeguard 9.2 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 9.2",
+        "Control 9: Email and Web Browser Protections",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-9-3",
+      "control_id": "cis:c09",
+      "domain": "cis-09",
+      "title_es": "CIS 9.3: Maintain and Enforce Network-Based URL Filters",
+      "title_en": "CIS 9.3: Maintain and Enforce Network-Based URL Filters",
+      "summary_es": "CIS Controls v8.1 Safeguard 9.3 — Maintain and Enforce Network-Based URL Filters",
+      "summary_en": "CIS Controls v8.1 Safeguard 9.3 — Maintain and Enforce Network-Based URL Filters",
+      "citation": "CIS Controls v8.1 Safeguard 9.3 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 9.3",
+        "Control 9: Email and Web Browser Protections",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-9-4",
+      "control_id": "cis:c09",
+      "domain": "cis-09",
+      "title_es": "CIS 9.4: Restrict Unnecessary or Unauthorized Browser and Email Client Extensions",
+      "title_en": "CIS 9.4: Restrict Unnecessary or Unauthorized Browser and Email Client Extensions",
+      "summary_es": "CIS Controls v8.1 Safeguard 9.4 — Restrict Unnecessary or Unauthorized Browser and Email Client Extensions",
+      "summary_en": "CIS Controls v8.1 Safeguard 9.4 — Restrict Unnecessary or Unauthorized Browser and Email Client Extensions",
+      "citation": "CIS Controls v8.1 Safeguard 9.4 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 9.4",
+        "Control 9: Email and Web Browser Protections",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-9-5",
+      "control_id": "cis:c09",
+      "domain": "cis-09",
+      "title_es": "CIS 9.5: Implement DMARC",
+      "title_en": "CIS 9.5: Implement DMARC",
+      "summary_es": "CIS Controls v8.1 Safeguard 9.5 — Implement DMARC",
+      "summary_en": "CIS Controls v8.1 Safeguard 9.5 — Implement DMARC",
+      "citation": "CIS Controls v8.1 Safeguard 9.5 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 9.5",
+        "Control 9: Email and Web Browser Protections",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-9-6",
+      "control_id": "cis:c09",
+      "domain": "cis-09",
+      "title_es": "CIS 9.6: Block Unnecessary File Types",
+      "title_en": "CIS 9.6: Block Unnecessary File Types",
+      "summary_es": "CIS Controls v8.1 Safeguard 9.6 — Block Unnecessary File Types",
+      "summary_en": "CIS Controls v8.1 Safeguard 9.6 — Block Unnecessary File Types",
+      "citation": "CIS Controls v8.1 Safeguard 9.6 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 9.6",
+        "Control 9: Email and Web Browser Protections",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-9-7",
+      "control_id": "cis:c09",
+      "domain": "cis-09",
+      "title_es": "CIS 9.7: Deploy and Maintain Email Server Anti-Malware Protections",
+      "title_en": "CIS 9.7: Deploy and Maintain Email Server Anti-Malware Protections",
+      "summary_es": "CIS Controls v8.1 Safeguard 9.7 — Deploy and Maintain Email Server Anti-Malware Protections",
+      "summary_en": "CIS Controls v8.1 Safeguard 9.7 — Deploy and Maintain Email Server Anti-Malware Protections",
+      "citation": "CIS Controls v8.1 Safeguard 9.7 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 9.7",
+        "Control 9: Email and Web Browser Protections",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-10-1",
+      "control_id": "cis:c10",
+      "domain": "cis-10",
+      "title_es": "CIS 10.1: Deploy and Maintain Anti-Malware Software",
+      "title_en": "CIS 10.1: Deploy and Maintain Anti-Malware Software",
+      "summary_es": "CIS Controls v8.1 Safeguard 10.1 — Deploy and Maintain Anti-Malware Software",
+      "summary_en": "CIS Controls v8.1 Safeguard 10.1 — Deploy and Maintain Anti-Malware Software",
+      "citation": "CIS Controls v8.1 Safeguard 10.1 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 10.1",
+        "Control 10: Malware Defenses",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-10-2",
+      "control_id": "cis:c10",
+      "domain": "cis-10",
+      "title_es": "CIS 10.2: Configure Automatic Anti-Malware Signature Updates",
+      "title_en": "CIS 10.2: Configure Automatic Anti-Malware Signature Updates",
+      "summary_es": "CIS Controls v8.1 Safeguard 10.2 — Configure Automatic Anti-Malware Signature Updates",
+      "summary_en": "CIS Controls v8.1 Safeguard 10.2 — Configure Automatic Anti-Malware Signature Updates",
+      "citation": "CIS Controls v8.1 Safeguard 10.2 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 10.2",
+        "Control 10: Malware Defenses",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-10-3",
+      "control_id": "cis:c10",
+      "domain": "cis-10",
+      "title_es": "CIS 10.3: Disable Autorun and Autoplay for Removable Media",
+      "title_en": "CIS 10.3: Disable Autorun and Autoplay for Removable Media",
+      "summary_es": "CIS Controls v8.1 Safeguard 10.3 — Disable Autorun and Autoplay for Removable Media",
+      "summary_en": "CIS Controls v8.1 Safeguard 10.3 — Disable Autorun and Autoplay for Removable Media",
+      "citation": "CIS Controls v8.1 Safeguard 10.3 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 10.3",
+        "Control 10: Malware Defenses",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-10-4",
+      "control_id": "cis:c10",
+      "domain": "cis-10",
+      "title_es": "CIS 10.4: Configure Automatic Anti-Malware Scanning of Removable Media",
+      "title_en": "CIS 10.4: Configure Automatic Anti-Malware Scanning of Removable Media",
+      "summary_es": "CIS Controls v8.1 Safeguard 10.4 — Configure Automatic Anti-Malware Scanning of Removable Media",
+      "summary_en": "CIS Controls v8.1 Safeguard 10.4 — Configure Automatic Anti-Malware Scanning of Removable Media",
+      "citation": "CIS Controls v8.1 Safeguard 10.4 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 10.4",
+        "Control 10: Malware Defenses",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-10-5",
+      "control_id": "cis:c10",
+      "domain": "cis-10",
+      "title_es": "CIS 10.5: Enable Anti-Exploitation Features",
+      "title_en": "CIS 10.5: Enable Anti-Exploitation Features",
+      "summary_es": "CIS Controls v8.1 Safeguard 10.5 — Enable Anti-Exploitation Features",
+      "summary_en": "CIS Controls v8.1 Safeguard 10.5 — Enable Anti-Exploitation Features",
+      "citation": "CIS Controls v8.1 Safeguard 10.5 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 10.5",
+        "Control 10: Malware Defenses",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-10-6",
+      "control_id": "cis:c10",
+      "domain": "cis-10",
+      "title_es": "CIS 10.6: Centrally Manage Anti-Malware Software",
+      "title_en": "CIS 10.6: Centrally Manage Anti-Malware Software",
+      "summary_es": "CIS Controls v8.1 Safeguard 10.6 — Centrally Manage Anti-Malware Software",
+      "summary_en": "CIS Controls v8.1 Safeguard 10.6 — Centrally Manage Anti-Malware Software",
+      "citation": "CIS Controls v8.1 Safeguard 10.6 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 10.6",
+        "Control 10: Malware Defenses",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-10-7",
+      "control_id": "cis:c10",
+      "domain": "cis-10",
+      "title_es": "CIS 10.7: Use Behavior-Based Anti-Malware Software",
+      "title_en": "CIS 10.7: Use Behavior-Based Anti-Malware Software",
+      "summary_es": "CIS Controls v8.1 Safeguard 10.7 — Use Behavior-Based Anti-Malware Software",
+      "summary_en": "CIS Controls v8.1 Safeguard 10.7 — Use Behavior-Based Anti-Malware Software",
+      "citation": "CIS Controls v8.1 Safeguard 10.7 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 10.7",
+        "Control 10: Malware Defenses",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-11-1",
+      "control_id": "cis:c11",
+      "domain": "cis-11",
+      "title_es": "CIS 11.1: Establish and Maintain a Data Recovery Process",
+      "title_en": "CIS 11.1: Establish and Maintain a Data Recovery Process",
+      "summary_es": "CIS Controls v8.1 Safeguard 11.1 — Establish and Maintain a Data Recovery Process",
+      "summary_en": "CIS Controls v8.1 Safeguard 11.1 — Establish and Maintain a Data Recovery Process",
+      "citation": "CIS Controls v8.1 Safeguard 11.1 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 11.1",
+        "Control 11: Data Recovery",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-11-2",
+      "control_id": "cis:c11",
+      "domain": "cis-11",
+      "title_es": "CIS 11.2: Perform Automated Backups",
+      "title_en": "CIS 11.2: Perform Automated Backups",
+      "summary_es": "CIS Controls v8.1 Safeguard 11.2 — Perform Automated Backups",
+      "summary_en": "CIS Controls v8.1 Safeguard 11.2 — Perform Automated Backups",
+      "citation": "CIS Controls v8.1 Safeguard 11.2 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 11.2",
+        "Control 11: Data Recovery",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-11-3",
+      "control_id": "cis:c11",
+      "domain": "cis-11",
+      "title_es": "CIS 11.3: Protect Recovery Data",
+      "title_en": "CIS 11.3: Protect Recovery Data",
+      "summary_es": "CIS Controls v8.1 Safeguard 11.3 — Protect Recovery Data",
+      "summary_en": "CIS Controls v8.1 Safeguard 11.3 — Protect Recovery Data",
+      "citation": "CIS Controls v8.1 Safeguard 11.3 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 11.3",
+        "Control 11: Data Recovery",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-11-4",
+      "control_id": "cis:c11",
+      "domain": "cis-11",
+      "title_es": "CIS 11.4: Establish and Maintain an Isolated Instance of Recovery Data",
+      "title_en": "CIS 11.4: Establish and Maintain an Isolated Instance of Recovery Data",
+      "summary_es": "CIS Controls v8.1 Safeguard 11.4 — Establish and Maintain an Isolated Instance of Recovery Data",
+      "summary_en": "CIS Controls v8.1 Safeguard 11.4 — Establish and Maintain an Isolated Instance of Recovery Data",
+      "citation": "CIS Controls v8.1 Safeguard 11.4 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 11.4",
+        "Control 11: Data Recovery",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-11-5",
+      "control_id": "cis:c11",
+      "domain": "cis-11",
+      "title_es": "CIS 11.5: Test Data Recovery",
+      "title_en": "CIS 11.5: Test Data Recovery",
+      "summary_es": "CIS Controls v8.1 Safeguard 11.5 — Test Data Recovery",
+      "summary_en": "CIS Controls v8.1 Safeguard 11.5 — Test Data Recovery",
+      "citation": "CIS Controls v8.1 Safeguard 11.5 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 11.5",
+        "Control 11: Data Recovery",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-12-1",
+      "control_id": "cis:c12",
+      "domain": "cis-12",
+      "title_es": "CIS 12.1: Ensure Network Infrastructure is Up-to-Date",
+      "title_en": "CIS 12.1: Ensure Network Infrastructure is Up-to-Date",
+      "summary_es": "CIS Controls v8.1 Safeguard 12.1 — Ensure Network Infrastructure is Up-to-Date",
+      "summary_en": "CIS Controls v8.1 Safeguard 12.1 — Ensure Network Infrastructure is Up-to-Date",
+      "citation": "CIS Controls v8.1 Safeguard 12.1 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 12.1",
+        "Control 12: Network Infrastructure Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-12-2",
+      "control_id": "cis:c12",
+      "domain": "cis-12",
+      "title_es": "CIS 12.2: Establish and Maintain a Secure Network Architecture",
+      "title_en": "CIS 12.2: Establish and Maintain a Secure Network Architecture",
+      "summary_es": "CIS Controls v8.1 Safeguard 12.2 — Establish and Maintain a Secure Network Architecture",
+      "summary_en": "CIS Controls v8.1 Safeguard 12.2 — Establish and Maintain a Secure Network Architecture",
+      "citation": "CIS Controls v8.1 Safeguard 12.2 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 12.2",
+        "Control 12: Network Infrastructure Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-12-3",
+      "control_id": "cis:c12",
+      "domain": "cis-12",
+      "title_es": "CIS 12.3: Securely Manage Network Infrastructure",
+      "title_en": "CIS 12.3: Securely Manage Network Infrastructure",
+      "summary_es": "CIS Controls v8.1 Safeguard 12.3 — Securely Manage Network Infrastructure",
+      "summary_en": "CIS Controls v8.1 Safeguard 12.3 — Securely Manage Network Infrastructure",
+      "citation": "CIS Controls v8.1 Safeguard 12.3 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 12.3",
+        "Control 12: Network Infrastructure Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-12-4",
+      "control_id": "cis:c12",
+      "domain": "cis-12",
+      "title_es": "CIS 12.4: Establish and Maintain Architecture Diagram(s)",
+      "title_en": "CIS 12.4: Establish and Maintain Architecture Diagram(s)",
+      "summary_es": "CIS Controls v8.1 Safeguard 12.4 — Establish and Maintain Architecture Diagram(s)",
+      "summary_en": "CIS Controls v8.1 Safeguard 12.4 — Establish and Maintain Architecture Diagram(s)",
+      "citation": "CIS Controls v8.1 Safeguard 12.4 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 12.4",
+        "Control 12: Network Infrastructure Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-12-5",
+      "control_id": "cis:c12",
+      "domain": "cis-12",
+      "title_es": "CIS 12.5: Centralize Network Authentication, Authorization, and Auditing (AAA)",
+      "title_en": "CIS 12.5: Centralize Network Authentication, Authorization, and Auditing (AAA)",
+      "summary_es": "CIS Controls v8.1 Safeguard 12.5 — Centralize Network Authentication, Authorization, and Auditing (AAA)",
+      "summary_en": "CIS Controls v8.1 Safeguard 12.5 — Centralize Network Authentication, Authorization, and Auditing (AAA)",
+      "citation": "CIS Controls v8.1 Safeguard 12.5 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 12.5",
+        "Control 12: Network Infrastructure Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-12-6",
+      "control_id": "cis:c12",
+      "domain": "cis-12",
+      "title_es": "CIS 12.6: Use of Secure Network Management and Communication Protocols",
+      "title_en": "CIS 12.6: Use of Secure Network Management and Communication Protocols",
+      "summary_es": "CIS Controls v8.1 Safeguard 12.6 — Use of Secure Network Management and Communication Protocols",
+      "summary_en": "CIS Controls v8.1 Safeguard 12.6 — Use of Secure Network Management and Communication Protocols",
+      "citation": "CIS Controls v8.1 Safeguard 12.6 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 12.6",
+        "Control 12: Network Infrastructure Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-12-7",
+      "control_id": "cis:c12",
+      "domain": "cis-12",
+      "title_es": "CIS 12.7: Ensure Remote Devices Utilize a VPN and are Connecting to an Enterprise&rsquo;s AAA Infrastructure",
+      "title_en": "CIS 12.7: Ensure Remote Devices Utilize a VPN and are Connecting to an Enterprise&rsquo;s AAA Infrastructure",
+      "summary_es": "CIS Controls v8.1 Safeguard 12.7 — Ensure Remote Devices Utilize a VPN and are Connecting to an Enterprise&rsquo;s AAA Infrastructure",
+      "summary_en": "CIS Controls v8.1 Safeguard 12.7 — Ensure Remote Devices Utilize a VPN and are Connecting to an Enterprise&rsquo;s AAA Infrastructure",
+      "citation": "CIS Controls v8.1 Safeguard 12.7 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 12.7",
+        "Control 12: Network Infrastructure Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-12-8",
+      "control_id": "cis:c12",
+      "domain": "cis-12",
+      "title_es": "CIS 12.8: Establish and Maintain Dedicated Computing Resources for All Administrative Work",
+      "title_en": "CIS 12.8: Establish and Maintain Dedicated Computing Resources for All Administrative Work",
+      "summary_es": "CIS Controls v8.1 Safeguard 12.8 — Establish and Maintain Dedicated Computing Resources for All Administrative Work",
+      "summary_en": "CIS Controls v8.1 Safeguard 12.8 — Establish and Maintain Dedicated Computing Resources for All Administrative Work",
+      "citation": "CIS Controls v8.1 Safeguard 12.8 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 12.8",
+        "Control 12: Network Infrastructure Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-13-1",
+      "control_id": "cis:c13",
+      "domain": "cis-13",
+      "title_es": "CIS 13.1: Centralize Security Event Alerting",
+      "title_en": "CIS 13.1: Centralize Security Event Alerting",
+      "summary_es": "CIS Controls v8.1 Safeguard 13.1 — Centralize Security Event Alerting",
+      "summary_en": "CIS Controls v8.1 Safeguard 13.1 — Centralize Security Event Alerting",
+      "citation": "CIS Controls v8.1 Safeguard 13.1 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 13.1",
+        "Control 13: Network Monitoring and Defense",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-13-2",
+      "control_id": "cis:c13",
+      "domain": "cis-13",
+      "title_es": "CIS 13.2: Deploy a Host-Based Intrusion Detection Solution",
+      "title_en": "CIS 13.2: Deploy a Host-Based Intrusion Detection Solution",
+      "summary_es": "CIS Controls v8.1 Safeguard 13.2 — Deploy a Host-Based Intrusion Detection Solution",
+      "summary_en": "CIS Controls v8.1 Safeguard 13.2 — Deploy a Host-Based Intrusion Detection Solution",
+      "citation": "CIS Controls v8.1 Safeguard 13.2 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 13.2",
+        "Control 13: Network Monitoring and Defense",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-13-3",
+      "control_id": "cis:c13",
+      "domain": "cis-13",
+      "title_es": "CIS 13.3: Deploy a Network Intrusion Detection Solution",
+      "title_en": "CIS 13.3: Deploy a Network Intrusion Detection Solution",
+      "summary_es": "CIS Controls v8.1 Safeguard 13.3 — Deploy a Network Intrusion Detection Solution",
+      "summary_en": "CIS Controls v8.1 Safeguard 13.3 — Deploy a Network Intrusion Detection Solution",
+      "citation": "CIS Controls v8.1 Safeguard 13.3 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 13.3",
+        "Control 13: Network Monitoring and Defense",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-13-4",
+      "control_id": "cis:c13",
+      "domain": "cis-13",
+      "title_es": "CIS 13.4: Perform Traffic Filtering Between Network Segments",
+      "title_en": "CIS 13.4: Perform Traffic Filtering Between Network Segments",
+      "summary_es": "CIS Controls v8.1 Safeguard 13.4 — Perform Traffic Filtering Between Network Segments",
+      "summary_en": "CIS Controls v8.1 Safeguard 13.4 — Perform Traffic Filtering Between Network Segments",
+      "citation": "CIS Controls v8.1 Safeguard 13.4 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 13.4",
+        "Control 13: Network Monitoring and Defense",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-13-5",
+      "control_id": "cis:c13",
+      "domain": "cis-13",
+      "title_es": "CIS 13.5: Manage Access Control for Remote Assets",
+      "title_en": "CIS 13.5: Manage Access Control for Remote Assets",
+      "summary_es": "CIS Controls v8.1 Safeguard 13.5 — Manage Access Control for Remote Assets",
+      "summary_en": "CIS Controls v8.1 Safeguard 13.5 — Manage Access Control for Remote Assets",
+      "citation": "CIS Controls v8.1 Safeguard 13.5 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 13.5",
+        "Control 13: Network Monitoring and Defense",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-13-6",
+      "control_id": "cis:c13",
+      "domain": "cis-13",
+      "title_es": "CIS 13.6: Collect Network Traffic Flow Logs",
+      "title_en": "CIS 13.6: Collect Network Traffic Flow Logs",
+      "summary_es": "CIS Controls v8.1 Safeguard 13.6 — Collect Network Traffic Flow Logs",
+      "summary_en": "CIS Controls v8.1 Safeguard 13.6 — Collect Network Traffic Flow Logs",
+      "citation": "CIS Controls v8.1 Safeguard 13.6 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 13.6",
+        "Control 13: Network Monitoring and Defense",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-13-7",
+      "control_id": "cis:c13",
+      "domain": "cis-13",
+      "title_es": "CIS 13.7: Deploy a Host-Based Intrusion Prevention Solution",
+      "title_en": "CIS 13.7: Deploy a Host-Based Intrusion Prevention Solution",
+      "summary_es": "CIS Controls v8.1 Safeguard 13.7 — Deploy a Host-Based Intrusion Prevention Solution",
+      "summary_en": "CIS Controls v8.1 Safeguard 13.7 — Deploy a Host-Based Intrusion Prevention Solution",
+      "citation": "CIS Controls v8.1 Safeguard 13.7 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 13.7",
+        "Control 13: Network Monitoring and Defense",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-13-8",
+      "control_id": "cis:c13",
+      "domain": "cis-13",
+      "title_es": "CIS 13.8: Deploy a Network Intrusion Prevention Solution",
+      "title_en": "CIS 13.8: Deploy a Network Intrusion Prevention Solution",
+      "summary_es": "CIS Controls v8.1 Safeguard 13.8 — Deploy a Network Intrusion Prevention Solution",
+      "summary_en": "CIS Controls v8.1 Safeguard 13.8 — Deploy a Network Intrusion Prevention Solution",
+      "citation": "CIS Controls v8.1 Safeguard 13.8 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 13.8",
+        "Control 13: Network Monitoring and Defense",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-13-9",
+      "control_id": "cis:c13",
+      "domain": "cis-13",
+      "title_es": "CIS 13.9: Deploy Port-Level Access Control",
+      "title_en": "CIS 13.9: Deploy Port-Level Access Control",
+      "summary_es": "CIS Controls v8.1 Safeguard 13.9 — Deploy Port-Level Access Control",
+      "summary_en": "CIS Controls v8.1 Safeguard 13.9 — Deploy Port-Level Access Control",
+      "citation": "CIS Controls v8.1 Safeguard 13.9 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 13.9",
+        "Control 13: Network Monitoring and Defense",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-13-10",
+      "control_id": "cis:c13",
+      "domain": "cis-13",
+      "title_es": "CIS 13.10: Perform Application Layer Filtering",
+      "title_en": "CIS 13.10: Perform Application Layer Filtering",
+      "summary_es": "CIS Controls v8.1 Safeguard 13.10 — Perform Application Layer Filtering",
+      "summary_en": "CIS Controls v8.1 Safeguard 13.10 — Perform Application Layer Filtering",
+      "citation": "CIS Controls v8.1 Safeguard 13.10 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 13.10",
+        "Control 13: Network Monitoring and Defense",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-13-11",
+      "control_id": "cis:c13",
+      "domain": "cis-13",
+      "title_es": "CIS 13.11: Tune Security Event Alerting Thresholds",
+      "title_en": "CIS 13.11: Tune Security Event Alerting Thresholds",
+      "summary_es": "CIS Controls v8.1 Safeguard 13.11 — Tune Security Event Alerting Thresholds",
+      "summary_en": "CIS Controls v8.1 Safeguard 13.11 — Tune Security Event Alerting Thresholds",
+      "citation": "CIS Controls v8.1 Safeguard 13.11 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 13.11",
+        "Control 13: Network Monitoring and Defense",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-14-1",
+      "control_id": "cis:c14",
+      "domain": "cis-14",
+      "title_es": "CIS 14.1: Establish and Maintain a Security Awareness Program",
+      "title_en": "CIS 14.1: Establish and Maintain a Security Awareness Program",
+      "summary_es": "CIS Controls v8.1 Safeguard 14.1 — Establish and Maintain a Security Awareness Program (awareness/training; señal técnica limitada).",
+      "summary_en": "CIS Controls v8.1 Safeguard 14.1 — Establish and Maintain a Security Awareness Program (awareness/training; limited technical signal).",
+      "citation": "CIS Controls v8.1 Safeguard 14.1 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Safeguard 14.1",
+        "Control 14: Security Awareness and Skills Training",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-14-2",
+      "control_id": "cis:c14",
+      "domain": "cis-14",
+      "title_es": "CIS 14.2: Train Workforce Members to Recognize Social Engineering Attacks",
+      "title_en": "CIS 14.2: Train Workforce Members to Recognize Social Engineering Attacks",
+      "summary_es": "CIS Controls v8.1 Safeguard 14.2 — Train Workforce Members to Recognize Social Engineering Attacks (awareness/training; señal técnica limitada).",
+      "summary_en": "CIS Controls v8.1 Safeguard 14.2 — Train Workforce Members to Recognize Social Engineering Attacks (awareness/training; limited technical signal).",
+      "citation": "CIS Controls v8.1 Safeguard 14.2 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Safeguard 14.2",
+        "Control 14: Security Awareness and Skills Training",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-14-3",
+      "control_id": "cis:c14",
+      "domain": "cis-14",
+      "title_es": "CIS 14.3: Train Workforce Members on Authentication Best Practices",
+      "title_en": "CIS 14.3: Train Workforce Members on Authentication Best Practices",
+      "summary_es": "CIS Controls v8.1 Safeguard 14.3 — Train Workforce Members on Authentication Best Practices (awareness/training; señal técnica limitada).",
+      "summary_en": "CIS Controls v8.1 Safeguard 14.3 — Train Workforce Members on Authentication Best Practices (awareness/training; limited technical signal).",
+      "citation": "CIS Controls v8.1 Safeguard 14.3 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Safeguard 14.3",
+        "Control 14: Security Awareness and Skills Training",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-14-4",
+      "control_id": "cis:c14",
+      "domain": "cis-14",
+      "title_es": "CIS 14.4: Train Workforce on Data Handling Best Practices",
+      "title_en": "CIS 14.4: Train Workforce on Data Handling Best Practices",
+      "summary_es": "CIS Controls v8.1 Safeguard 14.4 — Train Workforce on Data Handling Best Practices (awareness/training; señal técnica limitada).",
+      "summary_en": "CIS Controls v8.1 Safeguard 14.4 — Train Workforce on Data Handling Best Practices (awareness/training; limited technical signal).",
+      "citation": "CIS Controls v8.1 Safeguard 14.4 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Safeguard 14.4",
+        "Control 14: Security Awareness and Skills Training",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-14-5",
+      "control_id": "cis:c14",
+      "domain": "cis-14",
+      "title_es": "CIS 14.5: Train Workforce Members on Causes of Unintentional Data Exposure",
+      "title_en": "CIS 14.5: Train Workforce Members on Causes of Unintentional Data Exposure",
+      "summary_es": "CIS Controls v8.1 Safeguard 14.5 — Train Workforce Members on Causes of Unintentional Data Exposure (awareness/training; señal técnica limitada).",
+      "summary_en": "CIS Controls v8.1 Safeguard 14.5 — Train Workforce Members on Causes of Unintentional Data Exposure (awareness/training; limited technical signal).",
+      "citation": "CIS Controls v8.1 Safeguard 14.5 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Safeguard 14.5",
+        "Control 14: Security Awareness and Skills Training",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-14-6",
+      "control_id": "cis:c14",
+      "domain": "cis-14",
+      "title_es": "CIS 14.6: Train Workforce Members on Recognizing and Reporting Security Incidents",
+      "title_en": "CIS 14.6: Train Workforce Members on Recognizing and Reporting Security Incidents",
+      "summary_es": "CIS Controls v8.1 Safeguard 14.6 — Train Workforce Members on Recognizing and Reporting Security Incidents (awareness/training; señal técnica limitada).",
+      "summary_en": "CIS Controls v8.1 Safeguard 14.6 — Train Workforce Members on Recognizing and Reporting Security Incidents (awareness/training; limited technical signal).",
+      "citation": "CIS Controls v8.1 Safeguard 14.6 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Safeguard 14.6",
+        "Control 14: Security Awareness and Skills Training",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-14-7",
+      "control_id": "cis:c14",
+      "domain": "cis-14",
+      "title_es": "CIS 14.7: Train Workforce on How to Identify and Report if Their Enterprise Assets are Missing Security Updates",
+      "title_en": "CIS 14.7: Train Workforce on How to Identify and Report if Their Enterprise Assets are Missing Security Updates",
+      "summary_es": "CIS Controls v8.1 Safeguard 14.7 — Train Workforce on How to Identify and Report if Their Enterprise Assets are Missing Security Updates (awareness/training; señal técnica limitada).",
+      "summary_en": "CIS Controls v8.1 Safeguard 14.7 — Train Workforce on How to Identify and Report if Their Enterprise Assets are Missing Security Updates (awareness/training; limited technical signal).",
+      "citation": "CIS Controls v8.1 Safeguard 14.7 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Safeguard 14.7",
+        "Control 14: Security Awareness and Skills Training",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-14-8",
+      "control_id": "cis:c14",
+      "domain": "cis-14",
+      "title_es": "CIS 14.8: Train Workforce on the Dangers of Connecting to and Transmitting Enterprise Data Over Insecure Networks",
+      "title_en": "CIS 14.8: Train Workforce on the Dangers of Connecting to and Transmitting Enterprise Data Over Insecure Networks",
+      "summary_es": "CIS Controls v8.1 Safeguard 14.8 — Train Workforce on the Dangers of Connecting to and Transmitting Enterprise Data Over Insecure Networks (awareness/training; señal técnica limitada).",
+      "summary_en": "CIS Controls v8.1 Safeguard 14.8 — Train Workforce on the Dangers of Connecting to and Transmitting Enterprise Data Over Insecure Networks (awareness/training; limited technical signal).",
+      "citation": "CIS Controls v8.1 Safeguard 14.8 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Safeguard 14.8",
+        "Control 14: Security Awareness and Skills Training",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-14-9",
+      "control_id": "cis:c14",
+      "domain": "cis-14",
+      "title_es": "CIS 14.9: Conduct Role-Specific Security Awareness and Skills Training",
+      "title_en": "CIS 14.9: Conduct Role-Specific Security Awareness and Skills Training",
+      "summary_es": "CIS Controls v8.1 Safeguard 14.9 — Conduct Role-Specific Security Awareness and Skills Training (awareness/training; señal técnica limitada).",
+      "summary_en": "CIS Controls v8.1 Safeguard 14.9 — Conduct Role-Specific Security Awareness and Skills Training (awareness/training; limited technical signal).",
+      "citation": "CIS Controls v8.1 Safeguard 14.9 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Safeguard 14.9",
+        "Control 14: Security Awareness and Skills Training",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-15-1",
+      "control_id": "cis:c15",
+      "domain": "cis-15",
+      "title_es": "CIS 15.1: Establish and Maintain an Inventory of Service Providers",
+      "title_en": "CIS 15.1: Establish and Maintain an Inventory of Service Providers",
+      "summary_es": "CIS Controls v8.1 Safeguard 15.1 — Establish and Maintain an Inventory of Service Providers",
+      "summary_en": "CIS Controls v8.1 Safeguard 15.1 — Establish and Maintain an Inventory of Service Providers",
+      "citation": "CIS Controls v8.1 Safeguard 15.1 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 15.1",
+        "Control 15: Service Provider Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-15-2",
+      "control_id": "cis:c15",
+      "domain": "cis-15",
+      "title_es": "CIS 15.2: Establish and Maintain a Service Provider Management Policy",
+      "title_en": "CIS 15.2: Establish and Maintain a Service Provider Management Policy",
+      "summary_es": "CIS Controls v8.1 Safeguard 15.2 — Establish and Maintain a Service Provider Management Policy",
+      "summary_en": "CIS Controls v8.1 Safeguard 15.2 — Establish and Maintain a Service Provider Management Policy",
+      "citation": "CIS Controls v8.1 Safeguard 15.2 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 15.2",
+        "Control 15: Service Provider Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-15-3",
+      "control_id": "cis:c15",
+      "domain": "cis-15",
+      "title_es": "CIS 15.3: Classify Service Providers",
+      "title_en": "CIS 15.3: Classify Service Providers",
+      "summary_es": "CIS Controls v8.1 Safeguard 15.3 — Classify Service Providers",
+      "summary_en": "CIS Controls v8.1 Safeguard 15.3 — Classify Service Providers",
+      "citation": "CIS Controls v8.1 Safeguard 15.3 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 15.3",
+        "Control 15: Service Provider Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-15-4",
+      "control_id": "cis:c15",
+      "domain": "cis-15",
+      "title_es": "CIS 15.4: Ensure Service Provider Contracts Include Security Requirements",
+      "title_en": "CIS 15.4: Ensure Service Provider Contracts Include Security Requirements",
+      "summary_es": "CIS Controls v8.1 Safeguard 15.4 — Ensure Service Provider Contracts Include Security Requirements",
+      "summary_en": "CIS Controls v8.1 Safeguard 15.4 — Ensure Service Provider Contracts Include Security Requirements",
+      "citation": "CIS Controls v8.1 Safeguard 15.4 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 15.4",
+        "Control 15: Service Provider Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-15-5",
+      "control_id": "cis:c15",
+      "domain": "cis-15",
+      "title_es": "CIS 15.5: Assess Service Providers",
+      "title_en": "CIS 15.5: Assess Service Providers",
+      "summary_es": "CIS Controls v8.1 Safeguard 15.5 — Assess Service Providers",
+      "summary_en": "CIS Controls v8.1 Safeguard 15.5 — Assess Service Providers",
+      "citation": "CIS Controls v8.1 Safeguard 15.5 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 15.5",
+        "Control 15: Service Provider Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-15-6",
+      "control_id": "cis:c15",
+      "domain": "cis-15",
+      "title_es": "CIS 15.6: Monitor Service Providers",
+      "title_en": "CIS 15.6: Monitor Service Providers",
+      "summary_es": "CIS Controls v8.1 Safeguard 15.6 — Monitor Service Providers",
+      "summary_en": "CIS Controls v8.1 Safeguard 15.6 — Monitor Service Providers",
+      "citation": "CIS Controls v8.1 Safeguard 15.6 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 15.6",
+        "Control 15: Service Provider Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-15-7",
+      "control_id": "cis:c15",
+      "domain": "cis-15",
+      "title_es": "CIS 15.7: Securely Decommission Service Providers",
+      "title_en": "CIS 15.7: Securely Decommission Service Providers",
+      "summary_es": "CIS Controls v8.1 Safeguard 15.7 — Securely Decommission Service Providers",
+      "summary_en": "CIS Controls v8.1 Safeguard 15.7 — Securely Decommission Service Providers",
+      "citation": "CIS Controls v8.1 Safeguard 15.7 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 15.7",
+        "Control 15: Service Provider Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-16-1",
+      "control_id": "cis:c16",
+      "domain": "cis-16",
+      "title_es": "CIS 16.1: Establish and Maintain a Secure Application Development Process",
+      "title_en": "CIS 16.1: Establish and Maintain a Secure Application Development Process",
+      "summary_es": "CIS Controls v8.1 Safeguard 16.1 — Establish and Maintain a Secure Application Development Process",
+      "summary_en": "CIS Controls v8.1 Safeguard 16.1 — Establish and Maintain a Secure Application Development Process",
+      "citation": "CIS Controls v8.1 Safeguard 16.1 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 16.1",
+        "Control 16: Application Software Security",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-16-2",
+      "control_id": "cis:c16",
+      "domain": "cis-16",
+      "title_es": "CIS 16.2: Establish and Maintain a Process to Accept and Address Software Vulnerabilities",
+      "title_en": "CIS 16.2: Establish and Maintain a Process to Accept and Address Software Vulnerabilities",
+      "summary_es": "CIS Controls v8.1 Safeguard 16.2 — Establish and Maintain a Process to Accept and Address Software Vulnerabilities",
+      "summary_en": "CIS Controls v8.1 Safeguard 16.2 — Establish and Maintain a Process to Accept and Address Software Vulnerabilities",
+      "citation": "CIS Controls v8.1 Safeguard 16.2 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 16.2",
+        "Control 16: Application Software Security",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-16-3",
+      "control_id": "cis:c16",
+      "domain": "cis-16",
+      "title_es": "CIS 16.3: Perform Root Cause Analysis on Security Vulnerabilities",
+      "title_en": "CIS 16.3: Perform Root Cause Analysis on Security Vulnerabilities",
+      "summary_es": "CIS Controls v8.1 Safeguard 16.3 — Perform Root Cause Analysis on Security Vulnerabilities",
+      "summary_en": "CIS Controls v8.1 Safeguard 16.3 — Perform Root Cause Analysis on Security Vulnerabilities",
+      "citation": "CIS Controls v8.1 Safeguard 16.3 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 16.3",
+        "Control 16: Application Software Security",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-16-4",
+      "control_id": "cis:c16",
+      "domain": "cis-16",
+      "title_es": "CIS 16.4: Establish and Manage an Inventory of Third-Party Software Components",
+      "title_en": "CIS 16.4: Establish and Manage an Inventory of Third-Party Software Components",
+      "summary_es": "CIS Controls v8.1 Safeguard 16.4 — Establish and Manage an Inventory of Third-Party Software Components",
+      "summary_en": "CIS Controls v8.1 Safeguard 16.4 — Establish and Manage an Inventory of Third-Party Software Components",
+      "citation": "CIS Controls v8.1 Safeguard 16.4 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 16.4",
+        "Control 16: Application Software Security",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-16-5",
+      "control_id": "cis:c16",
+      "domain": "cis-16",
+      "title_es": "CIS 16.5: Use Up-to-Date and Trusted Third-Party Software Components",
+      "title_en": "CIS 16.5: Use Up-to-Date and Trusted Third-Party Software Components",
+      "summary_es": "CIS Controls v8.1 Safeguard 16.5 — Use Up-to-Date and Trusted Third-Party Software Components",
+      "summary_en": "CIS Controls v8.1 Safeguard 16.5 — Use Up-to-Date and Trusted Third-Party Software Components",
+      "citation": "CIS Controls v8.1 Safeguard 16.5 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 16.5",
+        "Control 16: Application Software Security",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-16-6",
+      "control_id": "cis:c16",
+      "domain": "cis-16",
+      "title_es": "CIS 16.6: Establish and Maintain a Severity Rating System and Process for Application Vulnerabilities",
+      "title_en": "CIS 16.6: Establish and Maintain a Severity Rating System and Process for Application Vulnerabilities",
+      "summary_es": "CIS Controls v8.1 Safeguard 16.6 — Establish and Maintain a Severity Rating System and Process for Application Vulnerabilities",
+      "summary_en": "CIS Controls v8.1 Safeguard 16.6 — Establish and Maintain a Severity Rating System and Process for Application Vulnerabilities",
+      "citation": "CIS Controls v8.1 Safeguard 16.6 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 16.6",
+        "Control 16: Application Software Security",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-16-7",
+      "control_id": "cis:c16",
+      "domain": "cis-16",
+      "title_es": "CIS 16.7: Use Standard Hardening Configuration Templates for Application Infrastructure",
+      "title_en": "CIS 16.7: Use Standard Hardening Configuration Templates for Application Infrastructure",
+      "summary_es": "CIS Controls v8.1 Safeguard 16.7 — Use Standard Hardening Configuration Templates for Application Infrastructure",
+      "summary_en": "CIS Controls v8.1 Safeguard 16.7 — Use Standard Hardening Configuration Templates for Application Infrastructure",
+      "citation": "CIS Controls v8.1 Safeguard 16.7 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 16.7",
+        "Control 16: Application Software Security",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-16-8",
+      "control_id": "cis:c16",
+      "domain": "cis-16",
+      "title_es": "CIS 16.8: Separate Production and Non-Production Systems",
+      "title_en": "CIS 16.8: Separate Production and Non-Production Systems",
+      "summary_es": "CIS Controls v8.1 Safeguard 16.8 — Separate Production and Non-Production Systems",
+      "summary_en": "CIS Controls v8.1 Safeguard 16.8 — Separate Production and Non-Production Systems",
+      "citation": "CIS Controls v8.1 Safeguard 16.8 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 16.8",
+        "Control 16: Application Software Security",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-16-9",
+      "control_id": "cis:c16",
+      "domain": "cis-16",
+      "title_es": "CIS 16.9: Train Developers in Application Security Concepts and Secure Coding",
+      "title_en": "CIS 16.9: Train Developers in Application Security Concepts and Secure Coding",
+      "summary_es": "CIS Controls v8.1 Safeguard 16.9 — Train Developers in Application Security Concepts and Secure Coding",
+      "summary_en": "CIS Controls v8.1 Safeguard 16.9 — Train Developers in Application Security Concepts and Secure Coding",
+      "citation": "CIS Controls v8.1 Safeguard 16.9 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 16.9",
+        "Control 16: Application Software Security",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-16-10",
+      "control_id": "cis:c16",
+      "domain": "cis-16",
+      "title_es": "CIS 16.10: Apply Secure Design Principles in Application Architectures",
+      "title_en": "CIS 16.10: Apply Secure Design Principles in Application Architectures",
+      "summary_es": "CIS Controls v8.1 Safeguard 16.10 — Apply Secure Design Principles in Application Architectures",
+      "summary_en": "CIS Controls v8.1 Safeguard 16.10 — Apply Secure Design Principles in Application Architectures",
+      "citation": "CIS Controls v8.1 Safeguard 16.10 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 16.10",
+        "Control 16: Application Software Security",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-16-11",
+      "control_id": "cis:c16",
+      "domain": "cis-16",
+      "title_es": "CIS 16.11: Leverage Vetted Modules or Services for Application Security Components",
+      "title_en": "CIS 16.11: Leverage Vetted Modules or Services for Application Security Components",
+      "summary_es": "CIS Controls v8.1 Safeguard 16.11 — Leverage Vetted Modules or Services for Application Security Components",
+      "summary_en": "CIS Controls v8.1 Safeguard 16.11 — Leverage Vetted Modules or Services for Application Security Components",
+      "citation": "CIS Controls v8.1 Safeguard 16.11 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 16.11",
+        "Control 16: Application Software Security",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-16-12",
+      "control_id": "cis:c16",
+      "domain": "cis-16",
+      "title_es": "CIS 16.12: Implement Code-Level Security Checks",
+      "title_en": "CIS 16.12: Implement Code-Level Security Checks",
+      "summary_es": "CIS Controls v8.1 Safeguard 16.12 — Implement Code-Level Security Checks",
+      "summary_en": "CIS Controls v8.1 Safeguard 16.12 — Implement Code-Level Security Checks",
+      "citation": "CIS Controls v8.1 Safeguard 16.12 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 16.12",
+        "Control 16: Application Software Security",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-16-13",
+      "control_id": "cis:c16",
+      "domain": "cis-16",
+      "title_es": "CIS 16.13: Conduct Application Penetration Testing",
+      "title_en": "CIS 16.13: Conduct Application Penetration Testing",
+      "summary_es": "CIS Controls v8.1 Safeguard 16.13 — Conduct Application Penetration Testing",
+      "summary_en": "CIS Controls v8.1 Safeguard 16.13 — Conduct Application Penetration Testing",
+      "citation": "CIS Controls v8.1 Safeguard 16.13 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 16.13",
+        "Control 16: Application Software Security",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-16-14",
+      "control_id": "cis:c16",
+      "domain": "cis-16",
+      "title_es": "CIS 16.14: Conduct Threat Modeling",
+      "title_en": "CIS 16.14: Conduct Threat Modeling",
+      "summary_es": "CIS Controls v8.1 Safeguard 16.14 — Conduct Threat Modeling",
+      "summary_en": "CIS Controls v8.1 Safeguard 16.14 — Conduct Threat Modeling",
+      "citation": "CIS Controls v8.1 Safeguard 16.14 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 16.14",
+        "Control 16: Application Software Security",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-17-1",
+      "control_id": "cis:c17",
+      "domain": "cis-17",
+      "title_es": "CIS 17.1: Designate Personnel to Manage Incident Handling",
+      "title_en": "CIS 17.1: Designate Personnel to Manage Incident Handling",
+      "summary_es": "CIS Controls v8.1 Safeguard 17.1 — Designate Personnel to Manage Incident Handling",
+      "summary_en": "CIS Controls v8.1 Safeguard 17.1 — Designate Personnel to Manage Incident Handling",
+      "citation": "CIS Controls v8.1 Safeguard 17.1 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 17.1",
+        "Control 17: Incident Response Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-17-2",
+      "control_id": "cis:c17",
+      "domain": "cis-17",
+      "title_es": "CIS 17.2: Establish and Maintain Contact Information for Reporting Security Incidents",
+      "title_en": "CIS 17.2: Establish and Maintain Contact Information for Reporting Security Incidents",
+      "summary_es": "CIS Controls v8.1 Safeguard 17.2 — Establish and Maintain Contact Information for Reporting Security Incidents",
+      "summary_en": "CIS Controls v8.1 Safeguard 17.2 — Establish and Maintain Contact Information for Reporting Security Incidents",
+      "citation": "CIS Controls v8.1 Safeguard 17.2 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 17.2",
+        "Control 17: Incident Response Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-17-3",
+      "control_id": "cis:c17",
+      "domain": "cis-17",
+      "title_es": "CIS 17.3: Establish and Maintain an Enterprise Process for Reporting Incidents",
+      "title_en": "CIS 17.3: Establish and Maintain an Enterprise Process for Reporting Incidents",
+      "summary_es": "CIS Controls v8.1 Safeguard 17.3 — Establish and Maintain an Enterprise Process for Reporting Incidents",
+      "summary_en": "CIS Controls v8.1 Safeguard 17.3 — Establish and Maintain an Enterprise Process for Reporting Incidents",
+      "citation": "CIS Controls v8.1 Safeguard 17.3 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 17.3",
+        "Control 17: Incident Response Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-17-4",
+      "control_id": "cis:c17",
+      "domain": "cis-17",
+      "title_es": "CIS 17.4: Establish and Maintain an Incident Response Process",
+      "title_en": "CIS 17.4: Establish and Maintain an Incident Response Process",
+      "summary_es": "CIS Controls v8.1 Safeguard 17.4 — Establish and Maintain an Incident Response Process",
+      "summary_en": "CIS Controls v8.1 Safeguard 17.4 — Establish and Maintain an Incident Response Process",
+      "citation": "CIS Controls v8.1 Safeguard 17.4 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 17.4",
+        "Control 17: Incident Response Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-17-5",
+      "control_id": "cis:c17",
+      "domain": "cis-17",
+      "title_es": "CIS 17.5: Assign Key Roles and Responsibilities",
+      "title_en": "CIS 17.5: Assign Key Roles and Responsibilities",
+      "summary_es": "CIS Controls v8.1 Safeguard 17.5 — Assign Key Roles and Responsibilities",
+      "summary_en": "CIS Controls v8.1 Safeguard 17.5 — Assign Key Roles and Responsibilities",
+      "citation": "CIS Controls v8.1 Safeguard 17.5 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 17.5",
+        "Control 17: Incident Response Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-17-6",
+      "control_id": "cis:c17",
+      "domain": "cis-17",
+      "title_es": "CIS 17.6: Define Mechanisms for Communicating During Incident Response",
+      "title_en": "CIS 17.6: Define Mechanisms for Communicating During Incident Response",
+      "summary_es": "CIS Controls v8.1 Safeguard 17.6 — Define Mechanisms for Communicating During Incident Response",
+      "summary_en": "CIS Controls v8.1 Safeguard 17.6 — Define Mechanisms for Communicating During Incident Response",
+      "citation": "CIS Controls v8.1 Safeguard 17.6 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 17.6",
+        "Control 17: Incident Response Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-17-7",
+      "control_id": "cis:c17",
+      "domain": "cis-17",
+      "title_es": "CIS 17.7: Conduct Routine Incident Response Exercises",
+      "title_en": "CIS 17.7: Conduct Routine Incident Response Exercises",
+      "summary_es": "CIS Controls v8.1 Safeguard 17.7 — Conduct Routine Incident Response Exercises",
+      "summary_en": "CIS Controls v8.1 Safeguard 17.7 — Conduct Routine Incident Response Exercises",
+      "citation": "CIS Controls v8.1 Safeguard 17.7 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 17.7",
+        "Control 17: Incident Response Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-17-8",
+      "control_id": "cis:c17",
+      "domain": "cis-17",
+      "title_es": "CIS 17.8: Conduct Post-Incident Reviews",
+      "title_en": "CIS 17.8: Conduct Post-Incident Reviews",
+      "summary_es": "CIS Controls v8.1 Safeguard 17.8 — Conduct Post-Incident Reviews",
+      "summary_en": "CIS Controls v8.1 Safeguard 17.8 — Conduct Post-Incident Reviews",
+      "citation": "CIS Controls v8.1 Safeguard 17.8 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 17.8",
+        "Control 17: Incident Response Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-17-9",
+      "control_id": "cis:c17",
+      "domain": "cis-17",
+      "title_es": "CIS 17.9: Establish and Maintain Security Incident Thresholds",
+      "title_en": "CIS 17.9: Establish and Maintain Security Incident Thresholds",
+      "summary_es": "CIS Controls v8.1 Safeguard 17.9 — Establish and Maintain Security Incident Thresholds",
+      "summary_en": "CIS Controls v8.1 Safeguard 17.9 — Establish and Maintain Security Incident Thresholds",
+      "citation": "CIS Controls v8.1 Safeguard 17.9 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 17.9",
+        "Control 17: Incident Response Management",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-18-1",
+      "control_id": "cis:c18",
+      "domain": "cis-18",
+      "title_es": "CIS 18.1: Establish and Maintain a Penetration Testing Program",
+      "title_en": "CIS 18.1: Establish and Maintain a Penetration Testing Program",
+      "summary_es": "CIS Controls v8.1 Safeguard 18.1 — Establish and Maintain a Penetration Testing Program",
+      "summary_en": "CIS Controls v8.1 Safeguard 18.1 — Establish and Maintain a Penetration Testing Program",
+      "citation": "CIS Controls v8.1 Safeguard 18.1 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 18.1",
+        "Control 18: Penetration Testing",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-18-2",
+      "control_id": "cis:c18",
+      "domain": "cis-18",
+      "title_es": "CIS 18.2: Perform Periodic External Penetration Tests",
+      "title_en": "CIS 18.2: Perform Periodic External Penetration Tests",
+      "summary_es": "CIS Controls v8.1 Safeguard 18.2 — Perform Periodic External Penetration Tests",
+      "summary_en": "CIS Controls v8.1 Safeguard 18.2 — Perform Periodic External Penetration Tests",
+      "citation": "CIS Controls v8.1 Safeguard 18.2 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 18.2",
+        "Control 18: Penetration Testing",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-18-3",
+      "control_id": "cis:c18",
+      "domain": "cis-18",
+      "title_es": "CIS 18.3: Remediate Penetration Test Findings",
+      "title_en": "CIS 18.3: Remediate Penetration Test Findings",
+      "summary_es": "CIS Controls v8.1 Safeguard 18.3 — Remediate Penetration Test Findings",
+      "summary_en": "CIS Controls v8.1 Safeguard 18.3 — Remediate Penetration Test Findings",
+      "citation": "CIS Controls v8.1 Safeguard 18.3 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 18.3",
+        "Control 18: Penetration Testing",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-18-4",
+      "control_id": "cis:c18",
+      "domain": "cis-18",
+      "title_es": "CIS 18.4: Validate Security Measures",
+      "title_en": "CIS 18.4: Validate Security Measures",
+      "summary_es": "CIS Controls v8.1 Safeguard 18.4 — Validate Security Measures",
+      "summary_en": "CIS Controls v8.1 Safeguard 18.4 — Validate Security Measures",
+      "citation": "CIS Controls v8.1 Safeguard 18.4 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 18.4",
+        "Control 18: Penetration Testing",
+        "Verify against official CIS Safeguard text"
+      ]
+    },
+    {
+      "id": "cis-tc-18-5",
+      "control_id": "cis:c18",
+      "domain": "cis-18",
+      "title_es": "CIS 18.5: Perform Periodic Internal Penetration Tests",
+      "title_en": "CIS 18.5: Perform Periodic Internal Penetration Tests",
+      "summary_es": "CIS Controls v8.1 Safeguard 18.5 — Perform Periodic Internal Penetration Tests",
+      "summary_en": "CIS Controls v8.1 Safeguard 18.5 — Perform Periodic Internal Penetration Tests",
+      "citation": "CIS Controls v8.1 Safeguard 18.5 — verify official CIS text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Safeguard 18.5",
+        "Control 18: Penetration Testing",
+        "Verify against official CIS Safeguard text"
       ]
     }
   ],
@@ -1144,5 +3124,5 @@
       "citation": "CIS Control 18"
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point technical readiness only against CIS Controls themes. Official CIS text is link_only — verify against CIS Controls v8.1. This engine does not issue CIS certifications or assign Implementation Groups."
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point 1:1 against CIS Controls v8.1 safeguards (titles). Official CIS text is link_only. This engine does not issue CIS certifications."
 }

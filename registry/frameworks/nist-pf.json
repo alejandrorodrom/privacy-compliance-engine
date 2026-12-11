@@ -1,987 +1,1910 @@
 {
   "id": "nist-pf",
   "display_name": "NIST Privacy Framework",
-  "user_label_es": "NIST Privacy Framework 1.0 — gestión de riesgos de privacidad",
-  "user_label_en": "NIST Privacy Framework 1.0 — privacy risk management",
+  "user_label_es": "NIST Privacy Framework 1.0 — Core 1:1 (subcategorías)",
+  "user_label_en": "NIST Privacy Framework 1.0 — Core 1:1 (subcategories)",
   "type": "guidance",
   "canonical_url": "https://www.nist.gov/privacy-framework",
-  "citation": "NIST Privacy Framework 1.0 (CSWP) — verify official NIST Core; tech-scope readiness only",
+  "citation": "NIST Privacy Framework 1.0 Core — 1:1 subcategories from official Core PDF",
   "review_status": "unverified",
   "redistribution": "mirror_ok",
   "update_policy": "latest",
   "source": "standards_body",
   "baseline": true,
-  "version": "research-v3-tech-scope-point-by-point-nist-pf10",
+  "version": "research-v4-1to1-nist-pf10",
   "version_check_url": "https://www.nist.gov/privacy-framework",
   "tech_scope": true,
   "report_mode": "point_by_point",
-  "applicability": "Alcance técnico: verificación punto a punto de señales ingenieriles alineadas a las cinco Functions del NIST Privacy Framework 1.0 Core (Identify-P, Govern-P, Control-P, Communicate-P, Protect-P). No es certificación NIST ni evaluación formal del programa de privacidad. Fuera de alcance: políticas documentales, risk tolerance de la dirección, awareness training presencial y perfiles Target/Current formales del Framework. NIST PF 1.1 (2026) puede añadirse como actualización de catálogo cuando se estabilice el Core publicado.",
+  "applicability": "Alcance 1:1: un tech_check por cada subcategoría del NIST Privacy Framework 1.0 Core (100 subcategorías). Ítems de política/awareness pueden ser documentales. No es certificación NIST ni Profile Current/Target. Verificar Core 1.1 cuando se estabilice.",
   "controls": [
     {
       "id": "nist-pf:identify",
       "title": "Identify-P",
-      "summary": "Inventory, mapping, ecosystem and privacy risk identification (legacy id)."
+      "summary": "Identify-P subcategories (legacy id)."
     },
     {
       "id": "nist-pf:govern",
       "title": "Govern-P",
-      "summary": "Tech-adjacent governance signals (policy-as-code, metrics, IAM duties)."
+      "summary": "Govern-P subcategories."
     },
     {
       "id": "nist-pf:control",
       "title": "Control-P",
-      "summary": "Data processing management, minimization, rights pipelines, disassociation."
+      "summary": "Control-P subcategories."
     },
     {
       "id": "nist-pf:communicate",
       "title": "Communicate-P",
-      "summary": "Transparency, notices versioning, request channels and sharing visibility."
+      "summary": "Communicate-P subcategories."
     },
     {
       "id": "nist-pf:protect",
       "title": "Protect-P",
-      "summary": "Data protection safeguards overlapping cybersecurity (legacy id)."
+      "summary": "Protect-P subcategories (legacy id)."
     }
   ],
   "tech_checks": [
     {
-      "id": "nist-pf-tc-01-pii-system-inventory",
-      "control_id": "nist-pf:identify",
-      "domain": "inventory",
-      "title_es": "Inventario de sistemas que procesan datos personales",
-      "title_en": "Inventory of systems processing personal data",
-      "summary_es": "Catálogo técnico de apps, APIs, stores y pipelines que procesan PII/datos personales.",
-      "summary_en": "Technical catalog of apps, APIs, stores and pipelines processing PII/personal data.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-cm-aw-p1",
+      "control_id": "nist-pf:communicate",
+      "domain": "CM.AW",
+      "title_es": "CM.AW-P1: Mechanisms (e.g., notices, internal or public reports) for engage in a Individuals and organizations have reliable communicating data processing purposes, practices, a...",
+      "title_en": "CM.AW-P1: Mechanisms (e.g., notices, internal or public reports) for engage in a Individuals and organizations have reliable communicating data processing purposes, practices, a...",
+      "summary_es": "NIST Privacy Framework 1.0 CM.AW-P1 — Mechanisms (e.g., notices, internal or public reports) for engage in a Individuals and organizations have reliable communicating data processing purposes, practices, associated privacy dialogue about knowledge about data processing practices risks, and options for enabling individuals’ data processing preferences how data are and associated privacy risks, and effective and requests are established and in place. processed and mechanisms are used and maintained to.",
+      "summary_en": "NIST Privacy Framework 1.0 CM.AW-P1 — Mechanisms (e.g., notices, internal or public reports) for engage in a Individuals and organizations have reliable communicating data processing purposes, practices, associated privacy dialogue about knowledge about data processing practices risks, and options for enabling individuals’ data processing preferences how data are and associated privacy risks, and effective and requests are established and in place. processed and mechanisms are used and maintained to.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CM.AW-P1",
       "evidence_kinds": [
         "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Service catalog tags",
-        "Store inventory",
-        "PII data classification"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-02-processing-purpose-map",
-      "control_id": "nist-pf:identify",
-      "domain": "inventory",
-      "title_es": "Mapa de tratamientos y finalidades en código/config",
-      "title_en": "Processing and purpose map in code/config",
-      "summary_es": "Finalidades de tratamiento etiquetadas en esquemas, eventos o configs (no solo política).",
-      "summary_en": "Processing purposes tagged in schemas, events or configs (not policy alone).",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
+        "infrastructure",
         "application"
       ],
       "verify_hints": [
-        "Purpose enums",
-        "Event taxonomy",
-        "Feature flags by purpose"
+        "Subcategory CM.AW-P1",
+        "Code/infra/app evidence preferred"
       ]
     },
     {
-      "id": "nist-pf-tc-03-data-flow-diagram-as-code",
-      "control_id": "nist-pf:identify",
-      "domain": "inventory",
-      "title_es": "Flujos de datos personales (diagramas/as-code)",
-      "title_en": "Personal data flows (diagrams/as-code)",
-      "summary_es": "Flujos entre servicios, colas y terceros representados o generados desde infra/código.",
-      "summary_en": "Flows among services, queues and third parties represented or generated from infra/code.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-cm-aw-p2",
+      "control_id": "nist-pf:communicate",
+      "domain": "CM.AW",
+      "title_es": "CM.AW-P2: Mechanisms for obtaining feedback from individuals (e.g., associated privacy increase predictability consistent with the surveys or focus groups) about data processing...",
+      "title_en": "CM.AW-P2: Mechanisms for obtaining feedback from individuals (e.g., associated privacy increase predictability consistent with the surveys or focus groups) about data processing...",
+      "summary_es": "NIST Privacy Framework 1.0 CM.AW-P2 — Mechanisms for obtaining feedback from individuals (e.g., associated privacy increase predictability consistent with the surveys or focus groups) about data processing and associated privacy risks. organization’s risk strategy to protect risks are established and in place. individuals’ privacy",
+      "summary_en": "NIST Privacy Framework 1.0 CM.AW-P2 — Mechanisms for obtaining feedback from individuals (e.g., associated privacy increase predictability consistent with the surveys or focus groups) about data processing and associated privacy risks. organization’s risk strategy to protect risks are established and in place. individuals’ privacy",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CM.AW-P2",
       "evidence_kinds": [
         "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Architecture diagrams",
-        "OpenTelemetry edges",
-        "IaC peer refs"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-04-data-element-catalog",
-      "control_id": "nist-pf:identify",
-      "domain": "inventory",
-      "title_es": "Catálogo de elementos de datos personales",
-      "title_en": "Personal data element catalog",
-      "summary_es": "Campos/atributos sensibles inventariados (email, ID nacional, biometría, etc.).",
-      "summary_en": "Sensitive fields/attributes inventoried (email, national ID, biometrics, etc.).",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
+        "infrastructure",
         "application"
       ],
       "verify_hints": [
-        "Schema annotations",
-        "DB column tags",
-        "PII scanners"
+        "Subcategory CM.AW-P2",
+        "Code/infra/app evidence preferred"
       ]
     },
     {
-      "id": "nist-pf-tc-05-data-subject-types",
-      "control_id": "nist-pf:identify",
-      "domain": "inventory",
-      "title_es": "Tipos de interesados modelados técnicamente",
-      "title_en": "Data subject types modeled technically",
-      "summary_es": "Roles/tipos de persona (cliente, empleado, visitante) distinguibles en modelo de datos.",
-      "summary_en": "Person roles/types (customer, employee, visitor) distinguishable in the data model.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-cm-aw-p3",
+      "control_id": "nist-pf:communicate",
+      "domain": "CM.AW",
+      "title_es": "CM.AW-P3: System/product/service design enables data processing visibility",
+      "title_en": "CM.AW-P3: System/product/service design enables data processing visibility",
+      "summary_es": "NIST Privacy Framework 1.0 CM.AW-P3 — System/product/service design enables data processing visibility",
+      "summary_en": "NIST Privacy Framework 1.0 CM.AW-P3 — System/product/service design enables data processing visibility",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CM.AW-P3",
       "evidence_kinds": [
         "code",
+        "infrastructure",
         "application"
       ],
       "verify_hints": [
-        "Subject type enums",
-        "Tenant vs user",
-        "B2B contact types"
+        "Subcategory CM.AW-P3",
+        "Code/infra/app evidence preferred"
       ]
     },
     {
-      "id": "nist-pf-tc-06-high-risk-processing-signals",
-      "control_id": "nist-pf:identify",
-      "domain": "risk",
-      "title_es": "Señales técnicas de tratamientos de alto riesgo",
-      "title_en": "Technical signals of high-risk processing",
-      "summary_es": "Detección de profiling, biometría, geolocalización continua, menores u otras señales de alto riesgo.",
-      "summary_en": "Detection of profiling, biometrics, continuous geolocation, children or other high-risk signals.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-cm-aw-p4",
+      "control_id": "nist-pf:communicate",
+      "domain": "CM.AW",
+      "title_es": "CM.AW-P4: Records of data disclosures and sharing are maintained and can be accessed for review or transmission/disclosure",
+      "title_en": "CM.AW-P4: Records of data disclosures and sharing are maintained and can be accessed for review or transmission/disclosure",
+      "summary_es": "NIST Privacy Framework 1.0 CM.AW-P4 — Records of data disclosures and sharing are maintained and can be accessed for review or transmission/disclosure",
+      "summary_en": "NIST Privacy Framework 1.0 CM.AW-P4 — Records of data disclosures and sharing are maintained and can be accessed for review or transmission/disclosure",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CM.AW-P4",
       "evidence_kinds": [
         "code",
+        "infrastructure",
         "application"
       ],
       "verify_hints": [
-        "Feature inventory",
-        "ML scoring paths",
-        "Sensitive SDK usage"
+        "Subcategory CM.AW-P4",
+        "Code/infra/app evidence preferred"
       ]
     },
     {
-      "id": "nist-pf-tc-07-processor-thirdparty-inventory",
-      "control_id": "nist-pf:identify",
-      "domain": "ecosystem",
-      "title_es": "Inventario técnico de procesadores / terceros",
-      "title_en": "Technical inventory of processors / third parties",
-      "summary_es": "SaaS, CDNs, analytics y APIs externas con acceso a datos personales inventariados.",
-      "summary_en": "SaaS, CDNs, analytics and external APIs with personal-data access inventoried.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-cm-aw-p5",
+      "control_id": "nist-pf:communicate",
+      "domain": "CM.AW",
+      "title_es": "CM.AW-P5: Data corrections or deletions can be communicated to individuals or organizations (e.g., data sources) in the data processing ecosystem",
+      "title_en": "CM.AW-P5: Data corrections or deletions can be communicated to individuals or organizations (e.g., data sources) in the data processing ecosystem",
+      "summary_es": "NIST Privacy Framework 1.0 CM.AW-P5 — Data corrections or deletions can be communicated to individuals or organizations (e.g., data sources) in the data processing ecosystem",
+      "summary_en": "NIST Privacy Framework 1.0 CM.AW-P5 — Data corrections or deletions can be communicated to individuals or organizations (e.g., data sources) in the data processing ecosystem",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CM.AW-P5",
       "evidence_kinds": [
         "code",
-        "infrastructure"
+        "infrastructure",
+        "application"
       ],
       "verify_hints": [
-        "Vendor SDK list",
-        "Egress allowlist",
-        "Subprocessor registry as code"
+        "Subcategory CM.AW-P5",
+        "Code/infra/app evidence preferred"
       ]
     },
     {
-      "id": "nist-pf-tc-08-cross-border-transfer-signals",
-      "control_id": "nist-pf:identify",
-      "domain": "ecosystem",
-      "title_es": "Señales de transferencias / regiones de datos",
-      "title_en": "Cross-border transfer / data-region signals",
-      "summary_es": "Regiones de despliegue y réplicas documentadas en IaC; destinos fuera de región visibles.",
-      "summary_en": "Deployment regions and replicas documented in IaC; out-of-region destinations visible.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-cm-aw-p6",
+      "control_id": "nist-pf:communicate",
+      "domain": "CM.AW",
+      "title_es": "CM.AW-P6: Data provenance and lineage are maintained and can be accessed for review or transmission/disclosure",
+      "title_en": "CM.AW-P6: Data provenance and lineage are maintained and can be accessed for review or transmission/disclosure",
+      "summary_es": "NIST Privacy Framework 1.0 CM.AW-P6 — Data provenance and lineage are maintained and can be accessed for review or transmission/disclosure",
+      "summary_en": "NIST Privacy Framework 1.0 CM.AW-P6 — Data provenance and lineage are maintained and can be accessed for review or transmission/disclosure",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CM.AW-P6",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CM.AW-P6",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-cm-aw-p7",
+      "control_id": "nist-pf:communicate",
+      "domain": "CM.AW",
+      "title_es": "CM.AW-P7: Impacted individuals and organizations are notified about a privacy breach or event",
+      "title_en": "CM.AW-P7: Impacted individuals and organizations are notified about a privacy breach or event",
+      "summary_es": "NIST Privacy Framework 1.0 CM.AW-P7 — Impacted individuals and organizations are notified about a privacy breach or event",
+      "summary_en": "NIST Privacy Framework 1.0 CM.AW-P7 — Impacted individuals and organizations are notified about a privacy breach or event",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CM.AW-P7",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CM.AW-P7",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-cm-aw-p8",
+      "control_id": "nist-pf:communicate",
+      "domain": "CM.AW",
+      "title_es": "CM.AW-P8: Individuals are provided with mitigation mechanisms (e.g., credit monitoring, consent withdrawal, data alteration or deletion) to address impacts of problematic data a...",
+      "title_en": "CM.AW-P8: Individuals are provided with mitigation mechanisms (e.g., credit monitoring, consent withdrawal, data alteration or deletion) to address impacts of problematic data a...",
+      "summary_es": "NIST Privacy Framework 1.0 CM.AW-P8 — Individuals are provided with mitigation mechanisms (e.g., credit monitoring, consent withdrawal, data alteration or deletion) to address impacts of problematic data actions",
+      "summary_en": "NIST Privacy Framework 1.0 CM.AW-P8 — Individuals are provided with mitigation mechanisms (e.g., credit monitoring, consent withdrawal, data alteration or deletion) to address impacts of problematic data actions",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CM.AW-P8",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CM.AW-P8",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-cm-po-p1",
+      "control_id": "nist-pf:communicate",
+      "domain": "CM.PO",
+      "title_es": "CM.PO-P1: Transparency policies, processes, and procedures for (CM-P): Develop Procedures (CM.PO-P): Policies, processes, communicating data processing purposes, practices, and ...",
+      "title_en": "CM.PO-P1: Transparency policies, processes, and procedures for (CM-P): Develop Procedures (CM.PO-P): Policies, processes, communicating data processing purposes, practices, and ...",
+      "summary_es": "NIST Privacy Framework 1.0 CM.PO-P1 — Transparency policies, processes, and procedures for (CM-P): Develop Procedures (CM.PO-P): Policies, processes, communicating data processing purposes, practices, and associated and implement and procedures are maintained and used to privacy risks are established and in place. appropriate increase transparency of the organization’s. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 CM.PO-P1 — Transparency policies, processes, and procedures for (CM-P): Develop Procedures (CM.PO-P): Policies, processes, communicating data processing purposes, practices, and associated and implement and procedures are maintained and used to privacy risks are established and in place. appropriate increase transparency of the organization’s. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CM.PO-P1",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Cloud region tags",
-        "Multi-region DBs",
-        "CDN origins"
+        "Subcategory CM.PO-P1",
+        "Documentary evidence acceptable if no code/infra signal"
       ]
     },
     {
-      "id": "nist-pf-tc-09-privacy-risk-from-architecture",
-      "control_id": "nist-pf:identify",
-      "domain": "risk",
-      "title_es": "Riesgos de privacidad derivados de arquitectura",
-      "title_en": "Privacy risks derived from architecture",
-      "summary_es": "Hallazgos de diseño (data lakes sin segregación, logs con PII, shared tenancy) como leads.",
-      "summary_en": "Design findings (unsegregated data lakes, PII in logs, shared tenancy) as investigation leads.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-cm-po-p2",
+      "control_id": "nist-pf:communicate",
+      "domain": "CM.PO",
+      "title_es": "CM.PO-P2: Roles and responsibilities (e.g., public relations) for activities to enable data processing practices (e.g., purpose, communicating data processing purposes, practice...",
+      "title_en": "CM.PO-P2: Roles and responsibilities (e.g., public relations) for activities to enable data processing practices (e.g., purpose, communicating data processing purposes, practice...",
+      "summary_es": "NIST Privacy Framework 1.0 CM.PO-P2 — Roles and responsibilities (e.g., public relations) for activities to enable data processing practices (e.g., purpose, communicating data processing purposes, practices, and associated organizations and scope, roles and responsibilities in the data privacy risks are established. individuals to have processing ecosystem, and management a reliable commitment) and associated privacy risks. understanding and Data Processing Awareness (CM.AW-P):. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 CM.PO-P2 — Roles and responsibilities (e.g., public relations) for activities to enable data processing practices (e.g., purpose, communicating data processing purposes, practices, and associated organizations and scope, roles and responsibilities in the data privacy risks are established. individuals to have processing ecosystem, and management a reliable commitment) and associated privacy risks. understanding and Data Processing Awareness (CM.AW-P):. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CM.PO-P2",
       "evidence_kinds": [
-        "code",
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "Shared DB tenancy",
-        "Log PII scanners",
-        "Wide event payloads"
+        "Subcategory CM.PO-P2",
+        "Documentary evidence acceptable if no code/infra signal"
       ]
     },
     {
-      "id": "nist-pf-tc-10-privacy-requirements-as-code",
+      "id": "nist-pf-tc-ct-dm-p1",
+      "control_id": "nist-pf:control",
+      "domain": "CT.DM",
+      "title_es": "CT.DM-P1: Data elements can be accessed for review. Data are managed consistent with the.",
+      "title_en": "CT.DM-P1: Data elements can be accessed for review. Data are managed consistent with the.",
+      "summary_es": "NIST Privacy Framework 1.0 CT.DM-P1 — Data elements can be accessed for review. Data are managed consistent with the.",
+      "summary_en": "NIST Privacy Framework 1.0 CT.DM-P1 — Data elements can be accessed for review. Data are managed consistent with the.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.DM-P1",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CT.DM-P1",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-dm-p10",
+      "control_id": "nist-pf:control",
+      "domain": "CT.DM",
+      "title_es": "CT.DM-P10: Stakeholder privacy preferences are included in algorithmic design objectives and outputs are evaluated against these preferences. Disassociated Processing (CT.DP-P):...",
+      "title_en": "CT.DM-P10: Stakeholder privacy preferences are included in algorithmic design objectives and outputs are evaluated against these preferences. Disassociated Processing (CT.DP-P):...",
+      "summary_es": "NIST Privacy Framework 1.0 CT.DM-P10 — Stakeholder privacy preferences are included in algorithmic design objectives and outputs are evaluated against these preferences. Disassociated Processing (CT.DP-P): Data.",
+      "summary_en": "NIST Privacy Framework 1.0 CT.DM-P10 — Stakeholder privacy preferences are included in algorithmic design objectives and outputs are evaluated against these preferences. Disassociated Processing (CT.DP-P): Data.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.DM-P10",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CT.DM-P10",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-dm-p2",
+      "control_id": "nist-pf:control",
+      "domain": "CT.DM",
+      "title_es": "CT.DM-P2: Data elements can be accessed for transmission or organization’s risk strategy to protect disclosure. individuals’ privacy, increase manageability,.",
+      "title_en": "CT.DM-P2: Data elements can be accessed for transmission or organization’s risk strategy to protect disclosure. individuals’ privacy, increase manageability,.",
+      "summary_es": "NIST Privacy Framework 1.0 CT.DM-P2 — Data elements can be accessed for transmission or organization’s risk strategy to protect disclosure. individuals’ privacy, increase manageability,.",
+      "summary_en": "NIST Privacy Framework 1.0 CT.DM-P2 — Data elements can be accessed for transmission or organization’s risk strategy to protect disclosure. individuals’ privacy, increase manageability,.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.DM-P2",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CT.DM-P2",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-dm-p3",
+      "control_id": "nist-pf:control",
+      "domain": "CT.DM",
+      "title_es": "CT.DM-P3: Data elements can be accessed for alteration. and enable the implementation of privacy.",
+      "title_en": "CT.DM-P3: Data elements can be accessed for alteration. and enable the implementation of privacy.",
+      "summary_es": "NIST Privacy Framework 1.0 CT.DM-P3 — Data elements can be accessed for alteration. and enable the implementation of privacy.",
+      "summary_en": "NIST Privacy Framework 1.0 CT.DM-P3 — Data elements can be accessed for alteration. and enable the implementation of privacy.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.DM-P3",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CT.DM-P3",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-dm-p4",
+      "control_id": "nist-pf:control",
+      "domain": "CT.DM",
+      "title_es": "CT.DM-P4: Data elements can be accessed for deletion. principles (e.g., individual participation, data.",
+      "title_en": "CT.DM-P4: Data elements can be accessed for deletion. principles (e.g., individual participation, data.",
+      "summary_es": "NIST Privacy Framework 1.0 CT.DM-P4 — Data elements can be accessed for deletion. principles (e.g., individual participation, data.",
+      "summary_en": "NIST Privacy Framework 1.0 CT.DM-P4 — Data elements can be accessed for deletion. principles (e.g., individual participation, data.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.DM-P4",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CT.DM-P4",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-dm-p5",
+      "control_id": "nist-pf:control",
+      "domain": "CT.DM",
+      "title_es": "CT.DM-P5: Data are destroyed according to policy. quality, data minimization)",
+      "title_en": "CT.DM-P5: Data are destroyed according to policy. quality, data minimization)",
+      "summary_es": "NIST Privacy Framework 1.0 CT.DM-P5 — Data are destroyed according to policy. quality, data minimization)",
+      "summary_en": "NIST Privacy Framework 1.0 CT.DM-P5 — Data are destroyed according to policy. quality, data minimization)",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.DM-P5",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CT.DM-P5",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-dm-p6",
+      "control_id": "nist-pf:control",
+      "domain": "CT.DM",
+      "title_es": "CT.DM-P6: Data are transmitted using standardized formats",
+      "title_en": "CT.DM-P6: Data are transmitted using standardized formats",
+      "summary_es": "NIST Privacy Framework 1.0 CT.DM-P6 — Data are transmitted using standardized formats",
+      "summary_en": "NIST Privacy Framework 1.0 CT.DM-P6 — Data are transmitted using standardized formats",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.DM-P6",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CT.DM-P6",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-dm-p7",
+      "control_id": "nist-pf:control",
+      "domain": "CT.DM",
+      "title_es": "CT.DM-P7: Mechanisms for transmitting processing permissions and related data values with data elements are established and in place",
+      "title_en": "CT.DM-P7: Mechanisms for transmitting processing permissions and related data values with data elements are established and in place",
+      "summary_es": "NIST Privacy Framework 1.0 CT.DM-P7 — Mechanisms for transmitting processing permissions and related data values with data elements are established and in place",
+      "summary_en": "NIST Privacy Framework 1.0 CT.DM-P7 — Mechanisms for transmitting processing permissions and related data values with data elements are established and in place",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.DM-P7",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CT.DM-P7",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-dm-p8",
+      "control_id": "nist-pf:control",
+      "domain": "CT.DM",
+      "title_es": "CT.DM-P8: Audit/log records are determined, documented, implemented, and reviewed in accordance with policy and incorporating the principle of data minimization",
+      "title_en": "CT.DM-P8: Audit/log records are determined, documented, implemented, and reviewed in accordance with policy and incorporating the principle of data minimization",
+      "summary_es": "NIST Privacy Framework 1.0 CT.DM-P8 — Audit/log records are determined, documented, implemented, and reviewed in accordance with policy and incorporating the principle of data minimization",
+      "summary_en": "NIST Privacy Framework 1.0 CT.DM-P8 — Audit/log records are determined, documented, implemented, and reviewed in accordance with policy and incorporating the principle of data minimization",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.DM-P8",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CT.DM-P8",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-dm-p9",
+      "control_id": "nist-pf:control",
+      "domain": "CT.DM",
+      "title_es": "CT.DM-P9: Technical measures implemented to manage data processing are tested and assessed",
+      "title_en": "CT.DM-P9: Technical measures implemented to manage data processing are tested and assessed",
+      "summary_es": "NIST Privacy Framework 1.0 CT.DM-P9 — Technical measures implemented to manage data processing are tested and assessed",
+      "summary_en": "NIST Privacy Framework 1.0 CT.DM-P9 — Technical measures implemented to manage data processing are tested and assessed",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.DM-P9",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CT.DM-P9",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-dp-p1",
+      "control_id": "nist-pf:control",
+      "domain": "CT.DP",
+      "title_es": "CT.DP-P1: Data are processed to limit observability and linkability (e.g., processing solutions increase disassociability data actions take place on local devices, privacy-prese...",
+      "title_en": "CT.DP-P1: Data are processed to limit observability and linkability (e.g., processing solutions increase disassociability data actions take place on local devices, privacy-prese...",
+      "summary_es": "NIST Privacy Framework 1.0 CT.DP-P1 — Data are processed to limit observability and linkability (e.g., processing solutions increase disassociability data actions take place on local devices, privacy-preserving consistent with the organization’s risk cryptography). strategy to protect individuals’ privacy and.",
+      "summary_en": "NIST Privacy Framework 1.0 CT.DP-P1 — Data are processed to limit observability and linkability (e.g., processing solutions increase disassociability data actions take place on local devices, privacy-preserving consistent with the organization’s risk cryptography). strategy to protect individuals’ privacy and.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.DP-P1",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CT.DP-P1",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-dp-p2",
+      "control_id": "nist-pf:control",
+      "domain": "CT.DP",
+      "title_es": "CT.DP-P2: Data are processed to limit the identification of individuals enable implementation of privacy principles (e.g., de-identification privacy techniques, tokenization). (...",
+      "title_en": "CT.DP-P2: Data are processed to limit the identification of individuals enable implementation of privacy principles (e.g., de-identification privacy techniques, tokenization). (...",
+      "summary_es": "NIST Privacy Framework 1.0 CT.DP-P2 — Data are processed to limit the identification of individuals enable implementation of privacy principles (e.g., de-identification privacy techniques, tokenization). (e.g., data minimization)",
+      "summary_en": "NIST Privacy Framework 1.0 CT.DP-P2 — Data are processed to limit the identification of individuals enable implementation of privacy principles (e.g., de-identification privacy techniques, tokenization). (e.g., data minimization)",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.DP-P2",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CT.DP-P2",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-dp-p3",
+      "control_id": "nist-pf:control",
+      "domain": "CT.DP",
+      "title_es": "CT.DP-P3: Data are processed to limit the formulation of inferences about individuals’ behavior or activities (e.g., data processing is decentralized, distributed architectures)",
+      "title_en": "CT.DP-P3: Data are processed to limit the formulation of inferences about individuals’ behavior or activities (e.g., data processing is decentralized, distributed architectures)",
+      "summary_es": "NIST Privacy Framework 1.0 CT.DP-P3 — Data are processed to limit the formulation of inferences about individuals’ behavior or activities (e.g., data processing is decentralized, distributed architectures)",
+      "summary_en": "NIST Privacy Framework 1.0 CT.DP-P3 — Data are processed to limit the formulation of inferences about individuals’ behavior or activities (e.g., data processing is decentralized, distributed architectures)",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.DP-P3",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CT.DP-P3",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-dp-p4",
+      "control_id": "nist-pf:control",
+      "domain": "CT.DP",
+      "title_es": "CT.DP-P4: System or device configurations permit selective collection or disclosure of data elements",
+      "title_en": "CT.DP-P4: System or device configurations permit selective collection or disclosure of data elements",
+      "summary_es": "NIST Privacy Framework 1.0 CT.DP-P4 — System or device configurations permit selective collection or disclosure of data elements",
+      "summary_en": "NIST Privacy Framework 1.0 CT.DP-P4 — System or device configurations permit selective collection or disclosure of data elements",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.DP-P4",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CT.DP-P4",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-dp-p5",
+      "control_id": "nist-pf:control",
+      "domain": "CT.DP",
+      "title_es": "CT.DP-P5: Attribute references are substituted for attribute values. 5.",
+      "title_en": "CT.DP-P5: Attribute references are substituted for attribute values. 5.",
+      "summary_es": "NIST Privacy Framework 1.0 CT.DP-P5 — Attribute references are substituted for attribute values. 5.",
+      "summary_en": "NIST Privacy Framework 1.0 CT.DP-P5 — Attribute references are substituted for attribute values. 5.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.DP-P5",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory CT.DP-P5",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-po-p1",
+      "control_id": "nist-pf:control",
+      "domain": "CT.PO",
+      "title_es": "CT.PO-P1: Policies, processes, and procedures for authorizing data P): Develop and Procedures (CT.PO-P): Policies, processes, processing (e.g., organizational decisions, individ...",
+      "title_en": "CT.PO-P1: Policies, processes, and procedures for authorizing data P): Develop and Procedures (CT.PO-P): Policies, processes, processing (e.g., organizational decisions, individ...",
+      "summary_es": "NIST Privacy Framework 1.0 CT.PO-P1 — Policies, processes, and procedures for authorizing data P): Develop and Procedures (CT.PO-P): Policies, processes, processing (e.g., organizational decisions, individual consent), revoking implement and procedures are maintained and used to authorizations, and maintaining authorizations are established and in appropriate manage data processing (e.g., purpose, place. activities to enable scope, roles and responsibilities in the data. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 CT.PO-P1 — Policies, processes, and procedures for authorizing data P): Develop and Procedures (CT.PO-P): Policies, processes, processing (e.g., organizational decisions, individual consent), revoking implement and procedures are maintained and used to authorizations, and maintaining authorizations are established and in appropriate manage data processing (e.g., purpose, place. activities to enable scope, roles and responsibilities in the data. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.PO-P1",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory CT.PO-P1",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-po-p2",
+      "control_id": "nist-pf:control",
+      "domain": "CT.PO",
+      "title_es": "CT.PO-P2: Policies, processes, and procedures for enabling data organizations or processing ecosystem, and management review, transfer, sharing or disclosure, alteration, and de...",
+      "title_en": "CT.PO-P2: Policies, processes, and procedures for enabling data organizations or processing ecosystem, and management review, transfer, sharing or disclosure, alteration, and de...",
+      "summary_es": "NIST Privacy Framework 1.0 CT.PO-P2 — Policies, processes, and procedures for enabling data organizations or processing ecosystem, and management review, transfer, sharing or disclosure, alteration, and deletion are individuals to commitment) consistent with the established and in place (e.g., to maintain data quality, manage data manage data with retention). 4. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 CT.PO-P2 — Policies, processes, and procedures for enabling data organizations or processing ecosystem, and management review, transfer, sharing or disclosure, alteration, and deletion are individuals to commitment) consistent with the established and in place (e.g., to maintain data quality, manage data manage data with retention). 4. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.PO-P2",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory CT.PO-P2",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-po-p3",
+      "control_id": "nist-pf:control",
+      "domain": "CT.PO",
+      "title_es": "CT.PO-P3: Policies, processes, and procedures for enabling individuals’ granularity to individuals’ privacy. data processing preferences and requests are established and in plac...",
+      "title_en": "CT.PO-P3: Policies, processes, and procedures for enabling individuals’ granularity to individuals’ privacy. data processing preferences and requests are established and in plac...",
+      "summary_es": "NIST Privacy Framework 1.0 CT.PO-P3 — Policies, processes, and procedures for enabling individuals’ granularity to individuals’ privacy. data processing preferences and requests are established and in place. manage privacy. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 CT.PO-P3 — Policies, processes, and procedures for enabling individuals’ granularity to individuals’ privacy. data processing preferences and requests are established and in place. manage privacy. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.PO-P3",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory CT.PO-P3",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-ct-po-p4",
+      "control_id": "nist-pf:control",
+      "domain": "CT.PO",
+      "title_es": "CT.PO-P4: A data life cycle to manage data is aligned and risks. implemented with the system development life cycle to manage systems. Data Processing Management (CT.DM-P):.",
+      "title_en": "CT.PO-P4: A data life cycle to manage data is aligned and risks. implemented with the system development life cycle to manage systems. Data Processing Management (CT.DM-P):.",
+      "summary_es": "NIST Privacy Framework 1.0 CT.PO-P4 — A data life cycle to manage data is aligned and risks. implemented with the system development life cycle to manage systems. Data Processing Management (CT.DM-P):. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 CT.PO-P4 — A data life cycle to manage data is aligned and risks. implemented with the system development life cycle to manage systems. Data Processing Management (CT.DM-P):. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory CT.PO-P4",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory CT.PO-P4",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-gv-at-p1",
       "control_id": "nist-pf:govern",
-      "domain": "governance-tech",
-      "title_es": "Requisitos de privacidad como código / gates",
-      "title_en": "Privacy requirements as code / gates",
-      "summary_es": "Checks CI o policy-as-code que bloquean patrones de privacidad inseguros.",
-      "summary_en": "CI or policy-as-code checks blocking unsafe privacy patterns.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "domain": "GV.AT",
+      "title_es": "GV.AT-P1: The workforce is informed and trained on its roles and organization’s workforce and third parties responsibilities. engaged in data processing are provided.",
+      "title_en": "GV.AT-P1: The workforce is informed and trained on its roles and organization’s workforce and third parties responsibilities. engaged in data processing are provided.",
+      "summary_es": "NIST Privacy Framework 1.0 GV.AT-P1 — The workforce is informed and trained on its roles and organization’s workforce and third parties responsibilities. engaged in data processing are provided. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 GV.AT-P1 — The workforce is informed and trained on its roles and organization’s workforce and third parties responsibilities. engaged in data processing are provided. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.AT-P1",
       "evidence_kinds": [
-        "code",
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "OPA/Conftest",
-        "Semgrep privacy rules",
-        "PR privacy checklist automation"
+        "Subcategory GV.AT-P1",
+        "Documentary evidence acceptable if no code/infra signal"
       ]
     },
     {
-      "id": "nist-pf-tc-11-processing-lawful-basis-tags",
+      "id": "nist-pf-tc-gv-at-p2",
       "control_id": "nist-pf:govern",
-      "domain": "governance-tech",
-      "title_es": "Etiquetas técnicas de base / justificación de tratamiento",
-      "title_en": "Technical tags for processing basis / justification",
-      "summary_es": "Bases o justificación de tratamiento asociadas a datasets o flujos (señal técnica).",
-      "summary_en": "Processing bases/justifications associated to datasets or flows (technical signal).",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "domain": "GV.AT",
+      "title_es": "GV.AT-P2: Senior executives understand their roles and privacy awareness education and are responsibilities. trained to perform their privacy-related.",
+      "title_en": "GV.AT-P2: Senior executives understand their roles and privacy awareness education and are responsibilities. trained to perform their privacy-related.",
+      "summary_es": "NIST Privacy Framework 1.0 GV.AT-P2 — Senior executives understand their roles and privacy awareness education and are responsibilities. trained to perform their privacy-related. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 GV.AT-P2 — Senior executives understand their roles and privacy awareness education and are responsibilities. trained to perform their privacy-related. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.AT-P2",
       "evidence_kinds": [
-        "code",
-        "application"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "lawful_basis fields",
-        "Consent vs contract flags",
-        "Purpose+basis pairs"
+        "Subcategory GV.AT-P2",
+        "Documentary evidence acceptable if no code/infra signal"
       ]
     },
     {
-      "id": "nist-pf-tc-12-privacy-control-metrics",
+      "id": "nist-pf-tc-gv-at-p3",
       "control_id": "nist-pf:govern",
-      "domain": "governance-tech",
-      "title_es": "Métricas / alertas de eficacia de controles de privacidad",
-      "title_en": "Metrics / alerts on privacy control effectiveness",
-      "summary_es": "Telemetría de borrados, consentimientos, accesos DSAR o fallos de retención.",
-      "summary_en": "Telemetry for deletions, consents, DSAR access or retention failures.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "domain": "GV.AT",
+      "title_es": "GV.AT-P3: Privacy personnel understand their roles and duties and responsibilities consistent with responsibilities. 3.",
+      "title_en": "GV.AT-P3: Privacy personnel understand their roles and duties and responsibilities consistent with responsibilities. 3.",
+      "summary_es": "NIST Privacy Framework 1.0 GV.AT-P3 — Privacy personnel understand their roles and duties and responsibilities consistent with responsibilities. 3. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 GV.AT-P3 — Privacy personnel understand their roles and duties and responsibilities consistent with responsibilities. 3. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.AT-P3",
       "evidence_kinds": [
         "infrastructure",
-        "application"
+        "code"
       ],
       "verify_hints": [
-        "Deletion success rate",
-        "Consent sync lag",
-        "Retention job alerts"
+        "Subcategory GV.AT-P3",
+        "Documentary evidence acceptable if no code/infra signal"
       ]
     },
     {
-      "id": "nist-pf-tc-13-role-based-privacy-duties-in-iam",
+      "id": "nist-pf-tc-gv-at-p4",
       "control_id": "nist-pf:govern",
-      "domain": "governance-tech",
-      "title_es": "Roles IAM alineados a deberes de privacidad",
-      "title_en": "IAM roles aligned to privacy duties",
-      "summary_es": "Separación técnica entre operadores de datos, admins y roles de soporte con PII.",
-      "summary_en": "Technical separation among data operators, admins and support roles with PII.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "domain": "GV.AT",
+      "title_es": "GV.AT-P4: Third parties (e.g., service providers, customers, and agreements and organizational partners) understand their roles and responsibilities. privacy values. Monitoring ...",
+      "title_en": "GV.AT-P4: Third parties (e.g., service providers, customers, and agreements and organizational partners) understand their roles and responsibilities. privacy values. Monitoring ...",
+      "summary_es": "NIST Privacy Framework 1.0 GV.AT-P4 — Third parties (e.g., service providers, customers, and agreements and organizational partners) understand their roles and responsibilities. privacy values. Monitoring and Review (GV.MT-P): The. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 GV.AT-P4 — Third parties (e.g., service providers, customers, and agreements and organizational partners) understand their roles and responsibilities. privacy values. Monitoring and Review (GV.MT-P): The. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.AT-P4",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Least-privilege roles",
-        "Break-glass",
-        "Support impersonation controls"
+        "Subcategory GV.AT-P4",
+        "Documentary evidence acceptable if no code/infra signal"
       ]
     },
     {
-      "id": "nist-pf-tc-14-purpose-limitation-enforcement",
-      "control_id": "nist-pf:control",
-      "domain": "data-processing",
-      "title_es": "Limitación de finalidad aplicada en APIs/servicios",
-      "title_en": "Purpose limitation enforced in APIs/services",
-      "summary_es": "Uso de datos acotado por finalidad en código (no reutilizar PII entre features sin control).",
-      "summary_en": "Data use bounded by purpose in code (no uncontrolled PII reuse across features).",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-gv-mt-p1",
+      "control_id": "nist-pf:govern",
+      "domain": "GV.MT",
+      "title_es": "GV.MT-P1: Privacy risk is re-evaluated on an ongoing basis and as key policies, processes, and procedures for factors, including the organization’s business environment (e.g., o...",
+      "title_en": "GV.MT-P1: Privacy risk is re-evaluated on an ongoing basis and as key policies, processes, and procedures for factors, including the organization’s business environment (e.g., o...",
+      "summary_es": "NIST Privacy Framework 1.0 GV.MT-P1 — Privacy risk is re-evaluated on an ongoing basis and as key policies, processes, and procedures for factors, including the organization’s business environment (e.g., ongoing review of the organization’s privacy introduction of new technologies), governance (e.g., legal obligations, posture are understood and inform the risk tolerance), data processing, and systems/products/services management of privacy risk. change",
+      "summary_en": "NIST Privacy Framework 1.0 GV.MT-P1 — Privacy risk is re-evaluated on an ongoing basis and as key policies, processes, and procedures for factors, including the organization’s business environment (e.g., ongoing review of the organization’s privacy introduction of new technologies), governance (e.g., legal obligations, posture are understood and inform the risk tolerance), data processing, and systems/products/services management of privacy risk. change",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.MT-P1",
       "evidence_kinds": [
         "code",
+        "infrastructure",
         "application"
       ],
       "verify_hints": [
-        "Purpose-scoped clients",
-        "Separate stores by purpose",
-        "Feature access gates"
+        "Subcategory GV.MT-P1",
+        "Code/infra/app evidence preferred"
       ]
     },
     {
-      "id": "nist-pf-tc-15-data-minimization-schemas",
-      "control_id": "nist-pf:control",
-      "domain": "data-processing",
-      "title_es": "Minimización de datos en esquemas y formularios",
-      "title_en": "Data minimization in schemas and forms",
-      "summary_es": "Campos opcionales/eliminados; no recolectar más de lo necesario en DTOs/APIs.",
-      "summary_en": "Optional/removed fields; do not collect more than needed in DTOs/APIs.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-gv-mt-p2",
+      "control_id": "nist-pf:govern",
+      "domain": "GV.MT",
+      "title_es": "GV.MT-P2: Privacy values, policies, and training are reviewed and any updates are communicated",
+      "title_en": "GV.MT-P2: Privacy values, policies, and training are reviewed and any updates are communicated",
+      "summary_es": "NIST Privacy Framework 1.0 GV.MT-P2 — Privacy values, policies, and training are reviewed and any updates are communicated",
+      "summary_en": "NIST Privacy Framework 1.0 GV.MT-P2 — Privacy values, policies, and training are reviewed and any updates are communicated",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.MT-P2",
       "evidence_kinds": [
         "code",
+        "infrastructure",
         "application"
       ],
       "verify_hints": [
-        "Required vs optional fields",
-        "Dead columns",
-        "Form field audit"
+        "Subcategory GV.MT-P2",
+        "Code/infra/app evidence preferred"
       ]
     },
     {
-      "id": "nist-pf-tc-16-retention-ttl-automation",
-      "control_id": "nist-pf:control",
-      "domain": "data-processing",
-      "title_es": "Retención / TTL automatizado",
-      "title_en": "Automated retention / TTL",
-      "summary_es": "Jobs o políticas de ciclo de vida que expiran o archivan datos personales.",
-      "summary_en": "Lifecycle jobs or policies that expire or archive personal data.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-gv-mt-p3",
+      "control_id": "nist-pf:govern",
+      "domain": "GV.MT",
+      "title_es": "GV.MT-P3: Policies, processes, and procedures for assessing compliance with legal requirements and privacy policies are established and in place",
+      "title_en": "GV.MT-P3: Policies, processes, and procedures for assessing compliance with legal requirements and privacy policies are established and in place",
+      "summary_es": "NIST Privacy Framework 1.0 GV.MT-P3 — Policies, processes, and procedures for assessing compliance with legal requirements and privacy policies are established and in place",
+      "summary_en": "NIST Privacy Framework 1.0 GV.MT-P3 — Policies, processes, and procedures for assessing compliance with legal requirements and privacy policies are established and in place",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.MT-P3",
       "evidence_kinds": [
         "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "TTL indexes",
-        "Lifecycle policies",
-        "Retention cron"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-17-erasure-deletion-pipeline",
-      "control_id": "nist-pf:control",
-      "domain": "data-processing",
-      "title_es": "Pipeline de borrado / ejercicio de eliminación",
-      "title_en": "Erasure / deletion pipeline",
-      "summary_es": "Flujo técnico para borrar o anonimizar sujeto en stores primarios y réplicas.",
-      "summary_en": "Technical flow to delete or anonymize a subject across primary stores and replicas.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
+        "infrastructure",
         "application"
       ],
       "verify_hints": [
-        "Delete cascade",
-        "Outbox deletion events",
-        "Hard vs soft delete policy"
+        "Subcategory GV.MT-P3",
+        "Code/infra/app evidence preferred"
       ]
     },
     {
-      "id": "nist-pf-tc-18-dsar-access-export",
-      "control_id": "nist-pf:control",
-      "domain": "data-processing",
-      "title_es": "Exportación / acceso del interesado (DSAR técnico)",
-      "title_en": "Data subject access / export (technical DSAR)",
-      "summary_es": "Endpoint o job que reúne datos del interesado en formato exportable.",
-      "summary_en": "Endpoint or job that assembles subject data in an exportable format.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-gv-mt-p4",
+      "control_id": "nist-pf:govern",
+      "domain": "GV.MT",
+      "title_es": "GV.MT-P4: Policies, processes, and procedures for communicating progress on managing privacy risks are established and in place",
+      "title_en": "GV.MT-P4: Policies, processes, and procedures for communicating progress on managing privacy risks are established and in place",
+      "summary_es": "NIST Privacy Framework 1.0 GV.MT-P4 — Policies, processes, and procedures for communicating progress on managing privacy risks are established and in place",
+      "summary_en": "NIST Privacy Framework 1.0 GV.MT-P4 — Policies, processes, and procedures for communicating progress on managing privacy risks are established and in place",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.MT-P4",
       "evidence_kinds": [
         "code",
+        "infrastructure",
         "application"
       ],
       "verify_hints": [
-        "GDPR export API",
-        "Subject data aggregator",
-        "Portability format"
+        "Subcategory GV.MT-P4",
+        "Code/infra/app evidence preferred"
       ]
     },
     {
-      "id": "nist-pf-tc-19-consent-preference-store",
-      "control_id": "nist-pf:control",
-      "domain": "data-processing",
-      "title_es": "Almacén técnico de consentimiento / preferencias",
-      "title_en": "Technical consent / preference store",
-      "summary_es": "Preferencias de marketing/cookies/tratamiento versionadas y consultables por servicios.",
-      "summary_en": "Marketing/cookie/processing preferences versioned and queryable by services.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-gv-mt-p5",
+      "control_id": "nist-pf:govern",
+      "domain": "GV.MT",
+      "title_es": "GV.MT-P5: Policies, processes, and procedures are established and in place to receive, analyze, and respond to problematic data actions disclosed to the organization from intern...",
+      "title_en": "GV.MT-P5: Policies, processes, and procedures are established and in place to receive, analyze, and respond to problematic data actions disclosed to the organization from intern...",
+      "summary_es": "NIST Privacy Framework 1.0 GV.MT-P5 — Policies, processes, and procedures are established and in place to receive, analyze, and respond to problematic data actions disclosed to the organization from internal and external sources (e.g., internal discovery, privacy researchers, professional events)",
+      "summary_en": "NIST Privacy Framework 1.0 GV.MT-P5 — Policies, processes, and procedures are established and in place to receive, analyze, and respond to problematic data actions disclosed to the organization from internal and external sources (e.g., internal discovery, privacy researchers, professional events)",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.MT-P5",
       "evidence_kinds": [
         "code",
+        "infrastructure",
         "application"
       ],
       "verify_hints": [
-        "Consent service",
-        "CMP integration",
-        "Preference API"
+        "Subcategory GV.MT-P5",
+        "Code/infra/app evidence preferred"
       ]
     },
     {
-      "id": "nist-pf-tc-20-opt-out-suppression",
-      "control_id": "nist-pf:control",
-      "domain": "data-processing",
-      "title_es": "Opt-out / listas de exclusión técnicas",
-      "title_en": "Technical opt-out / suppression lists",
-      "summary_es": "Supresión de comunicaciones o tratamientos tras opt-out, propagada a canales.",
-      "summary_en": "Suppression of communications or processing after opt-out, propagated across channels.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-gv-mt-p6",
+      "control_id": "nist-pf:govern",
+      "domain": "GV.MT",
+      "title_es": "GV.MT-P6: Policies, processes, and procedures incorporate lessons learned from problematic data actions",
+      "title_en": "GV.MT-P6: Policies, processes, and procedures incorporate lessons learned from problematic data actions",
+      "summary_es": "NIST Privacy Framework 1.0 GV.MT-P6 — Policies, processes, and procedures incorporate lessons learned from problematic data actions",
+      "summary_en": "NIST Privacy Framework 1.0 GV.MT-P6 — Policies, processes, and procedures incorporate lessons learned from problematic data actions",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.MT-P6",
       "evidence_kinds": [
         "code",
+        "infrastructure",
         "application"
       ],
       "verify_hints": [
-        "Suppression list",
-        "Unsubscribe sync",
-        "Channel gates"
+        "Subcategory GV.MT-P6",
+        "Code/infra/app evidence preferred"
       ]
     },
     {
-      "id": "nist-pf-tc-21-pseudonymization",
-      "control_id": "nist-pf:control",
-      "domain": "disassociation",
-      "title_es": "Seudonimización de identificadores",
-      "title_en": "Pseudonymization of identifiers",
-      "summary_es": "IDs internos separados de identidad directa; claves de reidentificación controladas.",
-      "summary_en": "Internal IDs separated from direct identity; re-identification keys controlled.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-gv-mt-p7",
+      "control_id": "nist-pf:govern",
+      "domain": "GV.MT",
+      "title_es": "GV.MT-P7: Policies, processes, and procedures for receiving, tracking, and responding to complaints, concerns, and questions from individuals about organizational privacy practi...",
+      "title_en": "GV.MT-P7: Policies, processes, and procedures for receiving, tracking, and responding to complaints, concerns, and questions from individuals about organizational privacy practi...",
+      "summary_es": "NIST Privacy Framework 1.0 GV.MT-P7 — Policies, processes, and procedures for receiving, tracking, and responding to complaints, concerns, and questions from individuals about organizational privacy practices are established and in place",
+      "summary_en": "NIST Privacy Framework 1.0 GV.MT-P7 — Policies, processes, and procedures for receiving, tracking, and responding to complaints, concerns, and questions from individuals about organizational privacy practices are established and in place",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.MT-P7",
       "evidence_kinds": [
         "code",
+        "infrastructure",
         "application"
       ],
       "verify_hints": [
-        "Tokenized IDs",
-        "Separate ID vault",
-        "Keyed HMAC IDs"
+        "Subcategory GV.MT-P7",
+        "Code/infra/app evidence preferred"
       ]
     },
     {
-      "id": "nist-pf-tc-22-anonymization-aggregation",
-      "control_id": "nist-pf:control",
-      "domain": "disassociation",
-      "title_es": "Anonimización / agregación antes de analytics",
-      "title_en": "Anonymization / aggregation before analytics",
-      "summary_es": "Pipelines que agregan o eliminan identificadores antes de data science/BI.",
-      "summary_en": "Pipelines that aggregate or strip identifiers before data science/BI.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "k-anonymity jobs",
-        "Aggregate-only warehouses",
-        "PII drop transforms"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-23-tokenization-hashing",
-      "control_id": "nist-pf:control",
-      "domain": "disassociation",
-      "title_es": "Tokenización / hashing de datos sensibles",
-      "title_en": "Tokenization / hashing of sensitive data",
-      "summary_es": "PAN, documentos u otros secretos tokenizados o hasheados en reposo de aplicación.",
-      "summary_en": "PAN, ID documents or other secrets tokenized or hashed in application storage.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Vault tokenize",
-        "One-way hash + salt",
-        "Format-preserving token"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-24-field-level-access-control",
-      "control_id": "nist-pf:control",
-      "domain": "data-processing",
-      "title_es": "Control de acceso a nivel de campo / atributo",
-      "title_en": "Field- / attribute-level access control",
-      "summary_es": "Campos sensibles ocultos o redactados según rol en APIs y UIs.",
-      "summary_en": "Sensitive fields hidden or redacted by role in APIs and UIs.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Field ACL",
-        "GraphQL field auth",
-        "Response redaction"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-25-correction-rectification-api",
-      "control_id": "nist-pf:control",
-      "domain": "data-processing",
-      "title_es": "API / flujo de rectificación de datos",
-      "title_en": "Data correction / rectification API or flow",
-      "summary_es": "Capacidad técnica para que el interesado o operador corrija datos personales.",
-      "summary_en": "Technical ability for the subject or operator to correct personal data.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Profile update API",
-        "Audit of corrections",
-        "Source-of-truth sync"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-26-privacy-notice-versioning",
-      "control_id": "nist-pf:communicate",
-      "domain": "transparency",
-      "title_es": "Versionado técnico de avisos de privacidad",
-      "title_en": "Technical versioning of privacy notices",
-      "summary_es": "Versión del aviso enlazada en producto/config y rastreable en aceptación.",
-      "summary_en": "Notice version linked in product/config and traceable on acceptance.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "notice_version field",
-        "CMS privacy pages",
-        "Acceptance logs"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-27-in-product-processing-disclosure",
-      "control_id": "nist-pf:communicate",
-      "domain": "transparency",
-      "title_es": "Divulgación in-product de tratamientos relevantes",
-      "title_en": "In-product disclosure of relevant processing",
-      "summary_es": "UI/API docs que explican usos sensibles (ubicación, biometría, sharing) en contexto.",
-      "summary_en": "UI/API docs explaining sensitive uses (location, biometrics, sharing) in context.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Just-in-time notices",
-        "Permission rationales",
-        "OpenAPI privacy notes"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-28-thirdparty-sharing-visibility",
-      "control_id": "nist-pf:communicate",
-      "domain": "transparency",
-      "title_es": "Visibilidad técnica de sharing con terceros",
-      "title_en": "Technical visibility of third-party sharing",
-      "summary_es": "Lista o telemetría de destinos externos de datos personales accesible al equipo.",
-      "summary_en": "List or telemetry of external personal-data destinations available to the team.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Egress catalog",
-        "SDK disclosure list",
-        "Subprocessor page as code"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-29-privacy-request-channel",
-      "control_id": "nist-pf:communicate",
-      "domain": "transparency",
-      "title_es": "Canal técnico para solicitudes de privacidad",
-      "title_en": "Technical channel for privacy requests",
-      "summary_es": "Endpoint, form o cola dedicada a DSAR/quejas con tracking de estado.",
-      "summary_en": "Dedicated endpoint, form or queue for DSARs/complaints with status tracking.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Privacy ticket queue",
-        "Request status API",
-        "SLA timers"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-30-breach-user-notification-hooks",
-      "control_id": "nist-pf:communicate",
-      "domain": "transparency",
-      "title_es": "Hooks técnicos de notificación a afectados",
-      "title_en": "Technical hooks for notifying affected individuals",
-      "summary_es": "Plantillas/jobs listos para notificar afectados tras incidente (señal técnica).",
-      "summary_en": "Templates/jobs ready to notify affected individuals after an incident (technical signal).",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Notification templates",
-        "Affected-user query",
-        "Comms job"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-31-pii-store-access-control",
-      "control_id": "nist-pf:protect",
-      "domain": "access",
-      "title_es": "Control de acceso a almacenes de PII",
-      "title_en": "Access control to PII stores",
-      "summary_es": "IAM/RBAC restringe quién lee/escribe bases y buckets con datos personales.",
-      "summary_en": "IAM/RBAC restricts who reads/writes databases and buckets with personal data.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-gv-po-p1",
+      "control_id": "nist-pf:govern",
+      "domain": "GV.PO",
+      "title_es": "GV.PO-P1: Organizational privacy values and policies (e.g., Develop and Procedures (GV.PO-P): The policies, conditions on data processing such as data uses or retention implemen...",
+      "title_en": "GV.PO-P1: Organizational privacy values and policies (e.g., Develop and Procedures (GV.PO-P): The policies, conditions on data processing such as data uses or retention implemen...",
+      "summary_es": "NIST Privacy Framework 1.0 GV.PO-P1 — Organizational privacy values and policies (e.g., Develop and Procedures (GV.PO-P): The policies, conditions on data processing such as data uses or retention implement the processes, and procedures to manage and periods, individuals’ prerogatives with respect to data processing) organizational monitor the organization’s regulatory, are established and communicated. governance legal, risk, environmental, and operational. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 GV.PO-P1 — Organizational privacy values and policies (e.g., Develop and Procedures (GV.PO-P): The policies, conditions on data processing such as data uses or retention implement the processes, and procedures to manage and periods, individuals’ prerogatives with respect to data processing) organizational monitor the organization’s regulatory, are established and communicated. governance legal, risk, environmental, and operational. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.PO-P1",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "DB IAM",
-        "Bucket policies",
-        "No public PII stores"
+        "Subcategory GV.PO-P1",
+        "Documentary evidence acceptable if no code/infra signal"
       ]
     },
     {
-      "id": "nist-pf-tc-32-authn-mfa-pii-systems",
-      "control_id": "nist-pf:protect",
-      "domain": "access",
-      "title_es": "Autenticación / MFA en sistemas con datos personales",
-      "title_en": "Authentication / MFA on systems with personal data",
-      "summary_es": "Acceso humano a consolas y stores con PII exige MFA o controles equivalentes.",
-      "summary_en": "Human access to consoles and stores with PII requires MFA or equivalent controls.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "IdP MFA",
-        "Cloud console MFA",
-        "VPN + MFA"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-33-least-privilege-pii",
-      "control_id": "nist-pf:protect",
-      "domain": "access",
-      "title_es": "Mínimo privilegio sobre datos personales",
-      "title_en": "Least privilege over personal data",
-      "summary_es": "Roles de aplicación e infra con alcance mínimo a PII; sin wildcards amplios.",
-      "summary_en": "App and infra roles with minimal PII scope; no broad wildcards.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-gv-po-p2",
+      "control_id": "nist-pf:govern",
+      "domain": "GV.PO",
+      "title_es": "GV.PO-P2: Processes to instill organizational privacy values within structure to requirements are understood and inform system/product/service development and operations are est...",
+      "title_en": "GV.PO-P2: Processes to instill organizational privacy values within structure to requirements are understood and inform system/product/service development and operations are est...",
+      "summary_es": "NIST Privacy Framework 1.0 GV.PO-P2 — Processes to instill organizational privacy values within structure to requirements are understood and inform system/product/service development and operations are established enable an ongoing the management of privacy risk. and in place. understanding of. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 GV.PO-P2 — Processes to instill organizational privacy values within structure to requirements are understood and inform system/product/service development and operations are established enable an ongoing the management of privacy risk. and in place. understanding of. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.PO-P2",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Scoped IAM",
-        "Service accounts per app",
-        "Deny-by-default"
+        "Subcategory GV.PO-P2",
+        "Documentary evidence acceptable if no code/infra signal"
       ]
     },
     {
-      "id": "nist-pf-tc-34-encryption-at-rest-pii",
-      "control_id": "nist-pf:protect",
-      "domain": "crypto",
-      "title_es": "Cifrado en reposo de datos personales",
-      "title_en": "Encryption at rest for personal data",
-      "summary_es": "Stores con PII cifrados (gestionado o CMEK) en reposo.",
-      "summary_en": "PII stores encrypted at rest (managed or CMEK).",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Disk/volume encryption",
-        "CMEK",
-        "Encrypted backups"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-35-encryption-in-transit",
-      "control_id": "nist-pf:protect",
-      "domain": "crypto",
-      "title_es": "Cifrado en tránsito de datos personales",
-      "title_en": "Encryption in transit for personal data",
-      "summary_es": "TLS en bordes y hacia backends sensibles que transportan PII.",
-      "summary_en": "TLS at edges and toward sensitive backends carrying PII.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-gv-po-p3",
+      "control_id": "nist-pf:govern",
+      "domain": "GV.PO",
+      "title_es": "GV.PO-P3: Roles and responsibilities for the workforce are the organization’s established with respect to privacy. risk management.",
+      "title_en": "GV.PO-P3: Roles and responsibilities for the workforce are the organization’s established with respect to privacy. risk management.",
+      "summary_es": "NIST Privacy Framework 1.0 GV.PO-P3 — Roles and responsibilities for the workforce are the organization’s established with respect to privacy. risk management. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 GV.PO-P3 — Roles and responsibilities for the workforce are the organization’s established with respect to privacy. risk management. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.PO-P3",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "HTTPS only",
-        "mTLS internal",
-        "No plain HTTP PII"
+        "Subcategory GV.PO-P3",
+        "Documentary evidence acceptable if no code/infra signal"
       ]
     },
     {
-      "id": "nist-pf-tc-36-key-secret-management",
-      "control_id": "nist-pf:protect",
-      "domain": "crypto",
-      "title_es": "Gestión de claves / secretos",
-      "title_en": "Key / secret management",
-      "summary_es": "Secretos y claves fuera del código; rotación y acceso auditado.",
-      "summary_en": "Secrets and keys out of code; rotation and audited access.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-gv-po-p4",
+      "control_id": "nist-pf:govern",
+      "domain": "GV.PO",
+      "title_es": "GV.PO-P4: Privacy roles and responsibilities are coordinated and priorities that aligned with third-party stakeholders (e.g., service providers, are informed by customers, partn...",
+      "title_en": "GV.PO-P4: Privacy roles and responsibilities are coordinated and priorities that aligned with third-party stakeholders (e.g., service providers, are informed by customers, partn...",
+      "summary_es": "NIST Privacy Framework 1.0 GV.PO-P4 — Privacy roles and responsibilities are coordinated and priorities that aligned with third-party stakeholders (e.g., service providers, are informed by customers, partners). privacy risk (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 GV.PO-P4 — Privacy roles and responsibilities are coordinated and priorities that aligned with third-party stakeholders (e.g., service providers, are informed by customers, partners). privacy risk (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.PO-P4",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Vault/KMS",
-        "No secrets in git",
-        "Rotation policy"
+        "Subcategory GV.PO-P4",
+        "Documentary evidence acceptable if no code/infra signal"
       ]
     },
     {
-      "id": "nist-pf-tc-37-pii-minimization-in-logs",
-      "control_id": "nist-pf:protect",
-      "domain": "logging",
-      "title_es": "Minimización de PII en logs",
-      "title_en": "PII minimization in logs",
-      "summary_es": "Logs/traces sin secretos ni PII innecesaria; redaction configurada.",
-      "summary_en": "Logs/traces without secrets or unnecessary PII; redaction configured.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-gv-po-p5",
+      "control_id": "nist-pf:govern",
+      "domain": "GV.PO",
+      "title_es": "GV.PO-P5: Legal, regulatory, and contractual requirements regarding privacy are understood and managed",
+      "title_en": "GV.PO-P5: Legal, regulatory, and contractual requirements regarding privacy are understood and managed",
+      "summary_es": "NIST Privacy Framework 1.0 GV.PO-P5 — Legal, regulatory, and contractual requirements regarding privacy are understood and managed (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 GV.PO-P5 — Legal, regulatory, and contractual requirements regarding privacy are understood and managed (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.PO-P5",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.PO-P5",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-gv-po-p6",
+      "control_id": "nist-pf:govern",
+      "domain": "GV.PO",
+      "title_es": "GV.PO-P6: Governance and risk management policies, processes, and procedures address privacy risks. Risk Management Strategy (GV.RM-P):.",
+      "title_en": "GV.PO-P6: Governance and risk management policies, processes, and procedures address privacy risks. Risk Management Strategy (GV.RM-P):.",
+      "summary_es": "NIST Privacy Framework 1.0 GV.PO-P6 — Governance and risk management policies, processes, and procedures address privacy risks. Risk Management Strategy (GV.RM-P):. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 GV.PO-P6 — Governance and risk management policies, processes, and procedures address privacy risks. Risk Management Strategy (GV.RM-P):. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.PO-P6",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.PO-P6",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-gv-rm-p1",
+      "control_id": "nist-pf:govern",
+      "domain": "GV.RM",
+      "title_es": "GV.RM-P1: Risk management processes are established, managed, The organization’s priorities, constraints, and agreed to by organizational stakeholders. risk tolerances, and assu...",
+      "title_en": "GV.RM-P1: Risk management processes are established, managed, The organization’s priorities, constraints, and agreed to by organizational stakeholders. risk tolerances, and assu...",
+      "summary_es": "NIST Privacy Framework 1.0 GV.RM-P1 — Risk management processes are established, managed, The organization’s priorities, constraints, and agreed to by organizational stakeholders. risk tolerances, and assumptions are. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 GV.RM-P1 — Risk management processes are established, managed, The organization’s priorities, constraints, and agreed to by organizational stakeholders. risk tolerances, and assumptions are. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.RM-P1",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.RM-P1",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-gv-rm-p2",
+      "control_id": "nist-pf:govern",
+      "domain": "GV.RM",
+      "title_es": "GV.RM-P2: Organizational risk tolerance is determined and clearly established and used to support expressed. operational risk decisions",
+      "title_en": "GV.RM-P2: Organizational risk tolerance is determined and clearly established and used to support expressed. operational risk decisions",
+      "summary_es": "NIST Privacy Framework 1.0 GV.RM-P2 — Organizational risk tolerance is determined and clearly established and used to support expressed. operational risk decisions (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 GV.RM-P2 — Organizational risk tolerance is determined and clearly established and used to support expressed. operational risk decisions (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.RM-P2",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.RM-P2",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-gv-rm-p3",
+      "control_id": "nist-pf:govern",
+      "domain": "GV.RM",
+      "title_es": "GV.RM-P3: The organization’s determination of risk tolerance is informed by its role(s) in the data processing ecosystem. Awareness and Training (GV.AT-P): The.",
+      "title_en": "GV.RM-P3: The organization’s determination of risk tolerance is informed by its role(s) in the data processing ecosystem. Awareness and Training (GV.AT-P): The.",
+      "summary_es": "NIST Privacy Framework 1.0 GV.RM-P3 — The organization’s determination of risk tolerance is informed by its role(s) in the data processing ecosystem. Awareness and Training (GV.AT-P): The. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 GV.RM-P3 — The organization’s determination of risk tolerance is informed by its role(s) in the data processing ecosystem. Awareness and Training (GV.AT-P): The. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory GV.RM-P3",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.RM-P3",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-be-p1",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.BE",
+      "title_es": "ID.BE-P1: The organization’s role(s) in the data processing organization’s mission, objectives, ecosystem are identified and communicated. 1.",
+      "title_en": "ID.BE-P1: The organization’s role(s) in the data processing organization’s mission, objectives, ecosystem are identified and communicated. 1.",
+      "summary_es": "NIST Privacy Framework 1.0 ID.BE-P1 — The organization’s role(s) in the data processing organization’s mission, objectives, ecosystem are identified and communicated. 1. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 ID.BE-P1 — The organization’s role(s) in the data processing organization’s mission, objectives, ecosystem are identified and communicated. 1. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.BE-P1",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory ID.BE-P1",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-be-p2",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.BE",
+      "title_es": "ID.BE-P2: Priorities for organizational mission, objectives, and understood and prioritized; this activities are established and communicated. information is used to inform priv...",
+      "title_en": "ID.BE-P2: Priorities for organizational mission, objectives, and understood and prioritized; this activities are established and communicated. information is used to inform priv...",
+      "summary_es": "NIST Privacy Framework 1.0 ID.BE-P2 — Priorities for organizational mission, objectives, and understood and prioritized; this activities are established and communicated. information is used to inform privacy. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 ID.BE-P2 — Priorities for organizational mission, objectives, and understood and prioritized; this activities are established and communicated. information is used to inform privacy. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.BE-P2",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory ID.BE-P2",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-be-p3",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.BE",
+      "title_es": "ID.BE-P3: Systems/products/services that support organizational roles, responsibilities, and risk priorities are identified and key requirements communicated. management decisio...",
+      "title_en": "ID.BE-P3: Systems/products/services that support organizational roles, responsibilities, and risk priorities are identified and key requirements communicated. management decisio...",
+      "summary_es": "NIST Privacy Framework 1.0 ID.BE-P3 — Systems/products/services that support organizational roles, responsibilities, and risk priorities are identified and key requirements communicated. management decisions. Risk Assessment (ID.RA-P): The. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 ID.BE-P3 — Systems/products/services that support organizational roles, responsibilities, and risk priorities are identified and key requirements communicated. management decisions. Risk Assessment (ID.RA-P): The. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.BE-P3",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory ID.BE-P3",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-de-p1",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.DE",
+      "title_es": "ID.DE-P1: Data processing ecosystem risk management policies, Management (ID.DE-P): The processes, and procedures are identified, established, assessed, organization’s prioritie...",
+      "title_en": "ID.DE-P1: Data processing ecosystem risk management policies, Management (ID.DE-P): The processes, and procedures are identified, established, assessed, organization’s prioritie...",
+      "summary_es": "NIST Privacy Framework 1.0 ID.DE-P1 — Data processing ecosystem risk management policies, Management (ID.DE-P): The processes, and procedures are identified, established, assessed, organization’s priorities, constraints, risk managed, and agreed to by organizational stakeholders. tolerance, and assumptions are. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 ID.DE-P1 — Data processing ecosystem risk management policies, Management (ID.DE-P): The processes, and procedures are identified, established, assessed, organization’s priorities, constraints, risk managed, and agreed to by organizational stakeholders. tolerance, and assumptions are. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.DE-P1",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory ID.DE-P1",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-de-p2",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.DE",
+      "title_es": "ID.DE-P2: Data processing ecosystem parties (e.g., service established and used to support risk providers, customers, partners, product manufacturers, application decisions asso...",
+      "title_en": "ID.DE-P2: Data processing ecosystem parties (e.g., service established and used to support risk providers, customers, partners, product manufacturers, application decisions asso...",
+      "summary_es": "NIST Privacy Framework 1.0 ID.DE-P2 — Data processing ecosystem parties (e.g., service established and used to support risk providers, customers, partners, product manufacturers, application decisions associated with managing developers) are identified, prioritized, and assessed using a privacy privacy risk and third parties within the risk assessment process. data processing ecosystem. The. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 ID.DE-P2 — Data processing ecosystem parties (e.g., service established and used to support risk providers, customers, partners, product manufacturers, application decisions associated with managing developers) are identified, prioritized, and assessed using a privacy privacy risk and third parties within the risk assessment process. data processing ecosystem. The. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.DE-P2",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory ID.DE-P2",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-de-p3",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.DE",
+      "title_es": "ID.DE-P3: Contracts with data processing ecosystem parties are organization has established and used to implement appropriate measures designed to meet the implemented the proce...",
+      "title_en": "ID.DE-P3: Contracts with data processing ecosystem parties are organization has established and used to implement appropriate measures designed to meet the implemented the proce...",
+      "summary_es": "NIST Privacy Framework 1.0 ID.DE-P3 — Contracts with data processing ecosystem parties are organization has established and used to implement appropriate measures designed to meet the implemented the processes to identify, objectives of an organization’s privacy program. assess, and manage privacy risks within. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 ID.DE-P3 — Contracts with data processing ecosystem parties are organization has established and used to implement appropriate measures designed to meet the implemented the processes to identify, objectives of an organization’s privacy program. assess, and manage privacy risks within. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.DE-P3",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory ID.DE-P3",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-de-p4",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.DE",
+      "title_es": "ID.DE-P4: Interoperability frameworks or similar multi-party the data processing ecosystem. approaches are used to manage data processing ecosystem privacy risks. 2.",
+      "title_en": "ID.DE-P4: Interoperability frameworks or similar multi-party the data processing ecosystem. approaches are used to manage data processing ecosystem privacy risks. 2.",
+      "summary_es": "NIST Privacy Framework 1.0 ID.DE-P4 — Interoperability frameworks or similar multi-party the data processing ecosystem. approaches are used to manage data processing ecosystem privacy risks. 2. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 ID.DE-P4 — Interoperability frameworks or similar multi-party the data processing ecosystem. approaches are used to manage data processing ecosystem privacy risks. 2. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.DE-P4",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory ID.DE-P4",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-de-p5",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.DE",
+      "title_es": "ID.DE-P5: Data processing ecosystem parties are routinely assessed using audits, test results, or other forms of evaluations to confirm they are meeting their contractual, inter...",
+      "title_en": "ID.DE-P5: Data processing ecosystem parties are routinely assessed using audits, test results, or other forms of evaluations to confirm they are meeting their contractual, inter...",
+      "summary_es": "NIST Privacy Framework 1.0 ID.DE-P5 — Data processing ecosystem parties are routinely assessed using audits, test results, or other forms of evaluations to confirm they are meeting their contractual, interoperability framework, or other obligations (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 ID.DE-P5 — Data processing ecosystem parties are routinely assessed using audits, test results, or other forms of evaluations to confirm they are meeting their contractual, interoperability framework, or other obligations (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.DE-P5",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory ID.DE-P5",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-im-p1",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.IM",
+      "title_es": "ID.IM-P1: Systems/products/services that process data are P): Develop the processing by systems, products, or services inventoried. organizational is understood and informs the ...",
+      "title_en": "ID.IM-P1: Systems/products/services that process data are P): Develop the processing by systems, products, or services inventoried. organizational is understood and informs the ...",
+      "summary_es": "NIST Privacy Framework 1.0 ID.IM-P1 — Systems/products/services that process data are P): Develop the processing by systems, products, or services inventoried. organizational is understood and informs the management.",
+      "summary_en": "NIST Privacy Framework 1.0 ID.IM-P1 — Systems/products/services that process data are P): Develop the processing by systems, products, or services inventoried. organizational is understood and informs the management.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.IM-P1",
       "evidence_kinds": [
         "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Log scrubbers",
-        "Allowlisted fields",
-        "APM PII filters"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-38-admin-access-audit",
-      "control_id": "nist-pf:protect",
-      "domain": "logging",
-      "title_es": "Auditoría de accesos administrativos a PII",
-      "title_en": "Audit of administrative access to PII",
-      "summary_es": "Accesos privilegiados a datos personales registrados e inmutables.",
-      "summary_en": "Privileged access to personal data logged and immutable.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "CloudTrail/audit logs",
-        "DB audit",
-        "Break-glass records"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-39-pii-integrity-controls",
-      "control_id": "nist-pf:protect",
-      "domain": "integrity",
-      "title_es": "Controles de integridad de datos personales",
-      "title_en": "Personal data integrity controls",
-      "summary_es": "Checksums, WORM o controles que detectan alteración no autorizada de PII.",
-      "summary_en": "Checksums, WORM or controls detecting unauthorized PII alteration.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
         "infrastructure",
-        "code"
+        "application"
       ],
       "verify_hints": [
-        "Object lock",
-        "Row versioning",
-        "Tamper alerts"
+        "Subcategory ID.IM-P1",
+        "Code/infra/app evidence preferred"
       ]
     },
     {
-      "id": "nist-pf-tc-40-backup-protection-pii",
-      "control_id": "nist-pf:protect",
-      "domain": "continuity",
-      "title_es": "Protección de backups con datos personales",
-      "title_en": "Protection of backups containing personal data",
-      "summary_es": "Backups cifrados, acceso restringido y alineados a borrado cuando aplique.",
-      "summary_en": "Encrypted backups, restricted access and aligned to erasure where applicable.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Encrypted backups",
-        "Backup IAM",
-        "Erasure vs backup policy"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-41-network-segmentation-pii",
-      "control_id": "nist-pf:protect",
-      "domain": "network",
-      "title_es": "Segmentación de red para datos sensibles",
-      "title_en": "Network segmentation for sensitive data",
-      "summary_es": "Stores/APIs con PII en segmentos restringidos; egress controlado.",
-      "summary_en": "PII stores/APIs in restricted segments; controlled egress.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Private subnets",
-        "Security groups",
-        "Service mesh policies"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-42-vuln-patch-pii-systems",
-      "control_id": "nist-pf:protect",
-      "domain": "protective-tech",
-      "title_es": "Vulnerabilidades / parches en sistemas con PII",
-      "title_en": "Vulnerabilities / patching on PII systems",
-      "summary_es": "Escaneo y remediación priorizada en servicios que procesan datos personales.",
-      "summary_en": "Scanning and prioritized remediation on services processing personal data.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "CVE scan",
-        "Dependabot",
-        "Patch SLAs"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-43-waf-edge-protection",
-      "control_id": "nist-pf:protect",
-      "domain": "protective-tech",
-      "title_es": "Protección de borde / WAF ante abuso",
-      "title_en": "Edge / WAF protection against abuse",
-      "summary_es": "Controles de borde que mitigan scraping, inyección y abuso de endpoints con PII.",
-      "summary_en": "Edge controls mitigating scraping, injection and abuse of PII endpoints.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "WAF rules",
-        "Bot management",
-        "Rate limits"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-44-dlp-exfil-signals",
-      "control_id": "nist-pf:protect",
-      "domain": "protective-tech",
-      "title_es": "Señales DLP / exfiltración de datos personales",
-      "title_en": "DLP / personal-data exfiltration signals",
-      "summary_es": "Detección de salidas anómalas de PII (egress, exports masivos, webhooks).",
-      "summary_en": "Detection of anomalous PII egress (exports, bulk downloads, webhooks).",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "Egress anomaly alerts",
-        "Export quotas",
-        "CASB/DLP hooks"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-45-secure-disposal-storage",
-      "control_id": "nist-pf:protect",
-      "domain": "disposal",
-      "title_es": "Disposición segura de almacenamiento con PII",
-      "title_en": "Secure disposal of storage with PII",
-      "summary_es": "Borrado criptográfico o destroy de volúmenes/objetos al decommission.",
-      "summary_en": "Crypto-erase or destroy of volumes/objects on decommission.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Volume destroy",
-        "Bucket lifecycle delete",
-        "Key deletion"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-46-privacy-in-sdlc-gates",
-      "control_id": "nist-pf:protect",
-      "domain": "sdlc",
-      "title_es": "Privacidad en gates del SDLC",
-      "title_en": "Privacy in SDLC gates",
-      "summary_es": "Revisiones/tests automatizados de privacidad antes de merge/deploy.",
-      "summary_en": "Automated privacy reviews/tests before merge/deploy.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "Privacy unit tests",
-        "CI secret/PII scan",
-        "Threat model checklist automation"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-47-env-separation-prod-pii",
-      "control_id": "nist-pf:protect",
-      "domain": "sdlc",
-      "title_es": "Separación de entornos / PII de producción",
-      "title_en": "Environment separation / production PII",
-      "summary_es": "No usar PII real de prod en non-prod sin ofuscación; secretos separados.",
-      "summary_en": "No real prod PII in non-prod without obfuscation; separated secrets.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "Synthetic data",
-        "Masked ETL",
-        "Env-scoped credentials"
-      ]
-    },
-    {
-      "id": "nist-pf-tc-48-service-to-service-authz-pii",
-      "control_id": "nist-pf:protect",
-      "domain": "access",
-      "title_es": "Autorización servicio-a-servicio para PII",
-      "title_en": "Service-to-service authorization for PII",
-      "summary_es": "Llamadas internas a datos personales autenticadas y autorizadas (mTLS/JWT scopes).",
-      "summary_en": "Internal calls to personal data authenticated and authorized (mTLS/JWT scopes).",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-id-im-p2",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.IM",
+      "title_es": "ID.IM-P2: Owners or operators (e.g., the organization or third parties understanding of privacy risk. such as service providers, partners, customers, and developers) and to mana...",
+      "title_en": "ID.IM-P2: Owners or operators (e.g., the organization or third parties understanding of privacy risk. such as service providers, partners, customers, and developers) and to mana...",
+      "summary_es": "NIST Privacy Framework 1.0 ID.IM-P2 — Owners or operators (e.g., the organization or third parties understanding of privacy risk. such as service providers, partners, customers, and developers) and to manage their roles with respect to the systems/products/services and privacy risk for components (e.g., internal or external) that process data are individuals inventoried. arising from.",
+      "summary_en": "NIST Privacy Framework 1.0 ID.IM-P2 — Owners or operators (e.g., the organization or third parties understanding of privacy risk. such as service providers, partners, customers, and developers) and to manage their roles with respect to the systems/products/services and privacy risk for components (e.g., internal or external) that process data are individuals inventoried. arising from.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.IM-P2",
       "evidence_kinds": [
         "code",
-        "infrastructure"
+        "infrastructure",
+        "application"
       ],
       "verify_hints": [
-        "mTLS",
-        "Scoped service tokens",
-        "Mesh authz"
+        "Subcategory ID.IM-P2",
+        "Code/infra/app evidence preferred"
       ]
     },
     {
-      "id": "nist-pf-tc-49-security-privacy-alerting",
-      "control_id": "nist-pf:protect",
-      "domain": "logging",
-      "title_es": "Alertas de seguridad con impacto en privacidad",
-      "title_en": "Security alerts with privacy impact",
-      "summary_es": "Alertas por acceso anómalo, exfiltración o fallo de controles que afectan PII.",
-      "summary_en": "Alerts for anomalous access, exfiltration or control failures affecting PII.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-id-im-p3",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.IM",
+      "title_es": "ID.IM-P3: Categories of individuals (e.g., customers, employees or data prospective employees, consumers) whose data are being processed processing. are inventoried",
+      "title_en": "ID.IM-P3: Categories of individuals (e.g., customers, employees or data prospective employees, consumers) whose data are being processed processing. are inventoried",
+      "summary_es": "NIST Privacy Framework 1.0 ID.IM-P3 — Categories of individuals (e.g., customers, employees or data prospective employees, consumers) whose data are being processed processing. are inventoried",
+      "summary_en": "NIST Privacy Framework 1.0 ID.IM-P3 — Categories of individuals (e.g., customers, employees or data prospective employees, consumers) whose data are being processed processing. are inventoried",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.IM-P3",
       "evidence_kinds": [
-        "infrastructure"
+        "code",
+        "infrastructure",
+        "application"
       ],
       "verify_hints": [
-        "SIEM rules",
-        "Anomaly detection",
-        "On-call runbooks"
+        "Subcategory ID.IM-P3",
+        "Code/infra/app evidence preferred"
       ]
     },
     {
-      "id": "nist-pf-tc-50-restore-test-pii-aware",
-      "control_id": "nist-pf:protect",
-      "domain": "continuity",
-      "title_es": "Pruebas de restore conscientes de PII",
-      "title_en": "PII-aware restore tests",
-      "summary_es": "Restore verificado periódicamente; datos restaurados con controles de acceso equivalentes.",
-      "summary_en": "Restore verified periodically; restored data with equivalent access controls.",
-      "citation": "NIST Privacy Framework 1.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness",
+      "id": "nist-pf-tc-id-im-p4",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.IM",
+      "title_es": "ID.IM-P4: Data actions of the systems/products/services are inventoried",
+      "title_en": "ID.IM-P4: Data actions of the systems/products/services are inventoried",
+      "summary_es": "NIST Privacy Framework 1.0 ID.IM-P4 — Data actions of the systems/products/services are inventoried",
+      "summary_en": "NIST Privacy Framework 1.0 ID.IM-P4 — Data actions of the systems/products/services are inventoried",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.IM-P4",
       "evidence_kinds": [
-        "infrastructure"
+        "code",
+        "infrastructure",
+        "application"
       ],
       "verify_hints": [
-        "Restore drill logs",
-        "Access on restore",
-        "RPO/RTO for PII systems"
+        "Subcategory ID.IM-P4",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-im-p5",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.IM",
+      "title_es": "ID.IM-P5: The purposes for the data actions are inventoried",
+      "title_en": "ID.IM-P5: The purposes for the data actions are inventoried",
+      "summary_es": "NIST Privacy Framework 1.0 ID.IM-P5 — The purposes for the data actions are inventoried",
+      "summary_en": "NIST Privacy Framework 1.0 ID.IM-P5 — The purposes for the data actions are inventoried",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.IM-P5",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory ID.IM-P5",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-im-p6",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.IM",
+      "title_es": "ID.IM-P6: Data elements within the data actions are inventoried",
+      "title_en": "ID.IM-P6: Data elements within the data actions are inventoried",
+      "summary_es": "NIST Privacy Framework 1.0 ID.IM-P6 — Data elements within the data actions are inventoried",
+      "summary_en": "NIST Privacy Framework 1.0 ID.IM-P6 — Data elements within the data actions are inventoried",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.IM-P6",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory ID.IM-P6",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-im-p7",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.IM",
+      "title_es": "ID.IM-P7: The data processing environment is identified (e.g., geographic location, internal, cloud, third parties)",
+      "title_en": "ID.IM-P7: The data processing environment is identified (e.g., geographic location, internal, cloud, third parties)",
+      "summary_es": "NIST Privacy Framework 1.0 ID.IM-P7 — The data processing environment is identified (e.g., geographic location, internal, cloud, third parties)",
+      "summary_en": "NIST Privacy Framework 1.0 ID.IM-P7 — The data processing environment is identified (e.g., geographic location, internal, cloud, third parties)",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.IM-P7",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory ID.IM-P7",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-im-p8",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.IM",
+      "title_es": "ID.IM-P8: Data processing is mapped, illustrating the data actions and associated data elements for systems/products/services, including components; roles of the component owner...",
+      "title_en": "ID.IM-P8: Data processing is mapped, illustrating the data actions and associated data elements for systems/products/services, including components; roles of the component owner...",
+      "summary_es": "NIST Privacy Framework 1.0 ID.IM-P8 — Data processing is mapped, illustrating the data actions and associated data elements for systems/products/services, including components; roles of the component owners/operators; and interactions of individuals or third parties with the systems/products/services. Business Environment (ID.BE-P): The.",
+      "summary_en": "NIST Privacy Framework 1.0 ID.IM-P8 — Data processing is mapped, illustrating the data actions and associated data elements for systems/products/services, including components; roles of the component owners/operators; and interactions of individuals or third parties with the systems/products/services. Business Environment (ID.BE-P): The.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.IM-P8",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory ID.IM-P8",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-ra-p1",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.RA",
+      "title_es": "ID.RA-P1: Contextual factors related to the systems/products/services organization understands the privacy risks and the data actions are identified (e.g., individuals’ demograp...",
+      "title_en": "ID.RA-P1: Contextual factors related to the systems/products/services organization understands the privacy risks and the data actions are identified (e.g., individuals’ demograp...",
+      "summary_es": "NIST Privacy Framework 1.0 ID.RA-P1 — Contextual factors related to the systems/products/services organization understands the privacy risks and the data actions are identified (e.g., individuals’ demographics and to individuals and how such privacy risks privacy interests or perceptions, data sensitivity and/or types, visibility may create follow-on impacts on of data processing to individuals and third parties). organizational operations, including.",
+      "summary_en": "NIST Privacy Framework 1.0 ID.RA-P1 — Contextual factors related to the systems/products/services organization understands the privacy risks and the data actions are identified (e.g., individuals’ demographics and to individuals and how such privacy risks privacy interests or perceptions, data sensitivity and/or types, visibility may create follow-on impacts on of data processing to individuals and third parties). organizational operations, including.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.RA-P1",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory ID.RA-P1",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-ra-p2",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.RA",
+      "title_es": "ID.RA-P2: Data analytic inputs and outputs are identified and mission, functions, other risk management evaluated for bias. priorities (e.g., compliance, financial),.",
+      "title_en": "ID.RA-P2: Data analytic inputs and outputs are identified and mission, functions, other risk management evaluated for bias. priorities (e.g., compliance, financial),.",
+      "summary_es": "NIST Privacy Framework 1.0 ID.RA-P2 — Data analytic inputs and outputs are identified and mission, functions, other risk management evaluated for bias. priorities (e.g., compliance, financial),.",
+      "summary_en": "NIST Privacy Framework 1.0 ID.RA-P2 — Data analytic inputs and outputs are identified and mission, functions, other risk management evaluated for bias. priorities (e.g., compliance, financial),.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.RA-P2",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory ID.RA-P2",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-ra-p3",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.RA",
+      "title_es": "ID.RA-P3: Potential problematic data actions and associated problems reputation, workforce, and culture. are identified",
+      "title_en": "ID.RA-P3: Potential problematic data actions and associated problems reputation, workforce, and culture. are identified",
+      "summary_es": "NIST Privacy Framework 1.0 ID.RA-P3 — Potential problematic data actions and associated problems reputation, workforce, and culture. are identified",
+      "summary_en": "NIST Privacy Framework 1.0 ID.RA-P3 — Potential problematic data actions and associated problems reputation, workforce, and culture. are identified",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.RA-P3",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory ID.RA-P3",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-ra-p4",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.RA",
+      "title_es": "ID.RA-P4: Problematic data actions, likelihoods, and impacts are used to determine and prioritize risk",
+      "title_en": "ID.RA-P4: Problematic data actions, likelihoods, and impacts are used to determine and prioritize risk",
+      "summary_es": "NIST Privacy Framework 1.0 ID.RA-P4 — Problematic data actions, likelihoods, and impacts are used to determine and prioritize risk",
+      "summary_en": "NIST Privacy Framework 1.0 ID.RA-P4 — Problematic data actions, likelihoods, and impacts are used to determine and prioritize risk",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.RA-P4",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory ID.RA-P4",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-id-ra-p5",
+      "control_id": "nist-pf:identify",
+      "domain": "ID.RA",
+      "title_es": "ID.RA-P5: Risk responses are identified, prioritized, and implemented. Data Processing Ecosystem Risk.",
+      "title_en": "ID.RA-P5: Risk responses are identified, prioritized, and implemented. Data Processing Ecosystem Risk.",
+      "summary_es": "NIST Privacy Framework 1.0 ID.RA-P5 — Risk responses are identified, prioritized, and implemented. Data Processing Ecosystem Risk.",
+      "summary_en": "NIST Privacy Framework 1.0 ID.RA-P5 — Risk responses are identified, prioritized, and implemented. Data Processing Ecosystem Risk.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory ID.RA-P5",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory ID.RA-P5",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-ac-p1",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.AC",
+      "title_es": "PR.AC-P1: Identities and credentials are issued, managed, verified, and Access Control (PR.AC-P): Access to revoked, and audited for authorized individuals, processes, and data ...",
+      "title_en": "PR.AC-P1: Identities and credentials are issued, managed, verified, and Access Control (PR.AC-P): Access to revoked, and audited for authorized individuals, processes, and data ...",
+      "summary_es": "NIST Privacy Framework 1.0 PR.AC-P1 — Identities and credentials are issued, managed, verified, and Access Control (PR.AC-P): Access to revoked, and audited for authorized individuals, processes, and data and devices is limited to authorized devices. individuals, processes, and devices, and is.",
+      "summary_en": "NIST Privacy Framework 1.0 PR.AC-P1 — Identities and credentials are issued, managed, verified, and Access Control (PR.AC-P): Access to revoked, and audited for authorized individuals, processes, and data and devices is limited to authorized devices. individuals, processes, and devices, and is.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.AC-P1",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.AC-P1",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-ac-p2",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.AC",
+      "title_es": "PR.AC-P2: Physical access to data and devices is managed. managed consistent with the assessed risk.",
+      "title_en": "PR.AC-P2: Physical access to data and devices is managed. managed consistent with the assessed risk.",
+      "summary_es": "NIST Privacy Framework 1.0 PR.AC-P2 — Physical access to data and devices is managed. managed consistent with the assessed risk.",
+      "summary_en": "NIST Privacy Framework 1.0 PR.AC-P2 — Physical access to data and devices is managed. managed consistent with the assessed risk.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.AC-P2",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.AC-P2",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-ac-p3",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.AC",
+      "title_es": "PR.AC-P3: Remote access is managed. of unauthorized access",
+      "title_en": "PR.AC-P3: Remote access is managed. of unauthorized access",
+      "summary_es": "NIST Privacy Framework 1.0 PR.AC-P3 — Remote access is managed. of unauthorized access",
+      "summary_en": "NIST Privacy Framework 1.0 PR.AC-P3 — Remote access is managed. of unauthorized access",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.AC-P3",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.AC-P3",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-ac-p4",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.AC",
+      "title_es": "PR.AC-P4: Access permissions and authorizations are managed, incorporating the principles of least privilege and separation of duties",
+      "title_en": "PR.AC-P4: Access permissions and authorizations are managed, incorporating the principles of least privilege and separation of duties",
+      "summary_es": "NIST Privacy Framework 1.0 PR.AC-P4 — Access permissions and authorizations are managed, incorporating the principles of least privilege and separation of duties",
+      "summary_en": "NIST Privacy Framework 1.0 PR.AC-P4 — Access permissions and authorizations are managed, incorporating the principles of least privilege and separation of duties",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.AC-P4",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.AC-P4",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-ac-p5",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.AC",
+      "title_es": "PR.AC-P5: Network integrity is protected (e.g., network segregation, network segmentation)",
+      "title_en": "PR.AC-P5: Network integrity is protected (e.g., network segregation, network segmentation)",
+      "summary_es": "NIST Privacy Framework 1.0 PR.AC-P5 — Network integrity is protected (e.g., network segregation, network segmentation)",
+      "summary_en": "NIST Privacy Framework 1.0 PR.AC-P5 — Network integrity is protected (e.g., network segregation, network segmentation)",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.AC-P5",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.AC-P5",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-ac-p6",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.AC",
+      "title_es": "PR.AC-P6: Individuals and devices are proofed and bound to credentials, and authenticated commensurate with the risk of the transaction (e.g., individuals’ security and privacy ...",
+      "title_en": "PR.AC-P6: Individuals and devices are proofed and bound to credentials, and authenticated commensurate with the risk of the transaction (e.g., individuals’ security and privacy ...",
+      "summary_es": "NIST Privacy Framework 1.0 PR.AC-P6 — Individuals and devices are proofed and bound to credentials, and authenticated commensurate with the risk of the transaction (e.g., individuals’ security and privacy risks and other organizational risks). Data Security (PR.DS-P): Data are.",
+      "summary_en": "NIST Privacy Framework 1.0 PR.AC-P6 — Individuals and devices are proofed and bound to credentials, and authenticated commensurate with the risk of the transaction (e.g., individuals’ security and privacy risks and other organizational risks). Data Security (PR.DS-P): Data are.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.AC-P6",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.AC-P6",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-ds-p1",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.DS",
+      "title_es": "PR.DS-P1: Data-at-rest are protected. managed consistent with the.",
+      "title_en": "PR.DS-P1: Data-at-rest are protected. managed consistent with the.",
+      "summary_es": "NIST Privacy Framework 1.0 PR.DS-P1 — Data-at-rest are protected. managed consistent with the.",
+      "summary_en": "NIST Privacy Framework 1.0 PR.DS-P1 — Data-at-rest are protected. managed consistent with the.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.DS-P1",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.DS-P1",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-ds-p2",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.DS",
+      "title_es": "PR.DS-P2: Data-in-transit are protected. 7.",
+      "title_en": "PR.DS-P2: Data-in-transit are protected. 7.",
+      "summary_es": "NIST Privacy Framework 1.0 PR.DS-P2 — Data-in-transit are protected. 7.",
+      "summary_en": "NIST Privacy Framework 1.0 PR.DS-P2 — Data-in-transit are protected. 7.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.DS-P2",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.DS-P2",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-ds-p3",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.DS",
+      "title_es": "PR.DS-P3: Systems/products/services and associated data are individuals’ privacy and maintain data formally managed throughout removal, transfers, and disposition. confidentiali...",
+      "title_en": "PR.DS-P3: Systems/products/services and associated data are individuals’ privacy and maintain data formally managed throughout removal, transfers, and disposition. confidentiali...",
+      "summary_es": "NIST Privacy Framework 1.0 PR.DS-P3 — Systems/products/services and associated data are individuals’ privacy and maintain data formally managed throughout removal, transfers, and disposition. confidentiality, integrity, and availability",
+      "summary_en": "NIST Privacy Framework 1.0 PR.DS-P3 — Systems/products/services and associated data are individuals’ privacy and maintain data formally managed throughout removal, transfers, and disposition. confidentiality, integrity, and availability",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.DS-P3",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.DS-P3",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-ds-p4",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.DS",
+      "title_es": "PR.DS-P4: Adequate capacity to ensure availability is maintained",
+      "title_en": "PR.DS-P4: Adequate capacity to ensure availability is maintained",
+      "summary_es": "NIST Privacy Framework 1.0 PR.DS-P4 — Adequate capacity to ensure availability is maintained",
+      "summary_en": "NIST Privacy Framework 1.0 PR.DS-P4 — Adequate capacity to ensure availability is maintained",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.DS-P4",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.DS-P4",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-ds-p5",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.DS",
+      "title_es": "PR.DS-P5: Protections against data leaks are implemented",
+      "title_en": "PR.DS-P5: Protections against data leaks are implemented",
+      "summary_es": "NIST Privacy Framework 1.0 PR.DS-P5 — Protections against data leaks are implemented",
+      "summary_en": "NIST Privacy Framework 1.0 PR.DS-P5 — Protections against data leaks are implemented",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.DS-P5",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.DS-P5",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-ds-p6",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.DS",
+      "title_es": "PR.DS-P6: Integrity checking mechanisms are used to verify software, firmware, and information integrity",
+      "title_en": "PR.DS-P6: Integrity checking mechanisms are used to verify software, firmware, and information integrity",
+      "summary_es": "NIST Privacy Framework 1.0 PR.DS-P6 — Integrity checking mechanisms are used to verify software, firmware, and information integrity",
+      "summary_en": "NIST Privacy Framework 1.0 PR.DS-P6 — Integrity checking mechanisms are used to verify software, firmware, and information integrity",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.DS-P6",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.DS-P6",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-ds-p7",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.DS",
+      "title_es": "PR.DS-P7: The development and testing environment(s) are separate from the production environment",
+      "title_en": "PR.DS-P7: The development and testing environment(s) are separate from the production environment",
+      "summary_es": "NIST Privacy Framework 1.0 PR.DS-P7 — The development and testing environment(s) are separate from the production environment",
+      "summary_en": "NIST Privacy Framework 1.0 PR.DS-P7 — The development and testing environment(s) are separate from the production environment",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.DS-P7",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.DS-P7",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-ds-p8",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.DS",
+      "title_es": "PR.DS-P8: Integrity checking mechanisms are used to verify hardware integrity. Maintenance (PR.MA-P): System.",
+      "title_en": "PR.DS-P8: Integrity checking mechanisms are used to verify hardware integrity. Maintenance (PR.MA-P): System.",
+      "summary_es": "NIST Privacy Framework 1.0 PR.DS-P8 — Integrity checking mechanisms are used to verify hardware integrity. Maintenance (PR.MA-P): System.",
+      "summary_en": "NIST Privacy Framework 1.0 PR.DS-P8 — Integrity checking mechanisms are used to verify hardware integrity. Maintenance (PR.MA-P): System.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.DS-P8",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.DS-P8",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-ma-p1",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.MA",
+      "title_es": "PR.MA-P1: Maintenance and repair of organizational assets are maintenance and repairs are performed performed and logged, with approved and controlled tools. consistent with pol...",
+      "title_en": "PR.MA-P1: Maintenance and repair of organizational assets are maintenance and repairs are performed performed and logged, with approved and controlled tools. consistent with pol...",
+      "summary_es": "NIST Privacy Framework 1.0 PR.MA-P1 — Maintenance and repair of organizational assets are maintenance and repairs are performed performed and logged, with approved and controlled tools. consistent with policies, processes, and.",
+      "summary_en": "NIST Privacy Framework 1.0 PR.MA-P1 — Maintenance and repair of organizational assets are maintenance and repairs are performed performed and logged, with approved and controlled tools. consistent with policies, processes, and.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.MA-P1",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.MA-P1",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-ma-p2",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.MA",
+      "title_es": "PR.MA-P2: Remote maintenance of organizational assets is procedures. approved, logged, and performed in a manner that prevents unauthorized access. Protective Technology (PR.PT-...",
+      "title_en": "PR.MA-P2: Remote maintenance of organizational assets is procedures. approved, logged, and performed in a manner that prevents unauthorized access. Protective Technology (PR.PT-...",
+      "summary_es": "NIST Privacy Framework 1.0 PR.MA-P2 — Remote maintenance of organizational assets is procedures. approved, logged, and performed in a manner that prevents unauthorized access. Protective Technology (PR.PT-P):.",
+      "summary_en": "NIST Privacy Framework 1.0 PR.MA-P2 — Remote maintenance of organizational assets is procedures. approved, logged, and performed in a manner that prevents unauthorized access. Protective Technology (PR.PT-P):.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.MA-P2",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.MA-P2",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-po-p1",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.PO",
+      "title_es": "PR.PO-P1: A baseline configuration of information technology is (PR-P): Develop Procedures (PR.PO-P): Security and created and maintained incorporating security principles (e.g....",
+      "title_en": "PR.PO-P1: A baseline configuration of information technology is (PR-P): Develop Procedures (PR.PO-P): Security and created and maintained incorporating security principles (e.g....",
+      "summary_es": "NIST Privacy Framework 1.0 PR.PO-P1 — A baseline configuration of information technology is (PR-P): Develop Procedures (PR.PO-P): Security and created and maintained incorporating security principles (e.g., and implement privacy policies (e.g., purpose, scope, roles concept of least functionality). 6. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 PR.PO-P1 — A baseline configuration of information technology is (PR-P): Develop Procedures (PR.PO-P): Security and created and maintained incorporating security principles (e.g., and implement privacy policies (e.g., purpose, scope, roles concept of least functionality). 6. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.PO-P1",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PO-P1",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-po-p10",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.PO",
+      "title_es": "PR.PO-P10: A vulnerability management plan is developed and implemented. Identity Management, Authentication,.",
+      "title_en": "PR.PO-P10: A vulnerability management plan is developed and implemented. Identity Management, Authentication,.",
+      "summary_es": "NIST Privacy Framework 1.0 PR.PO-P10 — A vulnerability management plan is developed and implemented. Identity Management, Authentication,. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 PR.PO-P10 — A vulnerability management plan is developed and implemented. Identity Management, Authentication,. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.PO-P10",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PO-P10",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-po-p2",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.PO",
+      "title_es": "PR.PO-P2: Configuration change control processes are established data processing ecosystem, and management and in place. safeguards. commitment), processes, and procedures.",
+      "title_en": "PR.PO-P2: Configuration change control processes are established data processing ecosystem, and management and in place. safeguards. commitment), processes, and procedures.",
+      "summary_es": "NIST Privacy Framework 1.0 PR.PO-P2 — Configuration change control processes are established data processing ecosystem, and management and in place. safeguards. commitment), processes, and procedures. (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 PR.PO-P2 — Configuration change control processes are established data processing ecosystem, and management and in place. safeguards. commitment), processes, and procedures. (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.PO-P2",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PO-P2",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-po-p3",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.PO",
+      "title_es": "PR.PO-P3: Backups of information are conducted, maintained, and are maintained and used to manage the tested. protection of data",
+      "title_en": "PR.PO-P3: Backups of information are conducted, maintained, and are maintained and used to manage the tested. protection of data",
+      "summary_es": "NIST Privacy Framework 1.0 PR.PO-P3 — Backups of information are conducted, maintained, and are maintained and used to manage the tested. protection of data (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 PR.PO-P3 — Backups of information are conducted, maintained, and are maintained and used to manage the tested. protection of data (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.PO-P3",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PO-P3",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-po-p4",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.PO",
+      "title_es": "PR.PO-P4: Policy and regulations regarding the physical operating environment for organizational assets are met",
+      "title_en": "PR.PO-P4: Policy and regulations regarding the physical operating environment for organizational assets are met",
+      "summary_es": "NIST Privacy Framework 1.0 PR.PO-P4 — Policy and regulations regarding the physical operating environment for organizational assets are met (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 PR.PO-P4 — Policy and regulations regarding the physical operating environment for organizational assets are met (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.PO-P4",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PO-P4",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-po-p5",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.PO",
+      "title_es": "PR.PO-P5: Protection processes are improved",
+      "title_en": "PR.PO-P5: Protection processes are improved",
+      "summary_es": "NIST Privacy Framework 1.0 PR.PO-P5 — Protection processes are improved (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 PR.PO-P5 — Protection processes are improved (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.PO-P5",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PO-P5",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-po-p6",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.PO",
+      "title_es": "PR.PO-P6: Effectiveness of protection technologies is shared",
+      "title_en": "PR.PO-P6: Effectiveness of protection technologies is shared",
+      "summary_es": "NIST Privacy Framework 1.0 PR.PO-P6 — Effectiveness of protection technologies is shared (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 PR.PO-P6 — Effectiveness of protection technologies is shared (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.PO-P6",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PO-P6",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-po-p7",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.PO",
+      "title_es": "PR.PO-P7: Response plans (Incident Response and Business Continuity) and recovery plans (Incident Recovery and Disaster Recovery) are established, in place, and managed",
+      "title_en": "PR.PO-P7: Response plans (Incident Response and Business Continuity) and recovery plans (Incident Recovery and Disaster Recovery) are established, in place, and managed",
+      "summary_es": "NIST Privacy Framework 1.0 PR.PO-P7 — Response plans (Incident Response and Business Continuity) and recovery plans (Incident Recovery and Disaster Recovery) are established, in place, and managed (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 PR.PO-P7 — Response plans (Incident Response and Business Continuity) and recovery plans (Incident Recovery and Disaster Recovery) are established, in place, and managed (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.PO-P7",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PO-P7",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-po-p8",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.PO",
+      "title_es": "PR.PO-P8: Response and recovery plans are tested",
+      "title_en": "PR.PO-P8: Response and recovery plans are tested",
+      "summary_es": "NIST Privacy Framework 1.0 PR.PO-P8 — Response and recovery plans are tested (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 PR.PO-P8 — Response and recovery plans are tested (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.PO-P8",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PO-P8",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-po-p9",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.PO",
+      "title_es": "PR.PO-P9: Privacy procedures are included in human resources practices (e.g., deprovisioning, personnel screening)",
+      "title_en": "PR.PO-P9: Privacy procedures are included in human resources practices (e.g., deprovisioning, personnel screening)",
+      "summary_es": "NIST Privacy Framework 1.0 PR.PO-P9 — Privacy procedures are included in human resources practices (e.g., deprovisioning, personnel screening) (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST Privacy Framework 1.0 PR.PO-P9 — Privacy procedures are included in human resources practices (e.g., deprovisioning, personnel screening) (may be mostly documentary; look for technical signals).",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.PO-P9",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PO-P9",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-pt-p1",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.PT",
+      "title_es": "PR.PT-P1: Removable media is protected and its use restricted Technical security solutions are managed according to policy. to ensure the security and resilience of.",
+      "title_en": "PR.PT-P1: Removable media is protected and its use restricted Technical security solutions are managed according to policy. to ensure the security and resilience of.",
+      "summary_es": "NIST Privacy Framework 1.0 PR.PT-P1 — Removable media is protected and its use restricted Technical security solutions are managed according to policy. to ensure the security and resilience of.",
+      "summary_en": "NIST Privacy Framework 1.0 PR.PT-P1 — Removable media is protected and its use restricted Technical security solutions are managed according to policy. to ensure the security and resilience of.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.PT-P1",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PT-P1",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-pt-p2",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.PT",
+      "title_es": "PR.PT-P2: The principle of least functionality is incorporated by systems/products/services and associated configuring systems to provide only essential capabilities. data, cons...",
+      "title_en": "PR.PT-P2: The principle of least functionality is incorporated by systems/products/services and associated configuring systems to provide only essential capabilities. data, cons...",
+      "summary_es": "NIST Privacy Framework 1.0 PR.PT-P2 — The principle of least functionality is incorporated by systems/products/services and associated configuring systems to provide only essential capabilities. data, consistent with related policies,.",
+      "summary_en": "NIST Privacy Framework 1.0 PR.PT-P2 — The principle of least functionality is incorporated by systems/products/services and associated configuring systems to provide only essential capabilities. data, consistent with related policies,.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.PT-P2",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PT-P2",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-pt-p3",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.PT",
+      "title_es": "PR.PT-P3: Communications and control networks are protected. processes, procedures, and agreements",
+      "title_en": "PR.PT-P3: Communications and control networks are protected. processes, procedures, and agreements",
+      "summary_es": "NIST Privacy Framework 1.0 PR.PT-P3 — Communications and control networks are protected. processes, procedures, and agreements",
+      "summary_en": "NIST Privacy Framework 1.0 PR.PT-P3 — Communications and control networks are protected. processes, procedures, and agreements",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.PT-P3",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PT-P3",
+        "Code/infra/app evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-pf-tc-pr-pt-p4",
+      "control_id": "nist-pf:protect",
+      "domain": "PR.PT",
+      "title_es": "PR.PT-P4: Mechanisms (e.g., failsafe, load balancing, hot swap) are implemented to achieve resilience requirements in normal and adverse situations. 8.",
+      "title_en": "PR.PT-P4: Mechanisms (e.g., failsafe, load balancing, hot swap) are implemented to achieve resilience requirements in normal and adverse situations. 8.",
+      "summary_es": "NIST Privacy Framework 1.0 PR.PT-P4 — Mechanisms (e.g., failsafe, load balancing, hot swap) are implemented to achieve resilience requirements in normal and adverse situations. 8.",
+      "summary_en": "NIST Privacy Framework 1.0 PR.PT-P4 — Mechanisms (e.g., failsafe, load balancing, hot swap) are implemented to achieve resilience requirements in normal and adverse situations. 8.",
+      "citation": "NIST Privacy Framework 1.0 Core subcategory PR.PT-P4",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PT-P4",
+        "Code/infra/app evidence preferred"
       ]
     }
   ],
@@ -1101,5 +2024,5 @@
       "citation": "https://www.nist.gov/privacy-framework"
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point technical readiness only against NIST Privacy Framework themes. This engine does not issue NIST certificates or formal PF Profiles. Verify against official NIST Privacy Framework Core text."
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point 1:1 against NIST Privacy Framework 1.0 Core subcategories. This engine does not issue NIST certificates or formal PF Profiles."
 }

@@ -1,957 +1,1828 @@
 {
   "id": "iso27001",
   "display_name": "ISO/IEC 27001",
-  "user_label_es": "ISO/IEC 27001 — sistema de gestión de seguridad de la información (ISMS)",
-  "user_label_en": "ISO/IEC 27001 — information security management system (ISMS)",
+  "user_label_es": "ISO/IEC 27001:2022 — Annex A 1:1",
+  "user_label_en": "ISO/IEC 27001:2022 — Annex A 1:1",
   "type": "guidance",
   "canonical_url": "https://www.iso.org/standard/27001",
-  "citation": "ISO/IEC 27001 — Information security management — verify official published text",
+  "citation": "ISO/IEC 27001:2022 Annex A — 1:1 control titles (link_only; verify official text)",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source": "standards_body",
   "baseline": true,
-  "version": "research-v3-tech-scope-point-by-point",
+  "version": "research-v4-1to1-27001-2022",
   "version_check_url": "https://www.iso.org/standard/27001",
   "tech_scope": true,
   "report_mode": "point_by_point",
-  "applicability": "Alcance técnico: verificación punto a punto de controles ingenieriles alineados a temas públicos de ISO/IEC 27001 (énfasis Annex A tecnológicos). No es auditoría de certificación ni reproduce el texto pagado ISO. Fuera de alcance: SoA documental, risk assessment formal, management review, controles HR/físicos de sitio, organismo de certificación.",
+  "applicability": "Alcance 1:1 Annex A: un tech_check por cada control Annex A de ISO/IEC 27001:2022 (93 controles). Controles de personas/físicos son señal limitada. Cláusulas 4–10 del SGSI quedan en out_of_scope_reminders. No es certificado ISO. Texto pagado link_only.",
   "controls": [
     {
       "id": "iso27001:access-control",
-      "title": "Access control",
-      "summary": "Identity, authentication, authorization and privileged access engineering checks."
+      "title": "Access control (legacy)",
+      "summary": "Legacy mapping id — prefer Annex A.5/A.8 access themes."
     },
     {
       "id": "iso27001:cryptography",
-      "title": "Cryptography",
-      "summary": "Encryption, key/secret management and crypto configuration checks."
+      "title": "Cryptography (legacy)",
+      "summary": "Legacy mapping id — prefer A.8.24."
     },
     {
       "id": "iso27001:operations",
-      "title": "Operations security",
-      "summary": "Asset ops, malware/vuln/patch, capacity and secure operations checks."
+      "title": "Operations (legacy)",
+      "summary": "Legacy mapping id."
     },
     {
       "id": "iso27001:network",
-      "title": "Network security",
-      "summary": "Segmentation, egress, edge protection and exposure guardrails."
+      "title": "Network (legacy)",
+      "summary": "Legacy mapping id."
     },
     {
       "id": "iso27001:logging",
-      "title": "Logging and monitoring",
-      "summary": "Central logging, integrity, admin audit and security alerting."
+      "title": "Logging (legacy)",
+      "summary": "Legacy mapping id."
     },
     {
       "id": "iso27001:development",
-      "title": "Secure development",
-      "summary": "SDLC, CI gates, env separation and application hardening."
+      "title": "Development (legacy)",
+      "summary": "Legacy mapping id."
     },
     {
       "id": "iso27001:continuity",
-      "title": "Continuity",
-      "summary": "Backup, restore testing and resilience checks."
+      "title": "Continuity (legacy)",
+      "summary": "Legacy mapping id."
     },
     {
       "id": "iso27001:supplier",
-      "title": "Supplier / third-party tech",
-      "summary": "Technical supplier inventory, least privilege and egress visibility."
+      "title": "Supplier (legacy)",
+      "summary": "Legacy mapping id."
+    },
+    {
+      "id": "iso27001:organizational",
+      "title": "Annex A.5 Organizational controls",
+      "summary": "ISO/IEC 27001:2022 Annex A.5 Organizational controls."
+    },
+    {
+      "id": "iso27001:people",
+      "title": "Annex A.6 People controls",
+      "summary": "ISO/IEC 27001:2022 Annex A.6 People controls."
+    },
+    {
+      "id": "iso27001:physical",
+      "title": "Annex A.7 Physical controls",
+      "summary": "ISO/IEC 27001:2022 Annex A.7 Physical controls."
+    },
+    {
+      "id": "iso27001:technological",
+      "title": "Annex A.8 Technological controls",
+      "summary": "ISO/IEC 27001:2022 Annex A.8 Technological controls."
     }
   ],
   "tech_checks": [
     {
-      "id": "iso27001-tc-01-asset-inventory",
-      "control_id": "iso27001:operations",
-      "domain": "inventory",
-      "title_es": "Inventario de activos de información",
-      "title_en": "Information asset inventory",
-      "summary_es": "Inventario técnico de sistemas, stores, cuentas cloud y repos que procesan información sensible/PII.",
-      "summary_en": "Technical inventory of systems, stores, cloud accounts and repos processing sensitive/PII information.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "id": "iso27001-tc-a-5-1",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.1: Policies for information security",
+      "title_en": "A.5.1: Policies for information security",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.1 — Policies for information security (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.1 — Policies for information security (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.1 — verify official ISO text (link_only)",
       "evidence_kinds": [
-        "code",
         "infrastructure"
       ],
       "verify_hints": [
-        "CMDB/service catalog as code",
-        "Cloud resource inventory",
-        "Repo/service ownership tags"
+        "Annex A.5.1",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
       ]
     },
     {
-      "id": "iso27001-tc-02-data-classification-tags",
-      "control_id": "iso27001:operations",
-      "domain": "inventory",
-      "title_es": "Clasificación / etiquetado técnico de datos",
-      "title_en": "Technical data classification / tagging",
-      "summary_es": "Datasets y campos etiquetados por sensibilidad (p. ej. public/internal/confidential/restricted).",
-      "summary_en": "Datasets and fields tagged by sensitivity (e.g. public/internal/confidential/restricted).",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
-        "application",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Schema sensitivity tags",
-        "Bucket labels",
-        "Secret vs PII vs public"
-      ]
-    },
-    {
-      "id": "iso27001-tc-03-identity-lifecycle",
-      "control_id": "iso27001:access-control",
-      "domain": "identity",
-      "title_es": "Ciclo de vida de identidades",
-      "title_en": "Identity lifecycle",
-      "summary_es": "Altas/bajas/cambios de cuentas automatizados o auditables; offboarding revoca acceso.",
-      "summary_en": "Joiner/mover/leaver accounts automated or auditable; offboarding revokes access.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "id": "iso27001-tc-a-5-2",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.2: Information security roles and responsibilities",
+      "title_en": "A.5.2: Information security roles and responsibilities",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.2 — Information security roles and responsibilities (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.2 — Information security roles and responsibilities (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.2 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "IdP provisioning",
-        "Deprovision on exit",
-        "No orphan accounts"
+        "Annex A.5.2",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
       ]
     },
     {
-      "id": "iso27001-tc-04-mfa-admin",
-      "control_id": "iso27001:access-control",
-      "domain": "identity",
-      "title_es": "MFA en cuentas privilegiadas",
-      "title_en": "MFA on privileged accounts",
-      "summary_es": "MFA obligatorio para admin/cloud console/SSH break-glass.",
-      "summary_en": "Mandatory MFA for admin/cloud console/SSH break-glass.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "IdP MFA policy",
-        "Root/account MFA",
-        "Privileged SSO"
-      ]
-    },
-    {
-      "id": "iso27001-tc-05-rbac-least-privilege",
-      "control_id": "iso27001:access-control",
-      "domain": "identity",
-      "title_es": "RBAC / least privilege",
-      "title_en": "RBAC / least privilege",
-      "summary_es": "Roles mínimos por servicio; sin wildcards admin en prod sin justificación.",
-      "summary_en": "Minimal roles per service; no unjustified admin wildcards in prod.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "id": "iso27001-tc-a-5-3",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.3: Segregation of duties",
+      "title_en": "A.5.3: Segregation of duties",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.3 — Segregation of duties (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.3 — Segregation of duties (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.3 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "IAM policy review",
-        "No * on prod data",
-        "Service accounts scoped"
+        "Annex A.5.3",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
       ]
     },
     {
-      "id": "iso27001-tc-06-privileged-access-jit",
-      "control_id": "iso27001:access-control",
-      "domain": "identity",
-      "title_es": "Acceso privilegiado JIT / break-glass",
-      "title_en": "Privileged JIT / break-glass access",
-      "summary_es": "Elevaciones temporales con MFA, TTL y auditoría.",
-      "summary_en": "Temporary elevations with MFA, TTL and audit.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "id": "iso27001-tc-a-5-4",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.4: Management responsibilities",
+      "title_en": "A.5.4: Management responsibilities",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.4 — Management responsibilities (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.4 — Management responsibilities (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.4 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "JIT roles",
-        "Break-glass runbook as code",
-        "Elevation logs"
+        "Annex A.5.4",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
       ]
     },
     {
-      "id": "iso27001-tc-07-session-management",
-      "control_id": "iso27001:access-control",
-      "domain": "identity",
-      "title_es": "Gestión de sesiones de aplicación",
-      "title_en": "Application session management",
-      "summary_es": "Timeouts, rotación de sesión, invalidación en logout/cambio de privilegio.",
-      "summary_en": "Timeouts, session rotation, invalidation on logout/privilege change.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "application",
-        "code"
-      ],
-      "verify_hints": [
-        "Session TTL",
-        "Secure cookie flags",
-        "Logout revoke"
-      ]
-    },
-    {
-      "id": "iso27001-tc-08-secrets-not-in-repo",
-      "control_id": "iso27001:cryptography",
-      "domain": "secrets",
-      "title_es": "Secretos fuera del código",
-      "title_en": "Secrets out of source",
-      "summary_es": "No hay secretos en git; uso de secret manager / OIDC workload identity.",
-      "summary_en": "No secrets in git; secret manager / OIDC workload identity in use.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Secret scan CI",
-        "Vault/SM refs",
-        "No .env committed"
-      ]
-    },
-    {
-      "id": "iso27001-tc-09-secret-rotation",
-      "control_id": "iso27001:cryptography",
-      "domain": "secrets",
-      "title_es": "Rotación de secretos y claves",
-      "title_en": "Secret and key rotation",
-      "summary_es": "Rotación periódica o automática de API keys, DB passwords y CMKs cuando aplique.",
-      "summary_en": "Periodic or automatic rotation of API keys, DB passwords and CMKs where applicable.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "id": "iso27001-tc-a-5-5",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.5: Contact with authorities",
+      "title_en": "A.5.5: Contact with authorities",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.5 — Contact with authorities (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.5 — Contact with authorities (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.5 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Rotation jobs",
-        "Key versioning",
-        "Expired key alerts"
+        "Annex A.5.5",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
       ]
     },
     {
-      "id": "iso27001-tc-10-encryption-rest",
-      "control_id": "iso27001:cryptography",
-      "domain": "crypto",
-      "title_es": "Cifrado en reposo",
-      "title_en": "Encryption at rest",
-      "summary_es": "Volúmenes/DB/object storage con cifrado gestionado o CMK.",
-      "summary_en": "Volumes/DB/object storage with managed encryption or CMK.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "EBS/RDS/S3 encryption",
-        "KMS CMK",
-        "Default encrypt on"
-      ]
-    },
-    {
-      "id": "iso27001-tc-11-encryption-transit",
-      "control_id": "iso27001:cryptography",
-      "domain": "crypto",
-      "title_es": "Cifrado en tránsito",
-      "title_en": "Encryption in transit",
-      "summary_es": "TLS en bordes y hops internos que llevan datos sensibles; HSTS donde aplique.",
-      "summary_en": "TLS on edges and internal hops carrying sensitive data; HSTS where applicable.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "id": "iso27001-tc-a-5-6",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.6: Contact with special interest groups",
+      "title_en": "A.5.6: Contact with special interest groups",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.6 — Contact with special interest groups (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.6 — Contact with special interest groups (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.6 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "HTTPS-only",
-        "TLS DB connections",
-        "No plaintext MQ for sensitive"
+        "Annex A.5.6",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
       ]
     },
     {
-      "id": "iso27001-tc-12-crypto-config",
-      "control_id": "iso27001:cryptography",
-      "domain": "crypto",
-      "title_es": "Configuración criptográfica moderna",
-      "title_en": "Modern cryptographic configuration",
-      "summary_es": "Suites TLS/algoritmos actualizados; sin protocolos obsoletos en listeners públicos.",
-      "summary_en": "Up-to-date TLS suites/algorithms; no obsolete protocols on public listeners.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "id": "iso27001-tc-a-5-7",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.7: Threat intelligence",
+      "title_en": "A.5.7: Threat intelligence",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.7 — Threat intelligence (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.7 — Threat intelligence (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.7 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "TLS1.2+",
-        "Cipher policy",
-        "Cert validity monitoring"
+        "Annex A.5.7",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
       ]
     },
     {
-      "id": "iso27001-tc-13-network-segmentation",
-      "control_id": "iso27001:network",
-      "domain": "network",
-      "title_es": "Segmentación de red",
-      "title_en": "Network segmentation",
-      "summary_es": "Prod/no-prod y tiers separados; security groups/policies least privilege.",
-      "summary_en": "Prod/non-prod and tiers separated; least-privilege security groups/policies.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "VPC/subnets",
-        "SG/NACL review",
-        "Private data subnets"
-      ]
-    },
-    {
-      "id": "iso27001-tc-14-egress-control",
-      "control_id": "iso27001:network",
-      "domain": "network",
-      "title_es": "Control de egress",
-      "title_en": "Egress control",
-      "summary_es": "Salida a Internet allowlisted o monitoreada desde workloads con datos sensibles.",
-      "summary_en": "Internet egress allowlisted or monitored from workloads with sensitive data.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Egress gateways",
-        "Deny-by-default",
-        "Destination allowlists"
-      ]
-    },
-    {
-      "id": "iso27001-tc-15-waf-edge",
-      "control_id": "iso27001:network",
-      "domain": "network",
-      "title_es": "Protección de borde (WAF/CDN)",
-      "title_en": "Edge protection (WAF/CDN)",
-      "summary_es": "WAF/CDN/rate-limit delante de apps públicas cuando el riesgo lo justifica.",
-      "summary_en": "WAF/CDN/rate-limit in front of public apps when risk justifies it.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure",
-        "application"
-      ],
-      "verify_hints": [
-        "WAF rules",
-        "Bot/rate limits",
-        "TLS at edge"
-      ]
-    },
-    {
-      "id": "iso27001-tc-16-remote-access",
-      "control_id": "iso27001:network",
-      "domain": "network",
-      "title_es": "Acceso remoto seguro",
-      "title_en": "Secure remote access",
-      "summary_es": "VPN/ZTNA/SSM en lugar de SSH/RDP expuestos públicamente.",
-      "summary_en": "VPN/ZTNA/SSM instead of publicly exposed SSH/RDP.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "No 0.0.0.0/0:22",
-        "Bastion/SSM",
-        "VPN MFA"
-      ]
-    },
-    {
-      "id": "iso27001-tc-17-malware-runtime",
-      "control_id": "iso27001:operations",
-      "domain": "operations",
-      "title_es": "Protección runtime / malware en hosts",
-      "title_en": "Runtime / malware protection on hosts",
-      "summary_es": "Agentes o controles equivalentes en VMs/containers según plataforma.",
-      "summary_en": "Agents or equivalent controls on VMs/containers per platform.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "EDR/agent",
-        "Image scanning",
-        "Admission controllers"
-      ]
-    },
-    {
-      "id": "iso27001-tc-18-vulnerability-scan",
-      "control_id": "iso27001:operations",
-      "domain": "operations",
-      "title_es": "Escaneo de vulnerabilidades",
-      "title_en": "Vulnerability scanning",
-      "summary_es": "Escaneo periódico de imágenes, deps y hosts; tickets con SLA.",
-      "summary_en": "Periodic scanning of images, deps and hosts; tickets with SLA.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Container scan CI",
-        "Dependabot/Snyk",
-        "Host CVE pipeline"
-      ]
-    },
-    {
-      "id": "iso27001-tc-19-patch-pipeline",
-      "control_id": "iso27001:operations",
-      "domain": "operations",
-      "title_es": "Pipeline de parches",
-      "title_en": "Patching pipeline",
-      "summary_es": "Actualización controlada de OS/runtime/libs críticas con evidencia de despliegue.",
-      "summary_en": "Controlled update of critical OS/runtime/libs with deployment evidence.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "id": "iso27001-tc-a-5-8",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.8: Information security in project management",
+      "title_en": "A.5.8: Information security in project management",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.8 — Information security in project management (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.8 — Information security in project management (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.8 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Base image refresh",
-        "Patch windows",
-        "Immutable rebuilds"
+        "Annex A.5.8",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
       ]
     },
     {
-      "id": "iso27001-tc-20-backup-encrypted",
-      "control_id": "iso27001:continuity",
-      "domain": "continuity",
-      "title_es": "Backups cifrados y restringidos",
-      "title_en": "Encrypted and restricted backups",
-      "summary_es": "Backups cifrados, acceso IAM mínimo y retención definida.",
-      "summary_en": "Encrypted backups, minimal IAM access and defined retention.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Backup encryption",
-        "Separate backup account/role",
-        "Retention policy"
-      ]
-    },
-    {
-      "id": "iso27001-tc-21-restore-tested",
-      "control_id": "iso27001:continuity",
-      "domain": "continuity",
-      "title_es": "Pruebas de restauración",
-      "title_en": "Restore testing",
-      "summary_es": "Evidencia de restore test reciente (automatizado o documentado en run).",
-      "summary_en": "Evidence of a recent restore test (automated or documented in-run).",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Restore drill logs",
-        "Game-day notes",
-        "RTO/RPO checks"
-      ]
-    },
-    {
-      "id": "iso27001-tc-22-ha-resilience",
-      "control_id": "iso27001:continuity",
-      "domain": "continuity",
-      "title_es": "Resiliencia / multi-AZ",
-      "title_en": "Resilience / multi-AZ",
-      "summary_es": "Servicios críticos con HA o failover definido; healthchecks.",
-      "summary_en": "Critical services with HA or defined failover; healthchecks.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Multi-AZ",
-        "Load balancers",
-        "Health endpoints"
-      ]
-    },
-    {
-      "id": "iso27001-tc-23-central-logging",
-      "control_id": "iso27001:logging",
-      "domain": "logging",
-      "title_es": "Logging centralizado",
-      "title_en": "Centralized logging",
-      "summary_es": "Logs de app/infra/auth enviados a sink central con retención.",
-      "summary_en": "App/infra/auth logs shipped to a central sink with retention.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "id": "iso27001-tc-a-5-9",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.9: Inventory of information and other associated assets",
+      "title_en": "A.5.9: Inventory of information and other associated assets",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.9 — Inventory of information and other associated assets (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.9 — Inventory of information and other associated assets (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.9 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Log shipper",
-        "SIEM/bucket",
-        "Retention config"
+        "Annex A.5.9",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
       ]
     },
     {
-      "id": "iso27001-tc-24-security-event-monitoring",
-      "control_id": "iso27001:logging",
-      "domain": "logging",
-      "title_es": "Monitoreo de eventos de seguridad",
-      "title_en": "Security event monitoring",
-      "summary_es": "Alertas por auth fallida, cambios IAM, exposición pública, anomalias.",
-      "summary_en": "Alerts for failed auth, IAM changes, public exposure, anomalies.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "CloudTrail/audit alerts",
-        "GuardDuty-like",
-        "Pager hooks"
-      ]
-    },
-    {
-      "id": "iso27001-tc-25-log-integrity",
-      "control_id": "iso27001:logging",
-      "domain": "logging",
-      "title_es": "Integridad / protección de logs",
-      "title_en": "Log integrity / protection",
-      "summary_es": "Logs protegidos contra alteración (WORM/IAM deny-delete) en lo razonable.",
-      "summary_en": "Logs protected against tampering (WORM/IAM deny-delete) where reasonable.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Immutable log bucket",
-        "Separate log account",
-        "Restricted delete"
-      ]
-    },
-    {
-      "id": "iso27001-tc-26-audit-admin-actions",
-      "control_id": "iso27001:logging",
-      "domain": "logging",
-      "title_es": "Auditoría de acciones administrativas",
-      "title_en": "Administrative action auditing",
-      "summary_es": "Cambios privilegiados (IAM, red, datos) auditados y revisables.",
-      "summary_en": "Privileged changes (IAM, network, data) audited and reviewable.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Cloud audit trail",
-        "Admin action queries",
-        "Break-glass correlation"
-      ]
-    },
-    {
-      "id": "iso27001-tc-27-secure-sdlc",
-      "control_id": "iso27001:development",
-      "domain": "development",
-      "title_es": "SDLC seguro (CI gates)",
-      "title_en": "Secure SDLC (CI gates)",
-      "summary_es": "CI con SAST/secret scan/dependency scan antes de merge/deploy.",
-      "summary_en": "CI with SAST/secret scan/dependency scan before merge/deploy.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "PR required checks",
-        "SAST config",
-        "Secret scanning"
-      ]
-    },
-    {
-      "id": "iso27001-tc-28-dependency-pinning",
-      "control_id": "iso27001:development",
-      "domain": "development",
-      "title_es": "Dependencias pinneadas / lockfiles",
-      "title_en": "Pinned dependencies / lockfiles",
-      "summary_es": "Lockfiles y actualización controlada; sin deps desconocidas en prod.",
-      "summary_en": "Lockfiles and controlled updates; no unknown deps in prod.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "package-lock/poetry.lock",
-        "Renovate policy",
-        "SBOM optional"
-      ]
-    },
-    {
-      "id": "iso27001-tc-29-code-review",
-      "control_id": "iso27001:development",
-      "domain": "development",
-      "title_es": "Code review obligatorio",
-      "title_en": "Mandatory code review",
-      "summary_es": "Cambios a prod requieren review; branch protection.",
-      "summary_en": "Prod changes require review; branch protection.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Required reviewers",
-        "Protected main",
-        "No direct push"
-      ]
-    },
-    {
-      "id": "iso27001-tc-30-separate-envs",
-      "control_id": "iso27001:development",
-      "domain": "development",
-      "title_es": "Separación de entornos",
-      "title_en": "Environment separation",
-      "summary_es": "Cuentas/proyectos separados; secretos y datos de prod no en lower envs.",
-      "summary_en": "Separate accounts/projects; prod secrets/data not in lower envs.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "id": "iso27001-tc-a-5-10",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.10: Acceptable use of information and other associated assets",
+      "title_en": "A.5.10: Acceptable use of information and other associated assets",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.10 — Acceptable use of information and other associated assets (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.10 — Acceptable use of information and other associated assets (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.10 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Env accounts",
-        "No prod creds in CI for feature branches",
-        "Masked data"
+        "Annex A.5.10",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
       ]
     },
     {
-      "id": "iso27001-tc-31-iac-policy",
-      "control_id": "iso27001:development",
-      "domain": "development",
-      "title_es": "Policy-as-code sobre IaC",
-      "title_en": "Policy-as-code on IaC",
-      "summary_es": "Policies que bloquean recursos inseguros (buckets públicos, SG abiertos).",
-      "summary_en": "Policies blocking insecure resources (public buckets, open SGs).",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "id": "iso27001-tc-a-5-11",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.11: Return of assets",
+      "title_en": "A.5.11: Return of assets",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.11 — Return of assets (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.11 — Return of assets (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.11 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "OPA/Conftest/Checkov",
-        "CI IaC scan",
-        "Deny public ACL"
+        "Annex A.5.11",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
       ]
     },
     {
-      "id": "iso27001-tc-32-change-traceability",
-      "control_id": "iso27001:operations",
-      "domain": "operations",
-      "title_es": "Trazabilidad de cambios a prod",
-      "title_en": "Prod change traceability",
-      "summary_es": "Deploys trazables a commit/PR; sin cambios manuales opacos en prod crítico.",
-      "summary_en": "Deploys traceable to commit/PR; no opaque manual changes on critical prod.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "id": "iso27001-tc-a-5-12",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.12: Classification of information",
+      "title_en": "A.5.12: Classification of information",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.12 — Classification of information (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.12 — Classification of information (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.12 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "CD audit",
-        "GitOps",
-        "Change tickets linked"
+        "Annex A.5.12",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
       ]
     },
     {
-      "id": "iso27001-tc-33-clock-sync",
-      "control_id": "iso27001:operations",
-      "domain": "operations",
-      "title_es": "Sincronización de tiempo",
-      "title_en": "Time synchronization",
-      "summary_es": "NTP/chrony o equivalente en hosts que generan logs de seguridad.",
-      "summary_en": "NTP/chrony or equivalent on hosts generating security logs.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "NTP config",
-        "Managed time sync"
-      ]
-    },
-    {
-      "id": "iso27001-tc-34-capacity-monitoring",
-      "control_id": "iso27001:operations",
-      "domain": "operations",
-      "title_es": "Monitoreo de capacidad / saturación",
-      "title_en": "Capacity / saturation monitoring",
-      "summary_es": "Métricas y alertas de CPU/mem/disco/cuotas que eviten caídas por saturación.",
-      "summary_en": "Metrics and alerts for CPU/mem/disk/quotas to avoid saturation outages.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Dashboards",
-        "Quota alerts",
-        "Autoscaling signals"
-      ]
-    },
-    {
-      "id": "iso27001-tc-35-malware-from-uploads",
-      "control_id": "iso27001:operations",
-      "domain": "operations",
-      "title_es": "Controles a archivos subidos",
-      "title_en": "Uploaded-file controls",
-      "summary_es": "Validación de tipo/tamaño, escaneo o aislamiento de uploads de usuarios.",
-      "summary_en": "Type/size validation, scanning or isolation of user uploads.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "application",
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Content-type allowlist",
-        "AV/async scan",
-        "Separate upload bucket"
-      ]
-    },
-    {
-      "id": "iso27001-tc-36-api-authz",
-      "control_id": "iso27001:access-control",
-      "domain": "application",
-      "title_es": "Autorización a nivel de objeto en APIs",
-      "title_en": "Object-level authorization in APIs",
-      "summary_es": "Checks de ownership/authz en recursos; pruebas anti-IDOR.",
-      "summary_en": "Ownership/authz checks on resources; anti-IDOR tests.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Authz middleware",
-        "IDOR tests",
-        "Scoped tokens"
-      ]
-    },
-    {
-      "id": "iso27001-tc-37-input-validation",
-      "control_id": "iso27001:development",
-      "domain": "application",
-      "title_es": "Validación / encoding de entradas",
-      "title_en": "Input validation / encoding",
-      "summary_es": "Validación server-side y encoding de salida para XSS/injection basics.",
-      "summary_en": "Server-side validation and output encoding for basic XSS/injection.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Schema validation",
-        "Parameterized queries",
-        "CSP where web"
-      ]
-    },
-    {
-      "id": "iso27001-tc-38-secure-headers",
-      "control_id": "iso27001:development",
-      "domain": "application",
-      "title_es": "Headers de seguridad web",
-      "title_en": "Web security headers",
-      "summary_es": "CSP/HSTS/X-Frame/Referrer-Policy u equivalentes en front públicos.",
-      "summary_en": "CSP/HSTS/X-Frame/Referrer-Policy or equivalents on public fronts.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "application",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Header middleware",
-        "CDN header config",
-        "Scanner check"
-      ]
-    },
-    {
-      "id": "iso27001-tc-39-supplier-integrations",
-      "control_id": "iso27001:supplier",
-      "domain": "supplier",
-      "title_es": "Inventario de proveedores técnicos",
-      "title_en": "Technical supplier inventory",
-      "summary_es": "Lista de SaaS/cloud con acceso a datos/sistemas y scopes concedidos.",
-      "summary_en": "List of SaaS/cloud with data/system access and granted scopes.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure",
-        "application"
-      ],
-      "verify_hints": [
-        "Vendor inventory",
-        "OAuth app list",
-        "Shared responsibility notes"
-      ]
-    },
-    {
-      "id": "iso27001-tc-40-supplier-least-privilege",
-      "control_id": "iso27001:supplier",
-      "domain": "supplier",
-      "title_es": "Least privilege hacia proveedores",
-      "title_en": "Least privilege toward suppliers",
-      "summary_es": "Integraciones con permisos mínimos; keys rotables; sin admin global a vendors.",
-      "summary_en": "Integrations with minimal permissions; rotatable keys; no global admin to vendors.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure",
-        "application"
-      ],
-      "verify_hints": [
-        "Scoped API keys",
-        "Vendor IAM roles",
-        "Periodic access review automation"
-      ]
-    },
-    {
-      "id": "iso27001-tc-41-supplier-egress-monitor",
-      "control_id": "iso27001:supplier",
-      "domain": "supplier",
-      "title_es": "Monitoreo de datos hacia proveedores",
-      "title_en": "Monitoring of data to suppliers",
-      "summary_es": "Visibilidad de qué PII/datos salen a cada vendor (logs/tags).",
-      "summary_en": "Visibility of which PII/data flows to each vendor (logs/tags).",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "id": "iso27001-tc-a-5-13",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.13: Labelling of information",
+      "title_en": "A.5.13: Labelling of information",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.13 — Labelling of information (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.13 — Labelling of information (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.13 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Integration tags",
-        "Egress logs",
-        "DLP light"
+        "Annex A.5.13",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
       ]
     },
     {
-      "id": "iso27001-tc-42-incident-runbooks",
-      "control_id": "iso27001:operations",
-      "domain": "incident",
-      "title_es": "Runbooks técnicos de incidente",
-      "title_en": "Technical incident runbooks",
-      "summary_es": "Playbooks automatizables o versionados para contención (revoke keys, isolate, rotate).",
-      "summary_en": "Automatable or versioned playbooks for containment (revoke keys, isolate, rotate).",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "id": "iso27001-tc-a-5-14",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.14: Information transfer",
+      "title_en": "A.5.14: Information transfer",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.14 — Information transfer (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.14 — Information transfer (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.14 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Incident as code",
-        "Revoke scripts",
-        "On-call hooks"
+        "Annex A.5.14",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
       ]
     },
     {
-      "id": "iso27001-tc-43-incident-detect-alert",
-      "control_id": "iso27001:logging",
-      "domain": "incident",
-      "title_es": "Detección y alerta de incidentes",
-      "title_en": "Incident detection and alerting",
-      "summary_es": "Cadena detect→ticket/page con dueño; cobertura de stores críticos.",
-      "summary_en": "Detect→ticket/page chain with owner; coverage of critical stores.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "id": "iso27001-tc-a-5-15",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.15: Access control",
+      "title_en": "A.5.15: Access control",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.15 — Access control (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.15 — Access control (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.15 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.15",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-16",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.16: Identity management",
+      "title_en": "A.5.16: Identity management",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.16 — Identity management (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.16 — Identity management (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.16 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.16",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-17",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.17: Authentication information",
+      "title_en": "A.5.17: Authentication information",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.17 — Authentication information (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.17 — Authentication information (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.17 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.17",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-18",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.18: Access rights",
+      "title_en": "A.5.18: Access rights",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.18 — Access rights (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.18 — Access rights (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.18 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.18",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-19",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.19: Information security in supplier relationships",
+      "title_en": "A.5.19: Information security in supplier relationships",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.19 — Information security in supplier relationships (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.19 — Information security in supplier relationships (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.19 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.19",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-20",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.20: Addressing information security within supplier agreements",
+      "title_en": "A.5.20: Addressing information security within supplier agreements",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.20 — Addressing information security within supplier agreements (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.20 — Addressing information security within supplier agreements (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.20 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.20",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-21",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.21: Managing information security in the ICT supply chain",
+      "title_en": "A.5.21: Managing information security in the ICT supply chain",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.21 — Managing information security in the ICT supply chain (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.21 — Managing information security in the ICT supply chain (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.21 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.21",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-22",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.22: Monitoring, review and change management of supplier services",
+      "title_en": "A.5.22: Monitoring, review and change management of supplier services",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.22 — Monitoring, review and change management of supplier services (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.22 — Monitoring, review and change management of supplier services (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.22 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.22",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-23",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.23: Information security for use of cloud services",
+      "title_en": "A.5.23: Information security for use of cloud services",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.23 — Information security for use of cloud services (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.23 — Information security for use of cloud services (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.23 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.23",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-24",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.24: Information security incident management planning and preparation",
+      "title_en": "A.5.24: Information security incident management planning and preparation",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.24 — Information security incident management planning and preparation (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.24 — Information security incident management planning and preparation (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.24 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.24",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-25",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.25: Assessment and decision on information security events",
+      "title_en": "A.5.25: Assessment and decision on information security events",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.25 — Assessment and decision on information security events (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.25 — Assessment and decision on information security events (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.25 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.25",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-26",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.26: Response to information security incidents",
+      "title_en": "A.5.26: Response to information security incidents",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.26 — Response to information security incidents (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.26 — Response to information security incidents (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.26 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.26",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-27",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.27: Learning from information security incidents",
+      "title_en": "A.5.27: Learning from information security incidents",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.27 — Learning from information security incidents (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.27 — Learning from information security incidents (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.27 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.27",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-28",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.28: Collection of evidence",
+      "title_en": "A.5.28: Collection of evidence",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.28 — Collection of evidence (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.28 — Collection of evidence (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.28 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.28",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-29",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.29: Information security during disruption",
+      "title_en": "A.5.29: Information security during disruption",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.29 — Information security during disruption (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.29 — Information security during disruption (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.29 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.29",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-30",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.30: ICT readiness for business continuity",
+      "title_en": "A.5.30: ICT readiness for business continuity",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.30 — ICT readiness for business continuity (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.30 — ICT readiness for business continuity (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.30 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.30",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-31",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.31: Legal, statutory, regulatory and contractual requirements",
+      "title_en": "A.5.31: Legal, statutory, regulatory and contractual requirements",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.31 — Legal, statutory, regulatory and contractual requirements (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.31 — Legal, statutory, regulatory and contractual requirements (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.31 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.31",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-32",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.32: Intellectual property rights",
+      "title_en": "A.5.32: Intellectual property rights",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.32 — Intellectual property rights (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.32 — Intellectual property rights (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.32 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.32",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-33",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.33: Protection of records",
+      "title_en": "A.5.33: Protection of records",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.33 — Protection of records (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.33 — Protection of records (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.33 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.33",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-34",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.34: Privacy and protection of PII",
+      "title_en": "A.5.34: Privacy and protection of PII",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.34 — Privacy and protection of PII (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.34 — Privacy and protection of PII (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.34 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.34",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-35",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.35: Independent review of information security",
+      "title_en": "A.5.35: Independent review of information security",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.35 — Independent review of information security (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.35 — Independent review of information security (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.35 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.35",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-36",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.36: Compliance with policies, rules and standards for information security",
+      "title_en": "A.5.36: Compliance with policies, rules and standards for information security",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.36 — Compliance with policies, rules and standards for information security (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.36 — Compliance with policies, rules and standards for information security (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.36 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.36",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-5-37",
+      "control_id": "iso27001:organizational",
+      "domain": "a5",
+      "title_es": "A.5.37: Documented operating procedures",
+      "title_en": "A.5.37: Documented operating procedures",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.5.37 — Documented operating procedures (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.5.37 — Documented operating procedures (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.5.37 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.5.37",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-6-1",
+      "control_id": "iso27001:people",
+      "domain": "a6",
+      "title_es": "A.6.1: Screening",
+      "title_en": "A.6.1: Screening",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.6.1 — Screening (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.6.1 — Screening (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.6.1 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure"
       ],
       "verify_hints": [
-        "Alert routes",
-        "Severity mapping",
-        "Dedup rules"
+        "Annex A.6.1",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
       ]
     },
     {
-      "id": "iso27001-tc-44-public-exposure-guardrails",
-      "control_id": "iso27001:network",
-      "domain": "network",
-      "title_es": "Guardrails anti-exposición pública",
-      "title_en": "Anti-public-exposure guardrails",
-      "summary_es": "Bloqueo de buckets/DBs/SG públicos por policy o detector continuo.",
-      "summary_en": "Block public buckets/DBs/SGs via policy or continuous detector.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "Public access block",
-        "CSPM findings",
-        "Deny public ACL"
-      ]
-    },
-    {
-      "id": "iso27001-tc-45-config-baseline",
-      "control_id": "iso27001:operations",
-      "domain": "operations",
-      "title_es": "Baselines de configuración segura",
-      "title_en": "Secure configuration baselines",
-      "summary_es": "Hardening de imágenes/OS/servicios como código (CIS-like) aplicado en build.",
-      "summary_en": "Image/OS/service hardening as code (CIS-like) applied at build.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "Hardened golden images",
-        "Benchmarks in CI",
-        "Disabled unused services"
-      ]
-    },
-    {
-      "id": "iso27001-tc-46-mobile-device-signals",
-      "control_id": "iso27001:access-control",
-      "domain": "identity",
-      "title_es": "Señales de postura de dispositivo (si aplica)",
-      "title_en": "Device posture signals (if applicable)",
-      "summary_es": "Si hay acceso corporativo a datos sensibles desde endpoints: posture/MDM o controles equivalentes.",
-      "summary_en": "If corporate access to sensitive data from endpoints: posture/MDM or equivalent controls.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
-      "evidence_kinds": [
-        "infrastructure",
-        "application"
-      ],
-      "verify_hints": [
-        "MDM/compliance signals",
-        "Conditional access",
-        "Managed devices"
-      ]
-    },
-    {
-      "id": "iso27001-tc-47-delete-secure-media",
-      "control_id": "iso27001:operations",
-      "domain": "operations",
-      "title_es": "Borrado seguro de volúmenes/snapshots",
-      "title_en": "Secure deletion of volumes/snapshots",
-      "summary_es": "Lifecycle que elimina o crypto-shreddea medios al fin de uso.",
-      "summary_en": "Lifecycle that deletes or crypto-shreds media at end of use.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "id": "iso27001-tc-a-6-2",
+      "control_id": "iso27001:people",
+      "domain": "a6",
+      "title_es": "A.6.2: Terms and conditions of employment",
+      "title_en": "A.6.2: Terms and conditions of employment",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.6.2 — Terms and conditions of employment (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.6.2 — Terms and conditions of employment (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.6.2 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure"
       ],
       "verify_hints": [
-        "Snapshot lifecycle",
-        "CMK disable/schedule",
-        "Disk wipe jobs"
+        "Annex A.6.2",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
       ]
     },
     {
-      "id": "iso27001-tc-48-dns-email-auth",
-      "control_id": "iso27001:network",
-      "domain": "network",
-      "title_es": "Autenticación de email/DNS (SPF/DKIM/DMARC)",
-      "title_en": "Email/DNS authentication (SPF/DKIM/DMARC)",
-      "summary_es": "Si envías email transaccional/corp: SPF/DKIM/DMARC configurados.",
-      "summary_en": "If you send transactional/corp email: SPF/DKIM/DMARC configured.",
-      "citation": "ISO/IEC 27001 — verify official published text (link_only); Annex A themes as engineering readiness",
+      "id": "iso27001-tc-a-6-3",
+      "control_id": "iso27001:people",
+      "domain": "a6",
+      "title_es": "A.6.3: Information security awareness, education and training",
+      "title_en": "A.6.3: Information security awareness, education and training",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.6.3 — Information security awareness, education and training (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.6.3 — Information security awareness, education and training (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.6.3 — verify official ISO text (link_only)",
       "evidence_kinds": [
-        "infrastructure",
-        "application"
+        "infrastructure"
       ],
       "verify_hints": [
-        "DNS records",
-        "ESP domain auth",
-        "DMARC policy"
+        "Annex A.6.3",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-6-4",
+      "control_id": "iso27001:people",
+      "domain": "a6",
+      "title_es": "A.6.4: Disciplinary process",
+      "title_en": "A.6.4: Disciplinary process",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.6.4 — Disciplinary process (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.6.4 — Disciplinary process (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.6.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Annex A.6.4",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-6-5",
+      "control_id": "iso27001:people",
+      "domain": "a6",
+      "title_es": "A.6.5: Responsibilities after termination or change of employment",
+      "title_en": "A.6.5: Responsibilities after termination or change of employment",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.6.5 — Responsibilities after termination or change of employment (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.6.5 — Responsibilities after termination or change of employment (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.6.5 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Annex A.6.5",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-6-6",
+      "control_id": "iso27001:people",
+      "domain": "a6",
+      "title_es": "A.6.6: Confidentiality or non-disclosure agreements",
+      "title_en": "A.6.6: Confidentiality or non-disclosure agreements",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.6.6 — Confidentiality or non-disclosure agreements (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.6.6 — Confidentiality or non-disclosure agreements (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.6.6 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Annex A.6.6",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-6-7",
+      "control_id": "iso27001:people",
+      "domain": "a6",
+      "title_es": "A.6.7: Remote working",
+      "title_en": "A.6.7: Remote working",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.6.7 — Remote working (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.6.7 — Remote working (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.6.7 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.6.7",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-6-8",
+      "control_id": "iso27001:people",
+      "domain": "a6",
+      "title_es": "A.6.8: Information security event reporting",
+      "title_en": "A.6.8: Information security event reporting",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.6.8 — Information security event reporting (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.6.8 — Information security event reporting (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.6.8 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.6.8",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-7-1",
+      "control_id": "iso27001:physical",
+      "domain": "a7",
+      "title_es": "A.7.1: Physical security perimeters",
+      "title_en": "A.7.1: Physical security perimeters",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.7.1 — Physical security perimeters (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.7.1 — Physical security perimeters (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.7.1 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Annex A.7.1",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-7-2",
+      "control_id": "iso27001:physical",
+      "domain": "a7",
+      "title_es": "A.7.2: Physical entry",
+      "title_en": "A.7.2: Physical entry",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.7.2 — Physical entry (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.7.2 — Physical entry (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.7.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Annex A.7.2",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-7-3",
+      "control_id": "iso27001:physical",
+      "domain": "a7",
+      "title_es": "A.7.3: Securing offices, rooms and facilities",
+      "title_en": "A.7.3: Securing offices, rooms and facilities",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.7.3 — Securing offices, rooms and facilities (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.7.3 — Securing offices, rooms and facilities (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.7.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Annex A.7.3",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-7-4",
+      "control_id": "iso27001:physical",
+      "domain": "a7",
+      "title_es": "A.7.4: Physical security monitoring",
+      "title_en": "A.7.4: Physical security monitoring",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.7.4 — Physical security monitoring (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.7.4 — Physical security monitoring (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.7.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Annex A.7.4",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-7-5",
+      "control_id": "iso27001:physical",
+      "domain": "a7",
+      "title_es": "A.7.5: Protecting against physical and environmental threats",
+      "title_en": "A.7.5: Protecting against physical and environmental threats",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.7.5 — Protecting against physical and environmental threats (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.7.5 — Protecting against physical and environmental threats (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.7.5 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Annex A.7.5",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-7-6",
+      "control_id": "iso27001:physical",
+      "domain": "a7",
+      "title_es": "A.7.6: Working in secure areas",
+      "title_en": "A.7.6: Working in secure areas",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.7.6 — Working in secure areas (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.7.6 — Working in secure areas (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.7.6 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Annex A.7.6",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-7-7",
+      "control_id": "iso27001:physical",
+      "domain": "a7",
+      "title_es": "A.7.7: Clear desk and clear screen",
+      "title_en": "A.7.7: Clear desk and clear screen",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.7.7 — Clear desk and clear screen (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.7.7 — Clear desk and clear screen (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.7.7 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Annex A.7.7",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-7-8",
+      "control_id": "iso27001:physical",
+      "domain": "a7",
+      "title_es": "A.7.8: Equipment siting and protection",
+      "title_en": "A.7.8: Equipment siting and protection",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.7.8 — Equipment siting and protection (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.7.8 — Equipment siting and protection (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.7.8 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Annex A.7.8",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-7-9",
+      "control_id": "iso27001:physical",
+      "domain": "a7",
+      "title_es": "A.7.9: Security of assets off-premises",
+      "title_en": "A.7.9: Security of assets off-premises",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.7.9 — Security of assets off-premises (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.7.9 — Security of assets off-premises (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.7.9 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Annex A.7.9",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-7-10",
+      "control_id": "iso27001:physical",
+      "domain": "a7",
+      "title_es": "A.7.10: Storage media",
+      "title_en": "A.7.10: Storage media",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.7.10 — Storage media (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.7.10 — Storage media (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.7.10 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Annex A.7.10",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-7-11",
+      "control_id": "iso27001:physical",
+      "domain": "a7",
+      "title_es": "A.7.11: Supporting utilities",
+      "title_en": "A.7.11: Supporting utilities",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.7.11 — Supporting utilities (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.7.11 — Supporting utilities (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.7.11 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Annex A.7.11",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-7-12",
+      "control_id": "iso27001:physical",
+      "domain": "a7",
+      "title_es": "A.7.12: Cabling security",
+      "title_en": "A.7.12: Cabling security",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.7.12 — Cabling security (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.7.12 — Cabling security (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.7.12 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Annex A.7.12",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-7-13",
+      "control_id": "iso27001:physical",
+      "domain": "a7",
+      "title_es": "A.7.13: Equipment maintenance",
+      "title_en": "A.7.13: Equipment maintenance",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.7.13 — Equipment maintenance (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.7.13 — Equipment maintenance (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.7.13 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Annex A.7.13",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-7-14",
+      "control_id": "iso27001:physical",
+      "domain": "a7",
+      "title_es": "A.7.14: Secure disposal or re-use of equipment",
+      "title_en": "A.7.14: Secure disposal or re-use of equipment",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.7.14 — Secure disposal or re-use of equipment (personas/físico/documental; señal técnica limitada).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.7.14 — Secure disposal or re-use of equipment (people/physical/documentary; limited technical signal).",
+      "citation": "ISO/IEC 27001:2022 Annex A.7.14 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Annex A.7.14",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-1",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.1: User endpoint devices",
+      "title_en": "A.8.1: User endpoint devices",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.1 — User endpoint devices (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.1 — User endpoint devices (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.1 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.1",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-2",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.2: Privileged access rights",
+      "title_en": "A.8.2: Privileged access rights",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.2 — Privileged access rights (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.2 — Privileged access rights (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.2",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-3",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.3: Information access restriction",
+      "title_en": "A.8.3: Information access restriction",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.3 — Information access restriction (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.3 — Information access restriction (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.3",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-4",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.4: Access to source code",
+      "title_en": "A.8.4: Access to source code",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.4 — Access to source code (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.4 — Access to source code (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.4",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-5",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.5: Secure authentication",
+      "title_en": "A.8.5: Secure authentication",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.5 — Secure authentication (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.5 — Secure authentication (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.5 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.5",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-6",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.6: Capacity management",
+      "title_en": "A.8.6: Capacity management",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.6 — Capacity management (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.6 — Capacity management (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.6 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.6",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-7",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.7: Protection against malware",
+      "title_en": "A.8.7: Protection against malware",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.7 — Protection against malware (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.7 — Protection against malware (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.7 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.7",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-8",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.8: Management of technical vulnerabilities",
+      "title_en": "A.8.8: Management of technical vulnerabilities",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.8 — Management of technical vulnerabilities (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.8 — Management of technical vulnerabilities (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.8 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.8",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-9",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.9: Configuration management",
+      "title_en": "A.8.9: Configuration management",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.9 — Configuration management (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.9 — Configuration management (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.9 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.9",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-10",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.10: Information deletion",
+      "title_en": "A.8.10: Information deletion",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.10 — Information deletion (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.10 — Information deletion (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.10 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.10",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-11",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.11: Data masking",
+      "title_en": "A.8.11: Data masking",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.11 — Data masking (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.11 — Data masking (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.11 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.11",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-12",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.12: Data leakage prevention",
+      "title_en": "A.8.12: Data leakage prevention",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.12 — Data leakage prevention (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.12 — Data leakage prevention (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.12 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.12",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-13",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.13: Information backup",
+      "title_en": "A.8.13: Information backup",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.13 — Information backup (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.13 — Information backup (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.13 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.13",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-14",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.14: Redundancy of information processing facilities",
+      "title_en": "A.8.14: Redundancy of information processing facilities",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.14 — Redundancy of information processing facilities (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.14 — Redundancy of information processing facilities (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.14 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.14",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-15",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.15: Logging",
+      "title_en": "A.8.15: Logging",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.15 — Logging (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.15 — Logging (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.15 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.15",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-16",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.16: Monitoring activities",
+      "title_en": "A.8.16: Monitoring activities",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.16 — Monitoring activities (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.16 — Monitoring activities (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.16 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.16",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-17",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.17: Clock synchronization",
+      "title_en": "A.8.17: Clock synchronization",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.17 — Clock synchronization (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.17 — Clock synchronization (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.17 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.17",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-18",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.18: Use of privileged utility programs",
+      "title_en": "A.8.18: Use of privileged utility programs",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.18 — Use of privileged utility programs (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.18 — Use of privileged utility programs (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.18 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.18",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-19",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.19: Installation of software on operational systems",
+      "title_en": "A.8.19: Installation of software on operational systems",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.19 — Installation of software on operational systems (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.19 — Installation of software on operational systems (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.19 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.19",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-20",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.20: Networks security",
+      "title_en": "A.8.20: Networks security",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.20 — Networks security (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.20 — Networks security (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.20 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.20",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-21",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.21: Security of network services",
+      "title_en": "A.8.21: Security of network services",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.21 — Security of network services (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.21 — Security of network services (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.21 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.21",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-22",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.22: Segregation of networks",
+      "title_en": "A.8.22: Segregation of networks",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.22 — Segregation of networks (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.22 — Segregation of networks (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.22 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.22",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-23",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.23: Web filtering",
+      "title_en": "A.8.23: Web filtering",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.23 — Web filtering (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.23 — Web filtering (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.23 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.23",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-24",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.24: Use of cryptography",
+      "title_en": "A.8.24: Use of cryptography",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.24 — Use of cryptography (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.24 — Use of cryptography (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.24 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.24",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-25",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.25: Secure development life cycle",
+      "title_en": "A.8.25: Secure development life cycle",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.25 — Secure development life cycle (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.25 — Secure development life cycle (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.25 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.25",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-26",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.26: Application security requirements",
+      "title_en": "A.8.26: Application security requirements",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.26 — Application security requirements (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.26 — Application security requirements (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.26 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.26",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-27",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.27: Secure system architecture and engineering principles",
+      "title_en": "A.8.27: Secure system architecture and engineering principles",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.27 — Secure system architecture and engineering principles (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.27 — Secure system architecture and engineering principles (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.27 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.27",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-28",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.28: Secure coding",
+      "title_en": "A.8.28: Secure coding",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.28 — Secure coding (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.28 — Secure coding (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.28 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.28",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-29",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.29: Security testing in development and acceptance",
+      "title_en": "A.8.29: Security testing in development and acceptance",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.29 — Security testing in development and acceptance (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.29 — Security testing in development and acceptance (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.29 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.29",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-30",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.30: Outsourced development",
+      "title_en": "A.8.30: Outsourced development",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.30 — Outsourced development (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.30 — Outsourced development (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.30 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.30",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-31",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.31: Separation of development, test and production environments",
+      "title_en": "A.8.31: Separation of development, test and production environments",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.31 — Separation of development, test and production environments (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.31 — Separation of development, test and production environments (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.31 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.31",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-32",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.32: Change management",
+      "title_en": "A.8.32: Change management",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.32 — Change management (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.32 — Change management (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.32 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.32",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-33",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.33: Test information",
+      "title_en": "A.8.33: Test information",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.33 — Test information (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.33 — Test information (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.33 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.33",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
+      ]
+    },
+    {
+      "id": "iso27001-tc-a-8-34",
+      "control_id": "iso27001:technological",
+      "domain": "a8",
+      "title_es": "A.8.34: Protection of information systems during audit testing",
+      "title_en": "A.8.34: Protection of information systems during audit testing",
+      "summary_es": "ISO/IEC 27001:2022 Annex A.8.34 — Protection of information systems during audit testing (tema tecnológico/organizativo verificable).",
+      "summary_en": "ISO/IEC 27001:2022 Annex A.8.34 — Protection of information systems during audit testing (technological/organizational verifiable theme).",
+      "citation": "ISO/IEC 27001:2022 Annex A.8.34 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.8.34",
+        "Verify against official ISO/IEC 27001 text",
+        "SoA applicability may exclude this control"
       ]
     }
   ],
@@ -1087,5 +1958,5 @@
       "citation": "ISO/IEC 27001 continuity themes — verify official text"
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point technical readiness only. Paid ISO text is link_only — verify against official ISO/IEC 27001. This engine does not issue ISO certificates."
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point 1:1 against ISO/IEC 27001:2022 Annex A control titles only. Paid ISO text is link_only. This engine does not issue ISO certificates."
 }

@@ -1,977 +1,2066 @@
 {
   "id": "nist-csf",
   "display_name": "NIST Cybersecurity Framework",
-  "user_label_es": "NIST CSF 2.0 — gestión de riesgos de ciberseguridad",
-  "user_label_en": "NIST CSF 2.0 — cybersecurity risk management",
+  "user_label_es": "NIST CSF 2.0 — Core 1:1 (subcategorías)",
+  "user_label_en": "NIST CSF 2.0 — Core 1:1 (subcategories)",
   "type": "guidance",
   "canonical_url": "https://www.nist.gov/cyberframework",
-  "citation": "NIST Cybersecurity Framework 2.0 (CSWP 29) — verify official Core; tech-scope readiness only",
+  "citation": "NIST CSF 2.0 Core — 1:1 subcategories from NIST Reference Tool export",
   "review_status": "unverified",
   "redistribution": "mirror_ok",
   "update_policy": "latest",
   "source": "standards_body",
   "baseline": false,
-  "version": "research-v3-tech-scope-point-by-point-csf20",
+  "version": "research-v4-1to1-csf20",
   "version_check_url": "https://www.nist.gov/cyberframework",
   "tech_scope": true,
   "report_mode": "point_by_point",
-  "applicability": "Alcance técnico: verificación punto a punto de señales ingenieriles alineadas a las seis Functions del NIST CSF 2.0 (Govern, Identify, Protect, Detect, Respond, Recover). No es certificación NIST ni perfil organizacional formal Current/Target. Fuera de alcance: políticas documentales GV.PO, awareness training presencial, oversight de la dirección y evaluación ERM completa. Verificar contra el Core oficial NIST.",
+  "applicability": "Alcance 1:1: un tech_check por cada subcategoría del NIST CSF 2.0 Core (106 subcategorías). Algunas (políticas/awareness) son mayormente documentales; si no hay señal técnica → not_evaluated/gap según evidencia. No es certificación NIST ni Profile formal.",
   "controls": [
     {
       "id": "nist-csf:govern",
       "title": "Govern (GV)",
-      "summary": "Tech-adjacent governance, IAM duties and supply-chain risk signals."
+      "summary": "CSF 2.0 Govern function subcategories."
     },
     {
       "id": "nist-csf:identify",
       "title": "Identify (ID)",
-      "summary": "Asset inventory, risk signals and improvement tracking."
+      "summary": "CSF 2.0 Identify function subcategories."
     },
     {
       "id": "nist-csf:protect",
       "title": "Protect (PR)",
-      "summary": "Access, data security, platform hardening and resilience (legacy id)."
+      "summary": "CSF 2.0 Protect function subcategories (legacy id)."
     },
     {
       "id": "nist-csf:detect",
       "title": "Detect (DE)",
-      "summary": "Continuous monitoring, logging and adverse-event analysis (legacy id)."
+      "summary": "CSF 2.0 Detect function subcategories (legacy id)."
     },
     {
       "id": "nist-csf:respond",
       "title": "Respond (RS)",
-      "summary": "Incident containment, evidence, comms and mitigation tracking."
+      "summary": "CSF 2.0 Respond function subcategories."
     },
     {
       "id": "nist-csf:recover",
       "title": "Recover (RC)",
-      "summary": "Restore capability, testing, backup integrity and recovery comms."
+      "summary": "CSF 2.0 Recover function subcategories."
     }
   ],
   "tech_checks": [
     {
-      "id": "nist-csf-tc-01-policy-as-code-gates",
+      "id": "nist-csf-tc-de-ae-02",
+      "control_id": "nist-csf:detect",
+      "domain": "DE.AE",
+      "title_es": "DE.AE-02: Potentially adverse events are analyzed to better understand associated activities",
+      "title_en": "DE.AE-02: Potentially adverse events are analyzed to better understand associated activities",
+      "summary_es": "NIST CSF 2.0 DE.AE-02 — Potentially adverse events are analyzed to better understand associated activities",
+      "summary_en": "NIST CSF 2.0 DE.AE-02 — Potentially adverse events are analyzed to better understand associated activities",
+      "citation": "NIST CSF 2.0 Core subcategory DE.AE-02",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory DE.AE-02",
+        "Category DE.AE",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-de-ae-03",
+      "control_id": "nist-csf:detect",
+      "domain": "DE.AE",
+      "title_es": "DE.AE-03: Information is correlated from multiple sources",
+      "title_en": "DE.AE-03: Information is correlated from multiple sources",
+      "summary_es": "NIST CSF 2.0 DE.AE-03 — Information is correlated from multiple sources",
+      "summary_en": "NIST CSF 2.0 DE.AE-03 — Information is correlated from multiple sources",
+      "citation": "NIST CSF 2.0 Core subcategory DE.AE-03",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory DE.AE-03",
+        "Category DE.AE",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-de-ae-04",
+      "control_id": "nist-csf:detect",
+      "domain": "DE.AE",
+      "title_es": "DE.AE-04: The estimated impact and scope of adverse events are understood",
+      "title_en": "DE.AE-04: The estimated impact and scope of adverse events are understood",
+      "summary_es": "NIST CSF 2.0 DE.AE-04 — The estimated impact and scope of adverse events are understood",
+      "summary_en": "NIST CSF 2.0 DE.AE-04 — The estimated impact and scope of adverse events are understood",
+      "citation": "NIST CSF 2.0 Core subcategory DE.AE-04",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory DE.AE-04",
+        "Category DE.AE",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-de-ae-06",
+      "control_id": "nist-csf:detect",
+      "domain": "DE.AE",
+      "title_es": "DE.AE-06: Information on adverse events is provided to authorized staff and tools",
+      "title_en": "DE.AE-06: Information on adverse events is provided to authorized staff and tools",
+      "summary_es": "NIST CSF 2.0 DE.AE-06 — Information on adverse events is provided to authorized staff and tools",
+      "summary_en": "NIST CSF 2.0 DE.AE-06 — Information on adverse events is provided to authorized staff and tools",
+      "citation": "NIST CSF 2.0 Core subcategory DE.AE-06",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory DE.AE-06",
+        "Category DE.AE",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-de-ae-07",
+      "control_id": "nist-csf:detect",
+      "domain": "DE.AE",
+      "title_es": "DE.AE-07: Cyber threat intelligence and other contextual information are integrated into the analysis",
+      "title_en": "DE.AE-07: Cyber threat intelligence and other contextual information are integrated into the analysis",
+      "summary_es": "NIST CSF 2.0 DE.AE-07 — Cyber threat intelligence and other contextual information are integrated into the analysis",
+      "summary_en": "NIST CSF 2.0 DE.AE-07 — Cyber threat intelligence and other contextual information are integrated into the analysis",
+      "citation": "NIST CSF 2.0 Core subcategory DE.AE-07",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory DE.AE-07",
+        "Category DE.AE",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-de-ae-08",
+      "control_id": "nist-csf:detect",
+      "domain": "DE.AE",
+      "title_es": "DE.AE-08: Incidents are declared when adverse events meet the defined incident criteria",
+      "title_en": "DE.AE-08: Incidents are declared when adverse events meet the defined incident criteria",
+      "summary_es": "NIST CSF 2.0 DE.AE-08 — Incidents are declared when adverse events meet the defined incident criteria",
+      "summary_en": "NIST CSF 2.0 DE.AE-08 — Incidents are declared when adverse events meet the defined incident criteria",
+      "citation": "NIST CSF 2.0 Core subcategory DE.AE-08",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory DE.AE-08",
+        "Category DE.AE",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-de-cm-01",
+      "control_id": "nist-csf:detect",
+      "domain": "DE.CM",
+      "title_es": "DE.CM-01: Networks and network services are monitored to find potentially adverse events",
+      "title_en": "DE.CM-01: Networks and network services are monitored to find potentially adverse events",
+      "summary_es": "NIST CSF 2.0 DE.CM-01 — Networks and network services are monitored to find potentially adverse events",
+      "summary_en": "NIST CSF 2.0 DE.CM-01 — Networks and network services are monitored to find potentially adverse events",
+      "citation": "NIST CSF 2.0 Core subcategory DE.CM-01",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory DE.CM-01",
+        "Category DE.CM",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-de-cm-02",
+      "control_id": "nist-csf:detect",
+      "domain": "DE.CM",
+      "title_es": "DE.CM-02: The physical environment is monitored to find potentially adverse events",
+      "title_en": "DE.CM-02: The physical environment is monitored to find potentially adverse events",
+      "summary_es": "NIST CSF 2.0 DE.CM-02 — The physical environment is monitored to find potentially adverse events",
+      "summary_en": "NIST CSF 2.0 DE.CM-02 — The physical environment is monitored to find potentially adverse events",
+      "citation": "NIST CSF 2.0 Core subcategory DE.CM-02",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory DE.CM-02",
+        "Category DE.CM",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-de-cm-03",
+      "control_id": "nist-csf:detect",
+      "domain": "DE.CM",
+      "title_es": "DE.CM-03: Personnel activity and technology usage are monitored to find potentially adverse events",
+      "title_en": "DE.CM-03: Personnel activity and technology usage are monitored to find potentially adverse events",
+      "summary_es": "NIST CSF 2.0 DE.CM-03 — Personnel activity and technology usage are monitored to find potentially adverse events",
+      "summary_en": "NIST CSF 2.0 DE.CM-03 — Personnel activity and technology usage are monitored to find potentially adverse events",
+      "citation": "NIST CSF 2.0 Core subcategory DE.CM-03",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory DE.CM-03",
+        "Category DE.CM",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-de-cm-06",
+      "control_id": "nist-csf:detect",
+      "domain": "DE.CM",
+      "title_es": "DE.CM-06: External service provider activities and services are monitored to find potentially adverse events",
+      "title_en": "DE.CM-06: External service provider activities and services are monitored to find potentially adverse events",
+      "summary_es": "NIST CSF 2.0 DE.CM-06 — External service provider activities and services are monitored to find potentially adverse events",
+      "summary_en": "NIST CSF 2.0 DE.CM-06 — External service provider activities and services are monitored to find potentially adverse events",
+      "citation": "NIST CSF 2.0 Core subcategory DE.CM-06",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory DE.CM-06",
+        "Category DE.CM",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-de-cm-09",
+      "control_id": "nist-csf:detect",
+      "domain": "DE.CM",
+      "title_es": "DE.CM-09: Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events",
+      "title_en": "DE.CM-09: Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events",
+      "summary_es": "NIST CSF 2.0 DE.CM-09 — Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events",
+      "summary_en": "NIST CSF 2.0 DE.CM-09 — Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events",
+      "citation": "NIST CSF 2.0 Core subcategory DE.CM-09",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory DE.CM-09",
+        "Category DE.CM",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-oc-01",
       "control_id": "nist-csf:govern",
-      "domain": "govern",
-      "title_es": "Policy-as-code / gates de ciberseguridad",
-      "title_en": "Cybersecurity policy-as-code / gates",
-      "summary_es": "Reglas automatizadas que bloquean configs o deploys inseguros (OPA, CI policies).",
-      "summary_en": "Automated rules blocking insecure configs or deploys (OPA, CI policies).",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "domain": "GV.OC",
+      "title_es": "GV.OC-01: The organizational mission is understood and informs cybersecurity risk management",
+      "title_en": "GV.OC-01: The organizational mission is understood and informs cybersecurity risk management",
+      "summary_es": "NIST CSF 2.0 GV.OC-01 — The organizational mission is understood and informs cybersecurity risk management (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.OC-01 — The organizational mission is understood and informs cybersecurity risk management (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.OC-01",
       "evidence_kinds": [
-        "code",
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "OPA/Conftest",
-        "CI security gates",
-        "Admission controllers"
+        "Subcategory GV.OC-01",
+        "Category GV.OC",
+        "Documentary evidence acceptable if no code/infra signal"
       ]
     },
     {
-      "id": "nist-csf-tc-02-roles-in-iam",
+      "id": "nist-csf-tc-gv-oc-02",
       "control_id": "nist-csf:govern",
-      "domain": "govern",
-      "title_es": "Roles y responsabilidades reflejados en IAM",
-      "title_en": "Roles and responsibilities reflected in IAM",
-      "summary_es": "Separación técnica de roles (ops, security, deploy) con privilegios acotados.",
-      "summary_en": "Technical role separation (ops, security, deploy) with bounded privileges.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "domain": "GV.OC",
+      "title_es": "GV.OC-02: Internal and external stakeholders are understood, and their needs and expectations regarding cybersecurity risk management are understood and considered",
+      "title_en": "GV.OC-02: Internal and external stakeholders are understood, and their needs and expectations regarding cybersecurity risk management are understood and considered",
+      "summary_es": "NIST CSF 2.0 GV.OC-02 — Internal and external stakeholders are understood, and their needs and expectations regarding cybersecurity risk management are understood and considered (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.OC-02 — Internal and external stakeholders are understood, and their needs and expectations regarding cybersecurity risk management are understood and considered (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.OC-02",
       "evidence_kinds": [
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "Least-privilege roles",
-        "Break-glass",
-        "SoD in cloud IAM"
+        "Subcategory GV.OC-02",
+        "Category GV.OC",
+        "Documentary evidence acceptable if no code/infra signal"
       ]
     },
     {
-      "id": "nist-csf-tc-03-supply-chain-inventory",
+      "id": "nist-csf-tc-gv-oc-03",
       "control_id": "nist-csf:govern",
-      "domain": "supply-chain",
-      "title_es": "Inventario de cadena de suministro digital",
-      "title_en": "Digital supply-chain inventory",
-      "summary_es": "Dependencias, imágenes base y vendors con acceso al sistema inventariados.",
-      "summary_en": "Dependencies, base images and vendors with system access inventoried.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "domain": "GV.OC",
+      "title_es": "GV.OC-03: Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed",
+      "title_en": "GV.OC-03: Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed",
+      "summary_es": "NIST CSF 2.0 GV.OC-03 — Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.OC-03 — Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.OC-03",
       "evidence_kinds": [
-        "code",
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "SBOM",
-        "Vendor SDK list",
-        "Base image registry"
+        "Subcategory GV.OC-03",
+        "Category GV.OC",
+        "Documentary evidence acceptable if no code/infra signal"
       ]
     },
     {
-      "id": "nist-csf-tc-04-supplier-access-controls",
+      "id": "nist-csf-tc-gv-oc-04",
       "control_id": "nist-csf:govern",
-      "domain": "supply-chain",
-      "title_es": "Controles de acceso a suppliers / partners",
-      "title_en": "Supplier / partner access controls",
-      "summary_es": "Credenciales de terceros con alcance mínimo, rotación y audit trail.",
-      "summary_en": "Third-party credentials with minimal scope, rotation and audit trail.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "domain": "GV.OC",
+      "title_es": "GV.OC-04: Critical objectives, capabilities, and services that external stakeholders depend on or expect from the organization are understood and communicated",
+      "title_en": "GV.OC-04: Critical objectives, capabilities, and services that external stakeholders depend on or expect from the organization are understood and communicated",
+      "summary_es": "NIST CSF 2.0 GV.OC-04 — Critical objectives, capabilities, and services that external stakeholders depend on or expect from the organization are understood and communicated (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.OC-04 — Critical objectives, capabilities, and services that external stakeholders depend on or expect from the organization are understood and communicated (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.OC-04",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Scoped OAuth",
-        "Vendor keys vaulted",
-        "Egress allowlist"
+        "Subcategory GV.OC-04",
+        "Category GV.OC",
+        "Documentary evidence acceptable if no code/infra signal"
       ]
     },
     {
-      "id": "nist-csf-tc-05-asset-inventory",
-      "control_id": "nist-csf:identify",
-      "domain": "assets",
-      "title_es": "Inventario de activos (HW/SW/servicios/datos)",
-      "title_en": "Asset inventory (HW/SW/services/data)",
-      "summary_es": "Catálogo técnico de sistemas, stores, cuentas cloud y repos en alcance.",
-      "summary_en": "Technical catalog of systems, stores, cloud accounts and repos in scope.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "CMDB/as-code",
-        "Cloud inventory",
-        "Service ownership tags"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-06-software-inventory",
-      "control_id": "nist-csf:identify",
-      "domain": "assets",
-      "title_es": "Inventario de software / dependencias",
-      "title_en": "Software / dependency inventory",
-      "summary_es": "Lockfiles, SBOMs o inventarios de paquetes por servicio.",
-      "summary_en": "Lockfiles, SBOMs or per-service package inventories.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "SBOM",
-        "package-lock/poetry.lock",
-        "Container image SBOM"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-07-data-flow-map",
-      "control_id": "nist-csf:identify",
-      "domain": "assets",
-      "title_es": "Mapa de flujos de datos / confianza",
-      "title_en": "Data-flow / trust-boundary map",
-      "summary_es": "Flujos entre servicios y fronteras de confianza representados o generados.",
-      "summary_en": "Flows among services and trust boundaries represented or generated.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Architecture diagrams",
-        "Service mesh edges",
-        "IaC peer refs"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-08-vuln-risk-signals",
-      "control_id": "nist-csf:identify",
-      "domain": "risk",
-      "title_es": "Señales de riesgo / vulnerabilidades conocidas",
-      "title_en": "Risk signals / known vulnerabilities",
-      "summary_es": "CVE y hallazgos priorizados por exposición de activos críticos.",
-      "summary_en": "CVEs and findings prioritized by exposure of critical assets.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "CVE dashboards",
-        "EPSS/priority tags",
-        "Critical asset labels"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-09-threat-intel-feeds",
-      "control_id": "nist-csf:identify",
-      "domain": "risk",
-      "title_es": "Integración de threat intel / IOC (si aplica)",
-      "title_en": "Threat intel / IOC integration (if applicable)",
-      "summary_es": "Feeds o reglas que enriquecen detección con indicadores externos.",
-      "summary_en": "Feeds or rules enriching detection with external indicators.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "IOC feeds",
-        "SIEM intel packs",
-        "Blocklists updated"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-10-findings-remediation-tracking",
-      "control_id": "nist-csf:identify",
-      "domain": "improvement",
-      "title_es": "Seguimiento técnico de hallazgos / remediación",
-      "title_en": "Technical findings / remediation tracking",
-      "summary_es": "Tickets o issues vinculados a vulns/misconfigs con estado y due date.",
-      "summary_en": "Tickets or issues linked to vulns/misconfigs with status and due date.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Security issue labels",
-        "SLA fields",
-        "Auto-opened CVE tickets"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-11-identity-lifecycle",
-      "control_id": "nist-csf:protect",
-      "domain": "access",
-      "title_es": "Ciclo de vida de identidades",
-      "title_en": "Identity lifecycle",
-      "summary_es": "Altas/bajas auditables; offboarding revoca acceso.",
-      "summary_en": "Auditable joiner/leaver; offboarding revokes access.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "IdP provisioning",
-        "Deprovision",
-        "No orphans"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-12-mfa-authn",
-      "control_id": "nist-csf:protect",
-      "domain": "access",
-      "title_es": "Autenticación reforzada / MFA",
-      "title_en": "Strong authentication / MFA",
-      "summary_es": "MFA en accesos humanos a sistemas y consolas sensibles.",
-      "summary_en": "MFA for human access to sensitive systems and consoles.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "IdP MFA",
-        "Cloud MFA",
-        "Phishing-resistant where used"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-13-least-privilege",
-      "control_id": "nist-csf:protect",
-      "domain": "access",
-      "title_es": "Mínimo privilegio / RBAC",
-      "title_en": "Least privilege / RBAC",
-      "summary_es": "Roles con alcance mínimo; sin wildcards amplios en prod.",
-      "summary_en": "Roles with minimal scope; no broad wildcards in prod.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "Scoped IAM",
-        "Deny-by-default",
-        "Periodic access review exports"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-14-privileged-access",
-      "control_id": "nist-csf:protect",
-      "domain": "access",
-      "title_es": "Acceso privilegiado controlado",
-      "title_en": "Controlled privileged access",
-      "summary_es": "Admin JIT/vaulted; sin shared root permanente.",
-      "summary_en": "JIT/vaulted admin; no standing shared root.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "PAM/JIT",
-        "Vaulted creds",
-        "Named admins"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-15-encryption-at-rest",
-      "control_id": "nist-csf:protect",
-      "domain": "data",
-      "title_es": "Cifrado en reposo",
-      "title_en": "Encryption at rest",
-      "summary_es": "Stores sensibles cifrados (gestionado o CMEK).",
-      "summary_en": "Sensitive stores encrypted (managed or CMEK).",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Volume encryption",
-        "CMEK",
-        "Encrypted backups"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-16-encryption-in-transit",
-      "control_id": "nist-csf:protect",
-      "domain": "data",
-      "title_es": "Cifrado en tránsito",
-      "title_en": "Encryption in transit",
-      "summary_es": "TLS en bordes y hacia backends sensibles.",
-      "summary_en": "TLS at edges and toward sensitive backends.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "HTTPS only",
-        "mTLS",
-        "TLS policy"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-17-secret-management",
-      "control_id": "nist-csf:protect",
-      "domain": "data",
-      "title_es": "Gestión de secretos / claves",
-      "title_en": "Secret / key management",
-      "summary_es": "Secretos fuera del código; rotación y acceso auditado.",
-      "summary_en": "Secrets out of code; rotation and audited access.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Vault/KMS",
-        "No secrets in git",
-        "Rotation"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-18-hardening-baselines",
-      "control_id": "nist-csf:protect",
-      "domain": "platform",
-      "title_es": "Baselines de hardening de plataformas",
-      "title_en": "Platform hardening baselines",
-      "summary_es": "Imágenes/hosts endurecidos (CIS-like, minimal OS, secure defaults).",
-      "summary_en": "Hardened images/hosts (CIS-like, minimal OS, secure defaults).",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Hardened AMIs/images",
-        "CIS benchmarks",
-        "Disabled unused services"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-19-secure-config-management",
-      "control_id": "nist-csf:protect",
-      "domain": "platform",
-      "title_es": "Gestión de configuración segura",
-      "title_en": "Secure configuration management",
-      "summary_es": "Configs versionadas; drift detectado; cambios vía IaC/CI.",
-      "summary_en": "Versioned configs; drift detected; changes via IaC/CI.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "IaC",
-        "Config drift alerts",
-        "GitOps"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-20-vuln-patch-management",
-      "control_id": "nist-csf:protect",
-      "domain": "platform",
-      "title_es": "Gestión de vulnerabilidades / parches",
-      "title_en": "Vulnerability / patch management",
-      "summary_es": "Escaneo y remediación priorizada de hosts, contenedores y deps.",
-      "summary_en": "Prioritized scanning and remediation of hosts, containers and deps.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "CVE scan",
-        "Patch SLAs",
-        "Dependabot/renovate"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-21-malware-edr",
-      "control_id": "nist-csf:protect",
-      "domain": "platform",
-      "title_es": "Protección malware / EDR en endpoints relevantes",
-      "title_en": "Malware / EDR protection on relevant endpoints",
-      "summary_es": "EDR/AV o controles equivalentes en hosts administrados en alcance.",
-      "summary_en": "EDR/AV or equivalent on managed in-scope hosts.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "EDR agents",
-        "Image scanning",
-        "Runtime security"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-22-network-segmentation",
-      "control_id": "nist-csf:protect",
-      "domain": "network",
-      "title_es": "Segmentación de red / microsegmentación",
-      "title_en": "Network / micro-segmentation",
-      "summary_es": "Segmentos restringidos para stores/APIs sensibles; egress controlado.",
-      "summary_en": "Restricted segments for sensitive stores/APIs; controlled egress.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Private subnets",
-        "Security groups",
-        "Service mesh policies"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-23-boundary-protection",
-      "control_id": "nist-csf:protect",
-      "domain": "network",
-      "title_es": "Protección de frontera / exposición",
-      "title_en": "Boundary protection / exposure",
-      "summary_es": "Servicios públicos limitados; WAF/ACL; sin admin ports abiertos.",
-      "summary_en": "Limited public services; WAF/ACL; no open admin ports.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "WAF",
-        "SG/NACL",
-        "No 22/3389 public"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-24-backup-resilience",
-      "control_id": "nist-csf:protect",
-      "domain": "resilience",
-      "title_es": "Backups y resiliencia de infraestructura",
-      "title_en": "Backups and infrastructure resilience",
-      "summary_es": "Backups automatizados; multi-AZ/diseño resiliente donde aplique.",
-      "summary_en": "Automated backups; multi-AZ/resilient design where applicable.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Scheduled backups",
-        "Multi-AZ",
-        "Cross-region copy"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-25-secure-sdlc-gates",
-      "control_id": "nist-csf:protect",
-      "domain": "sdlc",
-      "title_es": "Gates de seguridad en SDLC",
-      "title_en": "Secure SDLC gates",
-      "summary_es": "SAST/SCA/secret scan en CI antes de merge/deploy.",
-      "summary_en": "SAST/SCA/secret scan in CI before merge/deploy.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "CI security jobs",
-        "PR required checks",
-        "Secret scanning"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-26-env-separation",
-      "control_id": "nist-csf:protect",
-      "domain": "sdlc",
-      "title_es": "Separación de entornos",
-      "title_en": "Environment separation",
-      "summary_es": "Dev/stage/prod separados; secretos y datos de prod aislados.",
-      "summary_en": "Dev/stage/prod separated; prod secrets and data isolated.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "Env-scoped creds",
-        "Network isolation",
-        "No prod data in dev"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-27-continuous-monitoring",
-      "control_id": "nist-csf:detect",
-      "domain": "monitoring",
-      "title_es": "Monitoreo continuo de sistemas",
-      "title_en": "Continuous system monitoring",
-      "summary_es": "Telemetría de hosts, redes y apps con cobertura de componentes críticos.",
-      "summary_en": "Host, network and app telemetry covering critical components.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Metrics/logs agents",
-        "Coverage dashboards",
-        "Heartbeat checks"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-28-log-centralization",
-      "control_id": "nist-csf:detect",
-      "domain": "monitoring",
-      "title_es": "Centralización de logs de seguridad",
-      "title_en": "Centralization of security logs",
-      "summary_es": "Logs de auth, admin y borde enviados a sink central consultable.",
-      "summary_en": "Auth, admin and edge logs sent to a queryable central sink.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Log sink/SIEM",
-        "CloudTrail-like",
-        "Retention set"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-29-anomaly-detection",
-      "control_id": "nist-csf:detect",
-      "domain": "monitoring",
-      "title_es": "Detección de anomalías / IoC",
-      "title_en": "Anomaly / IoC detection",
-      "summary_es": "Reglas o ML que marcan comportamiento anómalo o indicadores de compromiso.",
-      "summary_en": "Rules or ML flagging anomalous behavior or indicators of compromise.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "SIEM rules",
-        "UEBA/anomaly",
-        "IOC matching"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-30-integrity-monitoring",
-      "control_id": "nist-csf:detect",
-      "domain": "monitoring",
-      "title_es": "Monitoreo de integridad de configs/archivos críticos",
-      "title_en": "Integrity monitoring of critical configs/files",
-      "summary_es": "Detección de cambios no autorizados en binaries/configs sensibles.",
-      "summary_en": "Detection of unauthorized changes to sensitive binaries/configs.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "FIM",
-        "Image drift",
-        "Config checksum alerts"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-31-alert-triage-pipeline",
-      "control_id": "nist-csf:detect",
-      "domain": "analysis",
-      "title_es": "Pipeline de triaje de alertas",
-      "title_en": "Alert triage pipeline",
-      "summary_es": "Severidad, deduplicación y routing on-call para eventos adversos.",
-      "summary_en": "Severity, deduplication and on-call routing for adverse events.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "Alertmanager",
-        "Severity taxonomy",
-        "On-call schedules"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-32-adverse-event-correlation",
-      "control_id": "nist-csf:detect",
-      "domain": "analysis",
-      "title_es": "Correlación de eventos adversos",
-      "title_en": "Adverse event correlation",
-      "summary_es": "Correlación multi-fuente (auth + red + endpoint) para incidentes candidatos.",
-      "summary_en": "Multi-source correlation (auth + network + endpoint) for candidate incidents.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "SIEM correlation",
-        "Timeline views",
-        "Linked alerts"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-33-incident-runbooks",
-      "control_id": "nist-csf:respond",
-      "domain": "incident",
-      "title_es": "Runbooks técnicos de incidentes",
-      "title_en": "Technical incident runbooks",
-      "summary_es": "Procedimientos ejecutables (docs/as-code) para clasificar y contener.",
-      "summary_en": "Executable procedures (docs/as-code) to classify and contain.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Runbook repo",
-        "Pager playbooks",
-        "Severity matrix"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-34-containment-automation",
-      "control_id": "nist-csf:respond",
-      "domain": "incident",
-      "title_es": "Automatización de contención",
-      "title_en": "Containment automation",
-      "summary_es": "Hooks para aislar hosts, revocar tokens, bloquear IPs o rotar secretos.",
-      "summary_en": "Hooks to isolate hosts, revoke tokens, block IPs or rotate secrets.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "Quarantine tags",
-        "Key revoke",
-        "WAF emergency rules"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-35-forensics-evidence-preservation",
-      "control_id": "nist-csf:respond",
-      "domain": "incident",
-      "title_es": "Preservación de evidencia / forense ligera",
-      "title_en": "Evidence preservation / light forensics",
-      "summary_es": "Snapshots/logs inmutables capturables durante incidente.",
-      "summary_en": "Immutable snapshots/logs capturable during an incident.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Volume snapshots",
-        "Log immutability",
-        "Evidence bucket"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-36-incident-comms-hooks",
-      "control_id": "nist-csf:respond",
-      "domain": "incident",
-      "title_es": "Hooks de comunicación de incidentes",
-      "title_en": "Incident communication hooks",
-      "summary_es": "Canales/plantillas para notificar stakeholders internos (y externos si aplica).",
-      "summary_en": "Channels/templates to notify internal stakeholders (and external if applicable).",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Status page hooks",
-        "Comms templates",
-        "Escalation chat"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-37-mitigation-tracking",
-      "control_id": "nist-csf:respond",
-      "domain": "incident",
-      "title_es": "Seguimiento de mitigaciones de incidente",
-      "title_en": "Incident mitigation tracking",
-      "summary_es": "Estado de acciones de mitigación vinculado al incidente (tickets/issues).",
-      "summary_en": "Mitigation action status linked to the incident (tickets/issues).",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Incident tickets",
-        "Action items",
-        "Posture after fix"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-38-restore-capability",
-      "control_id": "nist-csf:recover",
-      "domain": "recovery",
-      "title_es": "Capacidad de restore / recuperación",
-      "title_en": "Restore / recovery capability",
-      "summary_es": "Restore de datos/servicios definido en IaC o runbooks ejecutables.",
-      "summary_en": "Data/service restore defined in IaC or executable runbooks.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Restore runbooks",
-        "DR IaC",
-        "Backup catalogs"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-39-recovery-testing",
-      "control_id": "nist-csf:recover",
-      "domain": "recovery",
-      "title_es": "Pruebas de recuperación",
-      "title_en": "Recovery testing",
-      "summary_es": "Evidencia de restore/failover testado periódicamente.",
-      "summary_en": "Evidence of periodically tested restore/failover.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Restore drill logs",
-        "Game days",
-        "Failover timestamps"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-40-backup-integrity",
-      "control_id": "nist-csf:recover",
-      "domain": "recovery",
-      "title_es": "Integridad y protección de backups",
-      "title_en": "Backup integrity and protection",
-      "summary_es": "Backups cifrados, acceso restringido y verificables.",
-      "summary_en": "Encrypted, access-restricted and verifiable backups.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Backup encryption",
-        "Backup IAM",
-        "Checksum/verify jobs"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-41-rto-rpo-observability",
-      "control_id": "nist-csf:recover",
-      "domain": "recovery",
-      "title_es": "Observabilidad de RTO/RPO",
-      "title_en": "RTO/RPO observability",
-      "summary_es": "Objetivos de recuperación medibles o alertados para sistemas críticos.",
-      "summary_en": "Measurable or alerted recovery objectives for critical systems.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "RPO monitors",
-        "Backup age alerts",
-        "Failover SLO"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-42-recovery-comms",
-      "control_id": "nist-csf:recover",
-      "domain": "recovery",
-      "title_es": "Comunicación durante recuperación",
-      "title_en": "Communication during recovery",
-      "summary_es": "Hooks de estado hacia usuarios/equipos mientras se restaura el servicio.",
-      "summary_en": "Status hooks to users/teams while service is restored.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Status page",
-        "Incident bridge",
-        "Customer notify job"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-43-service-to-service-auth",
-      "control_id": "nist-csf:protect",
-      "domain": "access",
-      "title_es": "Autenticación servicio-a-servicio",
-      "title_en": "Service-to-service authentication",
-      "summary_es": "Llamadas internas autenticadas (mTLS/JWT); sin trust de red sola.",
-      "summary_en": "Internal calls authenticated (mTLS/JWT); no network-only trust.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "mTLS",
-        "Service tokens",
-        "Mesh authz"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-44-log-pii-minimization",
-      "control_id": "nist-csf:protect",
-      "domain": "data",
-      "title_es": "Minimización de datos sensibles en logs",
-      "title_en": "Sensitive data minimization in logs",
-      "summary_es": "Logs/traces sin secretos ni PII innecesaria.",
-      "summary_en": "Logs/traces without secrets or unnecessary PII.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Log scrubbers",
-        "Allowlisted fields",
-        "APM filters"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-45-admin-activity-audit",
-      "control_id": "nist-csf:detect",
-      "domain": "monitoring",
-      "title_es": "Auditoría de actividad administrativa",
-      "title_en": "Administrative activity audit",
-      "summary_es": "Acciones privilegiadas registradas (quién/qué/cuándo).",
-      "summary_en": "Privileged actions logged (who/what/when).",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Cloud audit logs",
-        "Admin action trail",
-        "Immutable store"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-46-egress-anomaly",
-      "control_id": "nist-csf:detect",
-      "domain": "monitoring",
-      "title_es": "Anomalías de egress / exfiltración",
-      "title_en": "Egress / exfiltration anomalies",
-      "summary_es": "Detección de salidas anómalas de datos o destinos no allowlisted.",
-      "summary_en": "Detection of anomalous data egress or non-allowlisted destinations.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Egress alerts",
-        "DNS/firewall logs",
-        "DLP hooks"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-47-artifact-provenance",
+      "id": "nist-csf-tc-gv-oc-05",
       "control_id": "nist-csf:govern",
-      "domain": "supply-chain",
-      "title_es": "Procedencia / firma de artefactos",
-      "title_en": "Artifact provenance / signing",
-      "summary_es": "Builds firmados o con provenance (SLSA-like) cuando sea factible.",
-      "summary_en": "Signed builds or provenance (SLSA-like) when feasible.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Cosign/sigstore",
-        "Provenance attestations",
-        "Verified deploy"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-48-external-attack-surface",
-      "control_id": "nist-csf:identify",
-      "domain": "assets",
-      "title_es": "Superficie de ataque externa inventariada",
-      "title_en": "Inventoried external attack surface",
-      "summary_es": "Dominios, IPs y servicios públicos conocidos y revisados.",
-      "summary_en": "Known and reviewed public domains, IPs and services.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "ASM inventory",
-        "DNS catalog",
-        "Public endpoint list"
-      ]
-    },
-    {
-      "id": "nist-csf-tc-49-account-compromise-playbook",
-      "control_id": "nist-csf:respond",
-      "domain": "incident",
-      "title_es": "Playbook técnico de compromiso de cuentas",
-      "title_en": "Account-compromise technical playbook",
-      "summary_es": "Revocación masiva de sesiones/tokens y reset de credenciales automatizable.",
-      "summary_en": "Bulk session/token revocation and automatable credential reset.",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "domain": "GV.OC",
+      "title_es": "GV.OC-05: Outcomes, capabilities, and services that the organization depends on are understood and communicated",
+      "title_en": "GV.OC-05: Outcomes, capabilities, and services that the organization depends on are understood and communicated",
+      "summary_es": "NIST CSF 2.0 GV.OC-05 — Outcomes, capabilities, and services that the organization depends on are understood and communicated (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.OC-05 — Outcomes, capabilities, and services that the organization depends on are understood and communicated (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.OC-05",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Session revoke API",
-        "Force logout",
-        "Key rotation job"
+        "Subcategory GV.OC-05",
+        "Category GV.OC",
+        "Documentary evidence acceptable if no code/infra signal"
       ]
     },
     {
-      "id": "nist-csf-tc-50-post-incident-hardening",
-      "control_id": "nist-csf:recover",
-      "domain": "recovery",
-      "title_es": "Endurecimiento post-incidente (cambios técnicos)",
-      "title_en": "Post-incident hardening (technical changes)",
-      "summary_es": "Cambios de config/código trazables tras incidente (PRs vinculados).",
-      "summary_en": "Traceable config/code changes after incident (linked PRs).",
-      "citation": "NIST CSF 2.0 Core — verify official NIST text (mirror_ok); Function themes as engineering readiness — not a certification",
+      "id": "nist-csf-tc-gv-ov-01",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.OV",
+      "title_es": "GV.OV-01: Cybersecurity risk management strategy outcomes are reviewed to inform and adjust strategy and direction",
+      "title_en": "GV.OV-01: Cybersecurity risk management strategy outcomes are reviewed to inform and adjust strategy and direction",
+      "summary_es": "NIST CSF 2.0 GV.OV-01 — Cybersecurity risk management strategy outcomes are reviewed to inform and adjust strategy and direction (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.OV-01 — Cybersecurity risk management strategy outcomes are reviewed to inform and adjust strategy and direction (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.OV-01",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.OV-01",
+        "Category GV.OV",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-ov-02",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.OV",
+      "title_es": "GV.OV-02: The cybersecurity risk management strategy is reviewed and adjusted to ensure coverage of organizational requirements and risks",
+      "title_en": "GV.OV-02: The cybersecurity risk management strategy is reviewed and adjusted to ensure coverage of organizational requirements and risks",
+      "summary_es": "NIST CSF 2.0 GV.OV-02 — The cybersecurity risk management strategy is reviewed and adjusted to ensure coverage of organizational requirements and risks (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.OV-02 — The cybersecurity risk management strategy is reviewed and adjusted to ensure coverage of organizational requirements and risks (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.OV-02",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.OV-02",
+        "Category GV.OV",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-ov-03",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.OV",
+      "title_es": "GV.OV-03: Organizational cybersecurity risk management performance is evaluated and reviewed for adjustments needed",
+      "title_en": "GV.OV-03: Organizational cybersecurity risk management performance is evaluated and reviewed for adjustments needed",
+      "summary_es": "NIST CSF 2.0 GV.OV-03 — Organizational cybersecurity risk management performance is evaluated and reviewed for adjustments needed (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.OV-03 — Organizational cybersecurity risk management performance is evaluated and reviewed for adjustments needed (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.OV-03",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.OV-03",
+        "Category GV.OV",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-po-01",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.PO",
+      "title_es": "GV.PO-01: Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities and is communicated and enforced",
+      "title_en": "GV.PO-01: Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities and is communicated and enforced",
+      "summary_es": "NIST CSF 2.0 GV.PO-01 — Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities and is communicated and enforced (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.PO-01 — Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities and is communicated and enforced (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.PO-01",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.PO-01",
+        "Category GV.PO",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-po-02",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.PO",
+      "title_es": "GV.PO-02: Policy for managing cybersecurity risks is reviewed, updated, communicated, and enforced to reflect changes in requirements, threats, technology, and organizational mi...",
+      "title_en": "GV.PO-02: Policy for managing cybersecurity risks is reviewed, updated, communicated, and enforced to reflect changes in requirements, threats, technology, and organizational mi...",
+      "summary_es": "NIST CSF 2.0 GV.PO-02 — Policy for managing cybersecurity risks is reviewed, updated, communicated, and enforced to reflect changes in requirements, threats, technology, and organizational mission (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.PO-02 — Policy for managing cybersecurity risks is reviewed, updated, communicated, and enforced to reflect changes in requirements, threats, technology, and organizational mission (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.PO-02",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.PO-02",
+        "Category GV.PO",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-rm-01",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.RM",
+      "title_es": "GV.RM-01: Risk management objectives are established and agreed to by organizational stakeholders",
+      "title_en": "GV.RM-01: Risk management objectives are established and agreed to by organizational stakeholders",
+      "summary_es": "NIST CSF 2.0 GV.RM-01 — Risk management objectives are established and agreed to by organizational stakeholders (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.RM-01 — Risk management objectives are established and agreed to by organizational stakeholders (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.RM-01",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.RM-01",
+        "Category GV.RM",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-rm-02",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.RM",
+      "title_es": "GV.RM-02: Risk appetite and risk tolerance statements are established, communicated, and maintained",
+      "title_en": "GV.RM-02: Risk appetite and risk tolerance statements are established, communicated, and maintained",
+      "summary_es": "NIST CSF 2.0 GV.RM-02 — Risk appetite and risk tolerance statements are established, communicated, and maintained (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.RM-02 — Risk appetite and risk tolerance statements are established, communicated, and maintained (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.RM-02",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.RM-02",
+        "Category GV.RM",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-rm-03",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.RM",
+      "title_es": "GV.RM-03: Cybersecurity risk management activities and outcomes are included in enterprise risk management processes",
+      "title_en": "GV.RM-03: Cybersecurity risk management activities and outcomes are included in enterprise risk management processes",
+      "summary_es": "NIST CSF 2.0 GV.RM-03 — Cybersecurity risk management activities and outcomes are included in enterprise risk management processes (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.RM-03 — Cybersecurity risk management activities and outcomes are included in enterprise risk management processes (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.RM-03",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.RM-03",
+        "Category GV.RM",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-rm-04",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.RM",
+      "title_es": "GV.RM-04: Strategic direction that describes appropriate risk response options is established and communicated",
+      "title_en": "GV.RM-04: Strategic direction that describes appropriate risk response options is established and communicated",
+      "summary_es": "NIST CSF 2.0 GV.RM-04 — Strategic direction that describes appropriate risk response options is established and communicated (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.RM-04 — Strategic direction that describes appropriate risk response options is established and communicated (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.RM-04",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.RM-04",
+        "Category GV.RM",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-rm-05",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.RM",
+      "title_es": "GV.RM-05: Lines of communication across the organization are established for cybersecurity risks, including risks from suppliers and other third parties",
+      "title_en": "GV.RM-05: Lines of communication across the organization are established for cybersecurity risks, including risks from suppliers and other third parties",
+      "summary_es": "NIST CSF 2.0 GV.RM-05 — Lines of communication across the organization are established for cybersecurity risks, including risks from suppliers and other third parties (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.RM-05 — Lines of communication across the organization are established for cybersecurity risks, including risks from suppliers and other third parties (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.RM-05",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.RM-05",
+        "Category GV.RM",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-rm-06",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.RM",
+      "title_es": "GV.RM-06: A standardized method for calculating, documenting, categorizing, and prioritizing cybersecurity risks is established and communicated",
+      "title_en": "GV.RM-06: A standardized method for calculating, documenting, categorizing, and prioritizing cybersecurity risks is established and communicated",
+      "summary_es": "NIST CSF 2.0 GV.RM-06 — A standardized method for calculating, documenting, categorizing, and prioritizing cybersecurity risks is established and communicated (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.RM-06 — A standardized method for calculating, documenting, categorizing, and prioritizing cybersecurity risks is established and communicated (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.RM-06",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.RM-06",
+        "Category GV.RM",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-rm-07",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.RM",
+      "title_es": "GV.RM-07: Strategic opportunities (i.e., positive risks) are characterized and are included in organizational cybersecurity risk discussions",
+      "title_en": "GV.RM-07: Strategic opportunities (i.e., positive risks) are characterized and are included in organizational cybersecurity risk discussions",
+      "summary_es": "NIST CSF 2.0 GV.RM-07 — Strategic opportunities (i.e., positive risks) are characterized and are included in organizational cybersecurity risk discussions (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.RM-07 — Strategic opportunities (i.e., positive risks) are characterized and are included in organizational cybersecurity risk discussions (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.RM-07",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.RM-07",
+        "Category GV.RM",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-rr-01",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.RR",
+      "title_es": "GV.RR-01: Organizational leadership is responsible and accountable for cybersecurity risk and fosters a culture that is risk-aware, ethical, and continually improving",
+      "title_en": "GV.RR-01: Organizational leadership is responsible and accountable for cybersecurity risk and fosters a culture that is risk-aware, ethical, and continually improving",
+      "summary_es": "NIST CSF 2.0 GV.RR-01 — Organizational leadership is responsible and accountable for cybersecurity risk and fosters a culture that is risk-aware, ethical, and continually improving (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.RR-01 — Organizational leadership is responsible and accountable for cybersecurity risk and fosters a culture that is risk-aware, ethical, and continually improving (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.RR-01",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.RR-01",
+        "Category GV.RR",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-rr-02",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.RR",
+      "title_es": "GV.RR-02: Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",
+      "title_en": "GV.RR-02: Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",
+      "summary_es": "NIST CSF 2.0 GV.RR-02 — Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.RR-02 — Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.RR-02",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.RR-02",
+        "Category GV.RR",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-rr-03",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.RR",
+      "title_es": "GV.RR-03: Adequate resources are allocated commensurate with the cybersecurity risk strategy, roles, responsibilities, and policies",
+      "title_en": "GV.RR-03: Adequate resources are allocated commensurate with the cybersecurity risk strategy, roles, responsibilities, and policies",
+      "summary_es": "NIST CSF 2.0 GV.RR-03 — Adequate resources are allocated commensurate with the cybersecurity risk strategy, roles, responsibilities, and policies (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.RR-03 — Adequate resources are allocated commensurate with the cybersecurity risk strategy, roles, responsibilities, and policies (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.RR-03",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.RR-03",
+        "Category GV.RR",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-rr-04",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.RR",
+      "title_es": "GV.RR-04: Cybersecurity is included in human resources practices",
+      "title_en": "GV.RR-04: Cybersecurity is included in human resources practices",
+      "summary_es": "NIST CSF 2.0 GV.RR-04 — Cybersecurity is included in human resources practices (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 GV.RR-04 — Cybersecurity is included in human resources practices (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory GV.RR-04",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory GV.RR-04",
+        "Category GV.RR",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-sc-01",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.SC",
+      "title_es": "GV.SC-01: A cybersecurity supply chain risk management program, strategy, objectives, policies, and processes are established and agreed to by organizational stakeholders",
+      "title_en": "GV.SC-01: A cybersecurity supply chain risk management program, strategy, objectives, policies, and processes are established and agreed to by organizational stakeholders",
+      "summary_es": "NIST CSF 2.0 GV.SC-01 — A cybersecurity supply chain risk management program, strategy, objectives, policies, and processes are established and agreed to by organizational stakeholders",
+      "summary_en": "NIST CSF 2.0 GV.SC-01 — A cybersecurity supply chain risk management program, strategy, objectives, policies, and processes are established and agreed to by organizational stakeholders",
+      "citation": "NIST CSF 2.0 Core subcategory GV.SC-01",
       "evidence_kinds": [
         "code",
         "infrastructure"
       ],
       "verify_hints": [
-        "Linked fix PRs",
-        "Control improvements",
-        "Re-test evidence"
+        "Subcategory GV.SC-01",
+        "Category GV.SC",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-sc-02",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.SC",
+      "title_es": "GV.SC-02: Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally",
+      "title_en": "GV.SC-02: Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally",
+      "summary_es": "NIST CSF 2.0 GV.SC-02 — Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally",
+      "summary_en": "NIST CSF 2.0 GV.SC-02 — Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally",
+      "citation": "NIST CSF 2.0 Core subcategory GV.SC-02",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory GV.SC-02",
+        "Category GV.SC",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-sc-03",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.SC",
+      "title_es": "GV.SC-03: Cybersecurity supply chain risk management is integrated into cybersecurity and enterprise risk management, risk assessment, and improvement processes",
+      "title_en": "GV.SC-03: Cybersecurity supply chain risk management is integrated into cybersecurity and enterprise risk management, risk assessment, and improvement processes",
+      "summary_es": "NIST CSF 2.0 GV.SC-03 — Cybersecurity supply chain risk management is integrated into cybersecurity and enterprise risk management, risk assessment, and improvement processes",
+      "summary_en": "NIST CSF 2.0 GV.SC-03 — Cybersecurity supply chain risk management is integrated into cybersecurity and enterprise risk management, risk assessment, and improvement processes",
+      "citation": "NIST CSF 2.0 Core subcategory GV.SC-03",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory GV.SC-03",
+        "Category GV.SC",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-sc-04",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.SC",
+      "title_es": "GV.SC-04: Suppliers are known and prioritized by criticality",
+      "title_en": "GV.SC-04: Suppliers are known and prioritized by criticality",
+      "summary_es": "NIST CSF 2.0 GV.SC-04 — Suppliers are known and prioritized by criticality",
+      "summary_en": "NIST CSF 2.0 GV.SC-04 — Suppliers are known and prioritized by criticality",
+      "citation": "NIST CSF 2.0 Core subcategory GV.SC-04",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory GV.SC-04",
+        "Category GV.SC",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-sc-05",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.SC",
+      "title_es": "GV.SC-05: Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into contracts and other types of agreements with suppliers a...",
+      "title_en": "GV.SC-05: Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into contracts and other types of agreements with suppliers a...",
+      "summary_es": "NIST CSF 2.0 GV.SC-05 — Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into contracts and other types of agreements with suppliers and other relevant third parties",
+      "summary_en": "NIST CSF 2.0 GV.SC-05 — Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into contracts and other types of agreements with suppliers and other relevant third parties",
+      "citation": "NIST CSF 2.0 Core subcategory GV.SC-05",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory GV.SC-05",
+        "Category GV.SC",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-sc-06",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.SC",
+      "title_es": "GV.SC-06: Planning and due diligence are performed to reduce risks before entering into formal supplier or other third-party relationships",
+      "title_en": "GV.SC-06: Planning and due diligence are performed to reduce risks before entering into formal supplier or other third-party relationships",
+      "summary_es": "NIST CSF 2.0 GV.SC-06 — Planning and due diligence are performed to reduce risks before entering into formal supplier or other third-party relationships",
+      "summary_en": "NIST CSF 2.0 GV.SC-06 — Planning and due diligence are performed to reduce risks before entering into formal supplier or other third-party relationships",
+      "citation": "NIST CSF 2.0 Core subcategory GV.SC-06",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory GV.SC-06",
+        "Category GV.SC",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-sc-07",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.SC",
+      "title_es": "GV.SC-07: The risks posed by a supplier, their products and services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored over t...",
+      "title_en": "GV.SC-07: The risks posed by a supplier, their products and services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored over t...",
+      "summary_es": "NIST CSF 2.0 GV.SC-07 — The risks posed by a supplier, their products and services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored over the course of the relationship",
+      "summary_en": "NIST CSF 2.0 GV.SC-07 — The risks posed by a supplier, their products and services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored over the course of the relationship",
+      "citation": "NIST CSF 2.0 Core subcategory GV.SC-07",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory GV.SC-07",
+        "Category GV.SC",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-sc-08",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.SC",
+      "title_es": "GV.SC-08: Relevant suppliers and other third parties are included in incident planning, response, and recovery activities",
+      "title_en": "GV.SC-08: Relevant suppliers and other third parties are included in incident planning, response, and recovery activities",
+      "summary_es": "NIST CSF 2.0 GV.SC-08 — Relevant suppliers and other third parties are included in incident planning, response, and recovery activities",
+      "summary_en": "NIST CSF 2.0 GV.SC-08 — Relevant suppliers and other third parties are included in incident planning, response, and recovery activities",
+      "citation": "NIST CSF 2.0 Core subcategory GV.SC-08",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory GV.SC-08",
+        "Category GV.SC",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-sc-09",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.SC",
+      "title_es": "GV.SC-09: Supply chain security practices are integrated into cybersecurity and enterprise risk management programs, and their performance is monitored throughout the technology...",
+      "title_en": "GV.SC-09: Supply chain security practices are integrated into cybersecurity and enterprise risk management programs, and their performance is monitored throughout the technology...",
+      "summary_es": "NIST CSF 2.0 GV.SC-09 — Supply chain security practices are integrated into cybersecurity and enterprise risk management programs, and their performance is monitored throughout the technology product and service life cycle",
+      "summary_en": "NIST CSF 2.0 GV.SC-09 — Supply chain security practices are integrated into cybersecurity and enterprise risk management programs, and their performance is monitored throughout the technology product and service life cycle",
+      "citation": "NIST CSF 2.0 Core subcategory GV.SC-09",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory GV.SC-09",
+        "Category GV.SC",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-gv-sc-10",
+      "control_id": "nist-csf:govern",
+      "domain": "GV.SC",
+      "title_es": "GV.SC-10: Cybersecurity supply chain risk management plans include provisions for activities that occur after the conclusion of a partnership or service agreement",
+      "title_en": "GV.SC-10: Cybersecurity supply chain risk management plans include provisions for activities that occur after the conclusion of a partnership or service agreement",
+      "summary_es": "NIST CSF 2.0 GV.SC-10 — Cybersecurity supply chain risk management plans include provisions for activities that occur after the conclusion of a partnership or service agreement",
+      "summary_en": "NIST CSF 2.0 GV.SC-10 — Cybersecurity supply chain risk management plans include provisions for activities that occur after the conclusion of a partnership or service agreement",
+      "citation": "NIST CSF 2.0 Core subcategory GV.SC-10",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory GV.SC-10",
+        "Category GV.SC",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-am-01",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.AM",
+      "title_es": "ID.AM-01: Inventories of hardware managed by the organization are maintained",
+      "title_en": "ID.AM-01: Inventories of hardware managed by the organization are maintained",
+      "summary_es": "NIST CSF 2.0 ID.AM-01 — Inventories of hardware managed by the organization are maintained",
+      "summary_en": "NIST CSF 2.0 ID.AM-01 — Inventories of hardware managed by the organization are maintained",
+      "citation": "NIST CSF 2.0 Core subcategory ID.AM-01",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.AM-01",
+        "Category ID.AM",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-am-02",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.AM",
+      "title_es": "ID.AM-02: Inventories of software, services, and systems managed by the organization are maintained",
+      "title_en": "ID.AM-02: Inventories of software, services, and systems managed by the organization are maintained",
+      "summary_es": "NIST CSF 2.0 ID.AM-02 — Inventories of software, services, and systems managed by the organization are maintained",
+      "summary_en": "NIST CSF 2.0 ID.AM-02 — Inventories of software, services, and systems managed by the organization are maintained",
+      "citation": "NIST CSF 2.0 Core subcategory ID.AM-02",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.AM-02",
+        "Category ID.AM",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-am-03",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.AM",
+      "title_es": "ID.AM-03: Representations of the organization's authorized network communication and internal and external network data flows are maintained",
+      "title_en": "ID.AM-03: Representations of the organization's authorized network communication and internal and external network data flows are maintained",
+      "summary_es": "NIST CSF 2.0 ID.AM-03 — Representations of the organization's authorized network communication and internal and external network data flows are maintained",
+      "summary_en": "NIST CSF 2.0 ID.AM-03 — Representations of the organization's authorized network communication and internal and external network data flows are maintained",
+      "citation": "NIST CSF 2.0 Core subcategory ID.AM-03",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.AM-03",
+        "Category ID.AM",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-am-04",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.AM",
+      "title_es": "ID.AM-04: Inventories of services provided by suppliers are maintained",
+      "title_en": "ID.AM-04: Inventories of services provided by suppliers are maintained",
+      "summary_es": "NIST CSF 2.0 ID.AM-04 — Inventories of services provided by suppliers are maintained",
+      "summary_en": "NIST CSF 2.0 ID.AM-04 — Inventories of services provided by suppliers are maintained",
+      "citation": "NIST CSF 2.0 Core subcategory ID.AM-04",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.AM-04",
+        "Category ID.AM",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-am-05",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.AM",
+      "title_es": "ID.AM-05: Assets are prioritized based on classification, criticality, resources, and impact on the mission",
+      "title_en": "ID.AM-05: Assets are prioritized based on classification, criticality, resources, and impact on the mission",
+      "summary_es": "NIST CSF 2.0 ID.AM-05 — Assets are prioritized based on classification, criticality, resources, and impact on the mission",
+      "summary_en": "NIST CSF 2.0 ID.AM-05 — Assets are prioritized based on classification, criticality, resources, and impact on the mission",
+      "citation": "NIST CSF 2.0 Core subcategory ID.AM-05",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.AM-05",
+        "Category ID.AM",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-am-07",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.AM",
+      "title_es": "ID.AM-07: Inventories of data and corresponding metadata for designated data types are maintained",
+      "title_en": "ID.AM-07: Inventories of data and corresponding metadata for designated data types are maintained",
+      "summary_es": "NIST CSF 2.0 ID.AM-07 — Inventories of data and corresponding metadata for designated data types are maintained",
+      "summary_en": "NIST CSF 2.0 ID.AM-07 — Inventories of data and corresponding metadata for designated data types are maintained",
+      "citation": "NIST CSF 2.0 Core subcategory ID.AM-07",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.AM-07",
+        "Category ID.AM",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-am-08",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.AM",
+      "title_es": "ID.AM-08: Systems, hardware, software, services, and data are managed throughout their life cycles",
+      "title_en": "ID.AM-08: Systems, hardware, software, services, and data are managed throughout their life cycles",
+      "summary_es": "NIST CSF 2.0 ID.AM-08 — Systems, hardware, software, services, and data are managed throughout their life cycles",
+      "summary_en": "NIST CSF 2.0 ID.AM-08 — Systems, hardware, software, services, and data are managed throughout their life cycles",
+      "citation": "NIST CSF 2.0 Core subcategory ID.AM-08",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.AM-08",
+        "Category ID.AM",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-im-01",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.IM",
+      "title_es": "ID.IM-01: Improvements are identified from evaluations",
+      "title_en": "ID.IM-01: Improvements are identified from evaluations",
+      "summary_es": "NIST CSF 2.0 ID.IM-01 — Improvements are identified from evaluations",
+      "summary_en": "NIST CSF 2.0 ID.IM-01 — Improvements are identified from evaluations",
+      "citation": "NIST CSF 2.0 Core subcategory ID.IM-01",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.IM-01",
+        "Category ID.IM",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-im-02",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.IM",
+      "title_es": "ID.IM-02: Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties",
+      "title_en": "ID.IM-02: Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties",
+      "summary_es": "NIST CSF 2.0 ID.IM-02 — Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties",
+      "summary_en": "NIST CSF 2.0 ID.IM-02 — Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties",
+      "citation": "NIST CSF 2.0 Core subcategory ID.IM-02",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.IM-02",
+        "Category ID.IM",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-im-03",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.IM",
+      "title_es": "ID.IM-03: Improvements are identified from execution of operational processes, procedures, and activities",
+      "title_en": "ID.IM-03: Improvements are identified from execution of operational processes, procedures, and activities",
+      "summary_es": "NIST CSF 2.0 ID.IM-03 — Improvements are identified from execution of operational processes, procedures, and activities",
+      "summary_en": "NIST CSF 2.0 ID.IM-03 — Improvements are identified from execution of operational processes, procedures, and activities",
+      "citation": "NIST CSF 2.0 Core subcategory ID.IM-03",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.IM-03",
+        "Category ID.IM",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-im-04",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.IM",
+      "title_es": "ID.IM-04: Incident response plans and other cybersecurity plans that affect operations are established, communicated, maintained, and improved",
+      "title_en": "ID.IM-04: Incident response plans and other cybersecurity plans that affect operations are established, communicated, maintained, and improved",
+      "summary_es": "NIST CSF 2.0 ID.IM-04 — Incident response plans and other cybersecurity plans that affect operations are established, communicated, maintained, and improved",
+      "summary_en": "NIST CSF 2.0 ID.IM-04 — Incident response plans and other cybersecurity plans that affect operations are established, communicated, maintained, and improved",
+      "citation": "NIST CSF 2.0 Core subcategory ID.IM-04",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.IM-04",
+        "Category ID.IM",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-ra-01",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.RA",
+      "title_es": "ID.RA-01: Vulnerabilities in assets are identified, validated, and recorded",
+      "title_en": "ID.RA-01: Vulnerabilities in assets are identified, validated, and recorded",
+      "summary_es": "NIST CSF 2.0 ID.RA-01 — Vulnerabilities in assets are identified, validated, and recorded",
+      "summary_en": "NIST CSF 2.0 ID.RA-01 — Vulnerabilities in assets are identified, validated, and recorded",
+      "citation": "NIST CSF 2.0 Core subcategory ID.RA-01",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.RA-01",
+        "Category ID.RA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-ra-02",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.RA",
+      "title_es": "ID.RA-02: Cyber threat intelligence is received from information sharing forums and sources",
+      "title_en": "ID.RA-02: Cyber threat intelligence is received from information sharing forums and sources",
+      "summary_es": "NIST CSF 2.0 ID.RA-02 — Cyber threat intelligence is received from information sharing forums and sources",
+      "summary_en": "NIST CSF 2.0 ID.RA-02 — Cyber threat intelligence is received from information sharing forums and sources",
+      "citation": "NIST CSF 2.0 Core subcategory ID.RA-02",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.RA-02",
+        "Category ID.RA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-ra-03",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.RA",
+      "title_es": "ID.RA-03: Internal and external threats to the organization are identified and recorded",
+      "title_en": "ID.RA-03: Internal and external threats to the organization are identified and recorded",
+      "summary_es": "NIST CSF 2.0 ID.RA-03 — Internal and external threats to the organization are identified and recorded",
+      "summary_en": "NIST CSF 2.0 ID.RA-03 — Internal and external threats to the organization are identified and recorded",
+      "citation": "NIST CSF 2.0 Core subcategory ID.RA-03",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.RA-03",
+        "Category ID.RA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-ra-04",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.RA",
+      "title_es": "ID.RA-04: Potential impacts and likelihoods of threats exploiting vulnerabilities are identified and recorded",
+      "title_en": "ID.RA-04: Potential impacts and likelihoods of threats exploiting vulnerabilities are identified and recorded",
+      "summary_es": "NIST CSF 2.0 ID.RA-04 — Potential impacts and likelihoods of threats exploiting vulnerabilities are identified and recorded",
+      "summary_en": "NIST CSF 2.0 ID.RA-04 — Potential impacts and likelihoods of threats exploiting vulnerabilities are identified and recorded",
+      "citation": "NIST CSF 2.0 Core subcategory ID.RA-04",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.RA-04",
+        "Category ID.RA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-ra-05",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.RA",
+      "title_es": "ID.RA-05: Threats, vulnerabilities, likelihoods, and impacts are used to understand inherent risk and inform risk response prioritization",
+      "title_en": "ID.RA-05: Threats, vulnerabilities, likelihoods, and impacts are used to understand inherent risk and inform risk response prioritization",
+      "summary_es": "NIST CSF 2.0 ID.RA-05 — Threats, vulnerabilities, likelihoods, and impacts are used to understand inherent risk and inform risk response prioritization",
+      "summary_en": "NIST CSF 2.0 ID.RA-05 — Threats, vulnerabilities, likelihoods, and impacts are used to understand inherent risk and inform risk response prioritization",
+      "citation": "NIST CSF 2.0 Core subcategory ID.RA-05",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.RA-05",
+        "Category ID.RA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-ra-06",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.RA",
+      "title_es": "ID.RA-06: Risk responses are chosen, prioritized, planned, tracked, and communicated",
+      "title_en": "ID.RA-06: Risk responses are chosen, prioritized, planned, tracked, and communicated",
+      "summary_es": "NIST CSF 2.0 ID.RA-06 — Risk responses are chosen, prioritized, planned, tracked, and communicated",
+      "summary_en": "NIST CSF 2.0 ID.RA-06 — Risk responses are chosen, prioritized, planned, tracked, and communicated",
+      "citation": "NIST CSF 2.0 Core subcategory ID.RA-06",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.RA-06",
+        "Category ID.RA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-ra-07",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.RA",
+      "title_es": "ID.RA-07: Changes and exceptions are managed, assessed for risk impact, recorded, and tracked",
+      "title_en": "ID.RA-07: Changes and exceptions are managed, assessed for risk impact, recorded, and tracked",
+      "summary_es": "NIST CSF 2.0 ID.RA-07 — Changes and exceptions are managed, assessed for risk impact, recorded, and tracked",
+      "summary_en": "NIST CSF 2.0 ID.RA-07 — Changes and exceptions are managed, assessed for risk impact, recorded, and tracked",
+      "citation": "NIST CSF 2.0 Core subcategory ID.RA-07",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.RA-07",
+        "Category ID.RA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-ra-08",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.RA",
+      "title_es": "ID.RA-08: Processes for receiving, analyzing, and responding to vulnerability disclosures are established",
+      "title_en": "ID.RA-08: Processes for receiving, analyzing, and responding to vulnerability disclosures are established",
+      "summary_es": "NIST CSF 2.0 ID.RA-08 — Processes for receiving, analyzing, and responding to vulnerability disclosures are established",
+      "summary_en": "NIST CSF 2.0 ID.RA-08 — Processes for receiving, analyzing, and responding to vulnerability disclosures are established",
+      "citation": "NIST CSF 2.0 Core subcategory ID.RA-08",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.RA-08",
+        "Category ID.RA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-ra-09",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.RA",
+      "title_es": "ID.RA-09: The authenticity and integrity of hardware and software are assessed prior to acquisition and use",
+      "title_en": "ID.RA-09: The authenticity and integrity of hardware and software are assessed prior to acquisition and use",
+      "summary_es": "NIST CSF 2.0 ID.RA-09 — The authenticity and integrity of hardware and software are assessed prior to acquisition and use",
+      "summary_en": "NIST CSF 2.0 ID.RA-09 — The authenticity and integrity of hardware and software are assessed prior to acquisition and use",
+      "citation": "NIST CSF 2.0 Core subcategory ID.RA-09",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.RA-09",
+        "Category ID.RA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-id-ra-10",
+      "control_id": "nist-csf:identify",
+      "domain": "ID.RA",
+      "title_es": "ID.RA-10: Critical suppliers are assessed prior to acquisition",
+      "title_en": "ID.RA-10: Critical suppliers are assessed prior to acquisition",
+      "summary_es": "NIST CSF 2.0 ID.RA-10 — Critical suppliers are assessed prior to acquisition",
+      "summary_en": "NIST CSF 2.0 ID.RA-10 — Critical suppliers are assessed prior to acquisition",
+      "citation": "NIST CSF 2.0 Core subcategory ID.RA-10",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory ID.RA-10",
+        "Category ID.RA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-aa-01",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.AA",
+      "title_es": "PR.AA-01: Identities and credentials for authorized users, services, and hardware are managed by the organization",
+      "title_en": "PR.AA-01: Identities and credentials for authorized users, services, and hardware are managed by the organization",
+      "summary_es": "NIST CSF 2.0 PR.AA-01 — Identities and credentials for authorized users, services, and hardware are managed by the organization",
+      "summary_en": "NIST CSF 2.0 PR.AA-01 — Identities and credentials for authorized users, services, and hardware are managed by the organization",
+      "citation": "NIST CSF 2.0 Core subcategory PR.AA-01",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.AA-01",
+        "Category PR.AA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-aa-02",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.AA",
+      "title_es": "PR.AA-02: Identities are proofed and bound to credentials based on the context of interactions",
+      "title_en": "PR.AA-02: Identities are proofed and bound to credentials based on the context of interactions",
+      "summary_es": "NIST CSF 2.0 PR.AA-02 — Identities are proofed and bound to credentials based on the context of interactions",
+      "summary_en": "NIST CSF 2.0 PR.AA-02 — Identities are proofed and bound to credentials based on the context of interactions",
+      "citation": "NIST CSF 2.0 Core subcategory PR.AA-02",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.AA-02",
+        "Category PR.AA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-aa-03",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.AA",
+      "title_es": "PR.AA-03: Users, services, and hardware are authenticated",
+      "title_en": "PR.AA-03: Users, services, and hardware are authenticated",
+      "summary_es": "NIST CSF 2.0 PR.AA-03 — Users, services, and hardware are authenticated",
+      "summary_en": "NIST CSF 2.0 PR.AA-03 — Users, services, and hardware are authenticated",
+      "citation": "NIST CSF 2.0 Core subcategory PR.AA-03",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.AA-03",
+        "Category PR.AA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-aa-04",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.AA",
+      "title_es": "PR.AA-04: Identity assertions are protected, conveyed, and verified",
+      "title_en": "PR.AA-04: Identity assertions are protected, conveyed, and verified",
+      "summary_es": "NIST CSF 2.0 PR.AA-04 — Identity assertions are protected, conveyed, and verified",
+      "summary_en": "NIST CSF 2.0 PR.AA-04 — Identity assertions are protected, conveyed, and verified",
+      "citation": "NIST CSF 2.0 Core subcategory PR.AA-04",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.AA-04",
+        "Category PR.AA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-aa-05",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.AA",
+      "title_es": "PR.AA-05: Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and se...",
+      "title_en": "PR.AA-05: Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and se...",
+      "summary_es": "NIST CSF 2.0 PR.AA-05 — Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",
+      "summary_en": "NIST CSF 2.0 PR.AA-05 — Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",
+      "citation": "NIST CSF 2.0 Core subcategory PR.AA-05",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.AA-05",
+        "Category PR.AA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-aa-06",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.AA",
+      "title_es": "PR.AA-06: Physical access to assets is managed, monitored, and enforced commensurate with risk",
+      "title_en": "PR.AA-06: Physical access to assets is managed, monitored, and enforced commensurate with risk",
+      "summary_es": "NIST CSF 2.0 PR.AA-06 — Physical access to assets is managed, monitored, and enforced commensurate with risk",
+      "summary_en": "NIST CSF 2.0 PR.AA-06 — Physical access to assets is managed, monitored, and enforced commensurate with risk",
+      "citation": "NIST CSF 2.0 Core subcategory PR.AA-06",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.AA-06",
+        "Category PR.AA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-at-01",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.AT",
+      "title_es": "PR.AT-01: Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind",
+      "title_en": "PR.AT-01: Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind",
+      "summary_es": "NIST CSF 2.0 PR.AT-01 — Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 PR.AT-01 — Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory PR.AT-01",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory PR.AT-01",
+        "Category PR.AT",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-at-02",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.AT",
+      "title_es": "PR.AT-02: Individuals in specialized roles are provided with awareness and training so that they possess the knowledge and skills to perform relevant tasks with cybersecurity ri...",
+      "title_en": "PR.AT-02: Individuals in specialized roles are provided with awareness and training so that they possess the knowledge and skills to perform relevant tasks with cybersecurity ri...",
+      "summary_es": "NIST CSF 2.0 PR.AT-02 — Individuals in specialized roles are provided with awareness and training so that they possess the knowledge and skills to perform relevant tasks with cybersecurity risks in mind (puede ser mayormente documental; buscar señal técnica).",
+      "summary_en": "NIST CSF 2.0 PR.AT-02 — Individuals in specialized roles are provided with awareness and training so that they possess the knowledge and skills to perform relevant tasks with cybersecurity risks in mind (may be mostly documentary; look for technical signals).",
+      "citation": "NIST CSF 2.0 Core subcategory PR.AT-02",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Subcategory PR.AT-02",
+        "Category PR.AT",
+        "Documentary evidence acceptable if no code/infra signal"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-ds-01",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.DS",
+      "title_es": "PR.DS-01: The confidentiality, integrity, and availability of data-at-rest are protected",
+      "title_en": "PR.DS-01: The confidentiality, integrity, and availability of data-at-rest are protected",
+      "summary_es": "NIST CSF 2.0 PR.DS-01 — The confidentiality, integrity, and availability of data-at-rest are protected",
+      "summary_en": "NIST CSF 2.0 PR.DS-01 — The confidentiality, integrity, and availability of data-at-rest are protected",
+      "citation": "NIST CSF 2.0 Core subcategory PR.DS-01",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.DS-01",
+        "Category PR.DS",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-ds-02",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.DS",
+      "title_es": "PR.DS-02: The confidentiality, integrity, and availability of data-in-transit are protected",
+      "title_en": "PR.DS-02: The confidentiality, integrity, and availability of data-in-transit are protected",
+      "summary_es": "NIST CSF 2.0 PR.DS-02 — The confidentiality, integrity, and availability of data-in-transit are protected",
+      "summary_en": "NIST CSF 2.0 PR.DS-02 — The confidentiality, integrity, and availability of data-in-transit are protected",
+      "citation": "NIST CSF 2.0 Core subcategory PR.DS-02",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.DS-02",
+        "Category PR.DS",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-ds-10",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.DS",
+      "title_es": "PR.DS-10: The confidentiality, integrity, and availability of data-in-use are protected",
+      "title_en": "PR.DS-10: The confidentiality, integrity, and availability of data-in-use are protected",
+      "summary_es": "NIST CSF 2.0 PR.DS-10 — The confidentiality, integrity, and availability of data-in-use are protected",
+      "summary_en": "NIST CSF 2.0 PR.DS-10 — The confidentiality, integrity, and availability of data-in-use are protected",
+      "citation": "NIST CSF 2.0 Core subcategory PR.DS-10",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.DS-10",
+        "Category PR.DS",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-ds-11",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.DS",
+      "title_es": "PR.DS-11: Backups of data are created, protected, maintained, and tested",
+      "title_en": "PR.DS-11: Backups of data are created, protected, maintained, and tested",
+      "summary_es": "NIST CSF 2.0 PR.DS-11 — Backups of data are created, protected, maintained, and tested",
+      "summary_en": "NIST CSF 2.0 PR.DS-11 — Backups of data are created, protected, maintained, and tested",
+      "citation": "NIST CSF 2.0 Core subcategory PR.DS-11",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.DS-11",
+        "Category PR.DS",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-ir-01",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.IR",
+      "title_es": "PR.IR-01: Networks and environments are protected from unauthorized logical access and usage",
+      "title_en": "PR.IR-01: Networks and environments are protected from unauthorized logical access and usage",
+      "summary_es": "NIST CSF 2.0 PR.IR-01 — Networks and environments are protected from unauthorized logical access and usage",
+      "summary_en": "NIST CSF 2.0 PR.IR-01 — Networks and environments are protected from unauthorized logical access and usage",
+      "citation": "NIST CSF 2.0 Core subcategory PR.IR-01",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.IR-01",
+        "Category PR.IR",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-ir-02",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.IR",
+      "title_es": "PR.IR-02: The organization's technology assets are protected from environmental threats",
+      "title_en": "PR.IR-02: The organization's technology assets are protected from environmental threats",
+      "summary_es": "NIST CSF 2.0 PR.IR-02 — The organization's technology assets are protected from environmental threats",
+      "summary_en": "NIST CSF 2.0 PR.IR-02 — The organization's technology assets are protected from environmental threats",
+      "citation": "NIST CSF 2.0 Core subcategory PR.IR-02",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.IR-02",
+        "Category PR.IR",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-ir-03",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.IR",
+      "title_es": "PR.IR-03: Mechanisms are implemented to achieve resilience requirements in normal and adverse situations",
+      "title_en": "PR.IR-03: Mechanisms are implemented to achieve resilience requirements in normal and adverse situations",
+      "summary_es": "NIST CSF 2.0 PR.IR-03 — Mechanisms are implemented to achieve resilience requirements in normal and adverse situations",
+      "summary_en": "NIST CSF 2.0 PR.IR-03 — Mechanisms are implemented to achieve resilience requirements in normal and adverse situations",
+      "citation": "NIST CSF 2.0 Core subcategory PR.IR-03",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.IR-03",
+        "Category PR.IR",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-ir-04",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.IR",
+      "title_es": "PR.IR-04: Adequate resource capacity to ensure availability is maintained",
+      "title_en": "PR.IR-04: Adequate resource capacity to ensure availability is maintained",
+      "summary_es": "NIST CSF 2.0 PR.IR-04 — Adequate resource capacity to ensure availability is maintained",
+      "summary_en": "NIST CSF 2.0 PR.IR-04 — Adequate resource capacity to ensure availability is maintained",
+      "citation": "NIST CSF 2.0 Core subcategory PR.IR-04",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.IR-04",
+        "Category PR.IR",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-ps-01",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.PS",
+      "title_es": "PR.PS-01: Configuration management practices are established and applied",
+      "title_en": "PR.PS-01: Configuration management practices are established and applied",
+      "summary_es": "NIST CSF 2.0 PR.PS-01 — Configuration management practices are established and applied",
+      "summary_en": "NIST CSF 2.0 PR.PS-01 — Configuration management practices are established and applied",
+      "citation": "NIST CSF 2.0 Core subcategory PR.PS-01",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PS-01",
+        "Category PR.PS",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-ps-02",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.PS",
+      "title_es": "PR.PS-02: Software is maintained, replaced, and removed commensurate with risk",
+      "title_en": "PR.PS-02: Software is maintained, replaced, and removed commensurate with risk",
+      "summary_es": "NIST CSF 2.0 PR.PS-02 — Software is maintained, replaced, and removed commensurate with risk",
+      "summary_en": "NIST CSF 2.0 PR.PS-02 — Software is maintained, replaced, and removed commensurate with risk",
+      "citation": "NIST CSF 2.0 Core subcategory PR.PS-02",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PS-02",
+        "Category PR.PS",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-ps-03",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.PS",
+      "title_es": "PR.PS-03: Hardware is maintained, replaced, and removed commensurate with risk",
+      "title_en": "PR.PS-03: Hardware is maintained, replaced, and removed commensurate with risk",
+      "summary_es": "NIST CSF 2.0 PR.PS-03 — Hardware is maintained, replaced, and removed commensurate with risk",
+      "summary_en": "NIST CSF 2.0 PR.PS-03 — Hardware is maintained, replaced, and removed commensurate with risk",
+      "citation": "NIST CSF 2.0 Core subcategory PR.PS-03",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PS-03",
+        "Category PR.PS",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-ps-04",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.PS",
+      "title_es": "PR.PS-04: Log records are generated and made available for continuous monitoring",
+      "title_en": "PR.PS-04: Log records are generated and made available for continuous monitoring",
+      "summary_es": "NIST CSF 2.0 PR.PS-04 — Log records are generated and made available for continuous monitoring",
+      "summary_en": "NIST CSF 2.0 PR.PS-04 — Log records are generated and made available for continuous monitoring",
+      "citation": "NIST CSF 2.0 Core subcategory PR.PS-04",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PS-04",
+        "Category PR.PS",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-ps-05",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.PS",
+      "title_es": "PR.PS-05: Installation and execution of unauthorized software are prevented",
+      "title_en": "PR.PS-05: Installation and execution of unauthorized software are prevented",
+      "summary_es": "NIST CSF 2.0 PR.PS-05 — Installation and execution of unauthorized software are prevented",
+      "summary_en": "NIST CSF 2.0 PR.PS-05 — Installation and execution of unauthorized software are prevented",
+      "citation": "NIST CSF 2.0 Core subcategory PR.PS-05",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PS-05",
+        "Category PR.PS",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-pr-ps-06",
+      "control_id": "nist-csf:protect",
+      "domain": "PR.PS",
+      "title_es": "PR.PS-06: Secure software development practices are integrated, and their performance is monitored throughout the software development life cycle",
+      "title_en": "PR.PS-06: Secure software development practices are integrated, and their performance is monitored throughout the software development life cycle",
+      "summary_es": "NIST CSF 2.0 PR.PS-06 — Secure software development practices are integrated, and their performance is monitored throughout the software development life cycle",
+      "summary_en": "NIST CSF 2.0 PR.PS-06 — Secure software development practices are integrated, and their performance is monitored throughout the software development life cycle",
+      "citation": "NIST CSF 2.0 Core subcategory PR.PS-06",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory PR.PS-06",
+        "Category PR.PS",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rc-co-03",
+      "control_id": "nist-csf:recover",
+      "domain": "RC.CO",
+      "title_es": "RC.CO-03: Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders",
+      "title_en": "RC.CO-03: Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders",
+      "summary_es": "NIST CSF 2.0 RC.CO-03 — Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders",
+      "summary_en": "NIST CSF 2.0 RC.CO-03 — Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders",
+      "citation": "NIST CSF 2.0 Core subcategory RC.CO-03",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RC.CO-03",
+        "Category RC.CO",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rc-co-04",
+      "control_id": "nist-csf:recover",
+      "domain": "RC.CO",
+      "title_es": "RC.CO-04: Public updates on incident recovery are shared using approved methods and messaging",
+      "title_en": "RC.CO-04: Public updates on incident recovery are shared using approved methods and messaging",
+      "summary_es": "NIST CSF 2.0 RC.CO-04 — Public updates on incident recovery are shared using approved methods and messaging",
+      "summary_en": "NIST CSF 2.0 RC.CO-04 — Public updates on incident recovery are shared using approved methods and messaging",
+      "citation": "NIST CSF 2.0 Core subcategory RC.CO-04",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RC.CO-04",
+        "Category RC.CO",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rc-rp-01",
+      "control_id": "nist-csf:recover",
+      "domain": "RC.RP",
+      "title_es": "RC.RP-01: The recovery portion of the incident response plan is executed once initiated from the incident response process",
+      "title_en": "RC.RP-01: The recovery portion of the incident response plan is executed once initiated from the incident response process",
+      "summary_es": "NIST CSF 2.0 RC.RP-01 — The recovery portion of the incident response plan is executed once initiated from the incident response process",
+      "summary_en": "NIST CSF 2.0 RC.RP-01 — The recovery portion of the incident response plan is executed once initiated from the incident response process",
+      "citation": "NIST CSF 2.0 Core subcategory RC.RP-01",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RC.RP-01",
+        "Category RC.RP",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rc-rp-02",
+      "control_id": "nist-csf:recover",
+      "domain": "RC.RP",
+      "title_es": "RC.RP-02: Recovery actions are selected, scoped, prioritized, and performed",
+      "title_en": "RC.RP-02: Recovery actions are selected, scoped, prioritized, and performed",
+      "summary_es": "NIST CSF 2.0 RC.RP-02 — Recovery actions are selected, scoped, prioritized, and performed",
+      "summary_en": "NIST CSF 2.0 RC.RP-02 — Recovery actions are selected, scoped, prioritized, and performed",
+      "citation": "NIST CSF 2.0 Core subcategory RC.RP-02",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RC.RP-02",
+        "Category RC.RP",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rc-rp-03",
+      "control_id": "nist-csf:recover",
+      "domain": "RC.RP",
+      "title_es": "RC.RP-03: The integrity of backups and other restoration assets is verified before using them for restoration",
+      "title_en": "RC.RP-03: The integrity of backups and other restoration assets is verified before using them for restoration",
+      "summary_es": "NIST CSF 2.0 RC.RP-03 — The integrity of backups and other restoration assets is verified before using them for restoration",
+      "summary_en": "NIST CSF 2.0 RC.RP-03 — The integrity of backups and other restoration assets is verified before using them for restoration",
+      "citation": "NIST CSF 2.0 Core subcategory RC.RP-03",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RC.RP-03",
+        "Category RC.RP",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rc-rp-04",
+      "control_id": "nist-csf:recover",
+      "domain": "RC.RP",
+      "title_es": "RC.RP-04: Critical mission functions and cybersecurity risk management are considered to establish post-incident operational norms",
+      "title_en": "RC.RP-04: Critical mission functions and cybersecurity risk management are considered to establish post-incident operational norms",
+      "summary_es": "NIST CSF 2.0 RC.RP-04 — Critical mission functions and cybersecurity risk management are considered to establish post-incident operational norms",
+      "summary_en": "NIST CSF 2.0 RC.RP-04 — Critical mission functions and cybersecurity risk management are considered to establish post-incident operational norms",
+      "citation": "NIST CSF 2.0 Core subcategory RC.RP-04",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RC.RP-04",
+        "Category RC.RP",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rc-rp-05",
+      "control_id": "nist-csf:recover",
+      "domain": "RC.RP",
+      "title_es": "RC.RP-05: The integrity of restored assets is verified, systems and services are restored, and normal operating status is confirmed",
+      "title_en": "RC.RP-05: The integrity of restored assets is verified, systems and services are restored, and normal operating status is confirmed",
+      "summary_es": "NIST CSF 2.0 RC.RP-05 — The integrity of restored assets is verified, systems and services are restored, and normal operating status is confirmed",
+      "summary_en": "NIST CSF 2.0 RC.RP-05 — The integrity of restored assets is verified, systems and services are restored, and normal operating status is confirmed",
+      "citation": "NIST CSF 2.0 Core subcategory RC.RP-05",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RC.RP-05",
+        "Category RC.RP",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rc-rp-06",
+      "control_id": "nist-csf:recover",
+      "domain": "RC.RP",
+      "title_es": "RC.RP-06: The end of incident recovery is declared based on criteria, and incident-related documentation is completed",
+      "title_en": "RC.RP-06: The end of incident recovery is declared based on criteria, and incident-related documentation is completed",
+      "summary_es": "NIST CSF 2.0 RC.RP-06 — The end of incident recovery is declared based on criteria, and incident-related documentation is completed",
+      "summary_en": "NIST CSF 2.0 RC.RP-06 — The end of incident recovery is declared based on criteria, and incident-related documentation is completed",
+      "citation": "NIST CSF 2.0 Core subcategory RC.RP-06",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RC.RP-06",
+        "Category RC.RP",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rs-an-03",
+      "control_id": "nist-csf:respond",
+      "domain": "RS.AN",
+      "title_es": "RS.AN-03: Analysis is performed to establish what has taken place during an incident and the root cause of the incident",
+      "title_en": "RS.AN-03: Analysis is performed to establish what has taken place during an incident and the root cause of the incident",
+      "summary_es": "NIST CSF 2.0 RS.AN-03 — Analysis is performed to establish what has taken place during an incident and the root cause of the incident",
+      "summary_en": "NIST CSF 2.0 RS.AN-03 — Analysis is performed to establish what has taken place during an incident and the root cause of the incident",
+      "citation": "NIST CSF 2.0 Core subcategory RS.AN-03",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RS.AN-03",
+        "Category RS.AN",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rs-an-06",
+      "control_id": "nist-csf:respond",
+      "domain": "RS.AN",
+      "title_es": "RS.AN-06: Actions performed during an investigation are recorded, and the records' integrity and provenance are preserved",
+      "title_en": "RS.AN-06: Actions performed during an investigation are recorded, and the records' integrity and provenance are preserved",
+      "summary_es": "NIST CSF 2.0 RS.AN-06 — Actions performed during an investigation are recorded, and the records' integrity and provenance are preserved",
+      "summary_en": "NIST CSF 2.0 RS.AN-06 — Actions performed during an investigation are recorded, and the records' integrity and provenance are preserved",
+      "citation": "NIST CSF 2.0 Core subcategory RS.AN-06",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RS.AN-06",
+        "Category RS.AN",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rs-an-07",
+      "control_id": "nist-csf:respond",
+      "domain": "RS.AN",
+      "title_es": "RS.AN-07: Incident data and metadata are collected, and their integrity and provenance are preserved",
+      "title_en": "RS.AN-07: Incident data and metadata are collected, and their integrity and provenance are preserved",
+      "summary_es": "NIST CSF 2.0 RS.AN-07 — Incident data and metadata are collected, and their integrity and provenance are preserved",
+      "summary_en": "NIST CSF 2.0 RS.AN-07 — Incident data and metadata are collected, and their integrity and provenance are preserved",
+      "citation": "NIST CSF 2.0 Core subcategory RS.AN-07",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RS.AN-07",
+        "Category RS.AN",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rs-an-08",
+      "control_id": "nist-csf:respond",
+      "domain": "RS.AN",
+      "title_es": "RS.AN-08: An incident's magnitude is estimated and validated",
+      "title_en": "RS.AN-08: An incident's magnitude is estimated and validated",
+      "summary_es": "NIST CSF 2.0 RS.AN-08 — An incident's magnitude is estimated and validated",
+      "summary_en": "NIST CSF 2.0 RS.AN-08 — An incident's magnitude is estimated and validated",
+      "citation": "NIST CSF 2.0 Core subcategory RS.AN-08",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RS.AN-08",
+        "Category RS.AN",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rs-co-02",
+      "control_id": "nist-csf:respond",
+      "domain": "RS.CO",
+      "title_es": "RS.CO-02: Internal and external stakeholders are notified of incidents",
+      "title_en": "RS.CO-02: Internal and external stakeholders are notified of incidents",
+      "summary_es": "NIST CSF 2.0 RS.CO-02 — Internal and external stakeholders are notified of incidents",
+      "summary_en": "NIST CSF 2.0 RS.CO-02 — Internal and external stakeholders are notified of incidents",
+      "citation": "NIST CSF 2.0 Core subcategory RS.CO-02",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RS.CO-02",
+        "Category RS.CO",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rs-co-03",
+      "control_id": "nist-csf:respond",
+      "domain": "RS.CO",
+      "title_es": "RS.CO-03: Information is shared with designated internal and external stakeholders",
+      "title_en": "RS.CO-03: Information is shared with designated internal and external stakeholders",
+      "summary_es": "NIST CSF 2.0 RS.CO-03 — Information is shared with designated internal and external stakeholders",
+      "summary_en": "NIST CSF 2.0 RS.CO-03 — Information is shared with designated internal and external stakeholders",
+      "citation": "NIST CSF 2.0 Core subcategory RS.CO-03",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RS.CO-03",
+        "Category RS.CO",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rs-ma-01",
+      "control_id": "nist-csf:respond",
+      "domain": "RS.MA",
+      "title_es": "RS.MA-01: The incident response plan is executed in coordination with relevant third parties once an incident is declared",
+      "title_en": "RS.MA-01: The incident response plan is executed in coordination with relevant third parties once an incident is declared",
+      "summary_es": "NIST CSF 2.0 RS.MA-01 — The incident response plan is executed in coordination with relevant third parties once an incident is declared",
+      "summary_en": "NIST CSF 2.0 RS.MA-01 — The incident response plan is executed in coordination with relevant third parties once an incident is declared",
+      "citation": "NIST CSF 2.0 Core subcategory RS.MA-01",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RS.MA-01",
+        "Category RS.MA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rs-ma-02",
+      "control_id": "nist-csf:respond",
+      "domain": "RS.MA",
+      "title_es": "RS.MA-02: Incident reports are triaged and validated",
+      "title_en": "RS.MA-02: Incident reports are triaged and validated",
+      "summary_es": "NIST CSF 2.0 RS.MA-02 — Incident reports are triaged and validated",
+      "summary_en": "NIST CSF 2.0 RS.MA-02 — Incident reports are triaged and validated",
+      "citation": "NIST CSF 2.0 Core subcategory RS.MA-02",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RS.MA-02",
+        "Category RS.MA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rs-ma-03",
+      "control_id": "nist-csf:respond",
+      "domain": "RS.MA",
+      "title_es": "RS.MA-03: Incidents are categorized and prioritized",
+      "title_en": "RS.MA-03: Incidents are categorized and prioritized",
+      "summary_es": "NIST CSF 2.0 RS.MA-03 — Incidents are categorized and prioritized",
+      "summary_en": "NIST CSF 2.0 RS.MA-03 — Incidents are categorized and prioritized",
+      "citation": "NIST CSF 2.0 Core subcategory RS.MA-03",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RS.MA-03",
+        "Category RS.MA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rs-ma-04",
+      "control_id": "nist-csf:respond",
+      "domain": "RS.MA",
+      "title_es": "RS.MA-04: Incidents are escalated or elevated as needed",
+      "title_en": "RS.MA-04: Incidents are escalated or elevated as needed",
+      "summary_es": "NIST CSF 2.0 RS.MA-04 — Incidents are escalated or elevated as needed",
+      "summary_en": "NIST CSF 2.0 RS.MA-04 — Incidents are escalated or elevated as needed",
+      "citation": "NIST CSF 2.0 Core subcategory RS.MA-04",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RS.MA-04",
+        "Category RS.MA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rs-ma-05",
+      "control_id": "nist-csf:respond",
+      "domain": "RS.MA",
+      "title_es": "RS.MA-05: The criteria for initiating incident recovery are applied",
+      "title_en": "RS.MA-05: The criteria for initiating incident recovery are applied",
+      "summary_es": "NIST CSF 2.0 RS.MA-05 — The criteria for initiating incident recovery are applied",
+      "summary_en": "NIST CSF 2.0 RS.MA-05 — The criteria for initiating incident recovery are applied",
+      "citation": "NIST CSF 2.0 Core subcategory RS.MA-05",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RS.MA-05",
+        "Category RS.MA",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rs-mi-01",
+      "control_id": "nist-csf:respond",
+      "domain": "RS.MI",
+      "title_es": "RS.MI-01: Incidents are contained",
+      "title_en": "RS.MI-01: Incidents are contained",
+      "summary_es": "NIST CSF 2.0 RS.MI-01 — Incidents are contained",
+      "summary_en": "NIST CSF 2.0 RS.MI-01 — Incidents are contained",
+      "citation": "NIST CSF 2.0 Core subcategory RS.MI-01",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RS.MI-01",
+        "Category RS.MI",
+        "Code/infra/config evidence preferred"
+      ]
+    },
+    {
+      "id": "nist-csf-tc-rs-mi-02",
+      "control_id": "nist-csf:respond",
+      "domain": "RS.MI",
+      "title_es": "RS.MI-02: Incidents are eradicated",
+      "title_en": "RS.MI-02: Incidents are eradicated",
+      "summary_es": "NIST CSF 2.0 RS.MI-02 — Incidents are eradicated",
+      "summary_en": "NIST CSF 2.0 RS.MI-02 — Incidents are eradicated",
+      "citation": "NIST CSF 2.0 Core subcategory RS.MI-02",
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Subcategory RS.MI-02",
+        "Category RS.MI",
+        "Code/infra/config evidence preferred"
       ]
     }
   ],
@@ -1091,5 +2180,5 @@
       "citation": "https://www.nist.gov/cyberframework"
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point technical readiness only against NIST CSF 2.0 themes. This engine does not issue NIST certificates, CSF Profiles, or Implementation Tiers. Verify against official NIST CSF 2.0 Core text."
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point 1:1 against NIST CSF 2.0 Core subcategories. This engine does not issue NIST certificates, Profiles, or Implementation Tiers."
 }

@@ -1,997 +1,1248 @@
 {
   "id": "soc2-tsc",
   "display_name": "SOC 2 Trust Services Criteria (AICPA)",
-  "user_label_es": "SOC 2 (Trust Services Criteria / AICPA) — readiness técnica; no es un informe SOC firmado",
-  "user_label_en": "SOC 2 Trust Services Criteria (AICPA) — technical readiness; not a signed SOC report",
+  "user_label_es": "SOC 2 TSC — criterios 1:1 (no es informe SOC)",
+  "user_label_en": "SOC 2 TSC — criteria 1:1 (not a SOC report)",
   "type": "guidance",
   "canonical_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
-  "citation": "AICPA Trust Services Criteria (2017 with revised Points of Focus 2022) — verify official AICPA text (link_only)",
+  "citation": "AICPA TSC — 1:1 criteria IDs/titles (link_only); not a SOC 2 report",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source": "standards_body",
   "baseline": false,
-  "version": "research-v3-tech-scope-point-by-point-tsc2017",
+  "version": "research-v4-1to1-tsc2017",
   "version_check_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
   "tech_scope": true,
   "report_mode": "point_by_point",
-  "applicability": "Alcance técnico: verificación punto a punto de señales ingenieriles alineadas a temas públicos de los Trust Services Criteria (énfasis CC6–CC9, Availability A1, Confidentiality C1, Processing Integrity PI1 y Privacy P técnico). No produce informe SOC 2 Type I/II ni attestation de CPA. Texto AICPA es link_only — verificar criterios y Points of Focus oficiales. Fuera de alcance: CC1–CC5 COSO documentales, controles físicos de sitio, management assertion, carta de representación y trabajo del auditor independiente.",
+  "applicability": "Alcance 1:1: un tech_check por criterio TSC publicado en el catálogo del módulo (62 criterios: CC1–CC9, A1, C1, PI1, P). CC1–CC5 son mayormente COSO/documentales. No produce Type I/II. Texto AICPA link_only. Verificar Points of Focus oficiales.",
   "controls": [
     {
       "id": "soc2:cc6",
       "title": "CC6 Logical access",
-      "summary": "Logical access, credentials, boundary and crypto (legacy id soc2:cc6)."
+      "summary": "AICPA TSC CC6 Logical access."
     },
     {
       "id": "soc2:cc7",
       "title": "CC7 System operations",
-      "summary": "Monitoring, vulnerability detection, incident detection/response."
+      "summary": "AICPA TSC CC7 System operations."
     },
     {
       "id": "soc2:cc8",
       "title": "CC8 Change management",
-      "summary": "Change control, env separation, IaC and supply chain."
+      "summary": "AICPA TSC CC8 Change management."
     },
     {
       "id": "soc2:cc9",
       "title": "CC9 Risk mitigation",
-      "summary": "Vendor technical risk and disruption mitigation."
+      "summary": "AICPA TSC CC9 Risk mitigation."
+    },
+    {
+      "id": "soc2:cc1",
+      "title": "CC1 Control environment",
+      "summary": "AICPA TSC CC1 Control environment."
+    },
+    {
+      "id": "soc2:cc2",
+      "title": "CC2 Communication and information",
+      "summary": "AICPA TSC CC2 Communication and information."
+    },
+    {
+      "id": "soc2:cc3",
+      "title": "CC3 Risk assessment",
+      "summary": "AICPA TSC CC3 Risk assessment."
+    },
+    {
+      "id": "soc2:cc4",
+      "title": "CC4 Monitoring activities",
+      "summary": "AICPA TSC CC4 Monitoring activities."
+    },
+    {
+      "id": "soc2:cc5",
+      "title": "CC5 Control activities",
+      "summary": "AICPA TSC CC5 Control activities."
     },
     {
       "id": "soc2:a1",
       "title": "A1 Availability",
-      "summary": "Capacity, backup, recovery and availability SLOs."
+      "summary": "AICPA TSC A1 Availability."
     },
     {
       "id": "soc2:c1",
       "title": "C1 Confidentiality",
-      "summary": "Confidential data inventory, access and disposal."
+      "summary": "AICPA TSC C1 Confidentiality."
     },
     {
       "id": "soc2:pi1",
       "title": "PI1 Processing integrity",
-      "summary": "Input/processing/output integrity and authorized processing."
+      "summary": "AICPA TSC PI1 Processing integrity."
     },
     {
       "id": "soc2:privacy",
-      "title": "Privacy (P) tech",
-      "summary": "Technical privacy signals when Privacy category is in scope."
+      "title": "Privacy (P) criteria",
+      "summary": "AICPA TSC Privacy (P) criteria."
     }
   ],
   "tech_checks": [
     {
-      "id": "soc2-tc-01-identity-lifecycle",
-      "control_id": "soc2:cc6",
-      "domain": "access",
-      "title_es": "Ciclo de vida de identidades / altas-bajas",
-      "title_en": "Identity lifecycle / joiner-mover-leaver",
-      "summary_es": "Altas, cambios y bajas de cuentas auditables; offboarding revoca acceso a sistemas en alcance.",
-      "summary_en": "Joiner/mover/leaver accounts auditable; offboarding revokes access to in-scope systems.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "id": "soc2-tc-a1-1",
+      "control_id": "soc2:a1",
+      "domain": "a1",
+      "title_es": "A1.1: Maintains, monitors and evaluates current processing capacity and use of system components",
+      "title_en": "A1.1: Maintains, monitors and evaluates current processing capacity and use of system components",
+      "summary_es": "AICPA TSC A1.1 — Maintains, monitors and evaluates current processing capacity and use of system components",
+      "summary_en": "AICPA TSC A1.1 — Maintains, monitors and evaluates current processing capacity and use of system components",
+      "citation": "AICPA Trust Services Criteria A1.1 — verify official AICPA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "IdP provisioning",
-        "Deprovision on exit",
-        "No orphan accounts"
+        "Criterion A1.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-02-mfa-privileged-access",
-      "control_id": "soc2:cc6",
-      "domain": "access",
-      "title_es": "MFA / autenticación reforzada en acceso privilegiado",
-      "title_en": "MFA / strong auth for privileged access",
-      "summary_es": "Consolas admin, VPN y accesos a datos sensibles requieren MFA o equivalente.",
-      "summary_en": "Admin consoles, VPN and sensitive-data access require MFA or equivalent.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "IdP MFA",
-        "Cloud console MFA",
-        "Break-glass MFA"
-      ]
-    },
-    {
-      "id": "soc2-tc-03-rbac-least-privilege",
-      "control_id": "soc2:cc6",
-      "domain": "access",
-      "title_es": "RBAC / mínimo privilegio",
-      "title_en": "RBAC / least privilege",
-      "summary_es": "Roles de aplicación e infra con alcance mínimo; sin permisos wildcard innecesarios.",
-      "summary_en": "App and infra roles with minimal scope; no unnecessary wildcard permissions.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "id": "soc2-tc-a1-2",
+      "control_id": "soc2:a1",
+      "domain": "a1",
+      "title_es": "A1.2: Environmental protections, software, data backup and recovery infrastructure",
+      "title_en": "A1.2: Environmental protections, software, data backup and recovery infrastructure",
+      "summary_es": "AICPA TSC A1.2 — Environmental protections, software, data backup and recovery infrastructure",
+      "summary_en": "AICPA TSC A1.2 — Environmental protections, software, data backup and recovery infrastructure",
+      "citation": "AICPA Trust Services Criteria A1.2 — verify official AICPA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Scoped IAM",
-        "Role reviews as code",
-        "Deny-by-default"
+        "Criterion A1.2",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-04-privileged-access-management",
-      "control_id": "soc2:cc6",
-      "domain": "access",
-      "title_es": "Gestión de acceso privilegiado",
-      "title_en": "Privileged access management",
-      "summary_es": "Cuentas admin separadas, just-in-time o vaulted; sin shared root permanente.",
-      "summary_en": "Separate admin accounts, JIT or vaulted; no standing shared root.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "PAM/JIT",
-        "Vaulted credentials",
-        "Named admins"
-      ]
-    },
-    {
-      "id": "soc2-tc-05-session-timeout-lockout",
-      "control_id": "soc2:cc6",
-      "domain": "access",
-      "title_es": "Timeout / bloqueo de sesión",
-      "title_en": "Session timeout / lockout",
-      "summary_es": "Sesiones de sistemas en alcance con timeout e idle lock configurados.",
-      "summary_en": "In-scope system sessions with timeout and idle lock configured.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "IdP session TTL",
-        "Console idle timeout",
-        "App session expiry"
-      ]
-    },
-    {
-      "id": "soc2-tc-06-remote-access-controls",
-      "control_id": "soc2:cc6",
-      "domain": "access",
-      "title_es": "Controles de acceso remoto",
-      "title_en": "Remote access controls",
-      "summary_es": "Acceso remoto a la frontera del sistema autenticado y restringido (VPN/ZTNA).",
-      "summary_en": "Remote access to system boundary authenticated and restricted (VPN/ZTNA).",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "VPN/ZTNA",
-        "Device posture",
-        "IP allowlists where used"
-      ]
-    },
-    {
-      "id": "soc2-tc-07-boundary-protection",
-      "control_id": "soc2:cc6",
-      "domain": "access",
-      "title_es": "Protección de frontera / exposición",
-      "title_en": "Boundary protection / exposure",
-      "summary_es": "Servicios expuestos limitados; WAF/SG/ACL en bordes; sin puertos admin públicos.",
-      "summary_en": "Limited exposed services; WAF/SG/ACL at edges; no public admin ports.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Security groups",
-        "WAF",
-        "No 22/3389 public"
-      ]
-    },
-    {
-      "id": "soc2-tc-08-encryption-in-transit",
-      "control_id": "soc2:cc6",
-      "domain": "access",
-      "title_es": "Cifrado en tránsito",
-      "title_en": "Encryption in transit",
-      "summary_es": "TLS en bordes y hacia backends que manejan información protegida.",
-      "summary_en": "TLS at edges and toward backends handling protected information.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "id": "soc2-tc-a1-3",
+      "control_id": "soc2:a1",
+      "domain": "a1",
+      "title_es": "A1.3: Tests recovery plan procedures",
+      "title_en": "A1.3: Tests recovery plan procedures",
+      "summary_es": "AICPA TSC A1.3 — Tests recovery plan procedures",
+      "summary_en": "AICPA TSC A1.3 — Tests recovery plan procedures",
+      "citation": "AICPA Trust Services Criteria A1.3 — verify official AICPA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "HTTPS only",
-        "mTLS internal",
-        "TLS policy"
+        "Criterion A1.3",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-09-encryption-at-rest",
-      "control_id": "soc2:cc6",
-      "domain": "access",
-      "title_es": "Cifrado en reposo",
-      "title_en": "Encryption at rest",
-      "summary_es": "Stores con datos en alcance cifrados en reposo (gestionado o CMEK).",
-      "summary_en": "In-scope stores encrypted at rest (managed or CMEK).",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Volume encryption",
-        "CMEK",
-        "Encrypted object storage"
-      ]
-    },
-    {
-      "id": "soc2-tc-10-data-transmission-controls",
-      "control_id": "soc2:cc6",
-      "domain": "access",
-      "title_es": "Controles de transmisión / movimiento de datos",
-      "title_en": "Data transmission / movement controls",
-      "summary_es": "Exportaciones, sync y egress de datos sensibles autenticados y auditados.",
-      "summary_en": "Exports, sync and egress of sensitive data authenticated and audited.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Signed URLs TTL",
-        "Egress allowlist",
-        "Transfer audit"
-      ]
-    },
-    {
-      "id": "soc2-tc-11-malware-unauthorized-software",
-      "control_id": "soc2:cc6",
-      "domain": "malware",
-      "title_es": "Prevención de malware / software no autorizado",
-      "title_en": "Malware / unauthorized software prevention",
-      "summary_es": "Controles técnicos contra malware e instalación no autorizada en hosts en alcance.",
-      "summary_en": "Technical controls against malware and unauthorized installs on in-scope hosts.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "EDR/AV",
-        "Image hardening",
-        "Allowlisted packages"
-      ]
-    },
-    {
-      "id": "soc2-tc-12-credentials-secret-management",
-      "control_id": "soc2:cc6",
-      "domain": "secrets",
-      "title_es": "Gestión de credenciales / secretos",
-      "title_en": "Credential / secret management",
-      "summary_es": "Secretos fuera del código; rotación; sin credenciales embebidas en imágenes.",
-      "summary_en": "Secrets out of code; rotation; no embedded credentials in images.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Vault/Secrets Manager",
-        "No secrets in git",
-        "Rotation"
-      ]
-    },
-    {
-      "id": "soc2-tc-13-vuln-detection-monitoring",
-      "control_id": "soc2:cc7",
-      "domain": "operations",
-      "title_es": "Detección de vulnerabilidades / cambios de config",
-      "title_en": "Vulnerability / config-change detection",
-      "summary_es": "Escaneo y detección de vulnerabilidades y drifts de configuración en sistemas en alcance.",
-      "summary_en": "Scanning and detection of vulnerabilities and config drift on in-scope systems.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "id": "soc2-tc-c1-1",
+      "control_id": "soc2:c1",
+      "domain": "c1",
+      "title_es": "C1.1: Identifies and maintains confidential information to meet confidentiality objectives",
+      "title_en": "C1.1: Identifies and maintains confidential information to meet confidentiality objectives",
+      "summary_es": "AICPA TSC C1.1 — Identifies and maintains confidential information to meet confidentiality objectives",
+      "summary_en": "AICPA TSC C1.1 — Identifies and maintains confidential information to meet confidentiality objectives",
+      "citation": "AICPA Trust Services Criteria C1.1 — verify official AICPA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "CVE scan",
-        "CSPM",
-        "Config drift alerts"
+        "Criterion C1.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-14-security-event-monitoring",
-      "control_id": "soc2:cc7",
-      "domain": "operations",
-      "title_es": "Monitoreo de eventos de seguridad",
-      "title_en": "Security event monitoring",
-      "summary_es": "Logs/telemetría centralizados con detección de anomalías maliciosas o errores críticos.",
-      "summary_en": "Centralized logs/telemetry with detection of malicious anomalies or critical errors.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "SIEM/log sink",
-        "Anomaly rules",
-        "Uptime + error alerts"
-      ]
-    },
-    {
-      "id": "soc2-tc-15-log-integrity-retention",
-      "control_id": "soc2:cc7",
-      "domain": "operations",
-      "title_es": "Integridad y retención de logs de seguridad",
-      "title_en": "Security log integrity and retention",
-      "summary_es": "Logs de seguridad protegidos contra alteración y retenidos el periodo definido.",
-      "summary_en": "Security logs protected against tampering and retained for the defined period.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Immutable log store",
-        "Retention policy",
-        "Access to logs restricted"
-      ]
-    },
-    {
-      "id": "soc2-tc-16-incident-detection-triage",
-      "control_id": "soc2:cc7",
-      "domain": "incident",
-      "title_es": "Detección y triaje de incidentes",
-      "title_en": "Incident detection and triage",
-      "summary_es": "Alertas clasificadas; runbooks/jobs para evaluar si hay incidente de seguridad.",
-      "summary_en": "Classified alerts; runbooks/jobs to assess whether a security incident exists.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "id": "soc2-tc-c1-2",
+      "control_id": "soc2:c1",
+      "domain": "c1",
+      "title_es": "C1.2: Disposes of confidential information to meet confidentiality objectives",
+      "title_en": "C1.2: Disposes of confidential information to meet confidentiality objectives",
+      "summary_es": "AICPA TSC C1.2 — Disposes of confidential information to meet confidentiality objectives",
+      "summary_en": "AICPA TSC C1.2 — Disposes of confidential information to meet confidentiality objectives",
+      "citation": "AICPA Trust Services Criteria C1.2 — verify official AICPA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Alert severity",
-        "On-call routing",
-        "Triage playbooks as code"
+        "Criterion C1.2",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-17-incident-response-automation",
-      "control_id": "soc2:cc7",
-      "domain": "incident",
-      "title_es": "Respuesta a incidentes (contención técnica)",
-      "title_en": "Incident response (technical containment)",
-      "summary_es": "Hooks técnicos de contención: revocar keys, aislar hosts, rotar secretos.",
-      "summary_en": "Technical containment hooks: revoke keys, isolate hosts, rotate secrets.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "id": "soc2-tc-cc1-1",
+      "control_id": "soc2:cc1",
+      "domain": "cc1",
+      "title_es": "CC1.1: COSO principle — integrity and ethical values",
+      "title_en": "CC1.1: COSO principle — integrity and ethical values",
+      "summary_es": "AICPA TSC CC1.1 — COSO principle — integrity and ethical values (COSO/documental; señal técnica limitada).",
+      "summary_en": "AICPA TSC CC1.1 — COSO principle — integrity and ethical values (COSO/documentary; limited technical signal).",
+      "citation": "AICPA Trust Services Criteria CC1.1 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Criterion CC1.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc1-2",
+      "control_id": "soc2:cc1",
+      "domain": "cc1",
+      "title_es": "CC1.2: COSO — board independence and oversight",
+      "title_en": "CC1.2: COSO — board independence and oversight",
+      "summary_es": "AICPA TSC CC1.2 — COSO — board independence and oversight (COSO/documental; señal técnica limitada).",
+      "summary_en": "AICPA TSC CC1.2 — COSO — board independence and oversight (COSO/documentary; limited technical signal).",
+      "citation": "AICPA Trust Services Criteria CC1.2 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Criterion CC1.2",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc1-3",
+      "control_id": "soc2:cc1",
+      "domain": "cc1",
+      "title_es": "CC1.3: COSO — management establishment of structures/reporting lines/authorities",
+      "title_en": "CC1.3: COSO — management establishment of structures/reporting lines/authorities",
+      "summary_es": "AICPA TSC CC1.3 — COSO — management establishment of structures/reporting lines/authorities (COSO/documental; señal técnica limitada).",
+      "summary_en": "AICPA TSC CC1.3 — COSO — management establishment of structures/reporting lines/authorities (COSO/documentary; limited technical signal).",
+      "citation": "AICPA Trust Services Criteria CC1.3 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Criterion CC1.3",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc1-4",
+      "control_id": "soc2:cc1",
+      "domain": "cc1",
+      "title_es": "CC1.4: COSO — commitment to competence",
+      "title_en": "CC1.4: COSO — commitment to competence",
+      "summary_es": "AICPA TSC CC1.4 — COSO — commitment to competence (COSO/documental; señal técnica limitada).",
+      "summary_en": "AICPA TSC CC1.4 — COSO — commitment to competence (COSO/documentary; limited technical signal).",
+      "citation": "AICPA Trust Services Criteria CC1.4 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Criterion CC1.4",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc1-5",
+      "control_id": "soc2:cc1",
+      "domain": "cc1",
+      "title_es": "CC1.5: COSO — accountability for internal control",
+      "title_en": "CC1.5: COSO — accountability for internal control",
+      "summary_es": "AICPA TSC CC1.5 — COSO — accountability for internal control (COSO/documental; señal técnica limitada).",
+      "summary_en": "AICPA TSC CC1.5 — COSO — accountability for internal control (COSO/documentary; limited technical signal).",
+      "citation": "AICPA Trust Services Criteria CC1.5 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Criterion CC1.5",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc2-1",
+      "control_id": "soc2:cc2",
+      "domain": "cc2",
+      "title_es": "CC2.1: Internal communication of information for internal control",
+      "title_en": "CC2.1: Internal communication of information for internal control",
+      "summary_es": "AICPA TSC CC2.1 — Internal communication of information for internal control (COSO/documental; señal técnica limitada).",
+      "summary_en": "AICPA TSC CC2.1 — Internal communication of information for internal control (COSO/documentary; limited technical signal).",
+      "citation": "AICPA Trust Services Criteria CC2.1 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Criterion CC2.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc2-2",
+      "control_id": "soc2:cc2",
+      "domain": "cc2",
+      "title_es": "CC2.2: Communication with external parties",
+      "title_en": "CC2.2: Communication with external parties",
+      "summary_es": "AICPA TSC CC2.2 — Communication with external parties (COSO/documental; señal técnica limitada).",
+      "summary_en": "AICPA TSC CC2.2 — Communication with external parties (COSO/documentary; limited technical signal).",
+      "citation": "AICPA Trust Services Criteria CC2.2 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Criterion CC2.2",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc2-3",
+      "control_id": "soc2:cc2",
+      "domain": "cc2",
+      "title_es": "CC2.3: Communication of objectives and responsibilities for internal control",
+      "title_en": "CC2.3: Communication of objectives and responsibilities for internal control",
+      "summary_es": "AICPA TSC CC2.3 — Communication of objectives and responsibilities for internal control (COSO/documental; señal técnica limitada).",
+      "summary_en": "AICPA TSC CC2.3 — Communication of objectives and responsibilities for internal control (COSO/documentary; limited technical signal).",
+      "citation": "AICPA Trust Services Criteria CC2.3 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Criterion CC2.3",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc3-1",
+      "control_id": "soc2:cc3",
+      "domain": "cc3",
+      "title_es": "CC3.1: Specifies suitable objectives",
+      "title_en": "CC3.1: Specifies suitable objectives",
+      "summary_es": "AICPA TSC CC3.1 — Specifies suitable objectives (COSO/documental; señal técnica limitada).",
+      "summary_en": "AICPA TSC CC3.1 — Specifies suitable objectives (COSO/documentary; limited technical signal).",
+      "citation": "AICPA Trust Services Criteria CC3.1 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Criterion CC3.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc3-2",
+      "control_id": "soc2:cc3",
+      "domain": "cc3",
+      "title_es": "CC3.2: Identifies and analyzes risk",
+      "title_en": "CC3.2: Identifies and analyzes risk",
+      "summary_es": "AICPA TSC CC3.2 — Identifies and analyzes risk (COSO/documental; señal técnica limitada).",
+      "summary_en": "AICPA TSC CC3.2 — Identifies and analyzes risk (COSO/documentary; limited technical signal).",
+      "citation": "AICPA Trust Services Criteria CC3.2 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Criterion CC3.2",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc3-3",
+      "control_id": "soc2:cc3",
+      "domain": "cc3",
+      "title_es": "CC3.3: Assesses fraud risk",
+      "title_en": "CC3.3: Assesses fraud risk",
+      "summary_es": "AICPA TSC CC3.3 — Assesses fraud risk (COSO/documental; señal técnica limitada).",
+      "summary_en": "AICPA TSC CC3.3 — Assesses fraud risk (COSO/documentary; limited technical signal).",
+      "citation": "AICPA Trust Services Criteria CC3.3 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Criterion CC3.3",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc3-4",
+      "control_id": "soc2:cc3",
+      "domain": "cc3",
+      "title_es": "CC3.4: Identifies and assesses significant change",
+      "title_en": "CC3.4: Identifies and assesses significant change",
+      "summary_es": "AICPA TSC CC3.4 — Identifies and assesses significant change (COSO/documental; señal técnica limitada).",
+      "summary_en": "AICPA TSC CC3.4 — Identifies and assesses significant change (COSO/documentary; limited technical signal).",
+      "citation": "AICPA Trust Services Criteria CC3.4 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Criterion CC3.4",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc4-1",
+      "control_id": "soc2:cc4",
+      "domain": "cc4",
+      "title_es": "CC4.1: Selects, develops and performs ongoing/separate evaluations",
+      "title_en": "CC4.1: Selects, develops and performs ongoing/separate evaluations",
+      "summary_es": "AICPA TSC CC4.1 — Selects, develops and performs ongoing/separate evaluations (COSO/documental; señal técnica limitada).",
+      "summary_en": "AICPA TSC CC4.1 — Selects, develops and performs ongoing/separate evaluations (COSO/documentary; limited technical signal).",
+      "citation": "AICPA Trust Services Criteria CC4.1 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Criterion CC4.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc4-2",
+      "control_id": "soc2:cc4",
+      "domain": "cc4",
+      "title_es": "CC4.2: Evaluates and communicates deficiencies",
+      "title_en": "CC4.2: Evaluates and communicates deficiencies",
+      "summary_es": "AICPA TSC CC4.2 — Evaluates and communicates deficiencies (COSO/documental; señal técnica limitada).",
+      "summary_en": "AICPA TSC CC4.2 — Evaluates and communicates deficiencies (COSO/documentary; limited technical signal).",
+      "citation": "AICPA Trust Services Criteria CC4.2 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Criterion CC4.2",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc5-1",
+      "control_id": "soc2:cc5",
+      "domain": "cc5",
+      "title_es": "CC5.1: Selects and develops control activities",
+      "title_en": "CC5.1: Selects and develops control activities",
+      "summary_es": "AICPA TSC CC5.1 — Selects and develops control activities (COSO/documental; señal técnica limitada).",
+      "summary_en": "AICPA TSC CC5.1 — Selects and develops control activities (COSO/documentary; limited technical signal).",
+      "citation": "AICPA Trust Services Criteria CC5.1 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Criterion CC5.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc5-2",
+      "control_id": "soc2:cc5",
+      "domain": "cc5",
+      "title_es": "CC5.2: Selects and develops general controls over technology",
+      "title_en": "CC5.2: Selects and develops general controls over technology",
+      "summary_es": "AICPA TSC CC5.2 — Selects and develops general controls over technology (COSO/documental; señal técnica limitada).",
+      "summary_en": "AICPA TSC CC5.2 — Selects and develops general controls over technology (COSO/documentary; limited technical signal).",
+      "citation": "AICPA Trust Services Criteria CC5.2 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Criterion CC5.2",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc5-3",
+      "control_id": "soc2:cc5",
+      "domain": "cc5",
+      "title_es": "CC5.3: Deploys control activities through policies and procedures",
+      "title_en": "CC5.3: Deploys control activities through policies and procedures",
+      "summary_es": "AICPA TSC CC5.3 — Deploys control activities through policies and procedures (COSO/documental; señal técnica limitada).",
+      "summary_en": "AICPA TSC CC5.3 — Deploys control activities through policies and procedures (COSO/documentary; limited technical signal).",
+      "citation": "AICPA Trust Services Criteria CC5.3 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Criterion CC5.3",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc6-1",
+      "control_id": "soc2:cc6",
+      "domain": "cc6",
+      "title_es": "CC6.1: Logical access security software/infrastructure/architectures",
+      "title_en": "CC6.1: Logical access security software/infrastructure/architectures",
+      "summary_es": "AICPA TSC CC6.1 — Logical access security software/infrastructure/architectures",
+      "summary_en": "AICPA TSC CC6.1 — Logical access security software/infrastructure/architectures",
+      "citation": "AICPA Trust Services Criteria CC6.1 — verify official AICPA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Key revoke runbooks",
-        "Quarantine tags",
-        "Kill-switch flags"
+        "Criterion CC6.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-18-capacity-health-metrics",
-      "control_id": "soc2:cc7",
-      "domain": "operations",
-      "title_es": "Métricas de salud / capacidad operativa",
-      "title_en": "Operational health / capacity metrics",
-      "summary_es": "Monitoreo de CPU, storage, colas y errores que afectan operación del sistema.",
-      "summary_en": "Monitoring of CPU, storage, queues and errors affecting system operation.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "id": "soc2-tc-cc6-2",
+      "control_id": "soc2:cc6",
+      "domain": "cc6",
+      "title_es": "CC6.2: Prior to issuing credentials — registration and authorization",
+      "title_en": "CC6.2: Prior to issuing credentials — registration and authorization",
+      "summary_es": "AICPA TSC CC6.2 — Prior to issuing credentials — registration and authorization",
+      "summary_en": "AICPA TSC CC6.2 — Prior to issuing credentials — registration and authorization",
+      "citation": "AICPA Trust Services Criteria CC6.2 — verify official AICPA text (link_only)",
       "evidence_kinds": [
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "Autoscaling metrics",
-        "Queue depth",
-        "Error budgets"
+        "Criterion CC6.2",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-19-change-control-pipeline",
+      "id": "soc2-tc-cc6-3",
+      "control_id": "soc2:cc6",
+      "domain": "cc6",
+      "title_es": "CC6.3: Manages credentials for infrastructure/software",
+      "title_en": "CC6.3: Manages credentials for infrastructure/software",
+      "summary_es": "AICPA TSC CC6.3 — Manages credentials for infrastructure/software",
+      "summary_en": "AICPA TSC CC6.3 — Manages credentials for infrastructure/software",
+      "citation": "AICPA Trust Services Criteria CC6.3 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion CC6.3",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc6-4",
+      "control_id": "soc2:cc6",
+      "domain": "cc6",
+      "title_es": "CC6.4: Restricts access to information/assets based on credentials",
+      "title_en": "CC6.4: Restricts access to information/assets based on credentials",
+      "summary_es": "AICPA TSC CC6.4 — Restricts access to information/assets based on credentials",
+      "summary_en": "AICPA TSC CC6.4 — Restricts access to information/assets based on credentials",
+      "citation": "AICPA Trust Services Criteria CC6.4 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion CC6.4",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc6-5",
+      "control_id": "soc2:cc6",
+      "domain": "cc6",
+      "title_es": "CC6.5: Discontinues credentials to prevent unauthorized access",
+      "title_en": "CC6.5: Discontinues credentials to prevent unauthorized access",
+      "summary_es": "AICPA TSC CC6.5 — Discontinues credentials to prevent unauthorized access",
+      "summary_en": "AICPA TSC CC6.5 — Discontinues credentials to prevent unauthorized access",
+      "citation": "AICPA Trust Services Criteria CC6.5 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion CC6.5",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc6-6",
+      "control_id": "soc2:cc6",
+      "domain": "cc6",
+      "title_es": "CC6.6: Protects against threats from outside system boundaries",
+      "title_en": "CC6.6: Protects against threats from outside system boundaries",
+      "summary_es": "AICPA TSC CC6.6 — Protects against threats from outside system boundaries",
+      "summary_en": "AICPA TSC CC6.6 — Protects against threats from outside system boundaries",
+      "citation": "AICPA Trust Services Criteria CC6.6 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion CC6.6",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc6-7",
+      "control_id": "soc2:cc6",
+      "domain": "cc6",
+      "title_es": "CC6.7: Restricts transmission/movement/removal of information",
+      "title_en": "CC6.7: Restricts transmission/movement/removal of information",
+      "summary_es": "AICPA TSC CC6.7 — Restricts transmission/movement/removal of information",
+      "summary_en": "AICPA TSC CC6.7 — Restricts transmission/movement/removal of information",
+      "citation": "AICPA Trust Services Criteria CC6.7 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion CC6.7",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc6-8",
+      "control_id": "soc2:cc6",
+      "domain": "cc6",
+      "title_es": "CC6.8: Prevents or detects unauthorized/malicious software",
+      "title_en": "CC6.8: Prevents or detects unauthorized/malicious software",
+      "summary_es": "AICPA TSC CC6.8 — Prevents or detects unauthorized/malicious software",
+      "summary_en": "AICPA TSC CC6.8 — Prevents or detects unauthorized/malicious software",
+      "citation": "AICPA Trust Services Criteria CC6.8 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion CC6.8",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc7-1",
+      "control_id": "soc2:cc7",
+      "domain": "cc7",
+      "title_es": "CC7.1: Detects configuration changes introducing vulnerabilities / new vulnerabilities",
+      "title_en": "CC7.1: Detects configuration changes introducing vulnerabilities / new vulnerabilities",
+      "summary_es": "AICPA TSC CC7.1 — Detects configuration changes introducing vulnerabilities / new vulnerabilities",
+      "summary_en": "AICPA TSC CC7.1 — Detects configuration changes introducing vulnerabilities / new vulnerabilities",
+      "citation": "AICPA Trust Services Criteria CC7.1 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion CC7.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc7-2",
+      "control_id": "soc2:cc7",
+      "domain": "cc7",
+      "title_es": "CC7.2: Monitors system components for anomalies indicative of malicious acts/errors",
+      "title_en": "CC7.2: Monitors system components for anomalies indicative of malicious acts/errors",
+      "summary_es": "AICPA TSC CC7.2 — Monitors system components for anomalies indicative of malicious acts/errors",
+      "summary_en": "AICPA TSC CC7.2 — Monitors system components for anomalies indicative of malicious acts/errors",
+      "citation": "AICPA Trust Services Criteria CC7.2 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion CC7.2",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc7-3",
+      "control_id": "soc2:cc7",
+      "domain": "cc7",
+      "title_es": "CC7.3: Evaluates security events to identify incidents",
+      "title_en": "CC7.3: Evaluates security events to identify incidents",
+      "summary_es": "AICPA TSC CC7.3 — Evaluates security events to identify incidents",
+      "summary_en": "AICPA TSC CC7.3 — Evaluates security events to identify incidents",
+      "citation": "AICPA Trust Services Criteria CC7.3 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion CC7.3",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc7-4",
+      "control_id": "soc2:cc7",
+      "domain": "cc7",
+      "title_es": "CC7.4: Responds to identified security incidents",
+      "title_en": "CC7.4: Responds to identified security incidents",
+      "summary_es": "AICPA TSC CC7.4 — Responds to identified security incidents",
+      "summary_en": "AICPA TSC CC7.4 — Responds to identified security incidents",
+      "citation": "AICPA Trust Services Criteria CC7.4 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion CC7.4",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc7-5",
+      "control_id": "soc2:cc7",
+      "domain": "cc7",
+      "title_es": "CC7.5: Identifies, develops and implements activities to recover from incidents",
+      "title_en": "CC7.5: Identifies, develops and implements activities to recover from incidents",
+      "summary_es": "AICPA TSC CC7.5 — Identifies, develops and implements activities to recover from incidents",
+      "summary_en": "AICPA TSC CC7.5 — Identifies, develops and implements activities to recover from incidents",
+      "citation": "AICPA Trust Services Criteria CC7.5 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion CC7.5",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-cc8-1",
       "control_id": "soc2:cc8",
-      "domain": "change",
-      "title_es": "Pipeline de cambio controlado (CI/CD)",
-      "title_en": "Controlled change pipeline (CI/CD)",
-      "summary_es": "Cambios a prod vía pipeline con revisión; sin deploy manual sin rastro.",
-      "summary_en": "Prod changes via pipeline with review; no untracked manual deploys.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "PR required",
-        "Protected branches",
-        "Deploy audit"
-      ]
-    },
-    {
-      "id": "soc2-tc-20-segregation-of-duties-deploy",
-      "control_id": "soc2:cc8",
-      "domain": "change",
-      "title_es": "Segregación de funciones en deploy",
-      "title_en": "Segregation of duties in deploy",
-      "summary_es": "Quién aprueba ≠ quién despliega cuando el riesgo lo requiere; o controles equivalentes.",
-      "summary_en": "Approver ≠ deployer when risk requires it; or equivalent controls.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "CODEOWNERS",
-        "Separate deploy role",
-        "Two-person rule"
-      ]
-    },
-    {
-      "id": "soc2-tc-21-env-separation",
-      "control_id": "soc2:cc8",
-      "domain": "change",
-      "title_es": "Separación de entornos",
-      "title_en": "Environment separation",
-      "summary_es": "Dev/stage/prod separados; secretos y datos de prod no mezclados con non-prod.",
-      "summary_en": "Dev/stage/prod separated; prod secrets/data not mixed into non-prod.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "domain": "cc8",
+      "title_es": "CC8.1: Authorizes, designs, develops or acquires, configures, documents, tests, approves and implements changes",
+      "title_en": "CC8.1: Authorizes, designs, develops or acquires, configures, documents, tests, approves and implements changes",
+      "summary_es": "AICPA TSC CC8.1 — Authorizes, designs, develops or acquires, configures, documents, tests, approves and implements changes",
+      "summary_en": "AICPA TSC CC8.1 — Authorizes, designs, develops or acquires, configures, documents, tests, approves and implements changes",
+      "citation": "AICPA Trust Services Criteria CC8.1 — verify official AICPA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Env-scoped credentials",
-        "Network isolation",
-        "No prod data in dev"
+        "Criterion CC8.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-22-infrastructure-as-code",
-      "control_id": "soc2:cc8",
-      "domain": "change",
-      "title_es": "Infraestructura como código / cambios auditables",
-      "title_en": "Infrastructure as code / auditable changes",
-      "summary_es": "Cambios de infra versionados y revisados (Terraform/Pulumi/etc.).",
-      "summary_en": "Infra changes versioned and reviewed (Terraform/Pulumi/etc.).",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "infrastructure",
-        "code"
-      ],
-      "verify_hints": [
-        "IaC PRs",
-        "Plan/apply audit",
-        "Drift detection"
-      ]
-    },
-    {
-      "id": "soc2-tc-23-rollback-capability",
-      "control_id": "soc2:cc8",
-      "domain": "change",
-      "title_es": "Capacidad de rollback / release reversible",
-      "title_en": "Rollback capability / reversible release",
-      "summary_es": "Mecanismo técnico para revertir releases defectuosos rápidamente.",
-      "summary_en": "Technical mechanism to quickly revert defective releases.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Blue/green or canary",
-        "Image tags",
-        "DB migrate down strategy"
-      ]
-    },
-    {
-      "id": "soc2-tc-24-vendor-tech-inventory",
+      "id": "soc2-tc-cc9-1",
       "control_id": "soc2:cc9",
-      "domain": "vendors",
-      "title_es": "Inventario técnico de vendors / subprocesadores",
-      "title_en": "Technical inventory of vendors / subprocessors",
-      "summary_es": "SaaS y partners con acceso a sistema o datos en alcance inventariados.",
-      "summary_en": "SaaS and partners with access to in-scope system or data inventoried.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "domain": "cc9",
+      "title_es": "CC9.1: Identifies, selects and develops risk mitigation activities for business disruption",
+      "title_en": "CC9.1: Identifies, selects and develops risk mitigation activities for business disruption",
+      "summary_es": "AICPA TSC CC9.1 — Identifies, selects and develops risk mitigation activities for business disruption",
+      "summary_en": "AICPA TSC CC9.1 — Identifies, selects and develops risk mitigation activities for business disruption",
+      "citation": "AICPA Trust Services Criteria CC9.1 — verify official AICPA text (link_only)",
       "evidence_kinds": [
-        "code",
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "Vendor SDK list",
-        "Egress catalog",
-        "Subprocessor registry"
+        "Criterion CC9.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-25-vendor-least-privilege",
+      "id": "soc2-tc-cc9-2",
       "control_id": "soc2:cc9",
-      "domain": "vendors",
-      "title_es": "Mínimo privilegio a vendors",
-      "title_en": "Least privilege for vendors",
-      "summary_es": "Credenciales/integraciones de terceros con alcance mínimo y rotables.",
-      "summary_en": "Third-party credentials/integrations with minimal scope and rotatable.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "domain": "cc9",
+      "title_es": "CC9.2: Assesses and manages risks associated with vendors and business partners",
+      "title_en": "CC9.2: Assesses and manages risks associated with vendors and business partners",
+      "summary_es": "AICPA TSC CC9.2 — Assesses and manages risks associated with vendors and business partners",
+      "summary_en": "AICPA TSC CC9.2 — Assesses and manages risks associated with vendors and business partners",
+      "citation": "AICPA Trust Services Criteria CC9.2 — verify official AICPA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Scoped OAuth",
-        "IP restrict",
-        "Key rotation"
+        "Criterion CC9.2",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-26-business-continuity-tech",
-      "control_id": "soc2:cc9",
-      "domain": "risk",
-      "title_es": "Mitigación técnica de disrupción (resiliencia)",
-      "title_en": "Technical disruption mitigation (resilience)",
-      "summary_es": "Multi-AZ/región, retries y circuit breakers donde el riesgo lo exige.",
-      "summary_en": "Multi-AZ/region, retries and circuit breakers where risk requires.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "id": "soc2-tc-p1-1",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P1.1: Privacy notice — provides notice to data subjects",
+      "title_en": "P1.1: Privacy notice — provides notice to data subjects",
+      "summary_es": "AICPA TSC P1.1 — Privacy notice — provides notice to data subjects",
+      "summary_en": "AICPA TSC P1.1 — Privacy notice — provides notice to data subjects",
+      "citation": "AICPA Trust Services Criteria P1.1 — verify official AICPA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Multi-AZ",
-        "Circuit breakers",
-        "Failover tested"
+        "Criterion P1.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-27-capacity-monitoring",
-      "control_id": "soc2:a1",
-      "domain": "availability",
-      "title_es": "Monitoreo y gestión de capacidad",
-      "title_en": "Capacity monitoring and management",
-      "summary_es": "Capacidad actual medida; umbrales y scaling para demanda.",
-      "summary_en": "Current capacity measured; thresholds and scaling for demand.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Autoscaling",
-        "Capacity dashboards",
-        "Saturation alerts"
-      ]
-    },
-    {
-      "id": "soc2-tc-28-backup-infrastructure",
-      "control_id": "soc2:a1",
-      "domain": "availability",
-      "title_es": "Infraestructura de backup",
-      "title_en": "Backup infrastructure",
-      "summary_es": "Backups automatizados de datos/sistema críticos en alcance.",
-      "summary_en": "Automated backups of critical in-scope data/systems.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Scheduled backups",
-        "Cross-region copy",
-        "Backup encryption"
-      ]
-    },
-    {
-      "id": "soc2-tc-29-recovery-infrastructure",
-      "control_id": "soc2:a1",
-      "domain": "availability",
-      "title_es": "Infraestructura de recuperación",
-      "title_en": "Recovery infrastructure",
-      "summary_es": "Mecanismos de restore/DR definidos técnicamente (runbooks/IaC).",
-      "summary_en": "Restore/DR mechanisms defined technically (runbooks/IaC).",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "DR IaC",
-        "Pilot light/warm standby",
-        "RTO/RPO config"
-      ]
-    },
-    {
-      "id": "soc2-tc-30-recovery-testing",
-      "control_id": "soc2:a1",
-      "domain": "availability",
-      "title_es": "Pruebas de recuperación",
-      "title_en": "Recovery testing",
-      "summary_es": "Evidencia de restore/failover testado periódicamente.",
-      "summary_en": "Evidence of periodically tested restore/failover.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Restore drill logs",
-        "Game day records",
-        "Failover timestamps"
-      ]
-    },
-    {
-      "id": "soc2-tc-31-availability-slo-alerting",
-      "control_id": "soc2:a1",
-      "domain": "availability",
-      "title_es": "SLO / alertas de disponibilidad",
-      "title_en": "Availability SLO / alerting",
-      "summary_es": "Objetivos de disponibilidad observables y alertados (síntomas de usuario).",
-      "summary_en": "Observable availability objectives with alerts (user-symptom based).",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Uptime checks",
-        "SLO burn alerts",
-        "Status page hooks"
-      ]
-    },
-    {
-      "id": "soc2-tc-32-confidential-data-inventory",
-      "control_id": "soc2:c1",
-      "domain": "confidentiality",
-      "title_es": "Inventario de información confidencial",
-      "title_en": "Confidential information inventory",
-      "summary_es": "Datasets/clases marcados como confidential inventariados técnicamente.",
-      "summary_en": "Datasets/classes marked confidential inventoried technically.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Sensitivity tags",
-        "Secret vs confidential labels",
-        "Store inventory"
-      ]
-    },
-    {
-      "id": "soc2-tc-33-confidential-access-controls",
-      "control_id": "soc2:c1",
-      "domain": "confidentiality",
-      "title_es": "Controles de acceso a información confidencial",
-      "title_en": "Access controls for confidential information",
-      "summary_es": "Acceso a datos confidential restringido y auditado.",
-      "summary_en": "Access to confidential data restricted and audited.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "id": "soc2-tc-p2-1",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P2.1: Choice and consent — communicates choices and obtains consent when required",
+      "title_en": "P2.1: Choice and consent — communicates choices and obtains consent when required",
+      "summary_es": "AICPA TSC P2.1 — Choice and consent — communicates choices and obtains consent when required",
+      "summary_en": "AICPA TSC P2.1 — Choice and consent — communicates choices and obtains consent when required",
+      "citation": "AICPA Trust Services Criteria P2.1 — verify official AICPA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "ACL/RBAC",
-        "Column encryption",
-        "Access logs"
+        "Criterion P2.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-34-confidential-disposal",
-      "control_id": "soc2:c1",
-      "domain": "confidentiality",
-      "title_es": "Disposición de información confidencial",
-      "title_en": "Disposal of confidential information",
-      "summary_es": "Borrado/destrucción técnica al fin de retención o decommission.",
-      "summary_en": "Technical erasure/destruction at end of retention or decommission.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "id": "soc2-tc-p3-1",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P3.1: Collection — collects personal information fairly and lawfully",
+      "title_en": "P3.1: Collection — collects personal information fairly and lawfully",
+      "summary_es": "AICPA TSC P3.1 — Collection — collects personal information fairly and lawfully",
+      "summary_en": "AICPA TSC P3.1 — Collection — collects personal information fairly and lawfully",
+      "citation": "AICPA Trust Services Criteria P3.1 — verify official AICPA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Lifecycle delete",
-        "Crypto-erase",
-        "Key deletion"
+        "Criterion P3.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-35-confidential-in-nonprod",
-      "control_id": "soc2:c1",
-      "domain": "confidentiality",
-      "title_es": "Confidencialidad en non-prod",
-      "title_en": "Confidentiality in non-prod",
-      "summary_es": "Datos confidential de prod no en clear en non-prod; masking/synthetic.",
-      "summary_en": "Prod confidential data not in clear in non-prod; masking/synthetic.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "id": "soc2-tc-p3-2",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P3.2: Collection — limits collection to identified purposes",
+      "title_en": "P3.2: Collection — limits collection to identified purposes",
+      "summary_es": "AICPA TSC P3.2 — Collection — limits collection to identified purposes",
+      "summary_en": "AICPA TSC P3.2 — Collection — limits collection to identified purposes",
+      "citation": "AICPA Trust Services Criteria P3.2 — verify official AICPA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Data masking",
-        "Synthetic fixtures",
-        "Separate nonprod stores"
+        "Criterion P3.2",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-36-input-validation",
+      "id": "soc2-tc-p4-1",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P4.1: Use, retention, disposal — limits use to disclosed purposes",
+      "title_en": "P4.1: Use, retention, disposal — limits use to disclosed purposes",
+      "summary_es": "AICPA TSC P4.1 — Use, retention, disposal — limits use to disclosed purposes",
+      "summary_en": "AICPA TSC P4.1 — Use, retention, disposal — limits use to disclosed purposes",
+      "citation": "AICPA Trust Services Criteria P4.1 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion P4.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-p4-2",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P4.2: Use, retention, disposal — retains personal information consistent with objectives",
+      "title_en": "P4.2: Use, retention, disposal — retains personal information consistent with objectives",
+      "summary_es": "AICPA TSC P4.2 — Use, retention, disposal — retains personal information consistent with objectives",
+      "summary_en": "AICPA TSC P4.2 — Use, retention, disposal — retains personal information consistent with objectives",
+      "citation": "AICPA Trust Services Criteria P4.2 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion P4.2",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-p4-3",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P4.3: Use, retention, disposal — disposes securely",
+      "title_en": "P4.3: Use, retention, disposal — disposes securely",
+      "summary_es": "AICPA TSC P4.3 — Use, retention, disposal — disposes securely",
+      "summary_en": "AICPA TSC P4.3 — Use, retention, disposal — disposes securely",
+      "citation": "AICPA Trust Services Criteria P4.3 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion P4.3",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-p5-1",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P5.1: Access — provides data subjects access to their personal information",
+      "title_en": "P5.1: Access — provides data subjects access to their personal information",
+      "summary_es": "AICPA TSC P5.1 — Access — provides data subjects access to their personal information",
+      "summary_en": "AICPA TSC P5.1 — Access — provides data subjects access to their personal information",
+      "citation": "AICPA Trust Services Criteria P5.1 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion P5.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-p5-2",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P5.2: Access — corrects, amends or deletes personal information upon request when appropriate",
+      "title_en": "P5.2: Access — corrects, amends or deletes personal information upon request when appropriate",
+      "summary_es": "AICPA TSC P5.2 — Access — corrects, amends or deletes personal information upon request when appropriate",
+      "summary_en": "AICPA TSC P5.2 — Access — corrects, amends or deletes personal information upon request when appropriate",
+      "citation": "AICPA Trust Services Criteria P5.2 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion P5.2",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-p6-1",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P6.1: Disclosure and notification — discloses to third parties only for identified purposes",
+      "title_en": "P6.1: Disclosure and notification — discloses to third parties only for identified purposes",
+      "summary_es": "AICPA TSC P6.1 — Disclosure and notification — discloses to third parties only for identified purposes",
+      "summary_en": "AICPA TSC P6.1 — Disclosure and notification — discloses to third parties only for identified purposes",
+      "citation": "AICPA Trust Services Criteria P6.1 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion P6.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-p6-2",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P6.2: Disclosure and notification — accounts for third-party disclosures",
+      "title_en": "P6.2: Disclosure and notification — accounts for third-party disclosures",
+      "summary_es": "AICPA TSC P6.2 — Disclosure and notification — accounts for third-party disclosures",
+      "summary_en": "AICPA TSC P6.2 — Disclosure and notification — accounts for third-party disclosures",
+      "citation": "AICPA Trust Services Criteria P6.2 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion P6.2",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-p6-3",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P6.3: Disclosure and notification — obtains commitments from third parties",
+      "title_en": "P6.3: Disclosure and notification — obtains commitments from third parties",
+      "summary_es": "AICPA TSC P6.3 — Disclosure and notification — obtains commitments from third parties",
+      "summary_en": "AICPA TSC P6.3 — Disclosure and notification — obtains commitments from third parties",
+      "citation": "AICPA Trust Services Criteria P6.3 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion P6.3",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-p6-4",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P6.4: Disclosure and notification — notifies of unauthorized disclosures",
+      "title_en": "P6.4: Disclosure and notification — notifies of unauthorized disclosures",
+      "summary_es": "AICPA TSC P6.4 — Disclosure and notification — notifies of unauthorized disclosures",
+      "summary_en": "AICPA TSC P6.4 — Disclosure and notification — notifies of unauthorized disclosures",
+      "citation": "AICPA Trust Services Criteria P6.4 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion P6.4",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-p6-5",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P6.5: Disclosure and notification — notifies of unauthorized access/use/destruction",
+      "title_en": "P6.5: Disclosure and notification — notifies of unauthorized access/use/destruction",
+      "summary_es": "AICPA TSC P6.5 — Disclosure and notification — notifies of unauthorized access/use/destruction",
+      "summary_en": "AICPA TSC P6.5 — Disclosure and notification — notifies of unauthorized access/use/destruction",
+      "citation": "AICPA Trust Services Criteria P6.5 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion P6.5",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-p6-6",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P6.6: Disclosure and notification — provides breach notification to affected parties/regulators as required",
+      "title_en": "P6.6: Disclosure and notification — provides breach notification to affected parties/regulators as required",
+      "summary_es": "AICPA TSC P6.6 — Disclosure and notification — provides breach notification to affected parties/regulators as required",
+      "summary_en": "AICPA TSC P6.6 — Disclosure and notification — provides breach notification to affected parties/regulators as required",
+      "citation": "AICPA Trust Services Criteria P6.6 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion P6.6",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-p6-7",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P6.7: Disclosure and notification — provides accounting of disclosures when required",
+      "title_en": "P6.7: Disclosure and notification — provides accounting of disclosures when required",
+      "summary_es": "AICPA TSC P6.7 — Disclosure and notification — provides accounting of disclosures when required",
+      "summary_en": "AICPA TSC P6.7 — Disclosure and notification — provides accounting of disclosures when required",
+      "citation": "AICPA Trust Services Criteria P6.7 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion P6.7",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-p7-1",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P7.1: Quality — maintains accurate, complete and relevant personal information",
+      "title_en": "P7.1: Quality — maintains accurate, complete and relevant personal information",
+      "summary_es": "AICPA TSC P7.1 — Quality — maintains accurate, complete and relevant personal information",
+      "summary_en": "AICPA TSC P7.1 — Quality — maintains accurate, complete and relevant personal information",
+      "citation": "AICPA Trust Services Criteria P7.1 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion P7.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-p8-1",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P8.1: Monitoring and enforcement — monitors compliance with privacy policies",
+      "title_en": "P8.1: Monitoring and enforcement — monitors compliance with privacy policies",
+      "summary_es": "AICPA TSC P8.1 — Monitoring and enforcement — monitors compliance with privacy policies",
+      "summary_en": "AICPA TSC P8.1 — Monitoring and enforcement — monitors compliance with privacy policies",
+      "citation": "AICPA Trust Services Criteria P8.1 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion P8.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-p8-2",
+      "control_id": "soc2:privacy",
+      "domain": "p",
+      "title_es": "P8.2: Monitoring and enforcement — addresses privacy-related inquiries/complaints/disputes",
+      "title_en": "P8.2: Monitoring and enforcement — addresses privacy-related inquiries/complaints/disputes",
+      "summary_es": "AICPA TSC P8.2 — Monitoring and enforcement — addresses privacy-related inquiries/complaints/disputes",
+      "summary_en": "AICPA TSC P8.2 — Monitoring and enforcement — addresses privacy-related inquiries/complaints/disputes",
+      "citation": "AICPA Trust Services Criteria P8.2 — verify official AICPA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Criterion P8.2",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
+      ]
+    },
+    {
+      "id": "soc2-tc-pi1-1",
       "control_id": "soc2:pi1",
-      "domain": "processing",
-      "title_es": "Validación de inputs del sistema",
-      "title_en": "System input validation",
-      "summary_es": "Inputs validados en servidor (schema, tipos, rangos) para integridad de procesamiento.",
-      "summary_en": "Server-side validated inputs (schema, types, ranges) for processing integrity.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Schema validation",
-        "API contracts",
-        "Reject malformed"
-      ]
-    },
-    {
-      "id": "soc2-tc-37-processing-completeness",
-      "control_id": "soc2:pi1",
-      "domain": "processing",
-      "title_es": "Completitud de procesamiento / colas",
-      "title_en": "Processing completeness / queues",
-      "summary_es": "Jobs/colas con acks, retries y detección de mensajes perdidos o duplicados.",
-      "summary_en": "Jobs/queues with acks, retries and detection of lost or duplicate messages.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Idempotency keys",
-        "Dead-letter queues",
-        "Exactly-once/at-least-once design"
-      ]
-    },
-    {
-      "id": "soc2-tc-38-output-integrity",
-      "control_id": "soc2:pi1",
-      "domain": "processing",
-      "title_es": "Integridad de outputs / reportes",
-      "title_en": "Output / report integrity",
-      "summary_es": "Salidas críticas verificables (checksums, firmas, reconciliaciones).",
-      "summary_en": "Critical outputs verifiable (checksums, signatures, reconciliations).",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Signed artifacts",
-        "Reconciliation jobs",
-        "Checksum exports"
-      ]
-    },
-    {
-      "id": "soc2-tc-39-authorized-processing",
-      "control_id": "soc2:pi1",
-      "domain": "processing",
-      "title_es": "Procesamiento autorizado",
-      "title_en": "Authorized processing",
-      "summary_es": "Operaciones sensibles requieren authz; sin batch jobs sin identidad de servicio.",
-      "summary_en": "Sensitive operations require authz; no batch jobs without service identity.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Service accounts",
-        "Job authz",
-        "Approval gates for bulk ops"
-      ]
-    },
-    {
-      "id": "soc2-tc-40-stored-data-integrity",
-      "control_id": "soc2:pi1",
-      "domain": "processing",
-      "title_es": "Integridad de datos almacenados",
-      "title_en": "Stored data integrity",
-      "summary_es": "Controles contra corrupción/alteración no autorizada de datos persistidos.",
-      "summary_en": "Controls against corruption/unauthorized alteration of persisted data.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "domain": "pi1",
+      "title_es": "PI1.1: Obtains or generates quality information about processing objectives",
+      "title_en": "PI1.1: Obtains or generates quality information about processing objectives",
+      "summary_es": "AICPA TSC PI1.1 — Obtains or generates quality information about processing objectives",
+      "summary_en": "AICPA TSC PI1.1 — Obtains or generates quality information about processing objectives",
+      "citation": "AICPA Trust Services Criteria PI1.1 — verify official AICPA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Checksums",
-        "WORM where needed",
-        "DB constraints/transactions"
+        "Criterion PI1.1",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-41-personal-data-inventory",
-      "control_id": "soc2:privacy",
-      "domain": "privacy",
-      "title_es": "Inventario de información personal",
-      "title_en": "Personal information inventory",
-      "summary_es": "Sistemas/campos con datos personales inventariados (si Privacy está en alcance).",
-      "summary_en": "Systems/fields with personal data inventoried (if Privacy is in scope).",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "id": "soc2-tc-pi1-2",
+      "control_id": "soc2:pi1",
+      "domain": "pi1",
+      "title_es": "PI1.2: Implements policies over system inputs",
+      "title_en": "PI1.2: Implements policies over system inputs",
+      "summary_es": "AICPA TSC PI1.2 — Implements policies over system inputs",
+      "summary_en": "AICPA TSC PI1.2 — Implements policies over system inputs",
+      "citation": "AICPA Trust Services Criteria PI1.2 — verify official AICPA text (link_only)",
       "evidence_kinds": [
-        "code",
-        "application"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "PII tags",
-        "Schema catalog",
-        "Store inventory"
+        "Criterion PI1.2",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-42-notice-consent-hooks",
-      "control_id": "soc2:privacy",
-      "domain": "privacy",
-      "title_es": "Hooks técnicos de aviso / consentimiento",
-      "title_en": "Technical notice / consent hooks",
-      "summary_es": "Versión de aviso y preferencias de consentimiento almacenadas y consultables.",
-      "summary_en": "Notice version and consent preferences stored and queryable.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "id": "soc2-tc-pi1-3",
+      "control_id": "soc2:pi1",
+      "domain": "pi1",
+      "title_es": "PI1.3: Implements policies over system processing",
+      "title_en": "PI1.3: Implements policies over system processing",
+      "summary_es": "AICPA TSC PI1.3 — Implements policies over system processing",
+      "summary_en": "AICPA TSC PI1.3 — Implements policies over system processing",
+      "citation": "AICPA Trust Services Criteria PI1.3 — verify official AICPA text (link_only)",
       "evidence_kinds": [
-        "code",
-        "application"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "notice_version",
-        "Consent store",
-        "CMP integration"
+        "Criterion PI1.3",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-43-collection-minimization",
-      "control_id": "soc2:privacy",
-      "domain": "privacy",
-      "title_es": "Minimización en recolección",
-      "title_en": "Collection minimization",
-      "summary_es": "APIs/formularios sin campos personales innecesarios.",
-      "summary_en": "APIs/forms without unnecessary personal fields.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "id": "soc2-tc-pi1-4",
+      "control_id": "soc2:pi1",
+      "domain": "pi1",
+      "title_es": "PI1.4: Implements policies over system outputs",
+      "title_en": "PI1.4: Implements policies over system outputs",
+      "summary_es": "AICPA TSC PI1.4 — Implements policies over system outputs",
+      "summary_en": "AICPA TSC PI1.4 — Implements policies over system outputs",
+      "citation": "AICPA Trust Services Criteria PI1.4 — verify official AICPA text (link_only)",
       "evidence_kinds": [
-        "code",
-        "application"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "Optional fields",
-        "Dead columns",
-        "Form audit"
+        "Criterion PI1.4",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     },
     {
-      "id": "soc2-tc-44-retention-disposal-pii",
-      "control_id": "soc2:privacy",
-      "domain": "privacy",
-      "title_es": "Retención y disposición de datos personales",
-      "title_en": "Personal data retention and disposal",
-      "summary_es": "TTL/jobs de borrado o anonimización alineados a retención declarada.",
-      "summary_en": "TTL/deletion or anonymization jobs aligned to declared retention.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
+      "id": "soc2-tc-pi1-5",
+      "control_id": "soc2:pi1",
+      "domain": "pi1",
+      "title_es": "PI1.5: Implements policies to store inputs, items in process and outputs completely/accurately",
+      "title_en": "PI1.5: Implements policies to store inputs, items in process and outputs completely/accurately",
+      "summary_es": "AICPA TSC PI1.5 — Implements policies to store inputs, items in process and outputs completely/accurately",
+      "summary_en": "AICPA TSC PI1.5 — Implements policies to store inputs, items in process and outputs completely/accurately",
+      "citation": "AICPA Trust Services Criteria PI1.5 — verify official AICPA text (link_only)",
       "evidence_kinds": [
-        "code",
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "TTL indexes",
-        "Erasure pipeline",
-        "Lifecycle policies"
-      ]
-    },
-    {
-      "id": "soc2-tc-45-dsar-access-export",
-      "control_id": "soc2:privacy",
-      "domain": "privacy",
-      "title_es": "Acceso / exportación del interesado",
-      "title_en": "Data subject access / export",
-      "summary_es": "Capacidad técnica de reunir/exportar datos del individuo.",
-      "summary_en": "Technical ability to assemble/export an individual's data.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Export API",
-        "Subject aggregator",
-        "Portability format"
-      ]
-    },
-    {
-      "id": "soc2-tc-46-disclosure-thirdparties",
-      "control_id": "soc2:privacy",
-      "domain": "privacy",
-      "title_es": "Divulgación / sharing con terceros (técnico)",
-      "title_en": "Disclosure / third-party sharing (technical)",
-      "summary_es": "Destinos externos de datos personales visibles y controlados.",
-      "summary_en": "External personal-data destinations visible and controlled.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Egress catalog",
-        "Subprocessor list",
-        "Webhook allowlist"
-      ]
-    },
-    {
-      "id": "soc2-tc-47-breach-notification-hooks",
-      "control_id": "soc2:privacy",
-      "domain": "privacy",
-      "title_es": "Hooks de notificación de incidentes de privacidad",
-      "title_en": "Privacy incident notification hooks",
-      "summary_es": "Jobs/plantillas para notificar afectados/reguladores cuando aplique (señal técnica).",
-      "summary_en": "Jobs/templates to notify affected parties/regulators when applicable (technical signal).",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Affected-user query",
-        "Notification templates",
-        "Incident comms job"
-      ]
-    },
-    {
-      "id": "soc2-tc-48-service-to-service-auth",
-      "control_id": "soc2:cc6",
-      "domain": "access",
-      "title_es": "Autenticación servicio-a-servicio",
-      "title_en": "Service-to-service authentication",
-      "summary_es": "Llamadas internas autenticadas (mTLS/JWT); sin trust de red sola.",
-      "summary_en": "Internal calls authenticated (mTLS/JWT); no network-only trust.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "mTLS",
-        "Service tokens",
-        "Mesh authz"
-      ]
-    },
-    {
-      "id": "soc2-tc-49-admin-activity-audit",
-      "control_id": "soc2:cc7",
-      "domain": "operations",
-      "title_es": "Auditoría de actividad administrativa",
-      "title_en": "Administrative activity audit",
-      "summary_es": "Acciones privilegiadas registradas (quién, qué, cuándo) de forma consultable.",
-      "summary_en": "Privileged actions logged (who, what, when) in a queryable way.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "CloudTrail/audit",
-        "Admin action logs",
-        "Immutable store"
-      ]
-    },
-    {
-      "id": "soc2-tc-50-dependency-supply-chain",
-      "control_id": "soc2:cc8",
-      "domain": "change",
-      "title_es": "Cadena de suministro / dependencias",
-      "title_en": "Supply chain / dependencies",
-      "summary_es": "Dependencias escaneadas; builds reproducibles o firmados cuando sea posible.",
-      "summary_en": "Dependencies scanned; reproducible or signed builds when feasible.",
-      "citation": "AICPA Trust Services Criteria (2017 / PoF 2022) — verify official AICPA text (link_only); tech readiness themes only — not a SOC 2 report",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "SCA/CVE",
-        "Lockfiles",
-        "Artifact signing"
+        "Criterion PI1.5",
+        "Verify against official TSC / Points of Focus",
+        "Not a SOC 2 Type I/II report"
       ]
     }
   ],
@@ -1111,5 +1362,5 @@
       "citation": "AICPA Trust Services Criteria — official publication"
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point technical readiness only. Does not produce SOC 2 Type I/II attestation. Paid/official AICPA TSC text is link_only — verify against official criteria. This engine does not issue SOC reports."
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point 1:1 against TSC criterion titles. Does not produce SOC 2 Type I/II. Official AICPA text is link_only."
 }

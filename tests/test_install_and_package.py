@@ -138,19 +138,19 @@ class AuditArtifactTests(unittest.TestCase):
 
     def test_framework_point_by_point_report(self) -> None:
         for framework_id, check_id, min_checks in (
-            ("iso27701", "iso27701-tc-01-pii-inventory", 40),
-            ("iso27001", "iso27001-tc-01-asset-inventory", 40),
-            ("asvs", "asvs-tc-01-parameterized-queries", 45),
-            ("nist-pf", "nist-pf-tc-01-pii-system-inventory", 45),
-            ("soc2-tsc", "soc2-tc-01-identity-lifecycle", 45),
-            ("nist-csf", "nist-csf-tc-01-policy-as-code-gates", 45),
-            ("cis-controls", "cis-tc-01-enterprise-asset-inventory", 45),
-            ("csa-ccm", "csa-ccm-tc-01-secure-sdlc-gates", 45),
-            ("csa-caiq", "csa-caiq-tc-01-caiq-scope-definition", 45),
-            ("iso42001", "iso42001-tc-01-aims-scope-as-code", 45),
-            ("iso29134", "iso29134-tc-01-pia-trigger-criteria-as-code", 45),
-            ("oecd-privacy", "oecd-tc-01-collection-minimization-schemas", 45),
-            ("iapp-info", "iapp-tc-01-privacy-tech-owners", 45),
+            ("iso27701", "iso27701-tc-a-7-2-1", 45),
+            ("iso27001", "iso27001-tc-a-5-1", 90),
+            ("asvs", "asvs-tc-v1-1-1", 300),
+            ("nist-pf", "nist-pf-tc-cm-aw-p1", 90),
+            ("soc2-tsc", "soc2-tc-a1-1", 55),
+            ("nist-csf", "nist-csf-tc-de-ae-02", 100),
+            ("cis-controls", "cis-tc-1-1", 140),
+            ("csa-ccm", "csa-ccm-tc-ana-01", 200),
+            ("csa-caiq", "csa-caiq-tc-ana-01-1", 280),
+            ("iso42001", "iso42001-tc-a-2-2", 35),
+            ("iso29134", "iso29134-tc-5-1", 30),
+            ("oecd-privacy", "oecd-tc-01-collection-limitation", 10),
+            ("iapp-info", "iapp-tc-i-a-1", 45),
         ):
             with self.subTest(framework=framework_id):
                 proc = subprocess.run(

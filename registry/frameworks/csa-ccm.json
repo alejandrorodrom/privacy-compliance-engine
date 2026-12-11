@@ -1,1012 +1,4000 @@
 {
   "id": "csa-ccm",
-  "display_name": "CSA Cloud Controls Matrix",
-  "user_label_es": "CSA CCM v4 — controles de seguridad y privacidad en la nube",
-  "user_label_en": "CSA CCM v4 — cloud security and privacy controls",
+  "display_name": "CSA CCM v4.1.1",
+  "user_label_es": "CSA CCM v4.1.1 — 207 controles 1:1",
+  "user_label_en": "CSA CCM v4.1.1 — 207 controls 1:1",
   "type": "guidance",
-  "canonical_url": "https://cloudsecurityalliance.org/research/cloud-controls-matrix",
-  "citation": "CSA Cloud Controls Matrix v4/v4.1 — verify official CSA text (link_only); not STAR certification",
+  "canonical_url": "https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1",
+  "citation": "CSA CCM v4.1.1 — 1:1 controls from CSA DataSets (titles; link_only); not STAR",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source": "standards_body",
   "baseline": false,
-  "version": "research-v3-tech-scope-point-by-point-ccm4",
-  "version_check_url": "https://cloudsecurityalliance.org/research/cloud-controls-matrix",
+  "version": "research-v4-1to1-ccm4.1.1",
+  "version_check_url": "https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1",
   "tech_scope": true,
   "report_mode": "point_by_point",
-  "applicability": "Alcance técnico: verificación punto a punto de señales ingenieriles alineadas a dominios técnicos del CSA CCM v4/v4.1 (AIS, BCR, CCC, CEK, DSP, IAM, IPY, IVS, LOG, SEF, STA, TVM, UEM). No emite CSA STAR Level 1/2 ni reproduce los ~197–207 controles oficiales uno a uno. Texto CSA es link_only. Fuera de alcance: A&A audit formal, DCS físico de datacenter, HRS screening/awareness, GRC documental y attestation STAR.",
+  "applicability": "Alcance 1:1: un tech_check por cada control CCM v4.1.1 (207 controles; CSA DataSets). Dominios A&A/GRC/HRS/DCS son mayormente documentales/físicos. IVS se llama I&S en v4.1.1. No emite STAR. Texto CSA link_only.",
   "controls": [
     {
+      "id": "csa-ccm:aa",
+      "title": "CCM A&A",
+      "summary": "CSA CCM v4.1.1 domain A&A controls."
+    },
+    {
       "id": "csa-ccm:ais",
-      "title": "AIS Application & interface security",
-      "summary": "Secure SDLC, APIs and application hardening."
+      "title": "CCM AIS",
+      "summary": "CSA CCM v4.1.1 domain AIS controls."
     },
     {
       "id": "csa-ccm:bcr",
-      "title": "BCR Continuity & resilience",
-      "summary": "Backups, DR testing and HA design."
+      "title": "CCM BCR",
+      "summary": "CSA CCM v4.1.1 domain BCR controls."
     },
     {
       "id": "csa-ccm:ccc",
-      "title": "CCC Change & configuration",
-      "summary": "Change pipelines, IaC baselines and env separation."
+      "title": "CCM CCC",
+      "summary": "CSA CCM v4.1.1 domain CCC controls."
     },
     {
       "id": "csa-ccm:cek",
-      "title": "CEK Cryptography & keys",
-      "summary": "Encryption and key/secret lifecycle (legacy id)."
+      "title": "CCM CEK",
+      "summary": "CSA CCM v4.1.1 domain CEK controls."
+    },
+    {
+      "id": "csa-ccm:dcs",
+      "title": "CCM DCS",
+      "summary": "CSA CCM v4.1.1 domain DCS controls."
     },
     {
       "id": "csa-ccm:dsp",
-      "title": "DSP Data security & privacy",
-      "summary": "Classification, flows, retention and privacy-by-design signals."
+      "title": "CCM DSP",
+      "summary": "CSA CCM v4.1.1 domain DSP controls."
+    },
+    {
+      "id": "csa-ccm:grc",
+      "title": "CCM GRC",
+      "summary": "CSA CCM v4.1.1 domain GRC controls."
+    },
+    {
+      "id": "csa-ccm:hrs",
+      "title": "CCM HRS",
+      "summary": "CSA CCM v4.1.1 domain HRS controls."
+    },
+    {
+      "id": "csa-ccm:ins",
+      "title": "CCM I&S",
+      "summary": "CSA CCM v4.1.1 domain I&S controls."
     },
     {
       "id": "csa-ccm:iam",
-      "title": "IAM Identity & access",
-      "summary": "Identity lifecycle, MFA, RBAC and workload identity (legacy id)."
+      "title": "CCM IAM",
+      "summary": "CSA CCM v4.1.1 domain IAM controls."
     },
     {
       "id": "csa-ccm:ipy",
-      "title": "IPY Interoperability & portability",
-      "summary": "Export/portability and exit migration hooks."
-    },
-    {
-      "id": "csa-ccm:ivs",
-      "title": "IVS Infrastructure & virtualization",
-      "summary": "Segmentation, isolation, hardening and egress."
+      "title": "CCM IPY",
+      "summary": "CSA CCM v4.1.1 domain IPY controls."
     },
     {
       "id": "csa-ccm:log",
-      "title": "LOG Logging & monitoring",
-      "summary": "Audit logs, central monitoring, integrity and alerting."
+      "title": "CCM LOG",
+      "summary": "CSA CCM v4.1.1 domain LOG controls."
     },
     {
       "id": "csa-ccm:sef",
-      "title": "SEF Incident & forensics",
-      "summary": "Incident response, evidence and notification hooks."
+      "title": "CCM SEF",
+      "summary": "CSA CCM v4.1.1 domain SEF controls."
     },
     {
       "id": "csa-ccm:sta",
-      "title": "STA Supply chain",
-      "summary": "Subprocessors, third-party privilege and artifact supply chain."
+      "title": "CCM STA",
+      "summary": "CSA CCM v4.1.1 domain STA controls."
     },
     {
       "id": "csa-ccm:tvm",
-      "title": "TVM Threat & vulnerability",
-      "summary": "Scanning, patching and threat detection."
+      "title": "CCM TVM",
+      "summary": "CSA CCM v4.1.1 domain TVM controls."
     },
     {
       "id": "csa-ccm:uem",
-      "title": "UEM Endpoint management",
-      "summary": "Managed endpoint posture for cloud access."
+      "title": "CCM UEM",
+      "summary": "CSA CCM v4.1.1 domain UEM controls."
+    },
+    {
+      "id": "csa-ccm:ivs",
+      "title": "IVS (legacy)",
+      "summary": "Legacy IVS id; CCM 4.1.1 uses I&S → csa-ccm:ins."
     }
   ],
   "tech_checks": [
     {
-      "id": "csa-ccm-tc-01-secure-sdlc-gates",
+      "id": "csa-ccm-tc-ana-01",
+      "control_id": "csa-ccm:aa",
+      "domain": "aa",
+      "title_es": "A&A-01: Audit and Assurance Policy and Procedures",
+      "title_en": "A&A-01: Audit and Assurance Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 A&A-01 — Audit and Assurance Policy and Procedures (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 A&A-01 — Audit and Assurance Policy and Procedures (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control A&A-01 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A&A-01",
+        "Domain A&A",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ana-02",
+      "control_id": "csa-ccm:aa",
+      "domain": "aa",
+      "title_es": "A&A-02: Independent Assessments",
+      "title_en": "A&A-02: Independent Assessments",
+      "summary_es": "CSA CCM v4.1.1 A&A-02 — Independent Assessments (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 A&A-02 — Independent Assessments (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control A&A-02 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A&A-02",
+        "Domain A&A",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ana-03",
+      "control_id": "csa-ccm:aa",
+      "domain": "aa",
+      "title_es": "A&A-03: Risk Based Planning Assessment",
+      "title_en": "A&A-03: Risk Based Planning Assessment",
+      "summary_es": "CSA CCM v4.1.1 A&A-03 — Risk Based Planning Assessment (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 A&A-03 — Risk Based Planning Assessment (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control A&A-03 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A&A-03",
+        "Domain A&A",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ana-04",
+      "control_id": "csa-ccm:aa",
+      "domain": "aa",
+      "title_es": "A&A-04: Requirements Compliance",
+      "title_en": "A&A-04: Requirements Compliance",
+      "summary_es": "CSA CCM v4.1.1 A&A-04 — Requirements Compliance (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 A&A-04 — Requirements Compliance (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control A&A-04 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A&A-04",
+        "Domain A&A",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ana-05",
+      "control_id": "csa-ccm:aa",
+      "domain": "aa",
+      "title_es": "A&A-05: Audit Management Process",
+      "title_en": "A&A-05: Audit Management Process",
+      "summary_es": "CSA CCM v4.1.1 A&A-05 — Audit Management Process (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 A&A-05 — Audit Management Process (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control A&A-05 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A&A-05",
+        "Domain A&A",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ana-06",
+      "control_id": "csa-ccm:aa",
+      "domain": "aa",
+      "title_es": "A&A-06: Remediation",
+      "title_en": "A&A-06: Remediation",
+      "summary_es": "CSA CCM v4.1.1 A&A-06 — Remediation (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 A&A-06 — Remediation (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control A&A-06 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control A&A-06",
+        "Domain A&A",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ais-01",
       "control_id": "csa-ccm:ais",
       "domain": "ais",
-      "title_es": "Gates de seguridad en SDLC / CI",
-      "title_en": "Secure SDLC / CI gates",
-      "summary_es": "SAST/SCA/secret scan requeridos antes de merge/deploy a cloud.",
-      "summary_en": "SAST/SCA/secret scan required before merge/deploy to cloud.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "AIS-01: Application and Interface Security Policy and Procedures",
+      "title_en": "AIS-01: Application and Interface Security Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 AIS-01 — Application and Interface Security Policy and Procedures",
+      "summary_en": "CSA CCM v4.1.1 AIS-01 — Application and Interface Security Policy and Procedures",
+      "citation": "CSA CCM v4.1.1 control AIS-01 — verify official CSA text (link_only)",
       "evidence_kinds": [
+        "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "CI security jobs",
-        "Required checks",
-        "Secret scanning"
+        "Control AIS-01",
+        "Domain AIS",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-02-api-interface-security",
+      "id": "csa-ccm-tc-ais-02",
       "control_id": "csa-ccm:ais",
       "domain": "ais",
-      "title_es": "Seguridad de APIs / interfaces",
-      "title_en": "API / interface security",
-      "summary_es": "APIs autenticadas, rate-limited y sin exposición excesiva de datos.",
-      "summary_en": "APIs authenticated, rate-limited and without excessive data exposure.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "AIS-02: Application Security Baseline Requirements",
+      "title_en": "AIS-02: Application Security Baseline Requirements",
+      "summary_es": "CSA CCM v4.1.1 AIS-02 — Application Security Baseline Requirements",
+      "summary_en": "CSA CCM v4.1.1 AIS-02 — Application Security Baseline Requirements",
+      "citation": "CSA CCM v4.1.1 control AIS-02 — verify official CSA text (link_only)",
       "evidence_kinds": [
-        "code",
-        "application"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "API auth defaults",
-        "Rate limits",
-        "Schema validation"
+        "Control AIS-02",
+        "Domain AIS",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-03-input-output-hardening",
+      "id": "csa-ccm-tc-ais-03",
       "control_id": "csa-ccm:ais",
       "domain": "ais",
-      "title_es": "Hardening de input/output de aplicaciones cloud",
-      "title_en": "Cloud application input/output hardening",
-      "summary_es": "Validación server-side, encoding y protección injection en apps desplegadas.",
-      "summary_en": "Server-side validation, encoding and injection protection in deployed apps.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "AIS-03: Application Security Metrics",
+      "title_en": "AIS-03: Application Security Metrics",
+      "summary_es": "CSA CCM v4.1.1 AIS-03 — Application Security Metrics",
+      "summary_en": "CSA CCM v4.1.1 AIS-03 — Application Security Metrics",
+      "citation": "CSA CCM v4.1.1 control AIS-03 — verify official CSA text (link_only)",
       "evidence_kinds": [
-        "code",
-        "application"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "Parameterized queries",
-        "Output encoding",
-        "WAF rules"
+        "Control AIS-03",
+        "Domain AIS",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-04-backup-automation",
+      "id": "csa-ccm-tc-ais-04",
+      "control_id": "csa-ccm:ais",
+      "domain": "ais",
+      "title_es": "AIS-04: Secure Application Development Lifecycle",
+      "title_en": "AIS-04: Secure Application Development Lifecycle",
+      "summary_es": "CSA CCM v4.1.1 AIS-04 — Secure Application Development Lifecycle",
+      "summary_en": "CSA CCM v4.1.1 AIS-04 — Secure Application Development Lifecycle",
+      "citation": "CSA CCM v4.1.1 control AIS-04 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control AIS-04",
+        "Domain AIS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ais-05",
+      "control_id": "csa-ccm:ais",
+      "domain": "ais",
+      "title_es": "AIS-05: Application Security Testing",
+      "title_en": "AIS-05: Application Security Testing",
+      "summary_es": "CSA CCM v4.1.1 AIS-05 — Application Security Testing",
+      "summary_en": "CSA CCM v4.1.1 AIS-05 — Application Security Testing",
+      "citation": "CSA CCM v4.1.1 control AIS-05 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control AIS-05",
+        "Domain AIS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ais-06",
+      "control_id": "csa-ccm:ais",
+      "domain": "ais",
+      "title_es": "AIS-06: Secure Application Deployment",
+      "title_en": "AIS-06: Secure Application Deployment",
+      "summary_es": "CSA CCM v4.1.1 AIS-06 — Secure Application Deployment",
+      "summary_en": "CSA CCM v4.1.1 AIS-06 — Secure Application Deployment",
+      "citation": "CSA CCM v4.1.1 control AIS-06 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control AIS-06",
+        "Domain AIS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ais-07",
+      "control_id": "csa-ccm:ais",
+      "domain": "ais",
+      "title_es": "AIS-07: Application Vulnerability Remediation",
+      "title_en": "AIS-07: Application Vulnerability Remediation",
+      "summary_es": "CSA CCM v4.1.1 AIS-07 — Application Vulnerability Remediation",
+      "summary_en": "CSA CCM v4.1.1 AIS-07 — Application Vulnerability Remediation",
+      "citation": "CSA CCM v4.1.1 control AIS-07 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control AIS-07",
+        "Domain AIS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ais-08",
+      "control_id": "csa-ccm:ais",
+      "domain": "ais",
+      "title_es": "AIS-08: API Security",
+      "title_en": "AIS-08: API Security",
+      "summary_es": "CSA CCM v4.1.1 AIS-08 — API Security",
+      "summary_en": "CSA CCM v4.1.1 AIS-08 — API Security",
+      "citation": "CSA CCM v4.1.1 control AIS-08 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control AIS-08",
+        "Domain AIS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-bcr-01",
       "control_id": "csa-ccm:bcr",
       "domain": "bcr",
-      "title_es": "Backups automatizados en cloud",
-      "title_en": "Automated cloud backups",
-      "summary_es": "Backups programados de stores/servicios críticos en alcance.",
-      "summary_en": "Scheduled backups of critical in-scope stores/services.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "BCR-01: Business Continuity Management Policy and Procedures",
+      "title_en": "BCR-01: Business Continuity Management Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 BCR-01 — Business Continuity Management Policy and Procedures",
+      "summary_en": "CSA CCM v4.1.1 BCR-01 — Business Continuity Management Policy and Procedures",
+      "citation": "CSA CCM v4.1.1 control BCR-01 — verify official CSA text (link_only)",
       "evidence_kinds": [
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "Snapshot schedules",
-        "Cross-region copy",
-        "Backup catalog"
+        "Control BCR-01",
+        "Domain BCR",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-05-restore-dr-testing",
+      "id": "csa-ccm-tc-bcr-02",
       "control_id": "csa-ccm:bcr",
       "domain": "bcr",
-      "title_es": "Pruebas de restore / DR",
-      "title_en": "Restore / DR testing",
-      "summary_es": "Evidencia de restore o failover cloud testado periódicamente.",
-      "summary_en": "Evidence of periodically tested cloud restore or failover.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "BCR-02: Risk Assessment and Impact Analysis",
+      "title_en": "BCR-02: Risk Assessment and Impact Analysis",
+      "summary_es": "CSA CCM v4.1.1 BCR-02 — Risk Assessment and Impact Analysis",
+      "summary_en": "CSA CCM v4.1.1 BCR-02 — Risk Assessment and Impact Analysis",
+      "citation": "CSA CCM v4.1.1 control BCR-02 — verify official CSA text (link_only)",
       "evidence_kinds": [
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "Restore drills",
-        "Failover tests",
-        "Game days"
+        "Control BCR-02",
+        "Domain BCR",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-06-multi-az-resilience",
+      "id": "csa-ccm-tc-bcr-03",
       "control_id": "csa-ccm:bcr",
       "domain": "bcr",
-      "title_es": "Resiliencia multi-AZ / diseño HA",
-      "title_en": "Multi-AZ resilience / HA design",
-      "summary_es": "Workloads críticos con redundancia multi-AZ o equivalente.",
-      "summary_en": "Critical workloads with multi-AZ redundancy or equivalent.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "BCR-03: Business Continuity Strategy",
+      "title_en": "BCR-03: Business Continuity Strategy",
+      "summary_es": "CSA CCM v4.1.1 BCR-03 — Business Continuity Strategy",
+      "summary_en": "CSA CCM v4.1.1 BCR-03 — Business Continuity Strategy",
+      "citation": "CSA CCM v4.1.1 control BCR-03 — verify official CSA text (link_only)",
       "evidence_kinds": [
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "Multi-AZ",
-        "Health checks",
-        "Autoscaling"
+        "Control BCR-03",
+        "Domain BCR",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-07-change-pipeline",
+      "id": "csa-ccm-tc-bcr-04",
+      "control_id": "csa-ccm:bcr",
+      "domain": "bcr",
+      "title_es": "BCR-04: Business Continuity Planning",
+      "title_en": "BCR-04: Business Continuity Planning",
+      "summary_es": "CSA CCM v4.1.1 BCR-04 — Business Continuity Planning",
+      "summary_en": "CSA CCM v4.1.1 BCR-04 — Business Continuity Planning",
+      "citation": "CSA CCM v4.1.1 control BCR-04 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control BCR-04",
+        "Domain BCR",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-bcr-05",
+      "control_id": "csa-ccm:bcr",
+      "domain": "bcr",
+      "title_es": "BCR-05: Documentation",
+      "title_en": "BCR-05: Documentation",
+      "summary_es": "CSA CCM v4.1.1 BCR-05 — Documentation",
+      "summary_en": "CSA CCM v4.1.1 BCR-05 — Documentation",
+      "citation": "CSA CCM v4.1.1 control BCR-05 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control BCR-05",
+        "Domain BCR",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-bcr-06",
+      "control_id": "csa-ccm:bcr",
+      "domain": "bcr",
+      "title_es": "BCR-06: Business Continuity Exercises",
+      "title_en": "BCR-06: Business Continuity Exercises",
+      "summary_es": "CSA CCM v4.1.1 BCR-06 — Business Continuity Exercises",
+      "summary_en": "CSA CCM v4.1.1 BCR-06 — Business Continuity Exercises",
+      "citation": "CSA CCM v4.1.1 control BCR-06 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control BCR-06",
+        "Domain BCR",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-bcr-07",
+      "control_id": "csa-ccm:bcr",
+      "domain": "bcr",
+      "title_es": "BCR-07: Communication",
+      "title_en": "BCR-07: Communication",
+      "summary_es": "CSA CCM v4.1.1 BCR-07 — Communication",
+      "summary_en": "CSA CCM v4.1.1 BCR-07 — Communication",
+      "citation": "CSA CCM v4.1.1 control BCR-07 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control BCR-07",
+        "Domain BCR",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-bcr-08",
+      "control_id": "csa-ccm:bcr",
+      "domain": "bcr",
+      "title_es": "BCR-08: Backup",
+      "title_en": "BCR-08: Backup",
+      "summary_es": "CSA CCM v4.1.1 BCR-08 — Backup",
+      "summary_en": "CSA CCM v4.1.1 BCR-08 — Backup",
+      "citation": "CSA CCM v4.1.1 control BCR-08 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control BCR-08",
+        "Domain BCR",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-bcr-09",
+      "control_id": "csa-ccm:bcr",
+      "domain": "bcr",
+      "title_es": "BCR-09: Disaster Response Plan",
+      "title_en": "BCR-09: Disaster Response Plan",
+      "summary_es": "CSA CCM v4.1.1 BCR-09 — Disaster Response Plan",
+      "summary_en": "CSA CCM v4.1.1 BCR-09 — Disaster Response Plan",
+      "citation": "CSA CCM v4.1.1 control BCR-09 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control BCR-09",
+        "Domain BCR",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-bcr-10",
+      "control_id": "csa-ccm:bcr",
+      "domain": "bcr",
+      "title_es": "BCR-10: Response Plan Exercise",
+      "title_en": "BCR-10: Response Plan Exercise",
+      "summary_es": "CSA CCM v4.1.1 BCR-10 — Response Plan Exercise",
+      "summary_en": "CSA CCM v4.1.1 BCR-10 — Response Plan Exercise",
+      "citation": "CSA CCM v4.1.1 control BCR-10 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control BCR-10",
+        "Domain BCR",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-bcr-11",
+      "control_id": "csa-ccm:bcr",
+      "domain": "bcr",
+      "title_es": "BCR-11: Equipment Redundancy",
+      "title_en": "BCR-11: Equipment Redundancy",
+      "summary_es": "CSA CCM v4.1.1 BCR-11 — Equipment Redundancy",
+      "summary_en": "CSA CCM v4.1.1 BCR-11 — Equipment Redundancy",
+      "citation": "CSA CCM v4.1.1 control BCR-11 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control BCR-11",
+        "Domain BCR",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ccc-01",
       "control_id": "csa-ccm:ccc",
       "domain": "ccc",
-      "title_es": "Pipeline de cambios controlados",
-      "title_en": "Controlled change pipeline",
-      "summary_es": "Cambios a prod vía CI/CD con revisión; deploys auditables.",
-      "summary_en": "Prod changes via reviewed CI/CD; auditable deploys.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "CCC-01: Change Management Policy and Procedures",
+      "title_en": "CCC-01: Change Management Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 CCC-01 — Change Management Policy and Procedures",
+      "summary_en": "CSA CCM v4.1.1 CCC-01 — Change Management Policy and Procedures",
+      "citation": "CSA CCM v4.1.1 control CCC-01 — verify official CSA text (link_only)",
       "evidence_kinds": [
-        "code",
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "PR required",
-        "Protected branches",
-        "Deploy audit"
+        "Control CCC-01",
+        "Domain CCC",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-08-config-baselines-iac",
+      "id": "csa-ccm-tc-ccc-02",
       "control_id": "csa-ccm:ccc",
       "domain": "ccc",
-      "title_es": "Baselines de configuración / IaC",
-      "title_en": "Configuration baselines / IaC",
-      "summary_es": "Infra y config versionadas; drift detectable.",
-      "summary_en": "Infra and config versioned; drift detectable.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "CCC-02: Quality Testing",
+      "title_en": "CCC-02: Quality Testing",
+      "summary_es": "CSA CCM v4.1.1 CCC-02 — Quality Testing",
+      "summary_en": "CSA CCM v4.1.1 CCC-02 — Quality Testing",
+      "citation": "CSA CCM v4.1.1 control CCC-02 — verify official CSA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Terraform/Pulumi",
-        "GitOps",
-        "Drift alerts"
+        "Control CCC-02",
+        "Domain CCC",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-09-env-separation",
+      "id": "csa-ccm-tc-ccc-03",
       "control_id": "csa-ccm:ccc",
       "domain": "ccc",
-      "title_es": "Separación de entornos cloud",
-      "title_en": "Cloud environment separation",
-      "summary_es": "Cuentas/proyectos dev-stage-prod separados; secretos aislados.",
-      "summary_en": "Separated dev-stage-prod accounts/projects; isolated secrets.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "CCC-03: Change Management Technology",
+      "title_en": "CCC-03: Change Management Technology",
+      "summary_es": "CSA CCM v4.1.1 CCC-03 — Change Management Technology",
+      "summary_en": "CSA CCM v4.1.1 CCC-03 — Change Management Technology",
+      "citation": "CSA CCM v4.1.1 control CCC-03 — verify official CSA text (link_only)",
       "evidence_kinds": [
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "Env-scoped accounts",
-        "Separate credentials",
-        "No prod data in non-prod"
+        "Control CCC-03",
+        "Domain CCC",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-10-encryption-at-rest",
+      "id": "csa-ccm-tc-ccc-04",
+      "control_id": "csa-ccm:ccc",
+      "domain": "ccc",
+      "title_es": "CCC-04: Unauthorized Change Protection",
+      "title_en": "CCC-04: Unauthorized Change Protection",
+      "summary_es": "CSA CCM v4.1.1 CCC-04 — Unauthorized Change Protection",
+      "summary_en": "CSA CCM v4.1.1 CCC-04 — Unauthorized Change Protection",
+      "citation": "CSA CCM v4.1.1 control CCC-04 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CCC-04",
+        "Domain CCC",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ccc-05",
+      "control_id": "csa-ccm:ccc",
+      "domain": "ccc",
+      "title_es": "CCC-05: Change Agreements",
+      "title_en": "CCC-05: Change Agreements",
+      "summary_es": "CSA CCM v4.1.1 CCC-05 — Change Agreements",
+      "summary_en": "CSA CCM v4.1.1 CCC-05 — Change Agreements",
+      "citation": "CSA CCM v4.1.1 control CCC-05 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CCC-05",
+        "Domain CCC",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ccc-06",
+      "control_id": "csa-ccm:ccc",
+      "domain": "ccc",
+      "title_es": "CCC-06: Change Management Baseline",
+      "title_en": "CCC-06: Change Management Baseline",
+      "summary_es": "CSA CCM v4.1.1 CCC-06 — Change Management Baseline",
+      "summary_en": "CSA CCM v4.1.1 CCC-06 — Change Management Baseline",
+      "citation": "CSA CCM v4.1.1 control CCC-06 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CCC-06",
+        "Domain CCC",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ccc-07",
+      "control_id": "csa-ccm:ccc",
+      "domain": "ccc",
+      "title_es": "CCC-07: Detection of Baseline Deviation",
+      "title_en": "CCC-07: Detection of Baseline Deviation",
+      "summary_es": "CSA CCM v4.1.1 CCC-07 — Detection of Baseline Deviation",
+      "summary_en": "CSA CCM v4.1.1 CCC-07 — Detection of Baseline Deviation",
+      "citation": "CSA CCM v4.1.1 control CCC-07 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CCC-07",
+        "Domain CCC",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ccc-08",
+      "control_id": "csa-ccm:ccc",
+      "domain": "ccc",
+      "title_es": "CCC-08: Exception Management",
+      "title_en": "CCC-08: Exception Management",
+      "summary_es": "CSA CCM v4.1.1 CCC-08 — Exception Management",
+      "summary_en": "CSA CCM v4.1.1 CCC-08 — Exception Management",
+      "citation": "CSA CCM v4.1.1 control CCC-08 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CCC-08",
+        "Domain CCC",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ccc-09",
+      "control_id": "csa-ccm:ccc",
+      "domain": "ccc",
+      "title_es": "CCC-09: Change Restoration",
+      "title_en": "CCC-09: Change Restoration",
+      "summary_es": "CSA CCM v4.1.1 CCC-09 — Change Restoration",
+      "summary_en": "CSA CCM v4.1.1 CCC-09 — Change Restoration",
+      "citation": "CSA CCM v4.1.1 control CCC-09 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CCC-09",
+        "Domain CCC",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-cek-01",
       "control_id": "csa-ccm:cek",
       "domain": "cek",
-      "title_es": "Cifrado en reposo",
-      "title_en": "Encryption at rest",
-      "summary_es": "Stores sensibles cifrados (gestionado o CMEK/CMK).",
-      "summary_en": "Sensitive stores encrypted (managed or CMEK/CMK).",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "CEK-01: Encryption and Key Management Policy and Procedures",
+      "title_en": "CEK-01: Encryption and Key Management Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 CEK-01 — Encryption and Key Management Policy and Procedures",
+      "summary_en": "CSA CCM v4.1.1 CEK-01 — Encryption and Key Management Policy and Procedures",
+      "citation": "CSA CCM v4.1.1 control CEK-01 — verify official CSA text (link_only)",
       "evidence_kinds": [
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "Volume/object encryption",
-        "CMEK",
-        "Encrypted backups"
+        "Control CEK-01",
+        "Domain CEK",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-11-encryption-in-transit",
+      "id": "csa-ccm-tc-cek-02",
       "control_id": "csa-ccm:cek",
       "domain": "cek",
-      "title_es": "Cifrado en tránsito",
-      "title_en": "Encryption in transit",
-      "summary_es": "TLS en bordes y hacia backends sensibles.",
-      "summary_en": "TLS at edges and toward sensitive backends.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "CEK-02: CEK Roles and Responsibilities",
+      "title_en": "CEK-02: CEK Roles and Responsibilities",
+      "summary_es": "CSA CCM v4.1.1 CEK-02 — CEK Roles and Responsibilities",
+      "summary_en": "CSA CCM v4.1.1 CEK-02 — CEK Roles and Responsibilities",
+      "citation": "CSA CCM v4.1.1 control CEK-02 — verify official CSA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "HTTPS only",
-        "mTLS",
-        "TLS policy"
+        "Control CEK-02",
+        "Domain CEK",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-12-key-lifecycle",
+      "id": "csa-ccm-tc-cek-03",
       "control_id": "csa-ccm:cek",
       "domain": "cek",
-      "title_es": "Ciclo de vida de claves / secretos",
-      "title_en": "Key / secret lifecycle",
-      "summary_es": "Claves en KMS/HSM o vault; rotación y acceso auditado; sin secretos en código.",
-      "summary_en": "Keys in KMS/HSM or vault; rotation and audited access; no secrets in code.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "CEK-03: Data Protection",
+      "title_en": "CEK-03: Data Protection",
+      "summary_es": "CSA CCM v4.1.1 CEK-03 — Data Protection",
+      "summary_en": "CSA CCM v4.1.1 CEK-03 — Data Protection",
+      "citation": "CSA CCM v4.1.1 control CEK-03 — verify official CSA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "KMS/Vault",
-        "Rotation",
-        "No secrets in git"
+        "Control CEK-03",
+        "Domain CEK",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-13-crypto-algorithms",
+      "id": "csa-ccm-tc-cek-04",
       "control_id": "csa-ccm:cek",
       "domain": "cek",
-      "title_es": "Algoritmos / protocolos criptográficos modernos",
-      "title_en": "Modern cryptographic algorithms / protocols",
-      "summary_es": "TLS y cifrado con suites modernas; sin protocolos obsoletos expuestos.",
-      "summary_en": "TLS and encryption with modern suites; no obsolete protocols exposed.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "CEK-04: Encryption Algorithm",
+      "title_en": "CEK-04: Encryption Algorithm",
+      "summary_es": "CSA CCM v4.1.1 CEK-04 — Encryption Algorithm",
+      "summary_en": "CSA CCM v4.1.1 CEK-04 — Encryption Algorithm",
+      "citation": "CSA CCM v4.1.1 control CEK-04 — verify official CSA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "TLS 1.2+",
-        "Strong ciphers",
-        "No MD5/SHA1 for security"
+        "Control CEK-04",
+        "Domain CEK",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-14-data-classification-tags",
-      "control_id": "csa-ccm:dsp",
-      "domain": "dsp",
-      "title_es": "Clasificación / etiquetado de datos",
-      "title_en": "Data classification / tagging",
-      "summary_es": "Datasets y stores etiquetados por sensibilidad/PII.",
-      "summary_en": "Datasets and stores tagged by sensitivity/PII.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Sensitivity labels",
-        "Schema tags",
-        "Bucket classification"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-15-data-flow-inventory",
-      "control_id": "csa-ccm:dsp",
-      "domain": "dsp",
-      "title_es": "Inventario de flujos de datos en cloud",
-      "title_en": "Cloud data-flow inventory",
-      "summary_es": "Flujos entre servicios, regiones y terceros visibles o as-code.",
-      "summary_en": "Flows among services, regions and third parties visible or as-code.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Architecture edges",
-        "Egress catalog",
-        "Region tags"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-16-retention-disposal",
-      "control_id": "csa-ccm:dsp",
-      "domain": "dsp",
-      "title_es": "Retención y disposición de datos",
-      "title_en": "Data retention and disposal",
-      "summary_es": "Lifecycle/TTL y borrado seguro al fin de retención o decommission.",
-      "summary_en": "Lifecycle/TTL and secure delete at end of retention or decommission.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "id": "csa-ccm-tc-cek-05",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "CEK-05: Encryption Change Management",
+      "title_en": "CEK-05: Encryption Change Management",
+      "summary_es": "CSA CCM v4.1.1 CEK-05 — Encryption Change Management",
+      "summary_en": "CSA CCM v4.1.1 CEK-05 — Encryption Change Management",
+      "citation": "CSA CCM v4.1.1 control CEK-05 — verify official CSA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Object lifecycle",
-        "TTL indexes",
-        "Crypto-erase"
+        "Control CEK-05",
+        "Domain CEK",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-17-privacy-by-design-signals",
+      "id": "csa-ccm-tc-cek-06",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "CEK-06: Encryption Change Cost Benefit Analysis",
+      "title_en": "CEK-06: Encryption Change Cost Benefit Analysis",
+      "summary_es": "CSA CCM v4.1.1 CEK-06 — Encryption Change Cost Benefit Analysis",
+      "summary_en": "CSA CCM v4.1.1 CEK-06 — Encryption Change Cost Benefit Analysis",
+      "citation": "CSA CCM v4.1.1 control CEK-06 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CEK-06",
+        "Domain CEK",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-cek-07",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "CEK-07: Encryption Risk Management",
+      "title_en": "CEK-07: Encryption Risk Management",
+      "summary_es": "CSA CCM v4.1.1 CEK-07 — Encryption Risk Management",
+      "summary_en": "CSA CCM v4.1.1 CEK-07 — Encryption Risk Management",
+      "citation": "CSA CCM v4.1.1 control CEK-07 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CEK-07",
+        "Domain CEK",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-cek-08",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "CEK-08: Service Customer Key Management Capability",
+      "title_en": "CEK-08: Service Customer Key Management Capability",
+      "summary_es": "CSA CCM v4.1.1 CEK-08 — Service Customer Key Management Capability",
+      "summary_en": "CSA CCM v4.1.1 CEK-08 — Service Customer Key Management Capability",
+      "citation": "CSA CCM v4.1.1 control CEK-08 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CEK-08",
+        "Domain CEK",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-cek-09",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "CEK-09: Encryption and Key Management Audit",
+      "title_en": "CEK-09: Encryption and Key Management Audit",
+      "summary_es": "CSA CCM v4.1.1 CEK-09 — Encryption and Key Management Audit",
+      "summary_en": "CSA CCM v4.1.1 CEK-09 — Encryption and Key Management Audit",
+      "citation": "CSA CCM v4.1.1 control CEK-09 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CEK-09",
+        "Domain CEK",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-cek-10",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "CEK-10: Key Generation",
+      "title_en": "CEK-10: Key Generation",
+      "summary_es": "CSA CCM v4.1.1 CEK-10 — Key Generation",
+      "summary_en": "CSA CCM v4.1.1 CEK-10 — Key Generation",
+      "citation": "CSA CCM v4.1.1 control CEK-10 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CEK-10",
+        "Domain CEK",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-cek-11",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "CEK-11: Key Purpose",
+      "title_en": "CEK-11: Key Purpose",
+      "summary_es": "CSA CCM v4.1.1 CEK-11 — Key Purpose",
+      "summary_en": "CSA CCM v4.1.1 CEK-11 — Key Purpose",
+      "citation": "CSA CCM v4.1.1 control CEK-11 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CEK-11",
+        "Domain CEK",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-cek-12",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "CEK-12: Key Rotation",
+      "title_en": "CEK-12: Key Rotation",
+      "summary_es": "CSA CCM v4.1.1 CEK-12 — Key Rotation",
+      "summary_en": "CSA CCM v4.1.1 CEK-12 — Key Rotation",
+      "citation": "CSA CCM v4.1.1 control CEK-12 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CEK-12",
+        "Domain CEK",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-cek-13",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "CEK-13: Key Revocation",
+      "title_en": "CEK-13: Key Revocation",
+      "summary_es": "CSA CCM v4.1.1 CEK-13 — Key Revocation",
+      "summary_en": "CSA CCM v4.1.1 CEK-13 — Key Revocation",
+      "citation": "CSA CCM v4.1.1 control CEK-13 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CEK-13",
+        "Domain CEK",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-cek-14",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "CEK-14: Key Destruction",
+      "title_en": "CEK-14: Key Destruction",
+      "summary_es": "CSA CCM v4.1.1 CEK-14 — Key Destruction",
+      "summary_en": "CSA CCM v4.1.1 CEK-14 — Key Destruction",
+      "citation": "CSA CCM v4.1.1 control CEK-14 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CEK-14",
+        "Domain CEK",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-cek-15",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "CEK-15: Key Activation",
+      "title_en": "CEK-15: Key Activation",
+      "summary_es": "CSA CCM v4.1.1 CEK-15 — Key Activation",
+      "summary_en": "CSA CCM v4.1.1 CEK-15 — Key Activation",
+      "citation": "CSA CCM v4.1.1 control CEK-15 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CEK-15",
+        "Domain CEK",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-cek-16",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "CEK-16: Key Suspension",
+      "title_en": "CEK-16: Key Suspension",
+      "summary_es": "CSA CCM v4.1.1 CEK-16 — Key Suspension",
+      "summary_en": "CSA CCM v4.1.1 CEK-16 — Key Suspension",
+      "citation": "CSA CCM v4.1.1 control CEK-16 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CEK-16",
+        "Domain CEK",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-cek-17",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "CEK-17: Key Deactivation",
+      "title_en": "CEK-17: Key Deactivation",
+      "summary_es": "CSA CCM v4.1.1 CEK-17 — Key Deactivation",
+      "summary_en": "CSA CCM v4.1.1 CEK-17 — Key Deactivation",
+      "citation": "CSA CCM v4.1.1 control CEK-17 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CEK-17",
+        "Domain CEK",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-cek-18",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "CEK-18: Key Archival",
+      "title_en": "CEK-18: Key Archival",
+      "summary_es": "CSA CCM v4.1.1 CEK-18 — Key Archival",
+      "summary_en": "CSA CCM v4.1.1 CEK-18 — Key Archival",
+      "citation": "CSA CCM v4.1.1 control CEK-18 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CEK-18",
+        "Domain CEK",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-cek-19",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "CEK-19: Key Compromise",
+      "title_en": "CEK-19: Key Compromise",
+      "summary_es": "CSA CCM v4.1.1 CEK-19 — Key Compromise",
+      "summary_en": "CSA CCM v4.1.1 CEK-19 — Key Compromise",
+      "citation": "CSA CCM v4.1.1 control CEK-19 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CEK-19",
+        "Domain CEK",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-cek-20",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "CEK-20: Key Recovery",
+      "title_en": "CEK-20: Key Recovery",
+      "summary_es": "CSA CCM v4.1.1 CEK-20 — Key Recovery",
+      "summary_en": "CSA CCM v4.1.1 CEK-20 — Key Recovery",
+      "citation": "CSA CCM v4.1.1 control CEK-20 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CEK-20",
+        "Domain CEK",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-cek-21",
+      "control_id": "csa-ccm:cek",
+      "domain": "cek",
+      "title_es": "CEK-21: Key Inventory Management",
+      "title_en": "CEK-21: Key Inventory Management",
+      "summary_es": "CSA CCM v4.1.1 CEK-21 — Key Inventory Management",
+      "summary_en": "CSA CCM v4.1.1 CEK-21 — Key Inventory Management",
+      "citation": "CSA CCM v4.1.1 control CEK-21 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control CEK-21",
+        "Domain CEK",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-01",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-01: Physical and Environmental Security Policy and Procedures",
+      "title_en": "DCS-01: Physical and Environmental Security Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 DCS-01 — Physical and Environmental Security Policy and Procedures (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-01 — Physical and Environmental Security Policy and Procedures (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-01 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-01",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-02",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-02: Off-Site Equipment Disposal Policy and Procedures",
+      "title_en": "DCS-02: Off-Site Equipment Disposal Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 DCS-02 — Off-Site Equipment Disposal Policy and Procedures (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-02 — Off-Site Equipment Disposal Policy and Procedures (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-02 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-02",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-03",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-03: Off-Site Transfer Authorization Policy and Procedures",
+      "title_en": "DCS-03: Off-Site Transfer Authorization Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 DCS-03 — Off-Site Transfer Authorization Policy and Procedures (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-03 — Off-Site Transfer Authorization Policy and Procedures (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-03 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-03",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-04",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-04: Secure Area Policy and Procedures",
+      "title_en": "DCS-04: Secure Area Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 DCS-04 — Secure Area Policy and Procedures (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-04 — Secure Area Policy and Procedures (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-04 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-04",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-05",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-05: Secure Media Transportation Policy and Procedures",
+      "title_en": "DCS-05: Secure Media Transportation Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 DCS-05 — Secure Media Transportation Policy and Procedures (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-05 — Secure Media Transportation Policy and Procedures (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-05 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-05",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-06",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-06: Assets Classification",
+      "title_en": "DCS-06: Assets Classification",
+      "summary_es": "CSA CCM v4.1.1 DCS-06 — Assets Classification (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-06 — Assets Classification (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-06 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-06",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-07",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-07: Assets Cataloguing and Tracking",
+      "title_en": "DCS-07: Assets Cataloguing and Tracking",
+      "summary_es": "CSA CCM v4.1.1 DCS-07 — Assets Cataloguing and Tracking (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-07 — Assets Cataloguing and Tracking (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-07 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-07",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-08",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-08: Controlled Physical Access Points",
+      "title_en": "DCS-08: Controlled Physical Access Points",
+      "summary_es": "CSA CCM v4.1.1 DCS-08 — Controlled Physical Access Points (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-08 — Controlled Physical Access Points (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-08 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-08",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-09",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-09: Equipment Identification",
+      "title_en": "DCS-09: Equipment Identification",
+      "summary_es": "CSA CCM v4.1.1 DCS-09 — Equipment Identification (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-09 — Equipment Identification (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-09 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-09",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-10",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-10: Secure Area Authorization",
+      "title_en": "DCS-10: Secure Area Authorization",
+      "summary_es": "CSA CCM v4.1.1 DCS-10 — Secure Area Authorization (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-10 — Secure Area Authorization (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-10 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-10",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-11",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-11: Surveillance System",
+      "title_en": "DCS-11: Surveillance System",
+      "summary_es": "CSA CCM v4.1.1 DCS-11 — Surveillance System (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-11 — Surveillance System (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-11 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-11",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-12",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-12: Adverse Event Response Training",
+      "title_en": "DCS-12: Adverse Event Response Training",
+      "summary_es": "CSA CCM v4.1.1 DCS-12 — Adverse Event Response Training (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-12 — Adverse Event Response Training (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-12 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-12",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-13",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-13: Cabling Security",
+      "title_en": "DCS-13: Cabling Security",
+      "summary_es": "CSA CCM v4.1.1 DCS-13 — Cabling Security (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-13 — Cabling Security (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-13 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-13",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-14",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-14: Environmental Systems",
+      "title_en": "DCS-14: Environmental Systems",
+      "summary_es": "CSA CCM v4.1.1 DCS-14 — Environmental Systems (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-14 — Environmental Systems (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-14 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-14",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-15",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-15: Secure Utilities",
+      "title_en": "DCS-15: Secure Utilities",
+      "summary_es": "CSA CCM v4.1.1 DCS-15 — Secure Utilities (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-15 — Secure Utilities (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-15 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-15",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-16",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-16: Equipment Location",
+      "title_en": "DCS-16: Equipment Location",
+      "summary_es": "CSA CCM v4.1.1 DCS-16 — Equipment Location (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-16 — Equipment Location (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-16 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-16",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-17",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-17: Datacenter Metrics",
+      "title_en": "DCS-17: Datacenter Metrics",
+      "summary_es": "CSA CCM v4.1.1 DCS-17 — Datacenter Metrics (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-17 — Datacenter Metrics (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-17 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-17",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dcs-18",
+      "control_id": "csa-ccm:dcs",
+      "domain": "dcs",
+      "title_es": "DCS-18: Datacenter Operations Resilience",
+      "title_en": "DCS-18: Datacenter Operations Resilience",
+      "summary_es": "CSA CCM v4.1.1 DCS-18 — Datacenter Operations Resilience (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 DCS-18 — Datacenter Operations Resilience (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control DCS-18 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control DCS-18",
+        "Domain DCS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dsp-01",
       "control_id": "csa-ccm:dsp",
       "domain": "dsp",
-      "title_es": "Señales de privacy-by-design técnicas",
-      "title_en": "Technical privacy-by-design signals",
-      "summary_es": "Minimización, seudonimización o purpose tags en pipelines de datos.",
-      "summary_en": "Minimization, pseudonymization or purpose tags in data pipelines.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Field minimization",
-        "Tokenization",
-        "Purpose enums"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-18-identity-lifecycle",
-      "control_id": "csa-ccm:iam",
-      "domain": "iam",
-      "title_es": "Ciclo de vida de identidades cloud",
-      "title_en": "Cloud identity lifecycle",
-      "summary_es": "Altas/bajas auditables; offboarding revoca acceso a cuentas cloud.",
-      "summary_en": "Auditable joiner/leaver; offboarding revokes cloud account access.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "IdP/SCIM",
-        "Deprovision",
-        "No orphan IAM users"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-19-mfa-privileged",
-      "control_id": "csa-ccm:iam",
-      "domain": "iam",
-      "title_es": "MFA en acceso privilegiado / consolas",
-      "title_en": "MFA for privileged / console access",
-      "summary_es": "Consolas cloud y accesos admin con MFA o equivalente.",
-      "summary_en": "Cloud consoles and admin access with MFA or equivalent.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Root/console MFA",
-        "IdP MFA",
-        "Break-glass MFA"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-20-least-privilege-rbac",
-      "control_id": "csa-ccm:iam",
-      "domain": "iam",
-      "title_es": "Mínimo privilegio / RBAC cloud",
-      "title_en": "Cloud least privilege / RBAC",
-      "summary_es": "Roles con alcance mínimo; sin wildcards amplios en prod.",
-      "summary_en": "Roles with minimal scope; no broad wildcards in prod.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "DSP-01: Security and Privacy Policy and Procedures",
+      "title_en": "DSP-01: Security and Privacy Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 DSP-01 — Security and Privacy Policy and Procedures",
+      "summary_en": "CSA CCM v4.1.1 DSP-01 — Security and Privacy Policy and Procedures",
+      "citation": "CSA CCM v4.1.1 control DSP-01 — verify official CSA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Scoped IAM",
-        "Deny-by-default",
-        "Access reviews"
+        "Control DSP-01",
+        "Domain DSP",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-21-privileged-access-management",
-      "control_id": "csa-ccm:iam",
-      "domain": "iam",
-      "title_es": "Gestión de acceso privilegiado",
-      "title_en": "Privileged access management",
-      "summary_es": "Admin JIT/vaulted; segregación de deberes donde aplique.",
-      "summary_en": "JIT/vaulted admin; segregation of duties where applicable.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "PAM/JIT",
-        "Named admins",
-        "SoD roles"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-22-service-identities",
-      "control_id": "csa-ccm:iam",
-      "domain": "iam",
-      "title_es": "Identidades de servicio / workload identity",
-      "title_en": "Service / workload identities",
-      "summary_es": "Workloads con identidades propias (IRSA/WIF/etc.); sin keys largas en clear.",
-      "summary_en": "Workloads with own identities (IRSA/WIF/etc.); no long-lived keys in clear.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "id": "csa-ccm-tc-dsp-02",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-02: Secure Disposal",
+      "title_en": "DSP-02: Secure Disposal",
+      "summary_es": "CSA CCM v4.1.1 DSP-02 — Secure Disposal",
+      "summary_en": "CSA CCM v4.1.1 DSP-02 — Secure Disposal",
+      "citation": "CSA CCM v4.1.1 control DSP-02 — verify official CSA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Workload identity",
-        "Short-lived creds",
-        "No static keys in images"
+        "Control DSP-02",
+        "Domain DSP",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-23-data-export-portability",
+      "id": "csa-ccm-tc-dsp-03",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-03: Data Inventory",
+      "title_en": "DSP-03: Data Inventory",
+      "summary_es": "CSA CCM v4.1.1 DSP-03 — Data Inventory",
+      "summary_en": "CSA CCM v4.1.1 DSP-03 — Data Inventory",
+      "citation": "CSA CCM v4.1.1 control DSP-03 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control DSP-03",
+        "Domain DSP",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dsp-04",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-04: Data Classification",
+      "title_en": "DSP-04: Data Classification",
+      "summary_es": "CSA CCM v4.1.1 DSP-04 — Data Classification",
+      "summary_en": "CSA CCM v4.1.1 DSP-04 — Data Classification",
+      "citation": "CSA CCM v4.1.1 control DSP-04 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control DSP-04",
+        "Domain DSP",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dsp-05",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-05: Data Flow Documentation",
+      "title_en": "DSP-05: Data Flow Documentation",
+      "summary_es": "CSA CCM v4.1.1 DSP-05 — Data Flow Documentation",
+      "summary_en": "CSA CCM v4.1.1 DSP-05 — Data Flow Documentation",
+      "citation": "CSA CCM v4.1.1 control DSP-05 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control DSP-05",
+        "Domain DSP",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dsp-06",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-06: Data Ownership and Stewardship",
+      "title_en": "DSP-06: Data Ownership and Stewardship",
+      "summary_es": "CSA CCM v4.1.1 DSP-06 — Data Ownership and Stewardship",
+      "summary_en": "CSA CCM v4.1.1 DSP-06 — Data Ownership and Stewardship",
+      "citation": "CSA CCM v4.1.1 control DSP-06 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control DSP-06",
+        "Domain DSP",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dsp-07",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-07: Data Protection by Design and Default",
+      "title_en": "DSP-07: Data Protection by Design and Default",
+      "summary_es": "CSA CCM v4.1.1 DSP-07 — Data Protection by Design and Default",
+      "summary_en": "CSA CCM v4.1.1 DSP-07 — Data Protection by Design and Default",
+      "citation": "CSA CCM v4.1.1 control DSP-07 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control DSP-07",
+        "Domain DSP",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dsp-08",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-08: Data Privacy by Design and Default",
+      "title_en": "DSP-08: Data Privacy by Design and Default",
+      "summary_es": "CSA CCM v4.1.1 DSP-08 — Data Privacy by Design and Default",
+      "summary_en": "CSA CCM v4.1.1 DSP-08 — Data Privacy by Design and Default",
+      "citation": "CSA CCM v4.1.1 control DSP-08 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control DSP-08",
+        "Domain DSP",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dsp-09",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-09: Data Protection Impact Assessment",
+      "title_en": "DSP-09: Data Protection Impact Assessment",
+      "summary_es": "CSA CCM v4.1.1 DSP-09 — Data Protection Impact Assessment",
+      "summary_en": "CSA CCM v4.1.1 DSP-09 — Data Protection Impact Assessment",
+      "citation": "CSA CCM v4.1.1 control DSP-09 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control DSP-09",
+        "Domain DSP",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dsp-10",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-10: Sensitive Data Transfer",
+      "title_en": "DSP-10: Sensitive Data Transfer",
+      "summary_es": "CSA CCM v4.1.1 DSP-10 — Sensitive Data Transfer",
+      "summary_en": "CSA CCM v4.1.1 DSP-10 — Sensitive Data Transfer",
+      "citation": "CSA CCM v4.1.1 control DSP-10 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control DSP-10",
+        "Domain DSP",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dsp-11",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-11: Personal Data Access, Reversal, Rectification and Deletion",
+      "title_en": "DSP-11: Personal Data Access, Reversal, Rectification and Deletion",
+      "summary_es": "CSA CCM v4.1.1 DSP-11 — Personal Data Access, Reversal, Rectification and Deletion",
+      "summary_en": "CSA CCM v4.1.1 DSP-11 — Personal Data Access, Reversal, Rectification and Deletion",
+      "citation": "CSA CCM v4.1.1 control DSP-11 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control DSP-11",
+        "Domain DSP",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dsp-12",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-12: Limitation of Purpose in Personal Data Processing",
+      "title_en": "DSP-12: Limitation of Purpose in Personal Data Processing",
+      "summary_es": "CSA CCM v4.1.1 DSP-12 — Limitation of Purpose in Personal Data Processing",
+      "summary_en": "CSA CCM v4.1.1 DSP-12 — Limitation of Purpose in Personal Data Processing",
+      "citation": "CSA CCM v4.1.1 control DSP-12 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control DSP-12",
+        "Domain DSP",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dsp-13",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-13: Personal Data Sub-processing",
+      "title_en": "DSP-13: Personal Data Sub-processing",
+      "summary_es": "CSA CCM v4.1.1 DSP-13 — Personal Data Sub-processing",
+      "summary_en": "CSA CCM v4.1.1 DSP-13 — Personal Data Sub-processing",
+      "citation": "CSA CCM v4.1.1 control DSP-13 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control DSP-13",
+        "Domain DSP",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dsp-14",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-14: Disclosure of Data Sub-processors",
+      "title_en": "DSP-14: Disclosure of Data Sub-processors",
+      "summary_es": "CSA CCM v4.1.1 DSP-14 — Disclosure of Data Sub-processors",
+      "summary_en": "CSA CCM v4.1.1 DSP-14 — Disclosure of Data Sub-processors",
+      "citation": "CSA CCM v4.1.1 control DSP-14 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control DSP-14",
+        "Domain DSP",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dsp-15",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-15: Limitation of Production Data Use",
+      "title_en": "DSP-15: Limitation of Production Data Use",
+      "summary_es": "CSA CCM v4.1.1 DSP-15 — Limitation of Production Data Use",
+      "summary_en": "CSA CCM v4.1.1 DSP-15 — Limitation of Production Data Use",
+      "citation": "CSA CCM v4.1.1 control DSP-15 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control DSP-15",
+        "Domain DSP",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dsp-16",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-16: Data Retention and Deletion",
+      "title_en": "DSP-16: Data Retention and Deletion",
+      "summary_es": "CSA CCM v4.1.1 DSP-16 — Data Retention and Deletion",
+      "summary_en": "CSA CCM v4.1.1 DSP-16 — Data Retention and Deletion",
+      "citation": "CSA CCM v4.1.1 control DSP-16 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control DSP-16",
+        "Domain DSP",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dsp-17",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-17: Sensitive Data Protection",
+      "title_en": "DSP-17: Sensitive Data Protection",
+      "summary_es": "CSA CCM v4.1.1 DSP-17 — Sensitive Data Protection",
+      "summary_en": "CSA CCM v4.1.1 DSP-17 — Sensitive Data Protection",
+      "citation": "CSA CCM v4.1.1 control DSP-17 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control DSP-17",
+        "Domain DSP",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dsp-18",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-18: Disclosure Notification",
+      "title_en": "DSP-18: Disclosure Notification",
+      "summary_es": "CSA CCM v4.1.1 DSP-18 — Disclosure Notification",
+      "summary_en": "CSA CCM v4.1.1 DSP-18 — Disclosure Notification",
+      "citation": "CSA CCM v4.1.1 control DSP-18 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control DSP-18",
+        "Domain DSP",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-dsp-19",
+      "control_id": "csa-ccm:dsp",
+      "domain": "dsp",
+      "title_es": "DSP-19: Data Location",
+      "title_en": "DSP-19: Data Location",
+      "summary_es": "CSA CCM v4.1.1 DSP-19 — Data Location",
+      "summary_en": "CSA CCM v4.1.1 DSP-19 — Data Location",
+      "citation": "CSA CCM v4.1.1 control DSP-19 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control DSP-19",
+        "Domain DSP",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-grc-01",
+      "control_id": "csa-ccm:grc",
+      "domain": "grc",
+      "title_es": "GRC-01: Governance Program Policy and Procedures",
+      "title_en": "GRC-01: Governance Program Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 GRC-01 — Governance Program Policy and Procedures (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 GRC-01 — Governance Program Policy and Procedures (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control GRC-01 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control GRC-01",
+        "Domain GRC",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-grc-02",
+      "control_id": "csa-ccm:grc",
+      "domain": "grc",
+      "title_es": "GRC-02: Risk Management Program",
+      "title_en": "GRC-02: Risk Management Program",
+      "summary_es": "CSA CCM v4.1.1 GRC-02 — Risk Management Program (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 GRC-02 — Risk Management Program (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control GRC-02 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control GRC-02",
+        "Domain GRC",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-grc-03",
+      "control_id": "csa-ccm:grc",
+      "domain": "grc",
+      "title_es": "GRC-03: Organizational Policy Reviews",
+      "title_en": "GRC-03: Organizational Policy Reviews",
+      "summary_es": "CSA CCM v4.1.1 GRC-03 — Organizational Policy Reviews (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 GRC-03 — Organizational Policy Reviews (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control GRC-03 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control GRC-03",
+        "Domain GRC",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-grc-04",
+      "control_id": "csa-ccm:grc",
+      "domain": "grc",
+      "title_es": "GRC-04: Policy Exception Process",
+      "title_en": "GRC-04: Policy Exception Process",
+      "summary_es": "CSA CCM v4.1.1 GRC-04 — Policy Exception Process (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 GRC-04 — Policy Exception Process (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control GRC-04 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control GRC-04",
+        "Domain GRC",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-grc-05",
+      "control_id": "csa-ccm:grc",
+      "domain": "grc",
+      "title_es": "GRC-05: Information Security Program",
+      "title_en": "GRC-05: Information Security Program",
+      "summary_es": "CSA CCM v4.1.1 GRC-05 — Information Security Program (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 GRC-05 — Information Security Program (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control GRC-05 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control GRC-05",
+        "Domain GRC",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-grc-06",
+      "control_id": "csa-ccm:grc",
+      "domain": "grc",
+      "title_es": "GRC-06: Governance Responsibility Model",
+      "title_en": "GRC-06: Governance Responsibility Model",
+      "summary_es": "CSA CCM v4.1.1 GRC-06 — Governance Responsibility Model (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 GRC-06 — Governance Responsibility Model (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control GRC-06 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control GRC-06",
+        "Domain GRC",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-grc-07",
+      "control_id": "csa-ccm:grc",
+      "domain": "grc",
+      "title_es": "GRC-07: Information System Regulatory Mapping",
+      "title_en": "GRC-07: Information System Regulatory Mapping",
+      "summary_es": "CSA CCM v4.1.1 GRC-07 — Information System Regulatory Mapping (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 GRC-07 — Information System Regulatory Mapping (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control GRC-07 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control GRC-07",
+        "Domain GRC",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-grc-08",
+      "control_id": "csa-ccm:grc",
+      "domain": "grc",
+      "title_es": "GRC-08: Special Interest Groups",
+      "title_en": "GRC-08: Special Interest Groups",
+      "summary_es": "CSA CCM v4.1.1 GRC-08 — Special Interest Groups (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 GRC-08 — Special Interest Groups (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control GRC-08 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control GRC-08",
+        "Domain GRC",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-hrs-01",
+      "control_id": "csa-ccm:hrs",
+      "domain": "hrs",
+      "title_es": "HRS-01: Background Screening Policy and Procedures",
+      "title_en": "HRS-01: Background Screening Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 HRS-01 — Background Screening Policy and Procedures (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 HRS-01 — Background Screening Policy and Procedures (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control HRS-01 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control HRS-01",
+        "Domain HRS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-hrs-02",
+      "control_id": "csa-ccm:hrs",
+      "domain": "hrs",
+      "title_es": "HRS-02: Acceptable Use of Technology Policy and Procedures",
+      "title_en": "HRS-02: Acceptable Use of Technology Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 HRS-02 — Acceptable Use of Technology Policy and Procedures (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 HRS-02 — Acceptable Use of Technology Policy and Procedures (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control HRS-02 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control HRS-02",
+        "Domain HRS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-hrs-03",
+      "control_id": "csa-ccm:hrs",
+      "domain": "hrs",
+      "title_es": "HRS-03: Clean Desk Policy and Procedures",
+      "title_en": "HRS-03: Clean Desk Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 HRS-03 — Clean Desk Policy and Procedures (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 HRS-03 — Clean Desk Policy and Procedures (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control HRS-03 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control HRS-03",
+        "Domain HRS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-hrs-04",
+      "control_id": "csa-ccm:hrs",
+      "domain": "hrs",
+      "title_es": "HRS-04: Remote and Home Working Policy and Procedures",
+      "title_en": "HRS-04: Remote and Home Working Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 HRS-04 — Remote and Home Working Policy and Procedures (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 HRS-04 — Remote and Home Working Policy and Procedures (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control HRS-04 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control HRS-04",
+        "Domain HRS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-hrs-05",
+      "control_id": "csa-ccm:hrs",
+      "domain": "hrs",
+      "title_es": "HRS-05: Asset returns",
+      "title_en": "HRS-05: Asset returns",
+      "summary_es": "CSA CCM v4.1.1 HRS-05 — Asset returns (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 HRS-05 — Asset returns (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control HRS-05 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control HRS-05",
+        "Domain HRS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-hrs-06",
+      "control_id": "csa-ccm:hrs",
+      "domain": "hrs",
+      "title_es": "HRS-06: Employment Termination",
+      "title_en": "HRS-06: Employment Termination",
+      "summary_es": "CSA CCM v4.1.1 HRS-06 — Employment Termination (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 HRS-06 — Employment Termination (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control HRS-06 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control HRS-06",
+        "Domain HRS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-hrs-07",
+      "control_id": "csa-ccm:hrs",
+      "domain": "hrs",
+      "title_es": "HRS-07: Employment Agreement Process",
+      "title_en": "HRS-07: Employment Agreement Process",
+      "summary_es": "CSA CCM v4.1.1 HRS-07 — Employment Agreement Process (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 HRS-07 — Employment Agreement Process (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control HRS-07 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control HRS-07",
+        "Domain HRS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-hrs-08",
+      "control_id": "csa-ccm:hrs",
+      "domain": "hrs",
+      "title_es": "HRS-08: Employment Agreement Content",
+      "title_en": "HRS-08: Employment Agreement Content",
+      "summary_es": "CSA CCM v4.1.1 HRS-08 — Employment Agreement Content (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 HRS-08 — Employment Agreement Content (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control HRS-08 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control HRS-08",
+        "Domain HRS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-hrs-09",
+      "control_id": "csa-ccm:hrs",
+      "domain": "hrs",
+      "title_es": "HRS-09: Personnel Roles and Responsibilities",
+      "title_en": "HRS-09: Personnel Roles and Responsibilities",
+      "summary_es": "CSA CCM v4.1.1 HRS-09 — Personnel Roles and Responsibilities (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 HRS-09 — Personnel Roles and Responsibilities (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control HRS-09 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control HRS-09",
+        "Domain HRS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-hrs-10",
+      "control_id": "csa-ccm:hrs",
+      "domain": "hrs",
+      "title_es": "HRS-10: Non-Disclosure Agreements",
+      "title_en": "HRS-10: Non-Disclosure Agreements",
+      "summary_es": "CSA CCM v4.1.1 HRS-10 — Non-Disclosure Agreements (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 HRS-10 — Non-Disclosure Agreements (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control HRS-10 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control HRS-10",
+        "Domain HRS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-hrs-11",
+      "control_id": "csa-ccm:hrs",
+      "domain": "hrs",
+      "title_es": "HRS-11: Security Awareness Training",
+      "title_en": "HRS-11: Security Awareness Training",
+      "summary_es": "CSA CCM v4.1.1 HRS-11 — Security Awareness Training (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 HRS-11 — Security Awareness Training (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control HRS-11 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control HRS-11",
+        "Domain HRS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-hrs-12",
+      "control_id": "csa-ccm:hrs",
+      "domain": "hrs",
+      "title_es": "HRS-12: Personal and Sensitive Data Awareness and Training",
+      "title_en": "HRS-12: Personal and Sensitive Data Awareness and Training",
+      "summary_es": "CSA CCM v4.1.1 HRS-12 — Personal and Sensitive Data Awareness and Training (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 HRS-12 — Personal and Sensitive Data Awareness and Training (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control HRS-12 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control HRS-12",
+        "Domain HRS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-hrs-13",
+      "control_id": "csa-ccm:hrs",
+      "domain": "hrs",
+      "title_es": "HRS-13: Compliance User Responsibility",
+      "title_en": "HRS-13: Compliance User Responsibility",
+      "summary_es": "CSA CCM v4.1.1 HRS-13 — Compliance User Responsibility (dominio mayormente documental/físico).",
+      "summary_en": "CSA CCM v4.1.1 HRS-13 — Compliance User Responsibility (mostly documentary/physical domain).",
+      "citation": "CSA CCM v4.1.1 control HRS-13 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "verify_hints": [
+        "Control HRS-13",
+        "Domain HRS",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ins-01",
+      "control_id": "csa-ccm:ins",
+      "domain": "ins",
+      "title_es": "I&S-01: Infrastructure and Virtualization Security Policy and Procedures",
+      "title_en": "I&S-01: Infrastructure and Virtualization Security Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 I&S-01 — Infrastructure and Virtualization Security Policy and Procedures",
+      "summary_en": "CSA CCM v4.1.1 I&S-01 — Infrastructure and Virtualization Security Policy and Procedures",
+      "citation": "CSA CCM v4.1.1 control I&S-01 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control I&S-01",
+        "Domain I&S",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ins-02",
+      "control_id": "csa-ccm:ins",
+      "domain": "ins",
+      "title_es": "I&S-02: Capacity and Resource Planning",
+      "title_en": "I&S-02: Capacity and Resource Planning",
+      "summary_es": "CSA CCM v4.1.1 I&S-02 — Capacity and Resource Planning",
+      "summary_en": "CSA CCM v4.1.1 I&S-02 — Capacity and Resource Planning",
+      "citation": "CSA CCM v4.1.1 control I&S-02 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control I&S-02",
+        "Domain I&S",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ins-03",
+      "control_id": "csa-ccm:ins",
+      "domain": "ins",
+      "title_es": "I&S-03: Network Security",
+      "title_en": "I&S-03: Network Security",
+      "summary_es": "CSA CCM v4.1.1 I&S-03 — Network Security",
+      "summary_en": "CSA CCM v4.1.1 I&S-03 — Network Security",
+      "citation": "CSA CCM v4.1.1 control I&S-03 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control I&S-03",
+        "Domain I&S",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ins-04",
+      "control_id": "csa-ccm:ins",
+      "domain": "ins",
+      "title_es": "I&S-04: OS Hardening and Base Controls",
+      "title_en": "I&S-04: OS Hardening and Base Controls",
+      "summary_es": "CSA CCM v4.1.1 I&S-04 — OS Hardening and Base Controls",
+      "summary_en": "CSA CCM v4.1.1 I&S-04 — OS Hardening and Base Controls",
+      "citation": "CSA CCM v4.1.1 control I&S-04 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control I&S-04",
+        "Domain I&S",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ins-05",
+      "control_id": "csa-ccm:ins",
+      "domain": "ins",
+      "title_es": "I&S-05: Production and Non-Production Environments",
+      "title_en": "I&S-05: Production and Non-Production Environments",
+      "summary_es": "CSA CCM v4.1.1 I&S-05 — Production and Non-Production Environments",
+      "summary_en": "CSA CCM v4.1.1 I&S-05 — Production and Non-Production Environments",
+      "citation": "CSA CCM v4.1.1 control I&S-05 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control I&S-05",
+        "Domain I&S",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ins-06",
+      "control_id": "csa-ccm:ins",
+      "domain": "ins",
+      "title_es": "I&S-06: Segmentation and Segregation",
+      "title_en": "I&S-06: Segmentation and Segregation",
+      "summary_es": "CSA CCM v4.1.1 I&S-06 — Segmentation and Segregation",
+      "summary_en": "CSA CCM v4.1.1 I&S-06 — Segmentation and Segregation",
+      "citation": "CSA CCM v4.1.1 control I&S-06 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control I&S-06",
+        "Domain I&S",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ins-07",
+      "control_id": "csa-ccm:ins",
+      "domain": "ins",
+      "title_es": "I&S-07: Migration to Cloud Environments",
+      "title_en": "I&S-07: Migration to Cloud Environments",
+      "summary_es": "CSA CCM v4.1.1 I&S-07 — Migration to Cloud Environments",
+      "summary_en": "CSA CCM v4.1.1 I&S-07 — Migration to Cloud Environments",
+      "citation": "CSA CCM v4.1.1 control I&S-07 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control I&S-07",
+        "Domain I&S",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ins-08",
+      "control_id": "csa-ccm:ins",
+      "domain": "ins",
+      "title_es": "I&S-08: Network Architecture Documentation",
+      "title_en": "I&S-08: Network Architecture Documentation",
+      "summary_es": "CSA CCM v4.1.1 I&S-08 — Network Architecture Documentation",
+      "summary_en": "CSA CCM v4.1.1 I&S-08 — Network Architecture Documentation",
+      "citation": "CSA CCM v4.1.1 control I&S-08 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control I&S-08",
+        "Domain I&S",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ins-09",
+      "control_id": "csa-ccm:ins",
+      "domain": "ins",
+      "title_es": "I&S-09: Network Defense",
+      "title_en": "I&S-09: Network Defense",
+      "summary_es": "CSA CCM v4.1.1 I&S-09 — Network Defense",
+      "summary_en": "CSA CCM v4.1.1 I&S-09 — Network Defense",
+      "citation": "CSA CCM v4.1.1 control I&S-09 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control I&S-09",
+        "Domain I&S",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-iam-01",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "IAM-01: Identity and Access Management Policy and Procedures",
+      "title_en": "IAM-01: Identity and Access Management Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 IAM-01 — Identity and Access Management Policy and Procedures",
+      "summary_en": "CSA CCM v4.1.1 IAM-01 — Identity and Access Management Policy and Procedures",
+      "citation": "CSA CCM v4.1.1 control IAM-01 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control IAM-01",
+        "Domain IAM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-iam-02",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "IAM-02: Credentials Management Policy and Procedures",
+      "title_en": "IAM-02: Credentials Management Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 IAM-02 — Credentials Management Policy and Procedures",
+      "summary_en": "CSA CCM v4.1.1 IAM-02 — Credentials Management Policy and Procedures",
+      "citation": "CSA CCM v4.1.1 control IAM-02 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control IAM-02",
+        "Domain IAM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-iam-03",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "IAM-03: Identity Inventory",
+      "title_en": "IAM-03: Identity Inventory",
+      "summary_es": "CSA CCM v4.1.1 IAM-03 — Identity Inventory",
+      "summary_en": "CSA CCM v4.1.1 IAM-03 — Identity Inventory",
+      "citation": "CSA CCM v4.1.1 control IAM-03 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control IAM-03",
+        "Domain IAM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-iam-04",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "IAM-04: Separation of Duties",
+      "title_en": "IAM-04: Separation of Duties",
+      "summary_es": "CSA CCM v4.1.1 IAM-04 — Separation of Duties",
+      "summary_en": "CSA CCM v4.1.1 IAM-04 — Separation of Duties",
+      "citation": "CSA CCM v4.1.1 control IAM-04 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control IAM-04",
+        "Domain IAM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-iam-05",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "IAM-05: Least Privilege",
+      "title_en": "IAM-05: Least Privilege",
+      "summary_es": "CSA CCM v4.1.1 IAM-05 — Least Privilege",
+      "summary_en": "CSA CCM v4.1.1 IAM-05 — Least Privilege",
+      "citation": "CSA CCM v4.1.1 control IAM-05 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control IAM-05",
+        "Domain IAM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-iam-06",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "IAM-06: Access Provisioning",
+      "title_en": "IAM-06: Access Provisioning",
+      "summary_es": "CSA CCM v4.1.1 IAM-06 — Access Provisioning",
+      "summary_en": "CSA CCM v4.1.1 IAM-06 — Access Provisioning",
+      "citation": "CSA CCM v4.1.1 control IAM-06 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control IAM-06",
+        "Domain IAM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-iam-07",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "IAM-07: Access Changes and Revocation",
+      "title_en": "IAM-07: Access Changes and Revocation",
+      "summary_es": "CSA CCM v4.1.1 IAM-07 — Access Changes and Revocation",
+      "summary_en": "CSA CCM v4.1.1 IAM-07 — Access Changes and Revocation",
+      "citation": "CSA CCM v4.1.1 control IAM-07 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control IAM-07",
+        "Domain IAM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-iam-08",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "IAM-08: Access Review",
+      "title_en": "IAM-08: Access Review",
+      "summary_es": "CSA CCM v4.1.1 IAM-08 — Access Review",
+      "summary_en": "CSA CCM v4.1.1 IAM-08 — Access Review",
+      "citation": "CSA CCM v4.1.1 control IAM-08 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control IAM-08",
+        "Domain IAM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-iam-09",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "IAM-09: Segregation of Privileged Access Roles",
+      "title_en": "IAM-09: Segregation of Privileged Access Roles",
+      "summary_es": "CSA CCM v4.1.1 IAM-09 — Segregation of Privileged Access Roles",
+      "summary_en": "CSA CCM v4.1.1 IAM-09 — Segregation of Privileged Access Roles",
+      "citation": "CSA CCM v4.1.1 control IAM-09 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control IAM-09",
+        "Domain IAM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-iam-10",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "IAM-10: Management of Privileged Access Roles",
+      "title_en": "IAM-10: Management of Privileged Access Roles",
+      "summary_es": "CSA CCM v4.1.1 IAM-10 — Management of Privileged Access Roles",
+      "summary_en": "CSA CCM v4.1.1 IAM-10 — Management of Privileged Access Roles",
+      "citation": "CSA CCM v4.1.1 control IAM-10 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control IAM-10",
+        "Domain IAM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-iam-11",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "IAM-11: Service Customers Approval for Agreed Privileged Access Roles",
+      "title_en": "IAM-11: Service Customers Approval for Agreed Privileged Access Roles",
+      "summary_es": "CSA CCM v4.1.1 IAM-11 — Service Customers Approval for Agreed Privileged Access Roles",
+      "summary_en": "CSA CCM v4.1.1 IAM-11 — Service Customers Approval for Agreed Privileged Access Roles",
+      "citation": "CSA CCM v4.1.1 control IAM-11 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control IAM-11",
+        "Domain IAM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-iam-12",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "IAM-12: Unique Identities",
+      "title_en": "IAM-12: Unique Identities",
+      "summary_es": "CSA CCM v4.1.1 IAM-12 — Unique Identities",
+      "summary_en": "CSA CCM v4.1.1 IAM-12 — Unique Identities",
+      "citation": "CSA CCM v4.1.1 control IAM-12 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control IAM-12",
+        "Domain IAM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-iam-13",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "IAM-13: Strong Authentication",
+      "title_en": "IAM-13: Strong Authentication",
+      "summary_es": "CSA CCM v4.1.1 IAM-13 — Strong Authentication",
+      "summary_en": "CSA CCM v4.1.1 IAM-13 — Strong Authentication",
+      "citation": "CSA CCM v4.1.1 control IAM-13 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control IAM-13",
+        "Domain IAM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-iam-14",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "IAM-14: Credentials Management",
+      "title_en": "IAM-14: Credentials Management",
+      "summary_es": "CSA CCM v4.1.1 IAM-14 — Credentials Management",
+      "summary_en": "CSA CCM v4.1.1 IAM-14 — Credentials Management",
+      "citation": "CSA CCM v4.1.1 control IAM-14 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control IAM-14",
+        "Domain IAM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-iam-15",
+      "control_id": "csa-ccm:iam",
+      "domain": "iam",
+      "title_es": "IAM-15: Authorization Mechanisms",
+      "title_en": "IAM-15: Authorization Mechanisms",
+      "summary_es": "CSA CCM v4.1.1 IAM-15 — Authorization Mechanisms",
+      "summary_en": "CSA CCM v4.1.1 IAM-15 — Authorization Mechanisms",
+      "citation": "CSA CCM v4.1.1 control IAM-15 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control IAM-15",
+        "Domain IAM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-ipy-01",
       "control_id": "csa-ccm:ipy",
       "domain": "ipy",
-      "title_es": "Exportación / portabilidad de datos",
-      "title_en": "Data export / portability",
-      "summary_es": "Capacidad técnica de exportar datos del cliente en formatos usables.",
-      "summary_en": "Technical ability to export customer data in usable formats.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "IPY-01: Interoperability and Portability Policy and Procedures",
+      "title_en": "IPY-01: Interoperability and Portability Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 IPY-01 — Interoperability and Portability Policy and Procedures",
+      "summary_en": "CSA CCM v4.1.1 IPY-01 — Interoperability and Portability Policy and Procedures",
+      "citation": "CSA CCM v4.1.1 control IPY-01 — verify official CSA text (link_only)",
       "evidence_kinds": [
-        "code",
-        "application"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "Export APIs",
-        "Backup export",
-        "Documented formats"
+        "Control IPY-01",
+        "Domain IPY",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-24-exit-migration-hooks",
+      "id": "csa-ccm-tc-ipy-02",
       "control_id": "csa-ccm:ipy",
       "domain": "ipy",
-      "title_es": "Hooks técnicos de salida / migración",
-      "title_en": "Technical exit / migration hooks",
-      "summary_es": "Procedimientos IaC/runbooks para migrar o apagar sin lock-in opaco.",
-      "summary_en": "IaC/runbooks to migrate or shut down without opaque lock-in.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "IPY-02: Application Interface Availability",
+      "title_en": "IPY-02: Application Interface Availability",
+      "summary_es": "CSA CCM v4.1.1 IPY-02 — Application Interface Availability",
+      "summary_en": "CSA CCM v4.1.1 IPY-02 — Application Interface Availability",
+      "citation": "CSA CCM v4.1.1 control IPY-02 — verify official CSA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "IaC portable modules",
-        "Data dump jobs",
-        "DNS cutover runbooks"
+        "Control IPY-02",
+        "Domain IPY",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-25-network-segmentation",
-      "control_id": "csa-ccm:ivs",
-      "domain": "ivs",
-      "title_es": "Segmentación de red / VPC",
-      "title_en": "Network / VPC segmentation",
-      "summary_es": "Segmentos privados para stores/APIs; separación de tiers.",
-      "summary_en": "Private segments for stores/APIs; tier separation.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Private subnets",
-        "Security groups",
-        "Service mesh"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-26-boundary-exposure",
-      "control_id": "csa-ccm:ivs",
-      "domain": "ivs",
-      "title_es": "Control de exposición / frontera",
-      "title_en": "Exposure / boundary control",
-      "summary_es": "Servicios públicos limitados; WAF/ACL; sin admin ports abiertos.",
-      "summary_en": "Limited public services; WAF/ACL; no open admin ports.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "WAF",
-        "SG/NACL",
-        "No 22/3389 public"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-27-workload-isolation",
-      "control_id": "csa-ccm:ivs",
-      "domain": "ivs",
-      "title_es": "Aislamiento de workloads / tenancy",
-      "title_en": "Workload / tenancy isolation",
-      "summary_es": "Aislamiento entre tenants/workloads (namespaces, accounts, policies).",
-      "summary_en": "Isolation among tenants/workloads (namespaces, accounts, policies).",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Namespace isolation",
-        "Separate accounts",
-        "Network policies"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-28-hypervisor-container-hardening",
-      "control_id": "csa-ccm:ivs",
-      "domain": "ivs",
-      "title_es": "Hardening de contenedores / plataformas",
-      "title_en": "Container / platform hardening",
-      "summary_es": "Imágenes mínimas, non-root, admission policies y runtime seguro.",
-      "summary_en": "Minimal images, non-root, admission policies and secure runtime.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "id": "csa-ccm-tc-ipy-03",
+      "control_id": "csa-ccm:ipy",
+      "domain": "ipy",
+      "title_es": "IPY-03: Secure Interoperability and Portability Management",
+      "title_en": "IPY-03: Secure Interoperability and Portability Management",
+      "summary_es": "CSA CCM v4.1.1 IPY-03 — Secure Interoperability and Portability Management",
+      "summary_en": "CSA CCM v4.1.1 IPY-03 — Secure Interoperability and Portability Management",
+      "citation": "CSA CCM v4.1.1 control IPY-03 — verify official CSA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Non-root containers",
-        "Admission controllers",
-        "Readonly rootfs"
+        "Control IPY-03",
+        "Domain IPY",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-29-egress-control",
-      "control_id": "csa-ccm:ivs",
-      "domain": "ivs",
-      "title_es": "Control de egress desde workloads",
-      "title_en": "Egress control from workloads",
-      "summary_es": "Salida a Internet allowlisted/restringida desde workloads sensibles.",
-      "summary_en": "Internet egress allowlisted/restricted from sensitive workloads.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "id": "csa-ccm-tc-ipy-04",
+      "control_id": "csa-ccm:ipy",
+      "domain": "ipy",
+      "title_es": "IPY-04: Data Portability Contractual Obligations",
+      "title_en": "IPY-04: Data Portability Contractual Obligations",
+      "summary_es": "CSA CCM v4.1.1 IPY-04 — Data Portability Contractual Obligations",
+      "summary_en": "CSA CCM v4.1.1 IPY-04 — Data Portability Contractual Obligations",
+      "citation": "CSA CCM v4.1.1 control IPY-04 — verify official CSA text (link_only)",
       "evidence_kinds": [
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "Egress gateways",
-        "Allowlists",
-        "Deny default egress"
+        "Control IPY-04",
+        "Domain IPY",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-30-audit-logging-enabled",
+      "id": "csa-ccm-tc-log-01",
       "control_id": "csa-ccm:log",
       "domain": "log",
-      "title_es": "Audit logging habilitado",
-      "title_en": "Audit logging enabled",
-      "summary_es": "Logs de API cloud, auth y admin activos en cuentas en alcance.",
-      "summary_en": "Cloud API, auth and admin logs active on in-scope accounts.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "LOG-01: Logging and Monitoring Policy and Procedures",
+      "title_en": "LOG-01: Logging and Monitoring Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 LOG-01 — Logging and Monitoring Policy and Procedures",
+      "summary_en": "CSA CCM v4.1.1 LOG-01 — Logging and Monitoring Policy and Procedures",
+      "citation": "CSA CCM v4.1.1 control LOG-01 — verify official CSA text (link_only)",
       "evidence_kinds": [
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "CloudTrail-like",
-        "Auth logs",
-        "Admin events"
+        "Control LOG-01",
+        "Domain LOG",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-31-central-monitoring",
+      "id": "csa-ccm-tc-log-02",
       "control_id": "csa-ccm:log",
       "domain": "log",
-      "title_es": "Monitoreo / sink central de logs",
-      "title_en": "Central log monitoring / sink",
-      "summary_es": "Logs centralizados, retenidos y consultables para detección.",
-      "summary_en": "Centralized, retained and queryable logs for detection.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "LOG-02: Audit Logs Protection",
+      "title_en": "LOG-02: Audit Logs Protection",
+      "summary_es": "CSA CCM v4.1.1 LOG-02 — Audit Logs Protection",
+      "summary_en": "CSA CCM v4.1.1 LOG-02 — Audit Logs Protection",
+      "citation": "CSA CCM v4.1.1 control LOG-02 — verify official CSA text (link_only)",
       "evidence_kinds": [
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "Log sink/SIEM",
-        "Retention",
-        "Restricted access"
+        "Control LOG-02",
+        "Domain LOG",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-32-log-integrity",
+      "id": "csa-ccm-tc-log-03",
       "control_id": "csa-ccm:log",
       "domain": "log",
-      "title_es": "Integridad de logs",
-      "title_en": "Log integrity",
-      "summary_es": "Protección contra alteración (immutable/object lock) donde aplique.",
-      "summary_en": "Tamper protection (immutable/object lock) where applicable.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "LOG-03: Security Monitoring and Alerting",
+      "title_en": "LOG-03: Security Monitoring and Alerting",
+      "summary_es": "CSA CCM v4.1.1 LOG-03 — Security Monitoring and Alerting",
+      "summary_en": "CSA CCM v4.1.1 LOG-03 — Security Monitoring and Alerting",
+      "citation": "CSA CCM v4.1.1 control LOG-03 — verify official CSA text (link_only)",
       "evidence_kinds": [
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "Immutable log store",
-        "WORM",
-        "Separate log account"
+        "Control LOG-03",
+        "Domain LOG",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-33-security-alerting",
+      "id": "csa-ccm-tc-log-04",
       "control_id": "csa-ccm:log",
       "domain": "log",
-      "title_es": "Alertas de seguridad operativas",
-      "title_en": "Operational security alerting",
-      "summary_es": "Reglas que alertan accesos anómalos, fallos de auth y cambios críticos.",
-      "summary_en": "Rules alerting on anomalous access, auth failures and critical changes.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "LOG-04: Audit Logs Access and Accountability",
+      "title_en": "LOG-04: Audit Logs Access and Accountability",
+      "summary_es": "CSA CCM v4.1.1 LOG-04 — Audit Logs Access and Accountability",
+      "summary_en": "CSA CCM v4.1.1 LOG-04 — Audit Logs Access and Accountability",
+      "citation": "CSA CCM v4.1.1 control LOG-04 — verify official CSA text (link_only)",
       "evidence_kinds": [
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "SIEM rules",
-        "GuardDuty-like",
-        "On-call routing"
+        "Control LOG-04",
+        "Domain LOG",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-34-incident-detection-response",
+      "id": "csa-ccm-tc-log-05",
+      "control_id": "csa-ccm:log",
+      "domain": "log",
+      "title_es": "LOG-05: Audit Logs Monitoring and Response",
+      "title_en": "LOG-05: Audit Logs Monitoring and Response",
+      "summary_es": "CSA CCM v4.1.1 LOG-05 — Audit Logs Monitoring and Response",
+      "summary_en": "CSA CCM v4.1.1 LOG-05 — Audit Logs Monitoring and Response",
+      "citation": "CSA CCM v4.1.1 control LOG-05 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control LOG-05",
+        "Domain LOG",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-log-06",
+      "control_id": "csa-ccm:log",
+      "domain": "log",
+      "title_es": "LOG-06: Clock Synchronization",
+      "title_en": "LOG-06: Clock Synchronization",
+      "summary_es": "CSA CCM v4.1.1 LOG-06 — Clock Synchronization",
+      "summary_en": "CSA CCM v4.1.1 LOG-06 — Clock Synchronization",
+      "citation": "CSA CCM v4.1.1 control LOG-06 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control LOG-06",
+        "Domain LOG",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-log-07",
+      "control_id": "csa-ccm:log",
+      "domain": "log",
+      "title_es": "LOG-07: Logging Scope",
+      "title_en": "LOG-07: Logging Scope",
+      "summary_es": "CSA CCM v4.1.1 LOG-07 — Logging Scope",
+      "summary_en": "CSA CCM v4.1.1 LOG-07 — Logging Scope",
+      "citation": "CSA CCM v4.1.1 control LOG-07 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control LOG-07",
+        "Domain LOG",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-log-08",
+      "control_id": "csa-ccm:log",
+      "domain": "log",
+      "title_es": "LOG-08: Audit Logs Sanitization",
+      "title_en": "LOG-08: Audit Logs Sanitization",
+      "summary_es": "CSA CCM v4.1.1 LOG-08 — Audit Logs Sanitization",
+      "summary_en": "CSA CCM v4.1.1 LOG-08 — Audit Logs Sanitization",
+      "citation": "CSA CCM v4.1.1 control LOG-08 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control LOG-08",
+        "Domain LOG",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-log-09",
+      "control_id": "csa-ccm:log",
+      "domain": "log",
+      "title_es": "LOG-09: Log Records",
+      "title_en": "LOG-09: Log Records",
+      "summary_es": "CSA CCM v4.1.1 LOG-09 — Log Records",
+      "summary_en": "CSA CCM v4.1.1 LOG-09 — Log Records",
+      "citation": "CSA CCM v4.1.1 control LOG-09 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control LOG-09",
+        "Domain LOG",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-log-10",
+      "control_id": "csa-ccm:log",
+      "domain": "log",
+      "title_es": "LOG-10: Audit Records Protection",
+      "title_en": "LOG-10: Audit Records Protection",
+      "summary_es": "CSA CCM v4.1.1 LOG-10 — Audit Records Protection",
+      "summary_en": "CSA CCM v4.1.1 LOG-10 — Audit Records Protection",
+      "citation": "CSA CCM v4.1.1 control LOG-10 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control LOG-10",
+        "Domain LOG",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-log-11",
+      "control_id": "csa-ccm:log",
+      "domain": "log",
+      "title_es": "LOG-11: Encryption Monitoring and Reporting",
+      "title_en": "LOG-11: Encryption Monitoring and Reporting",
+      "summary_es": "CSA CCM v4.1.1 LOG-11 — Encryption Monitoring and Reporting",
+      "summary_en": "CSA CCM v4.1.1 LOG-11 — Encryption Monitoring and Reporting",
+      "citation": "CSA CCM v4.1.1 control LOG-11 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control LOG-11",
+        "Domain LOG",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-log-12",
+      "control_id": "csa-ccm:log",
+      "domain": "log",
+      "title_es": "LOG-12: Transaction/Activity Logging",
+      "title_en": "LOG-12: Transaction/Activity Logging",
+      "summary_es": "CSA CCM v4.1.1 LOG-12 — Transaction/Activity Logging",
+      "summary_en": "CSA CCM v4.1.1 LOG-12 — Transaction/Activity Logging",
+      "citation": "CSA CCM v4.1.1 control LOG-12 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control LOG-12",
+        "Domain LOG",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-log-13",
+      "control_id": "csa-ccm:log",
+      "domain": "log",
+      "title_es": "LOG-13: Access Control Logs",
+      "title_en": "LOG-13: Access Control Logs",
+      "summary_es": "CSA CCM v4.1.1 LOG-13 — Access Control Logs",
+      "summary_en": "CSA CCM v4.1.1 LOG-13 — Access Control Logs",
+      "citation": "CSA CCM v4.1.1 control LOG-13 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control LOG-13",
+        "Domain LOG",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-log-14",
+      "control_id": "csa-ccm:log",
+      "domain": "log",
+      "title_es": "LOG-14: Failures and Anomalies Reporting",
+      "title_en": "LOG-14: Failures and Anomalies Reporting",
+      "summary_es": "CSA CCM v4.1.1 LOG-14 — Failures and Anomalies Reporting",
+      "summary_en": "CSA CCM v4.1.1 LOG-14 — Failures and Anomalies Reporting",
+      "citation": "CSA CCM v4.1.1 control LOG-14 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control LOG-14",
+        "Domain LOG",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sef-01",
       "control_id": "csa-ccm:sef",
       "domain": "sef",
-      "title_es": "Detección y respuesta a incidentes",
-      "title_en": "Incident detection and response",
-      "summary_es": "Pipeline de alertas, severidad y runbooks de contención cloud.",
-      "summary_en": "Alert pipeline, severity and cloud containment runbooks.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "SEF-01: Security Incident Management Policy and Procedures",
+      "title_en": "SEF-01: Security Incident Management Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 SEF-01 — Security Incident Management Policy and Procedures",
+      "summary_en": "CSA CCM v4.1.1 SEF-01 — Security Incident Management Policy and Procedures",
+      "citation": "CSA CCM v4.1.1 control SEF-01 — verify official CSA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "On-call",
-        "Quarantine tags",
-        "Key revoke"
+        "Control SEF-01",
+        "Domain SEF",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-35-forensics-evidence",
+      "id": "csa-ccm-tc-sef-02",
       "control_id": "csa-ccm:sef",
       "domain": "sef",
-      "title_es": "Evidencia / forense cloud ligera",
-      "title_en": "Light cloud forensics / evidence",
-      "summary_es": "Snapshots y logs capturables e inmutables durante incidente.",
-      "summary_en": "Snapshots and logs capturable and immutable during an incident.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "SEF-02: Service Management Policy and Procedures",
+      "title_en": "SEF-02: Service Management Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 SEF-02 — Service Management Policy and Procedures",
+      "summary_en": "CSA CCM v4.1.1 SEF-02 — Service Management Policy and Procedures",
+      "citation": "CSA CCM v4.1.1 control SEF-02 — verify official CSA text (link_only)",
       "evidence_kinds": [
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "Volume snapshots",
-        "Evidence bucket",
-        "Log freeze"
+        "Control SEF-02",
+        "Domain SEF",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-36-breach-notification-hooks",
+      "id": "csa-ccm-tc-sef-03",
       "control_id": "csa-ccm:sef",
       "domain": "sef",
-      "title_es": "Hooks de notificación de incidentes",
-      "title_en": "Incident notification hooks",
-      "summary_es": "Plantillas/jobs para comunicar incidentes a stakeholders cuando aplique.",
-      "summary_en": "Templates/jobs to communicate incidents to stakeholders when applicable.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Comms templates",
-        "Status hooks",
-        "Affected-user query"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-37-subprocessor-inventory",
-      "control_id": "csa-ccm:sta",
-      "domain": "sta",
-      "title_es": "Inventario de subprocesadores / proveedores cloud",
-      "title_en": "Subprocessor / cloud provider inventory",
-      "summary_es": "CSP, SaaS y partners con acceso a datos/sistema inventariados.",
-      "summary_en": "CSPs, SaaS and partners with data/system access inventoried.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Vendor list",
-        "SDK inventory",
-        "Egress catalog"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-38-thirdparty-least-privilege",
-      "control_id": "csa-ccm:sta",
-      "domain": "sta",
-      "title_es": "Mínimo privilegio a terceros",
-      "title_en": "Third-party least privilege",
-      "summary_es": "Integraciones con alcance mínimo, rotación y audit trail.",
-      "summary_en": "Integrations with minimal scope, rotation and audit trail.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "SEF-03: Incident Response Plans",
+      "title_en": "SEF-03: Incident Response Plans",
+      "summary_es": "CSA CCM v4.1.1 SEF-03 — Incident Response Plans",
+      "summary_en": "CSA CCM v4.1.1 SEF-03 — Incident Response Plans",
+      "citation": "CSA CCM v4.1.1 control SEF-03 — verify official CSA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Scoped OAuth",
-        "Rotatable keys",
-        "IP restrict"
+        "Control SEF-03",
+        "Domain SEF",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-39-artifact-supply-chain",
+      "id": "csa-ccm-tc-sef-04",
+      "control_id": "csa-ccm:sef",
+      "domain": "sef",
+      "title_es": "SEF-04: Incident Response Testing",
+      "title_en": "SEF-04: Incident Response Testing",
+      "summary_es": "CSA CCM v4.1.1 SEF-04 — Incident Response Testing",
+      "summary_en": "CSA CCM v4.1.1 SEF-04 — Incident Response Testing",
+      "citation": "CSA CCM v4.1.1 control SEF-04 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control SEF-04",
+        "Domain SEF",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sef-05",
+      "control_id": "csa-ccm:sef",
+      "domain": "sef",
+      "title_es": "SEF-05: Incident Response Metrics",
+      "title_en": "SEF-05: Incident Response Metrics",
+      "summary_es": "CSA CCM v4.1.1 SEF-05 — Incident Response Metrics",
+      "summary_en": "CSA CCM v4.1.1 SEF-05 — Incident Response Metrics",
+      "citation": "CSA CCM v4.1.1 control SEF-05 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control SEF-05",
+        "Domain SEF",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sef-06",
+      "control_id": "csa-ccm:sef",
+      "domain": "sef",
+      "title_es": "SEF-06: Event Triage Processes",
+      "title_en": "SEF-06: Event Triage Processes",
+      "summary_es": "CSA CCM v4.1.1 SEF-06 — Event Triage Processes",
+      "summary_en": "CSA CCM v4.1.1 SEF-06 — Event Triage Processes",
+      "citation": "CSA CCM v4.1.1 control SEF-06 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control SEF-06",
+        "Domain SEF",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sef-07",
+      "control_id": "csa-ccm:sef",
+      "domain": "sef",
+      "title_es": "SEF-07: Incident Management and Response",
+      "title_en": "SEF-07: Incident Management and Response",
+      "summary_es": "CSA CCM v4.1.1 SEF-07 — Incident Management and Response",
+      "summary_en": "CSA CCM v4.1.1 SEF-07 — Incident Management and Response",
+      "citation": "CSA CCM v4.1.1 control SEF-07 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control SEF-07",
+        "Domain SEF",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sef-08",
+      "control_id": "csa-ccm:sef",
+      "domain": "sef",
+      "title_es": "SEF-08: Security Breach Notification",
+      "title_en": "SEF-08: Security Breach Notification",
+      "summary_es": "CSA CCM v4.1.1 SEF-08 — Security Breach Notification",
+      "summary_en": "CSA CCM v4.1.1 SEF-08 — Security Breach Notification",
+      "citation": "CSA CCM v4.1.1 control SEF-08 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control SEF-08",
+        "Domain SEF",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sef-09",
+      "control_id": "csa-ccm:sef",
+      "domain": "sef",
+      "title_es": "SEF-09: Incident Records Management",
+      "title_en": "SEF-09: Incident Records Management",
+      "summary_es": "CSA CCM v4.1.1 SEF-09 — Incident Records Management",
+      "summary_en": "CSA CCM v4.1.1 SEF-09 — Incident Records Management",
+      "citation": "CSA CCM v4.1.1 control SEF-09 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control SEF-09",
+        "Domain SEF",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sef-10",
+      "control_id": "csa-ccm:sef",
+      "domain": "sef",
+      "title_es": "SEF-10: Points of Contact Maintenance",
+      "title_en": "SEF-10: Points of Contact Maintenance",
+      "summary_es": "CSA CCM v4.1.1 SEF-10 — Points of Contact Maintenance",
+      "summary_en": "CSA CCM v4.1.1 SEF-10 — Points of Contact Maintenance",
+      "citation": "CSA CCM v4.1.1 control SEF-10 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control SEF-10",
+        "Domain SEF",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sta-01",
       "control_id": "csa-ccm:sta",
       "domain": "sta",
-      "title_es": "Cadena de suministro de artefactos",
-      "title_en": "Artifact supply chain",
-      "summary_es": "Imágenes/deps escaneadas; provenance/firma cuando sea factible.",
-      "summary_en": "Images/deps scanned; provenance/signing when feasible.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Image scan",
-        "SBOM",
-        "Cosign/sigstore"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-40-vulnerability-scanning",
-      "control_id": "csa-ccm:tvm",
-      "domain": "tvm",
-      "title_es": "Escaneo de vulnerabilidades cloud/workloads",
-      "title_en": "Cloud / workload vulnerability scanning",
-      "summary_es": "Hosts, imágenes y deps escaneados en ritmo definido.",
-      "summary_en": "Hosts, images and deps scanned on a defined cadence.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "STA-01: Supply Chain Risk Management Policies and Procedures",
+      "title_en": "STA-01: Supply Chain Risk Management Policies and Procedures",
+      "summary_es": "CSA CCM v4.1.1 STA-01 — Supply Chain Risk Management Policies and Procedures",
+      "summary_en": "CSA CCM v4.1.1 STA-01 — Supply Chain Risk Management Policies and Procedures",
+      "citation": "CSA CCM v4.1.1 control STA-01 — verify official CSA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "CVE scanners",
-        "Registry scan",
-        "CSPM"
+        "Control STA-01",
+        "Domain STA",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-41-patch-remediation",
-      "control_id": "csa-ccm:tvm",
-      "domain": "tvm",
-      "title_es": "Remediación / parches",
-      "title_en": "Patch remediation",
-      "summary_es": "Hallazgos priorizados con SLA y tickets trazables.",
-      "summary_en": "Prioritized findings with SLA and traceable tickets.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "id": "csa-ccm-tc-sta-02",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "STA-02: SSRM Policy and Procedures",
+      "title_en": "STA-02: SSRM Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 STA-02 — SSRM Policy and Procedures",
+      "summary_en": "CSA CCM v4.1.1 STA-02 — SSRM Policy and Procedures",
+      "citation": "CSA CCM v4.1.1 control STA-02 — verify official CSA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Patch SLA",
-        "Dependabot",
-        "Ticket linkage"
+        "Control STA-02",
+        "Domain STA",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-42-threat-detection-services",
-      "control_id": "csa-ccm:tvm",
-      "domain": "tvm",
-      "title_es": "Servicios de detección de amenazas",
-      "title_en": "Threat detection services",
-      "summary_es": "Detección gestionada o reglas equivalentes (malware, anomalías IAM).",
-      "summary_en": "Managed detection or equivalent rules (malware, IAM anomalies).",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "id": "csa-ccm-tc-sta-03",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "STA-03: SSRM Supply Chain",
+      "title_en": "STA-03: SSRM Supply Chain",
+      "summary_es": "CSA CCM v4.1.1 STA-03 — SSRM Supply Chain",
+      "summary_en": "CSA CCM v4.1.1 STA-03 — SSRM Supply Chain",
+      "citation": "CSA CCM v4.1.1 control STA-03 — verify official CSA text (link_only)",
       "evidence_kinds": [
-        "infrastructure"
+        "infrastructure",
+        "code"
       ],
       "verify_hints": [
-        "Threat detection service",
-        "EDR where used",
-        "Anomaly rules"
+        "Control STA-03",
+        "Domain STA",
+        "Verify against official CCM control specification"
       ]
     },
     {
-      "id": "csa-ccm-tc-43-managed-endpoint-posture",
+      "id": "csa-ccm-tc-sta-04",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "STA-04: SSRM Guidance",
+      "title_en": "STA-04: SSRM Guidance",
+      "summary_es": "CSA CCM v4.1.1 STA-04 — SSRM Guidance",
+      "summary_en": "CSA CCM v4.1.1 STA-04 — SSRM Guidance",
+      "citation": "CSA CCM v4.1.1 control STA-04 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control STA-04",
+        "Domain STA",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sta-05",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "STA-05: SSRM Control Ownership",
+      "title_en": "STA-05: SSRM Control Ownership",
+      "summary_es": "CSA CCM v4.1.1 STA-05 — SSRM Control Ownership",
+      "summary_en": "CSA CCM v4.1.1 STA-05 — SSRM Control Ownership",
+      "citation": "CSA CCM v4.1.1 control STA-05 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control STA-05",
+        "Domain STA",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sta-06",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "STA-06: SSRM Documentation Review",
+      "title_en": "STA-06: SSRM Documentation Review",
+      "summary_es": "CSA CCM v4.1.1 STA-06 — SSRM Documentation Review",
+      "summary_en": "CSA CCM v4.1.1 STA-06 — SSRM Documentation Review",
+      "citation": "CSA CCM v4.1.1 control STA-06 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control STA-06",
+        "Domain STA",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sta-07",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "STA-07: SSRM Control Implementation",
+      "title_en": "STA-07: SSRM Control Implementation",
+      "summary_es": "CSA CCM v4.1.1 STA-07 — SSRM Control Implementation",
+      "summary_en": "CSA CCM v4.1.1 STA-07 — SSRM Control Implementation",
+      "citation": "CSA CCM v4.1.1 control STA-07 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control STA-07",
+        "Domain STA",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sta-08",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "STA-08: Supply Chain Inventory",
+      "title_en": "STA-08: Supply Chain Inventory",
+      "summary_es": "CSA CCM v4.1.1 STA-08 — Supply Chain Inventory",
+      "summary_en": "CSA CCM v4.1.1 STA-08 — Supply Chain Inventory",
+      "citation": "CSA CCM v4.1.1 control STA-08 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control STA-08",
+        "Domain STA",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sta-09",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "STA-09: Service Bill of Material (BOM)",
+      "title_en": "STA-09: Service Bill of Material (BOM)",
+      "summary_es": "CSA CCM v4.1.1 STA-09 — Service Bill of Material (BOM)",
+      "summary_en": "CSA CCM v4.1.1 STA-09 — Service Bill of Material (BOM)",
+      "citation": "CSA CCM v4.1.1 control STA-09 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control STA-09",
+        "Domain STA",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sta-10",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "STA-10: Supply Chain Risk Management",
+      "title_en": "STA-10: Supply Chain Risk Management",
+      "summary_es": "CSA CCM v4.1.1 STA-10 — Supply Chain Risk Management",
+      "summary_en": "CSA CCM v4.1.1 STA-10 — Supply Chain Risk Management",
+      "citation": "CSA CCM v4.1.1 control STA-10 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control STA-10",
+        "Domain STA",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sta-11",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "STA-11: Primary Service and Contractual Agreement",
+      "title_en": "STA-11: Primary Service and Contractual Agreement",
+      "summary_es": "CSA CCM v4.1.1 STA-11 — Primary Service and Contractual Agreement",
+      "summary_en": "CSA CCM v4.1.1 STA-11 — Primary Service and Contractual Agreement",
+      "citation": "CSA CCM v4.1.1 control STA-11 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control STA-11",
+        "Domain STA",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sta-12",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "STA-12: Supply Chain Agreement Review",
+      "title_en": "STA-12: Supply Chain Agreement Review",
+      "summary_es": "CSA CCM v4.1.1 STA-12 — Supply Chain Agreement Review",
+      "summary_en": "CSA CCM v4.1.1 STA-12 — Supply Chain Agreement Review",
+      "citation": "CSA CCM v4.1.1 control STA-12 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control STA-12",
+        "Domain STA",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sta-13",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "STA-13: Supply Chain Compliance Assessment",
+      "title_en": "STA-13: Supply Chain Compliance Assessment",
+      "summary_es": "CSA CCM v4.1.1 STA-13 — Supply Chain Compliance Assessment",
+      "summary_en": "CSA CCM v4.1.1 STA-13 — Supply Chain Compliance Assessment",
+      "citation": "CSA CCM v4.1.1 control STA-13 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control STA-13",
+        "Domain STA",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sta-14",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "STA-14: Supply Chain Service Agreement Compliance",
+      "title_en": "STA-14: Supply Chain Service Agreement Compliance",
+      "summary_es": "CSA CCM v4.1.1 STA-14 — Supply Chain Service Agreement Compliance",
+      "summary_en": "CSA CCM v4.1.1 STA-14 — Supply Chain Service Agreement Compliance",
+      "citation": "CSA CCM v4.1.1 control STA-14 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control STA-14",
+        "Domain STA",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sta-15",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "STA-15: Supply Chain Governance Review",
+      "title_en": "STA-15: Supply Chain Governance Review",
+      "summary_es": "CSA CCM v4.1.1 STA-15 — Supply Chain Governance Review",
+      "summary_en": "CSA CCM v4.1.1 STA-15 — Supply Chain Governance Review",
+      "citation": "CSA CCM v4.1.1 control STA-15 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control STA-15",
+        "Domain STA",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-sta-16",
+      "control_id": "csa-ccm:sta",
+      "domain": "sta",
+      "title_es": "STA-16: Supply Chain Data Security Assessment",
+      "title_en": "STA-16: Supply Chain Data Security Assessment",
+      "summary_es": "CSA CCM v4.1.1 STA-16 — Supply Chain Data Security Assessment",
+      "summary_en": "CSA CCM v4.1.1 STA-16 — Supply Chain Data Security Assessment",
+      "citation": "CSA CCM v4.1.1 control STA-16 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control STA-16",
+        "Domain STA",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-tvm-01",
+      "control_id": "csa-ccm:tvm",
+      "domain": "tvm",
+      "title_es": "TVM-01: Threat and Vulnerability Management Policy and Procedures",
+      "title_en": "TVM-01: Threat and Vulnerability Management Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 TVM-01 — Threat and Vulnerability Management Policy and Procedures",
+      "summary_en": "CSA CCM v4.1.1 TVM-01 — Threat and Vulnerability Management Policy and Procedures",
+      "citation": "CSA CCM v4.1.1 control TVM-01 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control TVM-01",
+        "Domain TVM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-tvm-02",
+      "control_id": "csa-ccm:tvm",
+      "domain": "tvm",
+      "title_es": "TVM-02: Malware and Malicious Instructions Protection Policy and Procedures",
+      "title_en": "TVM-02: Malware and Malicious Instructions Protection Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 TVM-02 — Malware and Malicious Instructions Protection Policy and Procedures",
+      "summary_en": "CSA CCM v4.1.1 TVM-02 — Malware and Malicious Instructions Protection Policy and Procedures",
+      "citation": "CSA CCM v4.1.1 control TVM-02 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control TVM-02",
+        "Domain TVM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-tvm-03",
+      "control_id": "csa-ccm:tvm",
+      "domain": "tvm",
+      "title_es": "TVM-03: Vulnerability Identification",
+      "title_en": "TVM-03: Vulnerability Identification",
+      "summary_es": "CSA CCM v4.1.1 TVM-03 — Vulnerability Identification",
+      "summary_en": "CSA CCM v4.1.1 TVM-03 — Vulnerability Identification",
+      "citation": "CSA CCM v4.1.1 control TVM-03 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control TVM-03",
+        "Domain TVM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-tvm-04",
+      "control_id": "csa-ccm:tvm",
+      "domain": "tvm",
+      "title_es": "TVM-04: Threat Analysis and Modelling",
+      "title_en": "TVM-04: Threat Analysis and Modelling",
+      "summary_es": "CSA CCM v4.1.1 TVM-04 — Threat Analysis and Modelling",
+      "summary_en": "CSA CCM v4.1.1 TVM-04 — Threat Analysis and Modelling",
+      "citation": "CSA CCM v4.1.1 control TVM-04 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control TVM-04",
+        "Domain TVM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-tvm-05",
+      "control_id": "csa-ccm:tvm",
+      "domain": "tvm",
+      "title_es": "TVM-05: Detection Updates",
+      "title_en": "TVM-05: Detection Updates",
+      "summary_es": "CSA CCM v4.1.1 TVM-05 — Detection Updates",
+      "summary_en": "CSA CCM v4.1.1 TVM-05 — Detection Updates",
+      "citation": "CSA CCM v4.1.1 control TVM-05 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control TVM-05",
+        "Domain TVM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-tvm-06",
+      "control_id": "csa-ccm:tvm",
+      "domain": "tvm",
+      "title_es": "TVM-06: External Library Vulnerabilities",
+      "title_en": "TVM-06: External Library Vulnerabilities",
+      "summary_es": "CSA CCM v4.1.1 TVM-06 — External Library Vulnerabilities",
+      "summary_en": "CSA CCM v4.1.1 TVM-06 — External Library Vulnerabilities",
+      "citation": "CSA CCM v4.1.1 control TVM-06 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control TVM-06",
+        "Domain TVM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-tvm-07",
+      "control_id": "csa-ccm:tvm",
+      "domain": "tvm",
+      "title_es": "TVM-07: Penetration Testing",
+      "title_en": "TVM-07: Penetration Testing",
+      "summary_es": "CSA CCM v4.1.1 TVM-07 — Penetration Testing",
+      "summary_en": "CSA CCM v4.1.1 TVM-07 — Penetration Testing",
+      "citation": "CSA CCM v4.1.1 control TVM-07 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control TVM-07",
+        "Domain TVM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-tvm-08",
+      "control_id": "csa-ccm:tvm",
+      "domain": "tvm",
+      "title_es": "TVM-08: Vulnerability Remediation Schedule",
+      "title_en": "TVM-08: Vulnerability Remediation Schedule",
+      "summary_es": "CSA CCM v4.1.1 TVM-08 — Vulnerability Remediation Schedule",
+      "summary_en": "CSA CCM v4.1.1 TVM-08 — Vulnerability Remediation Schedule",
+      "citation": "CSA CCM v4.1.1 control TVM-08 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control TVM-08",
+        "Domain TVM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-tvm-09",
+      "control_id": "csa-ccm:tvm",
+      "domain": "tvm",
+      "title_es": "TVM-09: Vulnerability Prioritization",
+      "title_en": "TVM-09: Vulnerability Prioritization",
+      "summary_es": "CSA CCM v4.1.1 TVM-09 — Vulnerability Prioritization",
+      "summary_en": "CSA CCM v4.1.1 TVM-09 — Vulnerability Prioritization",
+      "citation": "CSA CCM v4.1.1 control TVM-09 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control TVM-09",
+        "Domain TVM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-tvm-10",
+      "control_id": "csa-ccm:tvm",
+      "domain": "tvm",
+      "title_es": "TVM-10: Threat Response",
+      "title_en": "TVM-10: Threat Response",
+      "summary_es": "CSA CCM v4.1.1 TVM-10 — Threat Response",
+      "summary_en": "CSA CCM v4.1.1 TVM-10 — Threat Response",
+      "citation": "CSA CCM v4.1.1 control TVM-10 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control TVM-10",
+        "Domain TVM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-tvm-11",
+      "control_id": "csa-ccm:tvm",
+      "domain": "tvm",
+      "title_es": "TVM-11: Vulnerability Management Reporting",
+      "title_en": "TVM-11: Vulnerability Management Reporting",
+      "summary_es": "CSA CCM v4.1.1 TVM-11 — Vulnerability Management Reporting",
+      "summary_en": "CSA CCM v4.1.1 TVM-11 — Vulnerability Management Reporting",
+      "citation": "CSA CCM v4.1.1 control TVM-11 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control TVM-11",
+        "Domain TVM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-tvm-12",
+      "control_id": "csa-ccm:tvm",
+      "domain": "tvm",
+      "title_es": "TVM-12: Vulnerability Management Metrics",
+      "title_en": "TVM-12: Vulnerability Management Metrics",
+      "summary_es": "CSA CCM v4.1.1 TVM-12 — Vulnerability Management Metrics",
+      "summary_en": "CSA CCM v4.1.1 TVM-12 — Vulnerability Management Metrics",
+      "citation": "CSA CCM v4.1.1 control TVM-12 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control TVM-12",
+        "Domain TVM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-uem-01",
       "control_id": "csa-ccm:uem",
       "domain": "uem",
-      "title_es": "Postura de endpoints gestionados con acceso cloud",
-      "title_en": "Managed endpoint posture for cloud access",
-      "summary_es": "Device posture/MDM o ZTNA antes de acceso a consolas/datos cloud.",
-      "summary_en": "Device posture/MDM or ZTNA before access to cloud consoles/data.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "MDM compliance",
-        "ZTNA posture",
-        "Device certs"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-44-endpoint-disk-encryption",
-      "control_id": "csa-ccm:uem",
-      "domain": "uem",
-      "title_es": "Cifrado de disco en endpoints administrados",
-      "title_en": "Disk encryption on managed endpoints",
-      "summary_es": "Endpoints administrados con disk encryption exigido por política.",
-      "summary_en": "Managed endpoints with policy-enforced disk encryption.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "MDM disk encryption",
-        "FileVault/BitLocker policy"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-45-public-access-blocks",
-      "control_id": "csa-ccm:iam",
-      "domain": "iam",
-      "title_es": "Bloqueo de acceso público a stores",
-      "title_en": "Public access blocks on stores",
-      "summary_es": "Buckets/DB públicos denegados por defecto; excepciones trazables.",
-      "summary_en": "Public buckets/DBs denied by default; traceable exceptions.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Public access block",
-        "CSPM public findings",
-        "Exception tickets"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-46-customer-data-isolation",
-      "control_id": "csa-ccm:dsp",
-      "domain": "dsp",
-      "title_es": "Aislamiento de datos de clientes",
-      "title_en": "Customer data isolation",
-      "summary_es": "Separación lógica/física entre tenants de datos de clientes.",
-      "summary_en": "Logical/physical separation among customer-data tenants.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Tenant_id enforcement",
-        "Separate schemas/accounts",
-        "Authz tests"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-47-capacity-monitoring",
-      "control_id": "csa-ccm:ivs",
-      "domain": "ivs",
-      "title_es": "Monitoreo de capacidad / límites cloud",
-      "title_en": "Capacity / cloud limits monitoring",
-      "summary_es": "Cuotas, saturación y autoscaling observados y alertados.",
-      "summary_en": "Quotas, saturation and autoscaling observed and alerted.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Quota alarms",
-        "Autoscaling metrics",
-        "Saturation alerts"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-48-time-sync-signals",
-      "control_id": "csa-ccm:log",
-      "domain": "log",
-      "title_es": "Sincronización de tiempo en sistemas",
-      "title_en": "System time synchronization",
-      "summary_es": "NTP/chrony o time sync cloud habilitado para correlación de logs.",
-      "summary_en": "NTP/chrony or cloud time sync enabled for log correlation.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "NTP/chrony",
-        "Cloud time sync",
-        "Clock skew alerts"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-49-secrets-not-in-images",
-      "control_id": "csa-ccm:ais",
-      "domain": "ais",
-      "title_es": "Secretos fuera de imágenes / repos",
-      "title_en": "Secrets out of images / repos",
-      "summary_es": "Sin credenciales embebidas en imágenes Docker o repositorios.",
-      "summary_en": "No credentials embedded in Docker images or repositories.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Secret scan",
-        "Runtime secret inject",
-        "No .env in images"
-      ]
-    },
-    {
-      "id": "csa-ccm-tc-50-ssrm-shared-responsibility-signals",
-      "control_id": "csa-ccm:sef",
-      "domain": "sef",
-      "title_es": "Señales de responsabilidad compartida (SSRM)",
-      "title_en": "Shared responsibility (SSRM) signals",
-      "summary_es": "Documentación/as-code de qué controles son CSP vs CSC en el stack usado.",
-      "summary_en": "Docs/as-code of which controls are CSP vs CSC for the stack in use.",
-      "citation": "CSA CCM v4/v4.1 — verify official CSA text (link_only); domain themes as engineering readiness — not STAR certification",
+      "title_es": "UEM-01: Endpoint Devices Policy and Procedures",
+      "title_en": "UEM-01: Endpoint Devices Policy and Procedures",
+      "summary_es": "CSA CCM v4.1.1 UEM-01 — Endpoint Devices Policy and Procedures",
+      "summary_en": "CSA CCM v4.1.1 UEM-01 — Endpoint Devices Policy and Procedures",
+      "citation": "CSA CCM v4.1.1 control UEM-01 — verify official CSA text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "SSRM matrix as code",
-        "Provider control mappings",
-        "CSC checklist"
+        "Control UEM-01",
+        "Domain UEM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-uem-02",
+      "control_id": "csa-ccm:uem",
+      "domain": "uem",
+      "title_es": "UEM-02: Application and Service Approval",
+      "title_en": "UEM-02: Application and Service Approval",
+      "summary_es": "CSA CCM v4.1.1 UEM-02 — Application and Service Approval",
+      "summary_en": "CSA CCM v4.1.1 UEM-02 — Application and Service Approval",
+      "citation": "CSA CCM v4.1.1 control UEM-02 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control UEM-02",
+        "Domain UEM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-uem-03",
+      "control_id": "csa-ccm:uem",
+      "domain": "uem",
+      "title_es": "UEM-03: Compatibility",
+      "title_en": "UEM-03: Compatibility",
+      "summary_es": "CSA CCM v4.1.1 UEM-03 — Compatibility",
+      "summary_en": "CSA CCM v4.1.1 UEM-03 — Compatibility",
+      "citation": "CSA CCM v4.1.1 control UEM-03 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control UEM-03",
+        "Domain UEM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-uem-04",
+      "control_id": "csa-ccm:uem",
+      "domain": "uem",
+      "title_es": "UEM-04: Endpoint Inventory",
+      "title_en": "UEM-04: Endpoint Inventory",
+      "summary_es": "CSA CCM v4.1.1 UEM-04 — Endpoint Inventory",
+      "summary_en": "CSA CCM v4.1.1 UEM-04 — Endpoint Inventory",
+      "citation": "CSA CCM v4.1.1 control UEM-04 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control UEM-04",
+        "Domain UEM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-uem-05",
+      "control_id": "csa-ccm:uem",
+      "domain": "uem",
+      "title_es": "UEM-05: Endpoint Management",
+      "title_en": "UEM-05: Endpoint Management",
+      "summary_es": "CSA CCM v4.1.1 UEM-05 — Endpoint Management",
+      "summary_en": "CSA CCM v4.1.1 UEM-05 — Endpoint Management",
+      "citation": "CSA CCM v4.1.1 control UEM-05 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control UEM-05",
+        "Domain UEM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-uem-06",
+      "control_id": "csa-ccm:uem",
+      "domain": "uem",
+      "title_es": "UEM-06: Automatic Lock Screen",
+      "title_en": "UEM-06: Automatic Lock Screen",
+      "summary_es": "CSA CCM v4.1.1 UEM-06 — Automatic Lock Screen",
+      "summary_en": "CSA CCM v4.1.1 UEM-06 — Automatic Lock Screen",
+      "citation": "CSA CCM v4.1.1 control UEM-06 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control UEM-06",
+        "Domain UEM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-uem-07",
+      "control_id": "csa-ccm:uem",
+      "domain": "uem",
+      "title_es": "UEM-07: Operating Systems",
+      "title_en": "UEM-07: Operating Systems",
+      "summary_es": "CSA CCM v4.1.1 UEM-07 — Operating Systems",
+      "summary_en": "CSA CCM v4.1.1 UEM-07 — Operating Systems",
+      "citation": "CSA CCM v4.1.1 control UEM-07 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control UEM-07",
+        "Domain UEM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-uem-08",
+      "control_id": "csa-ccm:uem",
+      "domain": "uem",
+      "title_es": "UEM-08: Storage Encryption",
+      "title_en": "UEM-08: Storage Encryption",
+      "summary_es": "CSA CCM v4.1.1 UEM-08 — Storage Encryption",
+      "summary_en": "CSA CCM v4.1.1 UEM-08 — Storage Encryption",
+      "citation": "CSA CCM v4.1.1 control UEM-08 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control UEM-08",
+        "Domain UEM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-uem-09",
+      "control_id": "csa-ccm:uem",
+      "domain": "uem",
+      "title_es": "UEM-09: Anti-Malware Detection and Prevention",
+      "title_en": "UEM-09: Anti-Malware Detection and Prevention",
+      "summary_es": "CSA CCM v4.1.1 UEM-09 — Anti-Malware Detection and Prevention",
+      "summary_en": "CSA CCM v4.1.1 UEM-09 — Anti-Malware Detection and Prevention",
+      "citation": "CSA CCM v4.1.1 control UEM-09 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control UEM-09",
+        "Domain UEM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-uem-10",
+      "control_id": "csa-ccm:uem",
+      "domain": "uem",
+      "title_es": "UEM-10: Software Firewall",
+      "title_en": "UEM-10: Software Firewall",
+      "summary_es": "CSA CCM v4.1.1 UEM-10 — Software Firewall",
+      "summary_en": "CSA CCM v4.1.1 UEM-10 — Software Firewall",
+      "citation": "CSA CCM v4.1.1 control UEM-10 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control UEM-10",
+        "Domain UEM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-uem-11",
+      "control_id": "csa-ccm:uem",
+      "domain": "uem",
+      "title_es": "UEM-11: Data Loss Prevention",
+      "title_en": "UEM-11: Data Loss Prevention",
+      "summary_es": "CSA CCM v4.1.1 UEM-11 — Data Loss Prevention",
+      "summary_en": "CSA CCM v4.1.1 UEM-11 — Data Loss Prevention",
+      "citation": "CSA CCM v4.1.1 control UEM-11 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control UEM-11",
+        "Domain UEM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-uem-12",
+      "control_id": "csa-ccm:uem",
+      "domain": "uem",
+      "title_es": "UEM-12: Remote Locate",
+      "title_en": "UEM-12: Remote Locate",
+      "summary_es": "CSA CCM v4.1.1 UEM-12 — Remote Locate",
+      "summary_en": "CSA CCM v4.1.1 UEM-12 — Remote Locate",
+      "citation": "CSA CCM v4.1.1 control UEM-12 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control UEM-12",
+        "Domain UEM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-uem-13",
+      "control_id": "csa-ccm:uem",
+      "domain": "uem",
+      "title_es": "UEM-13: Remote Wipe",
+      "title_en": "UEM-13: Remote Wipe",
+      "summary_es": "CSA CCM v4.1.1 UEM-13 — Remote Wipe",
+      "summary_en": "CSA CCM v4.1.1 UEM-13 — Remote Wipe",
+      "citation": "CSA CCM v4.1.1 control UEM-13 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control UEM-13",
+        "Domain UEM",
+        "Verify against official CCM control specification"
+      ]
+    },
+    {
+      "id": "csa-ccm-tc-uem-14",
+      "control_id": "csa-ccm:uem",
+      "domain": "uem",
+      "title_es": "UEM-14: Third-Party Endpoint Security Posture",
+      "title_en": "UEM-14: Third-Party Endpoint Security Posture",
+      "summary_es": "CSA CCM v4.1.1 UEM-14 — Third-Party Endpoint Security Posture",
+      "summary_en": "CSA CCM v4.1.1 UEM-14 — Third-Party Endpoint Security Posture",
+      "citation": "CSA CCM v4.1.1 control UEM-14 — verify official CSA text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Control UEM-14",
+        "Domain UEM",
+        "Verify against official CCM control specification"
       ]
     }
   ],
@@ -1126,5 +4114,5 @@
       "citation": "CCM STA contractual themes"
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point technical readiness only against CSA CCM themes. Does not issue CSA STAR. Official CCM text is link_only — verify against CSA publications."
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point 1:1 against CSA CCM v4.1.1 control titles. Does not issue CSA STAR. Official CCM text is link_only."
 }

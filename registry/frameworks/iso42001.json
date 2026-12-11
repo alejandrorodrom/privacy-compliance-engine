@@ -1,1010 +1,825 @@
 {
   "id": "iso42001",
   "display_name": "ISO/IEC 42001",
-  "user_label_es": "ISO/IEC 42001 — sistema de gestión de IA (AIMS)",
-  "user_label_en": "ISO/IEC 42001 — AI management system (AIMS)",
+  "user_label_es": "ISO/IEC 42001 — Annex A 1:1 (AIMS)",
+  "user_label_en": "ISO/IEC 42001 — Annex A 1:1 (AIMS)",
   "type": "guidance",
   "canonical_url": "https://www.iso.org/standard/81230.html",
-  "citation": "ISO/IEC 42001 — Artificial intelligence management system — verify official published text (link_only)",
+  "citation": "ISO/IEC 42001 Annex A — 1:1 control titles (link_only)",
   "review_status": "unverified",
   "redistribution": "link_only",
   "update_policy": "latest",
   "source": "standards_body",
   "baseline": false,
-  "version": "research-v3-tech-scope-point-by-point-42001",
+  "version": "research-v4-1to1-42001-annex",
   "version_check_url": "https://www.iso.org/standard/81230.html",
   "tech_scope": true,
   "report_mode": "point_by_point",
-  "applicability": "Alcance técnico: verificación punto a punto de señales ingenieriles alineadas a temas públicos de ISO/IEC 42001 / Annex A (inventario de sistemas y recursos de IA, ciclo de vida, datos, transparencia, uso, proveedores, seguridad/monitoreo). No es auditoría de certificación AIMS ni reproduce el texto pagado ISO. Fuera de alcance: cláusulas de management system documentales (contexto, leadership, policy firmada), competence/HR, SoA formal ante CB y organismo de certificación.",
+  "applicability": "Alcance 1:1 Annex A: un tech_check por control (40). Cláusulas documentales del AIMS (4–10) en out_of_scope. No es certificado. Texto ISO link_only.",
   "controls": [
     {
       "id": "iso42001:ai-governance",
-      "title": "AI governance (tech)",
-      "summary": "AIMS scope, owners, policy-as-code and risk tiers (legacy id)."
+      "title": "AI governance (legacy)",
+      "summary": "Legacy id — Annex A.2/A.3 themes."
     },
     {
-      "id": "iso42001:resources",
-      "title": "AI resources",
-      "summary": "Inventories of data, tooling, compute and prompts."
-    },
-    {
-      "id": "iso42001:impact",
-      "title": "Impact assessment hooks",
-      "summary": "Impact status, change-triggered reassessment and sensitive-use signals."
-    },
-    {
-      "id": "iso42001:lifecycle",
-      "title": "AI system life cycle",
-      "summary": "Specs, V&V gates, logging, versioning and env separation."
-    },
-    {
-      "id": "iso42001:data",
-      "title": "Data for AI systems",
-      "summary": "Quality, lineage, PII controls, access and retention."
-    },
-    {
-      "id": "iso42001:transparency",
-      "title": "Transparency",
-      "summary": "User disclosures, capabilities/limits docs and output aids."
-    },
-    {
-      "id": "iso42001:use",
-      "title": "Use of AI systems",
-      "summary": "Intended use, human oversight, abuse and injection defenses."
-    },
-    {
-      "id": "iso42001:suppliers",
-      "title": "AI suppliers / third parties",
-      "summary": "Vendor inventory, data handling and least privilege."
-    },
-    {
-      "id": "iso42001:security",
-      "title": "AI security controls",
-      "summary": "Endpoint authz, secrets, encryption and dependency vulns."
-    },
-    {
-      "id": "iso42001:monitoring",
-      "title": "Monitoring & improvement",
-      "summary": "Performance, fairness signals, incidents and feedback loops."
+      "id": "iso42001:annex-a",
+      "title": "Annex A AI controls",
+      "summary": "ISO/IEC 42001 Annex A reference controls."
     }
   ],
   "tech_checks": [
     {
-      "id": "iso42001-tc-01-aims-scope-as-code",
-      "control_id": "iso42001:ai-governance",
-      "domain": "governance",
-      "title_es": "Alcance AIMS de sistemas de IA como código/catálogo",
-      "title_en": "AIMS AI-system scope as code/catalog",
-      "summary_es": "Lista versionada de sistemas de IA en alcance del AIMS (propios y de terceros).",
-      "summary_en": "Versioned list of in-scope AI systems for the AIMS (first- and third-party).",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "AI system registry",
-        "Service tags ai=true",
-        "Scope YAML"
-      ]
-    },
-    {
-      "id": "iso42001-tc-02-ai-system-owners",
-      "control_id": "iso42001:ai-governance",
-      "domain": "governance",
-      "title_es": "Owners técnicos / de oversight por sistema de IA",
-      "title_en": "Technical / oversight owners per AI system",
-      "summary_es": "Owner de negocio, oversight humano y contacto de incidentes etiquetados por sistema.",
-      "summary_en": "Business owner, human oversight and incident contact tagged per system.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "owner labels",
-        "CODEOWNERS",
-        "Escalation contacts"
-      ]
-    },
-    {
-      "id": "iso42001-tc-03-policy-as-code-ai-gates",
-      "control_id": "iso42001:ai-governance",
-      "domain": "governance",
-      "title_es": "Gates / policy-as-code para usos de IA",
-      "title_en": "Policy-as-code gates for AI uses",
-      "summary_es": "Checks CI que bloquean despliegues de IA sin inventario, evaluación o logging mínimo.",
-      "summary_en": "CI checks blocking AI deploys without inventory, assessment or minimum logging.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "CI AI checklist",
-        "OPA rules",
-        "Required labels"
-      ]
-    },
-    {
-      "id": "iso42001-tc-04-risk-tier-tags",
-      "control_id": "iso42001:ai-governance",
-      "domain": "governance",
-      "title_es": "Etiquetas de tier de riesgo de IA",
-      "title_en": "AI risk-tier tags",
-      "summary_es": "Sistemas etiquetados por riesgo/impacto (p. ej. bajo/alto) para priorizar controles.",
-      "summary_en": "Systems tagged by risk/impact (e.g. low/high) to prioritize controls.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "risk_tier field",
-        "EU AI Act category tag if used",
-        "Review cadence by tier"
-      ]
-    },
-    {
-      "id": "iso42001-tc-05-ai-resource-inventory",
-      "control_id": "iso42001:resources",
-      "domain": "resources",
-      "title_es": "Inventario de recursos por sistema de IA",
-      "title_en": "Per-AI-system resource inventory",
-      "summary_es": "Datos, tooling, compute y dependencias documentados por sistema.",
-      "summary_en": "Data, tooling, compute and dependencies documented per system.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Resource fields in registry",
-        "Dependency graph",
-        "Model/tool versions"
-      ]
-    },
-    {
-      "id": "iso42001-tc-06-training-data-inventory",
-      "control_id": "iso42001:resources",
-      "domain": "resources",
-      "title_es": "Inventario de datos de entrenamiento/validación",
-      "title_en": "Training / validation data inventory",
-      "summary_es": "Fuentes, clasificación y permisos de datasets usados para train/eval.",
-      "summary_en": "Sources, classification and permissions of datasets used for train/eval.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Dataset catalog",
-        "Lineage tags",
-        "PII classification"
-      ]
-    },
-    {
-      "id": "iso42001-tc-07-tooling-model-registry",
-      "control_id": "iso42001:resources",
-      "domain": "resources",
-      "title_es": "Registro de modelos / tooling de IA",
-      "title_en": "AI model / tooling registry",
-      "summary_es": "Modelos, prompts versionados, notebooks y plataformas de terceros inventariados.",
-      "summary_en": "Models, versioned prompts, notebooks and third-party platforms inventoried.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Model registry",
-        "Prompt versions",
-        "Vendor SDK list"
-      ]
-    },
-    {
-      "id": "iso42001-tc-08-compute-hosting-inventory",
-      "control_id": "iso42001:resources",
-      "domain": "resources",
-      "title_es": "Inventario de compute / hosting de IA",
-      "title_en": "AI compute / hosting inventory",
-      "summary_es": "Cuentas, GPUs, endpoints de inferencia y regiones etiquetados al sistema.",
-      "summary_en": "Accounts, GPUs, inference endpoints and regions tagged to the system.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Cloud resource tags",
-        "Endpoint inventory",
-        "Region residency"
-      ]
-    },
-    {
-      "id": "iso42001-tc-09-impact-assessment-status",
-      "control_id": "iso42001:impact",
-      "domain": "impact",
-      "title_es": "Estado técnico de evaluación de impacto por sistema",
-      "title_en": "Per-system impact assessment status (technical)",
-      "summary_es": "Campo/ticket que registra si hay evaluación de impacto y su vigencia.",
-      "summary_en": "Field/ticket recording whether an impact assessment exists and is current.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "impact_status",
-        "Linked assessment ID",
-        "Review date"
-      ]
-    },
-    {
-      "id": "iso42001-tc-10-change-triggered-reassessment",
-      "control_id": "iso42001:impact",
-      "domain": "impact",
-      "title_es": "Reevaluación disparada por cambios significativos",
-      "title_en": "Reassessment triggered by significant changes",
-      "summary_es": "Hooks CI/CD o tickets cuando cambian modelo, datos o propósito materialmente.",
-      "summary_en": "CI/CD or ticket hooks when model, data or purpose changes materially.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Change labels",
-        "Model deploy gates",
-        "Dataset change alerts"
-      ]
-    },
-    {
-      "id": "iso42001-tc-11-affected-parties-signals",
-      "control_id": "iso42001:impact",
-      "domain": "impact",
-      "title_es": "Señales de partes afectadas / usos sensibles",
-      "title_en": "Affected-parties / sensitive-use signals",
-      "summary_es": "Flags técnicos de biometría, scoring de personas, menores u otros usos sensibles.",
-      "summary_en": "Technical flags for biometrics, people-scoring, children or other sensitive uses.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Use-case enums",
-        "Sensitive feature flags",
-        "Domain tags"
-      ]
-    },
-    {
-      "id": "iso42001-tc-12-requirements-spec-as-code",
-      "control_id": "iso42001:lifecycle",
-      "domain": "lifecycle",
-      "title_es": "Requisitos / especificación de sistema de IA",
-      "title_en": "AI system requirements / specification",
-      "summary_es": "Propósito previsto, límites y métricas de aceptación versionados.",
-      "summary_en": "Intended purpose, limits and acceptance metrics versioned.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "spec.md / OpenAPI",
-        "Acceptance criteria",
-        "Model card stub"
-      ]
-    },
-    {
-      "id": "iso42001-tc-13-design-decision-log",
-      "control_id": "iso42001:lifecycle",
-      "domain": "lifecycle",
-      "title_es": "Log de decisiones de diseño de IA",
-      "title_en": "AI design decision log",
-      "summary_es": "Decisiones de arquitectura/modelo/datos trazables (ADRs o equivalentes).",
-      "summary_en": "Traceable architecture/model/data decisions (ADRs or equivalent).",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "ADR folder",
-        "Model choice notes",
-        "Trade-off log"
-      ]
-    },
-    {
-      "id": "iso42001-tc-14-verification-validation-gates",
-      "control_id": "iso42001:lifecycle",
-      "domain": "lifecycle",
-      "title_es": "Gates de verificación y validación pre-release",
-      "title_en": "Pre-release verification and validation gates",
-      "summary_es": "Tests de performance, robustez, bias/seguridad como checks antes de prod.",
-      "summary_en": "Performance, robustness, bias/safety tests as checks before prod.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "Eval suite in CI",
-        "Bias/robustness reports",
-        "Release checklist"
-      ]
-    },
-    {
-      "id": "iso42001-tc-15-deployment-approval",
-      "control_id": "iso42001:lifecycle",
-      "domain": "lifecycle",
-      "title_es": "Aprobación de despliegue de sistemas de IA",
-      "title_en": "AI system deployment approval",
-      "summary_es": "Deploy a prod con aprobación/registro (PR, ticket o environment protection).",
-      "summary_en": "Prod deploy with approval/record (PR, ticket or environment protection).",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Protected envs",
-        "Required reviewers",
-        "Deploy audit"
-      ]
-    },
-    {
-      "id": "iso42001-tc-16-event-logging-operation",
-      "control_id": "iso42001:lifecycle",
-      "domain": "lifecycle",
-      "title_es": "Registro de eventos en operación de IA",
-      "title_en": "AI operational event logging",
-      "summary_es": "Logs de uso (tiempo, identidad/servicio, inputs/outputs según política) en operación.",
-      "summary_en": "Usage logs (time, identity/service, inputs/outputs per policy) in operation.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Inference logs",
-        "Trace IDs",
-        "Retention policy"
-      ]
-    },
-    {
-      "id": "iso42001-tc-17-out-of-bounds-detection",
-      "control_id": "iso42001:lifecycle",
-      "domain": "lifecycle",
-      "title_es": "Detección de operación fuera de condiciones previstas",
-      "title_en": "Out-of-intended-conditions detection",
-      "summary_es": "Alertas cuando outputs/performance salen de rangos definidos.",
-      "summary_en": "Alerts when outputs/performance leave defined ranges.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Drift monitors",
-        "Quality gates",
-        "Anomaly alerts"
-      ]
-    },
-    {
-      "id": "iso42001-tc-18-model-versioning-rollback",
-      "control_id": "iso42001:lifecycle",
-      "domain": "lifecycle",
-      "title_es": "Versionado y rollback de modelos",
-      "title_en": "Model versioning and rollback",
-      "summary_es": "Modelos/prompts versionados con capacidad de revertir releases.",
-      "summary_en": "Versioned models/prompts with ability to revert releases.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Model registry versions",
-        "Canary/rollback",
-        "Prompt pins"
-      ]
-    },
-    {
-      "id": "iso42001-tc-19-data-quality-checks",
-      "control_id": "iso42001:data",
-      "domain": "data",
-      "title_es": "Checks de calidad de datos para IA",
-      "title_en": "Data quality checks for AI",
-      "summary_es": "Validaciones de completitud, esquema y frescura en pipelines de train/serve.",
-      "summary_en": "Completeness, schema and freshness validations in train/serve pipelines.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Data tests",
-        "Schema validation",
-        "Freshness SLAs"
-      ]
-    },
-    {
-      "id": "iso42001-tc-20-data-provenance-lineage",
-      "control_id": "iso42001:data",
-      "domain": "data",
-      "title_es": "Procedencia / lineage de datos de IA",
-      "title_en": "AI data provenance / lineage",
-      "summary_es": "Trazabilidad de origen de datasets y transforms hasta el modelo.",
-      "summary_en": "Traceability of dataset origin and transforms through to the model.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Lineage tool",
-        "Dataset hashes",
-        "Pipeline DAGs"
-      ]
-    },
-    {
-      "id": "iso42001-tc-21-pii-in-ai-pipelines",
-      "control_id": "iso42001:data",
-      "domain": "data",
-      "title_es": "Control de PII en pipelines de IA",
-      "title_en": "PII control in AI pipelines",
-      "summary_es": "Minimización, masking o exclusión de PII innecesaria en train/logs de inferencia.",
-      "summary_en": "Minimization, masking or exclusion of unnecessary PII in train/inference logs.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "PII scrubbers",
-        "Allowlisted fields",
-        "Redaction before log"
-      ]
-    },
-    {
-      "id": "iso42001-tc-22-training-data-access-control",
-      "control_id": "iso42001:data",
-      "domain": "data",
-      "title_es": "Control de acceso a datos de entrenamiento",
-      "title_en": "Access control to training data",
-      "summary_es": "IAM/RBAC restringe quién lee datasets de train/eval sensibles.",
-      "summary_en": "IAM/RBAC restricts who reads sensitive train/eval datasets.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
+      "id": "iso42001-tc-a-2-2",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.2.2: AI policy",
+      "title_en": "A.2.2: AI policy",
+      "summary_es": "ISO/IEC 42001 A.2.2 — AI policy (puede ser documental).",
+      "summary_en": "ISO/IEC 42001 A.2.2 — AI policy (may be documentary).",
+      "citation": "ISO/IEC 42001 Annex A.2.2 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Dataset ACLs",
-        "Bucket policies",
-        "Audit access"
+        "Annex A.2.2",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
       ]
     },
     {
-      "id": "iso42001-tc-23-data-retention-ai",
-      "control_id": "iso42001:data",
-      "domain": "data",
-      "title_es": "Retención de datos y logs de IA",
-      "title_en": "AI data and log retention",
-      "summary_es": "TTL/retención definidos para datasets, prompts logs y embeddings.",
-      "summary_en": "Defined TTL/retention for datasets, prompt logs and embeddings.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
+      "id": "iso42001-tc-a-2-3",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.2.3: Alignment with other organisational policies",
+      "title_en": "A.2.3: Alignment with other organisational policies",
+      "summary_es": "ISO/IEC 42001 A.2.3 — Alignment with other organisational policies (puede ser documental).",
+      "summary_en": "ISO/IEC 42001 A.2.3 — Alignment with other organisational policies (may be documentary).",
+      "citation": "ISO/IEC 42001 Annex A.2.3 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Lifecycle policies",
-        "Log retention",
-        "Vector store TTL"
+        "Annex A.2.3",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
       ]
     },
     {
-      "id": "iso42001-tc-24-user-facing-ai-disclosure",
-      "control_id": "iso42001:transparency",
-      "domain": "transparency",
-      "title_es": "Divulgación in-product de uso de IA",
-      "title_en": "In-product AI use disclosure",
-      "summary_es": "UI/API que indica cuando el usuario interactúa con un sistema de IA.",
-      "summary_en": "UI/API indicating when the user interacts with an AI system.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "AI disclosure banners",
-        "API response flags",
-        "About-this-output"
-      ]
-    },
-    {
-      "id": "iso42001-tc-25-capabilities-limits-docs",
-      "control_id": "iso42001:transparency",
-      "domain": "transparency",
-      "title_es": "Documentación técnica de capacidades y límites",
-      "title_en": "Technical documentation of capabilities and limits",
-      "summary_es": "Model cards / docs de límites, fallos conocidos y uso seguro versionados.",
-      "summary_en": "Versioned model cards/docs of limits, known failures and safe use.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "model-card.md",
-        "Limitations section",
-        "Safe-use notes"
-      ]
-    },
-    {
-      "id": "iso42001-tc-26-output-interpretation-hints",
-      "control_id": "iso42001:transparency",
-      "domain": "transparency",
-      "title_es": "Ayudas de interpretación de outputs",
-      "title_en": "Output interpretation aids",
-      "summary_es": "Confianza, fuentes o disclaimers técnicos junto a outputs cuando aplique.",
-      "summary_en": "Confidence, sources or technical disclaimers with outputs when applicable.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Confidence scores",
-        "Citation links",
-        "Disclaimer fields"
-      ]
-    },
-    {
-      "id": "iso42001-tc-27-intended-use-enforcement",
-      "control_id": "iso42001:use",
-      "domain": "use",
-      "title_es": "Aplicación técnica del uso previsto",
-      "title_en": "Technical enforcement of intended use",
-      "summary_es": "Guardrails que restringen propósitos/no usos (filtros, allowlists de tools).",
-      "summary_en": "Guardrails restricting purposes/disallowed uses (filters, tool allowlists).",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Tool allowlists",
-        "Policy filters",
-        "Purpose-scoped APIs"
-      ]
-    },
-    {
-      "id": "iso42001-tc-28-human-oversight-hooks",
-      "control_id": "iso42001:use",
-      "domain": "use",
-      "title_es": "Hooks de supervisión humana",
-      "title_en": "Human oversight hooks",
-      "summary_es": "Flujos de review humano para decisiones de alto impacto o escalado.",
-      "summary_en": "Human review flows for high-impact decisions or escalation.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Human-in-the-loop queues",
-        "Approval gates",
-        "Override audit"
-      ]
-    },
-    {
-      "id": "iso42001-tc-29-abuse-rate-limits",
-      "control_id": "iso42001:use",
-      "domain": "use",
-      "title_es": "Rate limits / anti-abuso en interfaces de IA",
-      "title_en": "Rate limits / anti-abuse on AI interfaces",
-      "summary_es": "Límites y detección de abuso en endpoints de inferencia.",
-      "summary_en": "Limits and abuse detection on inference endpoints.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Rate limits",
-        "Bot protection",
-        "Quota per tenant"
-      ]
-    },
-    {
-      "id": "iso42001-tc-30-prompt-injection-defenses",
-      "control_id": "iso42001:use",
-      "domain": "use",
-      "title_es": "Defensas técnicas ante prompt injection / misuse",
-      "title_en": "Technical defenses against prompt injection / misuse",
-      "summary_es": "Controles contra inyección de instrucciones y exfiltración vía prompts.",
-      "summary_en": "Controls against instruction injection and prompt-based exfiltration.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Input sanitization",
-        "System prompt isolation",
-        "Output filters"
-      ]
-    },
-    {
-      "id": "iso42001-tc-31-ai-vendor-inventory",
-      "control_id": "iso42001:suppliers",
-      "domain": "suppliers",
-      "title_es": "Inventario de proveedores / APIs de IA",
-      "title_en": "AI vendor / API inventory",
-      "summary_es": "LLM APIs, SaaS de IA y modelos de terceros inventariados.",
-      "summary_en": "LLM APIs, AI SaaS and third-party models inventoried.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Vendor registry",
-        "API endpoint list",
-        "SDK inventory"
-      ]
-    },
-    {
-      "id": "iso42001-tc-32-vendor-data-handling",
-      "control_id": "iso42001:suppliers",
-      "domain": "suppliers",
-      "title_es": "Manejo de datos hacia proveedores de IA",
-      "title_en": "Data handling toward AI vendors",
-      "summary_es": "Controles de qué datos se envían a terceros (redaction, zero-retention flags).",
-      "summary_en": "Controls on what data is sent to third parties (redaction, zero-retention flags).",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Redaction before send",
-        "Provider retention settings",
-        "Egress allowlist"
-      ]
-    },
-    {
-      "id": "iso42001-tc-33-vendor-access-least-privilege",
-      "control_id": "iso42001:suppliers",
-      "domain": "suppliers",
-      "title_es": "Mínimo privilegio a integraciones de IA",
-      "title_en": "Least privilege for AI integrations",
-      "summary_es": "Keys/OAuth de proveedores con alcance mínimo y rotación.",
-      "summary_en": "Provider keys/OAuth with minimal scope and rotation.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
+      "id": "iso42001-tc-a-2-4",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.2.4: Review of the AI policy",
+      "title_en": "A.2.4: Review of the AI policy",
+      "summary_es": "ISO/IEC 42001 A.2.4 — Review of the AI policy (puede ser documental).",
+      "summary_en": "ISO/IEC 42001 A.2.4 — Review of the AI policy (may be documentary).",
+      "citation": "ISO/IEC 42001 Annex A.2.4 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Scoped API keys",
-        "Vaulted secrets",
-        "Rotation"
+        "Annex A.2.4",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
       ]
     },
     {
-      "id": "iso42001-tc-34-ai-endpoint-authz",
-      "control_id": "iso42001:security",
-      "domain": "security",
-      "title_es": "Authn/authz en endpoints de IA",
-      "title_en": "Authn/authz on AI endpoints",
-      "summary_es": "Inferencia autenticada y autorizada; sin endpoints públicos sin control.",
-      "summary_en": "Authenticated and authorized inference; no uncontrolled public endpoints.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "API auth",
-        "Tenant authz",
-        "Private endpoints"
-      ]
-    },
-    {
-      "id": "iso42001-tc-35-secrets-model-artifacts",
-      "control_id": "iso42001:security",
-      "domain": "security",
-      "title_es": "Protección de secretos y artefactos de modelo",
-      "title_en": "Protection of secrets and model artifacts",
-      "summary_es": "Pesos, prompts secretos y keys fuera del código; acceso auditado.",
-      "summary_en": "Weights, secret prompts and keys out of code; audited access.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Artifact ACLs",
-        "Vault",
-        "No secrets in git"
-      ]
-    },
-    {
-      "id": "iso42001-tc-36-encryption-ai-stores",
-      "control_id": "iso42001:security",
-      "domain": "security",
-      "title_es": "Cifrado de stores de IA",
-      "title_en": "Encryption of AI stores",
-      "summary_es": "Datasets, vector DBs y artefactos cifrados en reposo; TLS en tránsito.",
-      "summary_en": "Datasets, vector DBs and artifacts encrypted at rest; TLS in transit.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "CMEK",
-        "TLS",
-        "Encrypted volumes"
-      ]
-    },
-    {
-      "id": "iso42001-tc-37-ai-dependency-vulns",
-      "control_id": "iso42001:security",
-      "domain": "security",
-      "title_es": "Vulnerabilidades en deps / runtimes de IA",
-      "title_en": "Vulnerabilities in AI deps / runtimes",
-      "summary_es": "Escaneo SCA/CVE de librerías y contenedores de train/serve.",
-      "summary_en": "SCA/CVE scanning of train/serve libraries and containers.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "SCA in CI",
-        "Image scan",
-        "Patch SLA"
-      ]
-    },
-    {
-      "id": "iso42001-tc-38-performance-monitoring",
-      "control_id": "iso42001:monitoring",
-      "domain": "monitoring",
-      "title_es": "Monitoreo de performance de sistemas de IA",
-      "title_en": "AI system performance monitoring",
-      "summary_es": "Métricas de calidad/latencia/error rate observadas en prod.",
-      "summary_en": "Quality/latency/error-rate metrics observed in prod.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "infrastructure",
-        "application"
-      ],
-      "verify_hints": [
-        "Eval in prod",
-        "Latency SLOs",
-        "Error dashboards"
-      ]
-    },
-    {
-      "id": "iso42001-tc-39-bias-fairness-signals",
-      "control_id": "iso42001:monitoring",
-      "domain": "monitoring",
-      "title_es": "Señales de bias / fairness en operación",
-      "title_en": "Bias / fairness signals in operation",
-      "summary_es": "Monitores o evals periódicos de disparidad cuando el uso lo requiere.",
-      "summary_en": "Monitors or periodic disparity evals when use requires it.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Fairness metrics",
-        "Slice evals",
-        "Alert thresholds"
-      ]
-    },
-    {
-      "id": "iso42001-tc-40-incident-ai-specific",
-      "control_id": "iso42001:monitoring",
-      "domain": "monitoring",
-      "title_es": "Incidentes específicos de IA",
-      "title_en": "AI-specific incidents",
-      "summary_es": "Clasificación y runbooks para fallos de modelo, filtraciones vía prompt, etc.",
-      "summary_en": "Classification and runbooks for model failures, prompt leaks, etc.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "AI incident taxonomy",
-        "Containment (disable model)",
-        "Comms hooks"
-      ]
-    },
-    {
-      "id": "iso42001-tc-41-feedback-loop",
-      "control_id": "iso42001:monitoring",
-      "domain": "monitoring",
-      "title_es": "Loop de feedback de usuarios / operadores",
-      "title_en": "User / operator feedback loop",
-      "summary_es": "Canal técnico para reportar outputs dañinos o incorrectos.",
-      "summary_en": "Technical channel to report harmful or incorrect outputs.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
-        "application"
-      ],
-      "verify_hints": [
-        "Thumbs-down events",
-        "Feedback queue",
-        "Labeling pipeline"
-      ]
-    },
-    {
-      "id": "iso42001-tc-42-env-separation-ai",
-      "control_id": "iso42001:lifecycle",
-      "domain": "lifecycle",
-      "title_es": "Separación de entornos train/eval/prod",
-      "title_en": "Train / eval / prod environment separation",
-      "summary_es": "Entornos y credenciales separados; sin datos de prod en clear en experimentación.",
-      "summary_en": "Separated environments and credentials; no clear prod data in experimentation.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
+      "id": "iso42001-tc-a-3-2",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.3.2: AI roles and responsibilities",
+      "title_en": "A.3.2: AI roles and responsibilities",
+      "summary_es": "ISO/IEC 42001 A.3.2 — AI roles and responsibilities (puede ser documental).",
+      "summary_en": "ISO/IEC 42001 A.3.2 — AI roles and responsibilities (may be documentary).",
+      "citation": "ISO/IEC 42001 Annex A.3.2 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Env accounts",
-        "Masked datasets",
-        "Separate endpoints"
+        "Annex A.3.2",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
       ]
     },
     {
-      "id": "iso42001-tc-43-thirdparty-ai-disclosure",
-      "control_id": "iso42001:transparency",
-      "domain": "transparency",
-      "title_es": "Divulgación de IA de terceros en el producto",
-      "title_en": "Third-party AI disclosure in the product",
-      "summary_es": "Documentar/mostrar cuando outputs dependen de un proveedor externo de IA.",
-      "summary_en": "Document/show when outputs depend on an external AI provider.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
+      "id": "iso42001-tc-a-3-3",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.3.3: Reporting of concerns",
+      "title_en": "A.3.3: Reporting of concerns",
+      "summary_es": "ISO/IEC 42001 A.3.3 — Reporting of concerns (puede ser documental).",
+      "summary_en": "ISO/IEC 42001 A.3.3 — Reporting of concerns (may be documentary).",
+      "citation": "ISO/IEC 42001 Annex A.3.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.3.3",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-4-2",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.4.2: Resource documentation",
+      "title_en": "A.4.2: Resource documentation",
+      "summary_es": "ISO/IEC 42001 A.4.2 — Resource documentation",
+      "summary_en": "ISO/IEC 42001 A.4.2 — Resource documentation",
+      "citation": "ISO/IEC 42001 Annex A.4.2 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "code",
+        "infrastructure",
         "application"
       ],
       "verify_hints": [
-        "Provider attribution",
-        "Subprocessor list",
-        "Model provider field"
+        "Annex A.4.2",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
       ]
     },
     {
-      "id": "iso42001-tc-44-kill-switch-disable",
-      "control_id": "iso42001:use",
-      "domain": "use",
-      "title_es": "Kill-switch / deshabilitar sistema de IA",
-      "title_en": "Kill-switch / disable AI system",
-      "summary_es": "Feature flag o control para desactivar un sistema de IA rápidamente.",
-      "summary_en": "Feature flag or control to quickly disable an AI system.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
+      "id": "iso42001-tc-a-4-3",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.4.3: Data resources",
+      "title_en": "A.4.3: Data resources",
+      "summary_es": "ISO/IEC 42001 A.4.3 — Data resources",
+      "summary_en": "ISO/IEC 42001 A.4.3 — Data resources",
+      "citation": "ISO/IEC 42001 Annex A.4.3 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "code",
-        "infrastructure"
-      ],
-      "verify_hints": [
-        "Feature flags",
-        "Traffic shift to zero",
-        "Emergency disable"
-      ]
-    },
-    {
-      "id": "iso42001-tc-45-synthetic-vs-real-labeling",
-      "control_id": "iso42001:data",
-      "domain": "data",
-      "title_es": "Etiquetado synthetic vs datos reales",
-      "title_en": "Synthetic vs real data labeling",
-      "summary_es": "Datasets marcados como synthetic/real/prod-derived para evitar fugas de prod.",
-      "summary_en": "Datasets marked synthetic/real/prod-derived to avoid prod leakage.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code",
+        "infrastructure",
         "application"
       ],
       "verify_hints": [
-        "Dataset labels",
-        "Provenance field",
-        "Access by label"
+        "Annex A.4.3",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
       ]
     },
     {
-      "id": "iso42001-tc-46-prompt-template-inventory",
-      "control_id": "iso42001:resources",
-      "domain": "resources",
-      "title_es": "Inventario de prompts / templates de sistema",
-      "title_en": "Inventory of prompts / system templates",
-      "summary_es": "System prompts y templates versionados y con owner.",
-      "summary_en": "Versioned system prompts and templates with owners.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "prompts/ directory",
-        "Version tags",
-        "Review PRs"
-      ]
-    },
-    {
-      "id": "iso42001-tc-47-vendor-eval-gate",
-      "control_id": "iso42001:suppliers",
-      "domain": "suppliers",
-      "title_es": "Gate técnico de onboarding de vendors de IA",
-      "title_en": "Technical gate for AI vendor onboarding",
-      "summary_es": "Checklist/CI o ticket requerido antes de integrar nueva API de IA.",
-      "summary_en": "Required checklist/CI or ticket before integrating a new AI API.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
-      "evidence_kinds": [
-        "code"
-      ],
-      "verify_hints": [
-        "Vendor intake form",
-        "Security review ticket",
-        "Allowlist update PR"
-      ]
-    },
-    {
-      "id": "iso42001-tc-48-output-exfiltration-controls",
-      "control_id": "iso42001:security",
-      "domain": "security",
-      "title_es": "Controles anti-exfiltración en outputs de IA",
-      "title_en": "Anti-exfiltration controls on AI outputs",
-      "summary_es": "Filtros que bloquean secretos/PII en respuestas cuando sea factible.",
-      "summary_en": "Filters blocking secrets/PII in responses when feasible.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
+      "id": "iso42001-tc-a-4-4",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.4.4: Tooling resources",
+      "title_en": "A.4.4: Tooling resources",
+      "summary_es": "ISO/IEC 42001 A.4.4 — Tooling resources",
+      "summary_en": "ISO/IEC 42001 A.4.4 — Tooling resources",
+      "citation": "ISO/IEC 42001 Annex A.4.4 — verify official ISO text (link_only)",
       "evidence_kinds": [
         "code",
+        "infrastructure",
         "application"
       ],
       "verify_hints": [
-        "Output DLP",
-        "Secret detectors",
-        "Allowlisted response fields"
+        "Annex A.4.4",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
       ]
     },
     {
-      "id": "iso42001-tc-49-soa-ai-controls-tracking",
-      "control_id": "iso42001:impact",
-      "domain": "impact",
-      "title_es": "Seguimiento técnico de aplicabilidad de controles (SoA-like)",
-      "title_en": "Technical tracking of control applicability (SoA-like)",
-      "summary_es": "Registro de qué controles Annex A aplican por sistema y exclusiones justificadas.",
-      "summary_en": "Record of which Annex A controls apply per system and justified exclusions.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
+      "id": "iso42001-tc-a-4-5",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.4.5: System and computing resources",
+      "title_en": "A.4.5: System and computing resources",
+      "summary_es": "ISO/IEC 42001 A.4.5 — System and computing resources",
+      "summary_en": "ISO/IEC 42001 A.4.5 — System and computing resources",
+      "citation": "ISO/IEC 42001 Annex A.4.5 — verify official ISO text (link_only)",
       "evidence_kinds": [
-        "code"
+        "code",
+        "infrastructure",
+        "application"
       ],
       "verify_hints": [
-        "soa.json",
-        "Per-system control map",
-        "Exclusion reasons"
+        "Annex A.4.5",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
       ]
     },
     {
-      "id": "iso42001-tc-50-continual-improvement-tickets",
-      "control_id": "iso42001:monitoring",
-      "domain": "monitoring",
-      "title_es": "Mejora continua vía hallazgos rastreables",
-      "title_en": "Continual improvement via traceable findings",
-      "summary_es": "Hallazgos de eval/incidentes conciertos a issues hasta cierre verificado.",
-      "summary_en": "Eval/incident findings tied to issues through verified closure.",
-      "citation": "ISO/IEC 42001 — verify official published text (link_only); Annex A themes as engineering readiness — not a certification",
+      "id": "iso42001-tc-a-4-6",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.4.6: Human resources",
+      "title_en": "A.4.6: Human resources",
+      "summary_es": "ISO/IEC 42001 A.4.6 — Human resources (puede ser documental).",
+      "summary_en": "ISO/IEC 42001 A.4.6 — Human resources (may be documentary).",
+      "citation": "ISO/IEC 42001 Annex A.4.6 — verify official ISO text (link_only)",
       "evidence_kinds": [
+        "infrastructure",
         "code"
       ],
       "verify_hints": [
-        "Linked issues",
-        "Retest evidence",
-        "Trend metrics"
+        "Annex A.4.6",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-5-2",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.5.2: AI system impact assessment process",
+      "title_en": "A.5.2: AI system impact assessment process",
+      "summary_es": "ISO/IEC 42001 A.5.2 — AI system impact assessment process",
+      "summary_en": "ISO/IEC 42001 A.5.2 — AI system impact assessment process",
+      "citation": "ISO/IEC 42001 Annex A.5.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.5.2",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-5-3",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.5.3: Documentation of AI system impact assessments",
+      "title_en": "A.5.3: Documentation of AI system impact assessments",
+      "summary_es": "ISO/IEC 42001 A.5.3 — Documentation of AI system impact assessments",
+      "summary_en": "ISO/IEC 42001 A.5.3 — Documentation of AI system impact assessments",
+      "citation": "ISO/IEC 42001 Annex A.5.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.5.3",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-5-4",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.5.4: Assessing AI system impact on individuals or groups",
+      "title_en": "A.5.4: Assessing AI system impact on individuals or groups",
+      "summary_es": "ISO/IEC 42001 A.5.4 — Assessing AI system impact on individuals or groups",
+      "summary_en": "ISO/IEC 42001 A.5.4 — Assessing AI system impact on individuals or groups",
+      "citation": "ISO/IEC 42001 Annex A.5.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.5.4",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-5-5",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.5.5: Assessing societal impacts of AI systems",
+      "title_en": "A.5.5: Assessing societal impacts of AI systems",
+      "summary_es": "ISO/IEC 42001 A.5.5 — Assessing societal impacts of AI systems",
+      "summary_en": "ISO/IEC 42001 A.5.5 — Assessing societal impacts of AI systems",
+      "citation": "ISO/IEC 42001 Annex A.5.5 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.5.5",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-6-1",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.6.1: ISO/IEC 42001 Annex A.6.1 — verify official text",
+      "title_en": "A.6.1: ISO/IEC 42001 Annex A.6.1 — verify official text",
+      "summary_es": "ISO/IEC 42001 A.6.1 — ISO/IEC 42001 Annex A.6.1 — verify official text",
+      "summary_en": "ISO/IEC 42001 A.6.1 — ISO/IEC 42001 Annex A.6.1 — verify official text",
+      "citation": "ISO/IEC 42001 Annex A.6.1 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.6.1",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-6-1-2",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.6.1.2: Objectives for responsible development of AI systems",
+      "title_en": "A.6.1.2: Objectives for responsible development of AI systems",
+      "summary_es": "ISO/IEC 42001 A.6.1.2 — Objectives for responsible development of AI systems",
+      "summary_en": "ISO/IEC 42001 A.6.1.2 — Objectives for responsible development of AI systems",
+      "citation": "ISO/IEC 42001 Annex A.6.1.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.6.1.2",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-6-1-3",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.6.1.3: Processes for responsible AI system design and development",
+      "title_en": "A.6.1.3: Processes for responsible AI system design and development",
+      "summary_es": "ISO/IEC 42001 A.6.1.3 — Processes for responsible AI system design and development",
+      "summary_en": "ISO/IEC 42001 A.6.1.3 — Processes for responsible AI system design and development",
+      "citation": "ISO/IEC 42001 Annex A.6.1.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.6.1.3",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-6-2",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.6.2: ISO/IEC 42001 Annex A.6.2 — verify official text",
+      "title_en": "A.6.2: ISO/IEC 42001 Annex A.6.2 — verify official text",
+      "summary_es": "ISO/IEC 42001 A.6.2 — ISO/IEC 42001 Annex A.6.2 — verify official text",
+      "summary_en": "ISO/IEC 42001 A.6.2 — ISO/IEC 42001 Annex A.6.2 — verify official text",
+      "citation": "ISO/IEC 42001 Annex A.6.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.6.2",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-6-2-2",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.6.2.2: AI system requirements and specification",
+      "title_en": "A.6.2.2: AI system requirements and specification",
+      "summary_es": "ISO/IEC 42001 A.6.2.2 — AI system requirements and specification",
+      "summary_en": "ISO/IEC 42001 A.6.2.2 — AI system requirements and specification",
+      "citation": "ISO/IEC 42001 Annex A.6.2.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.6.2.2",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-6-2-3",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.6.2.3: Documentation of AI system design and development",
+      "title_en": "A.6.2.3: Documentation of AI system design and development",
+      "summary_es": "ISO/IEC 42001 A.6.2.3 — Documentation of AI system design and development",
+      "summary_en": "ISO/IEC 42001 A.6.2.3 — Documentation of AI system design and development",
+      "citation": "ISO/IEC 42001 Annex A.6.2.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.6.2.3",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-6-2-4",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.6.2.4: AI system verification and validation",
+      "title_en": "A.6.2.4: AI system verification and validation",
+      "summary_es": "ISO/IEC 42001 A.6.2.4 — AI system verification and validation",
+      "summary_en": "ISO/IEC 42001 A.6.2.4 — AI system verification and validation",
+      "citation": "ISO/IEC 42001 Annex A.6.2.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.6.2.4",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-6-2-5",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.6.2.5: AI system deployment",
+      "title_en": "A.6.2.5: AI system deployment",
+      "summary_es": "ISO/IEC 42001 A.6.2.5 — AI system deployment",
+      "summary_en": "ISO/IEC 42001 A.6.2.5 — AI system deployment",
+      "citation": "ISO/IEC 42001 Annex A.6.2.5 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.6.2.5",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-6-2-6",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.6.2.6: AI system operation and monitoring",
+      "title_en": "A.6.2.6: AI system operation and monitoring",
+      "summary_es": "ISO/IEC 42001 A.6.2.6 — AI system operation and monitoring",
+      "summary_en": "ISO/IEC 42001 A.6.2.6 — AI system operation and monitoring",
+      "citation": "ISO/IEC 42001 Annex A.6.2.6 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.6.2.6",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-6-2-7",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.6.2.7: AI system technical documentation",
+      "title_en": "A.6.2.7: AI system technical documentation",
+      "summary_es": "ISO/IEC 42001 A.6.2.7 — AI system technical documentation",
+      "summary_en": "ISO/IEC 42001 A.6.2.7 — AI system technical documentation",
+      "citation": "ISO/IEC 42001 Annex A.6.2.7 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.6.2.7",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-6-2-8",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.6.2.8: AI system recording of event logs",
+      "title_en": "A.6.2.8: AI system recording of event logs",
+      "summary_es": "ISO/IEC 42001 A.6.2.8 — AI system recording of event logs",
+      "summary_en": "ISO/IEC 42001 A.6.2.8 — AI system recording of event logs",
+      "citation": "ISO/IEC 42001 Annex A.6.2.8 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.6.2.8",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-7-2",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.7.2: Data for development and enhancement of AI systems",
+      "title_en": "A.7.2: Data for development and enhancement of AI systems",
+      "summary_es": "ISO/IEC 42001 A.7.2 — Data for development and enhancement of AI systems",
+      "summary_en": "ISO/IEC 42001 A.7.2 — Data for development and enhancement of AI systems",
+      "citation": "ISO/IEC 42001 Annex A.7.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.7.2",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-7-3",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.7.3: Acquisition of data",
+      "title_en": "A.7.3: Acquisition of data",
+      "summary_es": "ISO/IEC 42001 A.7.3 — Acquisition of data",
+      "summary_en": "ISO/IEC 42001 A.7.3 — Acquisition of data",
+      "citation": "ISO/IEC 42001 Annex A.7.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.7.3",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-7-4",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.7.4: Quality of data for AI systems",
+      "title_en": "A.7.4: Quality of data for AI systems",
+      "summary_es": "ISO/IEC 42001 A.7.4 — Quality of data for AI systems",
+      "summary_en": "ISO/IEC 42001 A.7.4 — Quality of data for AI systems",
+      "citation": "ISO/IEC 42001 Annex A.7.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.7.4",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-7-5",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.7.5: Data provenance",
+      "title_en": "A.7.5: Data provenance",
+      "summary_es": "ISO/IEC 42001 A.7.5 — Data provenance",
+      "summary_en": "ISO/IEC 42001 A.7.5 — Data provenance",
+      "citation": "ISO/IEC 42001 Annex A.7.5 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.7.5",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-7-6",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.7.6: Data preparation",
+      "title_en": "A.7.6: Data preparation",
+      "summary_es": "ISO/IEC 42001 A.7.6 — Data preparation",
+      "summary_en": "ISO/IEC 42001 A.7.6 — Data preparation",
+      "citation": "ISO/IEC 42001 Annex A.7.6 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.7.6",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-8-2",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.8.2: System documentation and information for users",
+      "title_en": "A.8.2: System documentation and information for users",
+      "summary_es": "ISO/IEC 42001 A.8.2 — System documentation and information for users",
+      "summary_en": "ISO/IEC 42001 A.8.2 — System documentation and information for users",
+      "citation": "ISO/IEC 42001 Annex A.8.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.8.2",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-8-3",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.8.3: External reporting",
+      "title_en": "A.8.3: External reporting",
+      "summary_es": "ISO/IEC 42001 A.8.3 — External reporting",
+      "summary_en": "ISO/IEC 42001 A.8.3 — External reporting",
+      "citation": "ISO/IEC 42001 Annex A.8.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.8.3",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-8-4",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.8.4: Communication of incidents",
+      "title_en": "A.8.4: Communication of incidents",
+      "summary_es": "ISO/IEC 42001 A.8.4 — Communication of incidents",
+      "summary_en": "ISO/IEC 42001 A.8.4 — Communication of incidents",
+      "citation": "ISO/IEC 42001 Annex A.8.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.8.4",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-8-5",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.8.5: Information for interested parties",
+      "title_en": "A.8.5: Information for interested parties",
+      "summary_es": "ISO/IEC 42001 A.8.5 — Information for interested parties",
+      "summary_en": "ISO/IEC 42001 A.8.5 — Information for interested parties",
+      "citation": "ISO/IEC 42001 Annex A.8.5 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.8.5",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-9-2",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.9.2: Processes for responsible use of AI systems",
+      "title_en": "A.9.2: Processes for responsible use of AI systems",
+      "summary_es": "ISO/IEC 42001 A.9.2 — Processes for responsible use of AI systems (puede ser documental).",
+      "summary_en": "ISO/IEC 42001 A.9.2 — Processes for responsible use of AI systems (may be documentary).",
+      "citation": "ISO/IEC 42001 Annex A.9.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "infrastructure",
+        "code"
+      ],
+      "verify_hints": [
+        "Annex A.9.2",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-9-3",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.9.3: Objectives for responsible use of AI systems",
+      "title_en": "A.9.3: Objectives for responsible use of AI systems",
+      "summary_es": "ISO/IEC 42001 A.9.3 — Objectives for responsible use of AI systems",
+      "summary_en": "ISO/IEC 42001 A.9.3 — Objectives for responsible use of AI systems",
+      "citation": "ISO/IEC 42001 Annex A.9.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.9.3",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-9-4",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.9.4: Intended use of the AI system",
+      "title_en": "A.9.4: Intended use of the AI system",
+      "summary_es": "ISO/IEC 42001 A.9.4 — Intended use of the AI system",
+      "summary_en": "ISO/IEC 42001 A.9.4 — Intended use of the AI system",
+      "citation": "ISO/IEC 42001 Annex A.9.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.9.4",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-10-2",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.10.2: Allocating responsibilities",
+      "title_en": "A.10.2: Allocating responsibilities",
+      "summary_es": "ISO/IEC 42001 A.10.2 — Allocating responsibilities",
+      "summary_en": "ISO/IEC 42001 A.10.2 — Allocating responsibilities",
+      "citation": "ISO/IEC 42001 Annex A.10.2 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.10.2",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-10-3",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.10.3: Suppliers",
+      "title_en": "A.10.3: Suppliers",
+      "summary_es": "ISO/IEC 42001 A.10.3 — Suppliers",
+      "summary_en": "ISO/IEC 42001 A.10.3 — Suppliers",
+      "citation": "ISO/IEC 42001 Annex A.10.3 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.10.3",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
+      ]
+    },
+    {
+      "id": "iso42001-tc-a-10-4",
+      "control_id": "iso42001:annex-a",
+      "domain": "annex-a",
+      "title_es": "A.10.4: Customers",
+      "title_en": "A.10.4: Customers",
+      "summary_es": "ISO/IEC 42001 A.10.4 — Customers",
+      "summary_en": "ISO/IEC 42001 A.10.4 — Customers",
+      "citation": "ISO/IEC 42001 Annex A.10.4 — verify official ISO text (link_only)",
+      "evidence_kinds": [
+        "code",
+        "infrastructure",
+        "application"
+      ],
+      "verify_hints": [
+        "Annex A.10.4",
+        "Verify against official ISO/IEC 42001",
+        "Not an AIMS certificate"
       ]
     }
   ],
@@ -1116,5 +931,5 @@
       "citation": "ISO/IEC 42001 impact assessment themes"
     }
   ],
-  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point technical readiness only. Paid ISO text is link_only — verify against official ISO/IEC 42001. This engine does not issue ISO certificates."
+  "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Point-by-point 1:1 against ISO/IEC 42001 Annex A control titles. Paid ISO text is link_only. This engine does not issue ISO certificates."
 }

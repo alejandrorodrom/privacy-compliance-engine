@@ -30,6 +30,8 @@ class ManifestTests(unittest.TestCase):
             ROOT / ".claude-plugin" / "marketplace.json",
             ROOT / ".claude-plugin" / "plugin.json",
             ROOT / ".codex-plugin" / "plugin.json",
+            ROOT / ".cursor-plugin" / "marketplace.json",
+            ROOT / ".cursor-plugin" / "plugin.json",
             ROOT / ".agents" / "plugins" / "marketplace.json",
         ]
         for path in paths:
@@ -165,6 +167,30 @@ class InstallAndPackageTests(unittest.TestCase):
                             ).is_file(),
                             f"missing documented user path for {agent}",
                         )
+                    if agent == "cursor":
+                        plugin = (
+                            fake_home
+                            / ".cursor"
+                            / "plugins"
+                            / "local"
+                            / "global-privacy-compliance-auditor"
+                        )
+                        self.assertTrue((plugin / "plugin.json").is_file())
+                        self.assertTrue(
+                            (plugin / ".cursor-plugin" / "plugin.json").is_file()
+                        )
+                        self.assertTrue(
+                            (
+                                plugin
+                                / "skills"
+                                / "global-privacy-compliance-auditor"
+                                / "SKILL.md"
+                            ).is_file()
+                        )
+                        self.assertTrue(
+                            (plugin / "registry" / "catalog.json").is_file()
+                        )
+                        self.assertIn("installed plugin", proc.stdout)
 
     def test_update_refreshes_existing_install(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -205,6 +231,15 @@ class InstallAndPackageTests(unittest.TestCase):
             self.assertIn("updating existing install", second.stdout)
             self.assertFalse(marker.exists())
             self.assertTrue((skill / "engine" / "ENGINE_ROOT.json").is_file())
+            plugin = (
+                fake_home
+                / ".cursor"
+                / "plugins"
+                / "local"
+                / "global-privacy-compliance-auditor"
+            )
+            self.assertTrue((plugin / "ENGINE_ROOT.json").is_file())
+            self.assertTrue((plugin / "plugin.json").is_file())
 
     def test_package_release_creates_three_zips_with_engine(self) -> None:
         proc = subprocess.run(

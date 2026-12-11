@@ -25,7 +25,7 @@ El skill/plugin vive en el **entorno del agente**. No copies tooling dentro del 
 | **Claude Code** | `/plugin install alejandrorodrom/privacy-compliance-engine` |
 | **Codex** | `codex plugin marketplace add alejandrorodrom/privacy-compliance-engine` y luego `codex plugin add global-privacy-compliance-auditor@privacy-compliance-engine` |
 | **Devin / Windsurf** | Customize → Plugins → *Add plugin* → *From repository* → `alejandrorodrom/privacy-compliance-engine` |
-| **Cursor** | Usa la opción B (`install_skill.py --agent cursor`) |
+| **Cursor** | Customize → Plugins → **+ Add** → **From GitHub Repository** → `alejandrorodrom/privacy-compliance-engine` |
 
 Luego: abre el **repo de la app** → pide la auditoría → los artefactos aparecen en `privacy-audit/` de ese repo.
 
@@ -37,7 +37,7 @@ python3 scripts/install_skill.py --agent cursor   # o: vscode-copilot | claude-c
 python3 scripts/install_skill.py --agent all --update
 ```
 
-Copia el skill **y** un runtime `engine/` (registry + collectors + scripts). Tras un `git pull` de este repo, vuelve a correr con `--update`.
+Instala en el entorno del agente. En **Cursor**, el CLI también crea un **plugin local** en `~/.cursor/plugins/local/` (mismo modelo que *From GitHub Repository*). En otros agentes: skill + runtime `engine/`. Tras un `git pull` de este repo, vuelve a correr con `--update`.
 
 | Qué | Dónde |
 |---|---|

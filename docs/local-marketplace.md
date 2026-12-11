@@ -12,7 +12,7 @@ Repo slug: `alejandrorodrom/privacy-compliance-engine`
 | Claude Code | `.claude-plugin/plugin.json` + `.claude-plugin/marketplace.json` |
 | Codex / ChatGPT | `.codex-plugin/plugin.json` + `.agents/plugins/marketplace.json` |
 | Devin / Windsurf | `skills/*/SKILL.md` (Install *From repository*) |
-| Cursor | `scripts/install_skill.py` (user skill dirs + `engine/` runtime) |
+| Cursor | `.cursor-plugin/marketplace.json` + `.cursor-plugin/plugin.json` (Customize → Plugins → From GitHub Repository); fallback `install_skill.py` |
 
 ## Native install (summary)
 
@@ -20,6 +20,7 @@ Repo slug: `alejandrorodrom/privacy-compliance-engine`
 - **Claude Code:** `/plugin install owner/repo` or `claude plugin marketplace add owner/repo`
 - **Codex:** `codex plugin marketplace add owner/repo` then `codex plugin add …`
 - **Devin:** Customize → Plugins → From repository
+- **Cursor:** Customize → Plugins → + Add → From GitHub Repository → `owner/repo`
 
 ## Unified fallback
 

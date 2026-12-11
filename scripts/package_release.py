@@ -112,6 +112,8 @@ def package_plugin() -> Path:
     # Root + client manifests
     for rel in (
         "plugin.json",
+        ".cursor-plugin/plugin.json",
+        ".cursor-plugin/marketplace.json",
         ".codex-plugin/plugin.json",
         ".claude-plugin/plugin.json",
         ".claude-plugin/marketplace.json",

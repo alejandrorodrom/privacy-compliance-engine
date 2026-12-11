@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Install the portable skill (+ runtime) into agent skill directories.
+"""Install the portable skill/plugin (+ runtime) for agent platforms.
 
 Happy paths:
   python3 scripts/install_skill.py                  # didactic menu
   python3 scripts/install_skill.py --agent cursor
   python3 scripts/install_skill.py --agent all --update
+
+For Cursor (user scope), the CLI installs a **local plugin** under
+~/.cursor/plugins/local/ — same shape as Customize → Plugins → From GitHub
+Repository. Other agents get a user-level skill + engine/ runtime bundle.
 
 Default is --scope user so auditing an external repo does not copy tooling
 into the product under review. Use --scope project only for this engine
@@ -53,20 +57,29 @@ class AgentSkillLayout:
     gitignore: tuple[str, ...]
     docs: str
     native_hint: str
+    # Full plugin install paths (user scope). When set, CLI creates a plugin
+    # bundle there (parity with native "From GitHub Repository").
+    plugin_user_paths: tuple[Path, ...] = ()
 
 
 AGENT_LAYOUTS: dict[str, AgentSkillLayout] = {
     "cursor": AgentSkillLayout(
         project_dirs=(".agents/skills", ".cursor/skills"),
+        # Skill dirs kept as secondary discovery; primary is local plugin.
         user_dirs=(
             Path.home() / ".agents" / "skills",
             Path.home() / ".cursor" / "skills",
         ),
+        plugin_user_paths=(
+            Path.home() / ".cursor" / "plugins" / "local" / SKILL_NAME,
+        ),
         gitignore=(".agents/", ".cursor/skills/"),
-        docs="https://cursor.com/docs/context/skills",
+        docs="https://cursor.com/docs/plugins",
         native_hint=(
-            "Cursor: after install, open any app repo and ask for the privacy audit. "
-            "Re-run with --update after pulling this engine repo."
+            "Cursor: CLI installs a local plugin at ~/.cursor/plugins/local/"
+            f"{SKILL_NAME}/ (same idea as Customize → Plugins → From GitHub "
+            f"Repository → {REPO_SLUG}). Reload Window if it does not appear. "
+            "Then open any app repo and ask for the privacy audit."
         ),
     ),
     "vscode-copilot": AgentSkillLayout(
@@ -192,6 +205,16 @@ def _copy_registry(dest_registry: Path) -> None:
         (sources / ".gitkeep").write_text("", encoding="utf-8")
 
 
+def _engine_marker(*, layout: str) -> dict:
+    return {
+        "name": "privacy-compliance-engine",
+        "version": VERSION,
+        "layout": layout,
+        "repo": REPO_URL,
+        "note": "Write audit artifacts under the audited repo: privacy-audit/run-<id>/",
+    }
+
+
 def _install_runtime(engine_dir: Path) -> None:
     """Materialize portable runtime next to the skill (registry/collectors/scripts)."""
     if engine_dir.exists():
@@ -206,19 +229,13 @@ def _install_runtime(engine_dir: Path) -> None:
         if not src.is_file():
             raise SystemExit(f"missing essential script: {src}")
         shutil.copy2(src, scripts_dest / name)
-    marker = {
-        "name": "privacy-compliance-engine",
-        "version": VERSION,
-        "layout": "skill-engine-bundle",
-        "repo": REPO_URL,
-        "note": "Write audit artifacts under the audited repo: privacy-audit/run-<id>/",
-    }
     (engine_dir / "ENGINE_ROOT.json").write_text(
-        json.dumps(marker, indent=2) + "\n", encoding="utf-8"
+        json.dumps(_engine_marker(layout="skill-engine-bundle"), indent=2) + "\n",
+        encoding="utf-8",
     )
 
 
-def _install_copy(dest: Path, *, update: bool, force: bool) -> None:
+def _prepare_dest(dest: Path, *, update: bool, force: bool) -> None:
     if dest.exists():
         if not (update or force):
             raise SystemExit(
@@ -228,9 +245,81 @@ def _install_copy(dest: Path, *, update: bool, force: bool) -> None:
             print(f"updating existing install → {dest}")
         shutil.rmtree(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
+
+
+def _install_copy(dest: Path, *, update: bool, force: bool) -> None:
+    """Skill-folder install with nested engine/ runtime (non-Cursor agents)."""
+    _prepare_dest(dest, update=update, force=force)
     shutil.copytree(SKILL_SRC, dest)
     _install_runtime(dest / "engine")
     print(f"installed {SKILL_NAME} (+ engine runtime) -> {dest}")
+
+
+def _install_plugin_bundle(dest: Path, *, update: bool, force: bool) -> None:
+    """Install as a Cursor-style local plugin (parity with From GitHub Repository)."""
+    _prepare_dest(dest, update=update, force=force)
+    dest.mkdir(parents=True, exist_ok=True)
+
+    # Agent Plugins 1.0 root manifest
+    root_plugin = ROOT / "plugin.json"
+    if root_plugin.is_file():
+        shutil.copy2(root_plugin, dest / "plugin.json")
+    else:
+        (dest / "plugin.json").write_text(
+            json.dumps(
+                {
+                    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+                    "name": SKILL_NAME,
+                    "version": VERSION,
+                    "description": "Privacy compliance investigation plugin.",
+                },
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+
+    # Cursor plugin overlay
+    cursor_meta = dest / ".cursor-plugin"
+    cursor_meta.mkdir(parents=True, exist_ok=True)
+    src_cursor_plugin = ROOT / ".cursor-plugin" / "plugin.json"
+    if src_cursor_plugin.is_file():
+        shutil.copy2(src_cursor_plugin, cursor_meta / "plugin.json")
+    else:
+        (cursor_meta / "plugin.json").write_text(
+            json.dumps(
+                {
+                    "name": SKILL_NAME,
+                    "version": VERSION,
+                    "description": "Privacy compliance investigation plugin.",
+                    "skills": "./skills/",
+                },
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+
+    # Skills (no nested engine — runtime lives at plugin root)
+    skills_dest = dest / "skills" / SKILL_NAME
+    shutil.copytree(SKILL_SRC, skills_dest)
+
+    # Runtime at plugin root so PLUGIN_ROOT / resolve_engine_root work
+    _copy_registry(dest / "registry")
+    _copy_tree(ROOT / "collectors", dest / "collectors")
+    scripts_dest = dest / "scripts"
+    scripts_dest.mkdir(parents=True, exist_ok=True)
+    for name in ESSENTIAL_SCRIPTS:
+        src = ROOT / "scripts" / name
+        if not src.is_file():
+            raise SystemExit(f"missing essential script: {src}")
+        shutil.copy2(src, scripts_dest / name)
+
+    (dest / "ENGINE_ROOT.json").write_text(
+        json.dumps(_engine_marker(layout="cursor-local-plugin"), indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"installed plugin {SKILL_NAME} -> {dest}")
 
 
 def _dest_parents(
@@ -279,6 +368,12 @@ def _install_agent(
             )
 
     print(f"docs: {layout.docs}")
+
+    # User-scope plugin install (Cursor): same model as From GitHub Repository.
+    if scope == "user" and layout.plugin_user_paths:
+        for plugin_dest in layout.plugin_user_paths:
+            _install_plugin_bundle(plugin_dest, update=update, force=force)
+
     parents = _dest_parents(layout, scope=scope, project_root=project_root)
     for parent in parents:
         _install_copy(parent / SKILL_NAME, update=update, force=force)
@@ -364,8 +459,10 @@ def main() -> int:
     )
     if "cursor" in agents or agent == "all":
         print(
-            "Note (Cursor): enable Sync Skills (Settings → Agents) if you need "
-            "~/.cursor/skills/ in Cloud Agents; ~/.agents/skills is local-only."
+            "Note (Cursor): user-scope CLI installs ~/.cursor/plugins/local/"
+            f"{SKILL_NAME}/ as a plugin. Run Developer: Reload Window if needed. "
+            "Skill mirrors under ~/.agents/skills and ~/.cursor/skills remain for "
+            "discovery; Sync Skills applies to ~/.cursor/skills/ for Cloud Agents."
         )
     return 0
 

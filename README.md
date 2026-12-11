@@ -38,13 +38,13 @@ Install the skill/plugin into the **agent environment**, then open the app you w
 | **Claude Code** | `/plugin install alejandrorodrom/privacy-compliance-engine` |
 | **Codex** | `codex plugin marketplace add alejandrorodrom/privacy-compliance-engine` then `codex plugin add global-privacy-compliance-auditor@privacy-compliance-engine` |
 | **Devin / Windsurf** | Customize → Plugins → *Add plugin* → *From repository* → `alejandrorodrom/privacy-compliance-engine` |
-| **Cursor** | Use Option B (`install_skill.py --agent cursor`) |
+| **Cursor** | Customize → Plugins → **+ Add** → **From GitHub Repository** → `alejandrorodrom/privacy-compliance-engine` |
 
 Then: open the **app repo** → ask for the privacy audit → artifacts appear under `privacy-audit/` in that repo.
 
 ### Option B — One command (any platform)
 
-From a checkout of this engine (developers / Cursor / fallback):
+From a checkout of this engine (developers / fallback when the UI path is unavailable):
 
 ```bash
 python3 scripts/install_skill.py                  # didactic menu
@@ -52,7 +52,7 @@ python3 scripts/install_skill.py --agent cursor   # or: vscode-copilot | claude-
 python3 scripts/install_skill.py --agent all --update
 ```
 
-This copies the skill **and** a portable `engine/` runtime (registry + collectors + artifact scripts) into user skill dirs. After you `git pull` this repo, re-run with `--update`.
+This installs into the agent environment. For **Cursor**, the CLI also creates a **local plugin** under `~/.cursor/plugins/local/` (same model as *From GitHub Repository*). Other agents get the skill + portable `engine/` runtime in user skill dirs. After you `git pull` this repo, re-run with `--update`.
 
 | Piece | Where |
 |---|---|

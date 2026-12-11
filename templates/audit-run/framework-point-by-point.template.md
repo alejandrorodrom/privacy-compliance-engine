@@ -1,13 +1,13 @@
 # Point-by-point report — `<framework_display_name>`
 
 **Framework:** `<framework_id>`  
-**Checks:** `<n>`
+**Mode:** `<touched|full>` — listed `<n>` of `<module_total>` checks  
 
 > Investigation artifact only. Not legal advice. Not ISO/SOC/STAR certification.
 
 ## Counts
 
-- pass / fail / gap / suggested / not_evaluated
+- pass / fail / gap / suggested / not_evaluated / omitted_untouched
 
 ## Technical checks
 

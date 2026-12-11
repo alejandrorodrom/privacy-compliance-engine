@@ -1,11 +1,26 @@
 {
   "id": "finding-<slug>",
   "status": "gap",
+  "priority": "P1",
   "title": "",
   "summary": "",
+  "functional": {
+    "implication": "",
+    "why_it_matters": "",
+    "risk": "",
+    "decision": ""
+  },
+  "technical": {
+    "obligation_ids": [],
+    "tech_check_ids": [],
+    "control_ids": [],
+    "evidence_refs": [],
+    "remediation": ""
+  },
   "risk": "",
   "jurisdiction_ids": [],
   "obligation_ids": [],
+  "tech_check_ids": [],
   "control_ids": [],
   "evidence_refs": [],
   "evidence_status": "not_collected"

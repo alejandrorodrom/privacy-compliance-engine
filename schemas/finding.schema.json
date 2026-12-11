@@ -14,18 +14,53 @@
         "gap",
         "not_collected",
         "not_applicable",
+        "tooling_incomplete",
+        "needs_manual",
+        "skipped_by_user",
         "suggested",
         "applied",
         "rejected_by_user"
       ]
     },
+    "priority": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2"],
+      "description": "Action priority for product findings."
+    },
     "title": { "type": "string" },
     "summary": { "type": "string" },
+    "functional": {
+      "type": "object",
+      "description": "Business / user-facing prose (no control-id jargon).",
+      "properties": {
+        "implication": { "type": "string" },
+        "why_it_matters": { "type": "string" },
+        "risk": { "type": "string" },
+        "decision": { "type": "string" }
+      }
+    },
+    "technical": {
+      "type": "object",
+      "description": "Engineering detail: ids, paths, remediation.",
+      "properties": {
+        "obligation_ids": { "type": "array", "items": { "type": "string" } },
+        "tech_check_ids": { "type": "array", "items": { "type": "string" } },
+        "control_ids": { "type": "array", "items": { "type": "string" } },
+        "evidence_refs": { "type": "array", "items": { "type": "string" } },
+        "remediation": { "type": "string" }
+      }
+    },
     "risk": { "type": "string" },
     "jurisdiction_ids": { "type": "array", "items": { "type": "string" } },
     "obligation_ids": { "type": "array", "items": { "type": "string" } },
+    "tech_check_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Framework tech_check ids mapped for touched reports."
+    },
     "control_ids": { "type": "array", "items": { "type": "string" } },
     "evidence_refs": { "type": "array", "items": { "type": "string" } },
+    "evidence_status": { "type": "string" },
     "remediation_id": { "type": "string" }
   }
 }

@@ -289,9 +289,15 @@ class AuditArtifactTests(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stderr)
             run_dir = Path(proc.stdout.strip()).resolve()
             self.assertEqual(run_dir.parent, (target / "privacy-audit").resolve())
-            self.assertTrue((run_dir / "report" / "compliance-report.md").is_file())
-            self.assertTrue((run_dir / "report" / "compliance-report.json").is_file())
+            self.assertTrue((run_dir / "compliance-report.md").is_file())
+            self.assertTrue((run_dir / "compliance-report.json").is_file())
+            self.assertTrue((run_dir / "compliance-report.es.md").is_file())
+            self.assertTrue((run_dir / "frameworks").is_dir())
             self.assertTrue((run_dir / "integrity" / "checksums.sha256").is_file())
+            md = (run_dir / "compliance-report.md").read_text(encoding="utf-8")
+            self.assertIn("Executive summary", md)
+            self.assertIn("Functional:", md)
+            self.assertIn("Technical:", md)
 
     def test_init_target_and_out(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -397,24 +403,19 @@ class AuditArtifactTests(unittest.TestCase):
                     )
                     self.assertEqual(fin.returncode, 0, fin.stderr)
                     report = __import__("json").loads(
-                        (run_dir / "report" / "compliance-report.json").read_text(
-                            encoding="utf-8"
-                        )
+                        (run_dir / "compliance-report.json").read_text(encoding="utf-8")
                     )
                     self.assertGreaterEqual(len(report.get("out_of_scope_reminders") or []), 5)
-                    md_en = (run_dir / "report" / "compliance-report.md").read_text(
-                        encoding="utf-8"
-                    )
-                    md_es = (run_dir / "report" / "compliance-report.es.md").read_text(
-                        encoding="utf-8"
-                    )
+                    md_en = (run_dir / "compliance-report.md").read_text(encoding="utf-8")
+                    md_es = (run_dir / "compliance-report.es.md").read_text(encoding="utf-8")
+                    self.assertIn("artefacto de investigación", md_es.lower())
                     self.assertIn("Out-of-scope reminders", md_en)
                     self.assertIn("Recordatorios fuera de alcance", md_es)
                     self.assertIn(needle, md_en)
                     self.assertIn(needle, md_es)
 
-    def test_framework_point_by_point_report(self) -> None:
-        for framework_id, check_id, min_checks in (
+    def test_framework_point_by_point_report_touched_default(self) -> None:
+        for framework_id, check_id, min_module_checks in (
             ("iso27701", "iso27701-tc-a-7-2-1", 45),
             ("iso27001", "iso27001-tc-a-5-1", 90),
             ("asvs", "asvs-tc-v1-1-1", 300),
@@ -450,13 +451,20 @@ class AuditArtifactTests(unittest.TestCase):
                     )
                     self.assertEqual(proc.returncode, 0, proc.stderr)
                     run_dir = Path(proc.stdout.strip())
+                    manifest = __import__("json").loads(
+                        (run_dir / "manifest.json").read_text(encoding="utf-8")
+                    )
+                    self.assertEqual(manifest.get("framework_report_mode"), "touched")
                     finding = {
                         "id": f"finding-{framework_id}-demo",
                         "status": "pass",
+                        "priority": "P2",
                         "title": f"{framework_id} demo signal",
+                        "summary": "demo",
                         "tech_check_ids": [check_id],
                         "control_ids": [],
                         "obligation_ids": [],
+                        "jurisdiction_ids": [],
                     }
                     (run_dir / "findings" / "index.json").write_text(
                         __import__("json").dumps({"items": [finding]}) + "\n",
@@ -476,26 +484,26 @@ class AuditArtifactTests(unittest.TestCase):
                         cwd=str(ROOT),
                     )
                     self.assertEqual(fin.returncode, 0, fin.stderr)
-                    fw_json = run_dir / "report" / f"framework-{framework_id}.json"
-                    fw_md = run_dir / "report" / f"framework-{framework_id}.md"
+                    fw_json = run_dir / "frameworks" / f"framework-{framework_id}.json"
+                    fw_md = run_dir / "frameworks" / f"framework-{framework_id}.md"
                     self.assertTrue(fw_json.is_file())
                     self.assertTrue(fw_md.is_file())
                     payload = __import__("json").loads(fw_json.read_text(encoding="utf-8"))
-                    self.assertGreaterEqual(payload.get("total_checks", 0), min_checks)
+                    self.assertEqual(payload.get("framework_report_mode"), "touched")
+                    self.assertGreaterEqual(
+                        payload.get("total_checks_in_module", 0), min_module_checks
+                    )
+                    self.assertEqual(payload.get("total_checks"), 1)
                     self.assertEqual(payload["counts"].get("pass"), 1)
-                    self.assertIn("not_evaluated", payload["counts"])
+                    self.assertGreaterEqual(
+                        payload["counts"].get("omitted_untouched", 0), min_module_checks - 1
+                    )
                     main = __import__("json").loads(
-                        (run_dir / "report" / "compliance-report.json").read_text(
-                            encoding="utf-8"
-                        )
+                        (run_dir / "compliance-report.json").read_text(encoding="utf-8")
                     )
                     self.assertTrue(main.get("framework_point_by_point"))
-                    md_en = (run_dir / "report" / "compliance-report.md").read_text(
-                        encoding="utf-8"
-                    )
-                    md_es = (run_dir / "report" / "compliance-report.es.md").read_text(
-                        encoding="utf-8"
-                    )
+                    md_en = (run_dir / "compliance-report.md").read_text(encoding="utf-8")
+                    md_es = (run_dir / "compliance-report.es.md").read_text(encoding="utf-8")
                     self.assertIn("Point-by-point framework reports", md_en)
                     self.assertIn("Informes punto a punto", md_es)
                     fw_md_text = fw_md.read_text(encoding="utf-8")
@@ -508,6 +516,52 @@ class AuditArtifactTests(unittest.TestCase):
                             for r in main.get("out_of_scope_reminders") or []
                         )
                     )
+
+    def test_framework_report_mode_full(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts" / "write_audit_artifact.py"),
+                    "init",
+                    "--mode",
+                    "global_standards",
+                    "--frameworks",
+                    "oecd-privacy",
+                    "--framework-report-mode",
+                    "full",
+                    "--target",
+                    tmp,
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+                cwd=str(ROOT),
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            run_dir = Path(proc.stdout.strip())
+            fin = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts" / "write_audit_artifact.py"),
+                    "finalize",
+                    "--run-dir",
+                    str(run_dir),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+                cwd=str(ROOT),
+            )
+            self.assertEqual(fin.returncode, 0, fin.stderr)
+            payload = __import__("json").loads(
+                (run_dir / "frameworks" / "framework-oecd-privacy.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertEqual(payload.get("framework_report_mode"), "full")
+            self.assertGreaterEqual(payload.get("total_checks", 0), 10)
+            self.assertEqual(payload["counts"].get("omitted_untouched", 0), 0)
 
 
 class EnginePathsTests(unittest.TestCase):

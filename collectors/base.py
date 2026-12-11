@@ -37,7 +37,8 @@ _REDACT_PATTERNS = [
 @dataclass
 class CheckResult:
     check_id: str
-    status: str  # pass|fail|gap|not_collected|stub
+    # pass|fail|gap|not_collected|tooling_incomplete|needs_manual|skipped_by_user|stub
+    status: str
     summary: str
     evidence: dict[str, Any]
 
@@ -113,11 +114,17 @@ def probe_command(command: str) -> tuple[bool, str]:
     binary = parts[0]
     if binary in {"ssh"}:
         return False, "ssh_probe_skipped_in_default_collector"
-    if binary == "npx":
+    # Prefer local wrangler; if missing, fall back to `npx wrangler …`.
+    if binary == "wrangler" and shutil.which("wrangler") is None:
+        if shutil.which("npx") is None:
+            return False, "binary_missing:wrangler"
+        parts = ["npx", "wrangler", *parts[1:]]
+        binary = "npx"
+    elif binary == "npx":
         if shutil.which("wrangler") is not None:
             parts = ["wrangler", *parts[2:]] if len(parts) >= 2 and parts[1] == "wrangler" else parts
             binary = parts[0]
-        else:
+        elif shutil.which("npx") is None:
             return False, "binary_missing:wrangler"
     if shutil.which(binary) is None:
         return False, f"binary_missing:{binary}"
@@ -127,13 +134,16 @@ def probe_command(command: str) -> tuple[bool, str]:
             parts,
             capture_output=True,
             text=True,
-            timeout=12,
+            timeout=45 if binary == "npx" else 12,
             check=False,
         )
         ok = proc.returncode == 0
         if binary == "gcloud" and proc.returncode == 0:
             ok = bool((proc.stdout or "").strip())
-        return ok, f"exit:{proc.returncode}"
+        note = f"exit:{proc.returncode}"
+        if parts[0] == "npx":
+            note = f"via_npx,{note}"
+        return ok, note
     except Exception as exc:  # noqa: BLE001
         return False, f"error:{type(exc).__name__}"
 
@@ -231,6 +241,35 @@ def passed(check_id: str, summary: str, **evidence: Any) -> CheckResult:
 
 def failed(check_id: str, summary: str, **evidence: Any) -> CheckResult:
     return CheckResult(check_id=check_id, status="fail", summary=summary, evidence=evidence)
+
+
+def tooling_incomplete(check_id: str, summary: str, **evidence: Any) -> CheckResult:
+    """Engine/collector limitation — not a product compliance gap."""
+    return CheckResult(
+        check_id=check_id,
+        status="tooling_incomplete",
+        summary=summary,
+        evidence=evidence,
+    )
+
+
+def needs_manual(check_id: str, summary: str, **evidence: Any) -> CheckResult:
+    """Handler present but requires human/dashboard follow-up."""
+    return CheckResult(
+        check_id=check_id,
+        status="needs_manual",
+        summary=summary,
+        evidence=evidence,
+    )
+
+
+def skipped_by_user(check_id: str, summary: str, **evidence: Any) -> CheckResult:
+    return CheckResult(
+        check_id=check_id,
+        status="skipped_by_user",
+        summary=summary,
+        evidence=evidence,
+    )
 
 
 def _signal_active(value: Any) -> bool:

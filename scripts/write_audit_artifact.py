@@ -23,6 +23,24 @@ DISCLAIMER = (
     "This compliance report is an investigation artifact only. "
     "It is not a legal opinion, certification (ISO/SOC/STAR/etc.), or proof of compliance or non-compliance."
 )
+DISCLAIMER_ES = (
+    "Este informe de cumplimiento es solo un artefacto de investigación. "
+    "No es una opinión legal, certificación (ISO/SOC/STAR/etc.) ni prueba de cumplimiento o incumplimiento."
+)
+
+# Statuses that are NOT product compliance gaps.
+NON_PRODUCT_STATUSES = frozenset(
+    {
+        "not_collected",
+        "tooling_incomplete",
+        "needs_manual",
+        "skipped_by_user",
+        "not_applicable",
+        "not_evaluated",
+    }
+)
+PRODUCT_GAP_STATUSES = frozenset({"gap", "fail"})
+DEFAULT_FRAMEWORK_TOP_GAPS = 20
 
 
 def new_run_id() -> str:
@@ -58,6 +76,7 @@ def init_run(
     *,
     target: Path | None = None,
     out: Path | None = None,
+    framework_report_mode: str = "touched",
 ) -> Path:
     run_id = new_run_id()
     run_dir = resolve_run_dir(target=target, out=out, run_id=run_id)
@@ -70,17 +89,19 @@ def init_run(
         "findings",
         "remediations",
         "changes",
-        "report",
+        "frameworks",
         "integrity",
     ]:
         (run_dir / sub).mkdir(parents=True, exist_ok=True)
 
+    mode_fw = framework_report_mode if framework_report_mode in {"touched", "full"} else "touched"
     manifest = {
         "run_id": run_id,
         "created_at": datetime.now(timezone.utc).isoformat(),
         "mode": mode,
         "modules": modules,
         "frameworks": frameworks,
+        "framework_report_mode": mode_fw,
         "work_scope": scope,
         "environment": environment,
         "disclaimer": DISCLAIMER,
@@ -88,7 +109,9 @@ def init_run(
     write_json(run_dir / "manifest.json", manifest)
     (run_dir / "scope.md").write_text(
         f"# Scope\n\n- mode: {mode}\n- modules: {', '.join(modules) or 'none'}\n"
-        f"- frameworks: {', '.join(frameworks) or 'none'}\n- environment: {environment}\n",
+        f"- frameworks: {', '.join(frameworks) or 'none'}\n"
+        f"- framework_report_mode: {mode_fw}\n"
+        f"- environment: {environment}\n",
         encoding="utf-8",
     )
     write_json(
@@ -99,6 +122,7 @@ def init_run(
             "frameworks": frameworks,
             "requested_missing_modules": [],
             "optional_all": False,
+            "framework_report_mode": mode_fw,
         },
     )
     write_json(run_dir / "changes" / "index.json", {"items": []})
@@ -159,19 +183,57 @@ def _finding_status_for_check(check_id: str, control_id: str, findings: list[dic
             matched.append(f)
     if not matched:
         return "not_evaluated"
-    # Prefer fail > gap > suggested > pass
-    priority = ["fail", "gap", "not_collected", "suggested", "rejected_by_user", "pass", "applied"]
+    priority = [
+        "fail",
+        "gap",
+        "suggested",
+        "rejected_by_user",
+        "needs_manual",
+        "tooling_incomplete",
+        "not_collected",
+        "skipped_by_user",
+        "pass",
+        "applied",
+    ]
     statuses = [m.get("status") or "gap" for m in matched]
     for p in priority:
         if p in statuses:
-            return "gap" if p == "not_collected" else p
+            return p
     return statuses[0]
 
 
-def write_framework_point_by_point_reports(run_dir: Path, framework_ids: list[str], findings: list[dict]) -> list[dict]:
+def _touched_check_ids(findings: list[dict], top_gaps: int = DEFAULT_FRAMEWORK_TOP_GAPS) -> set[str]:
+    """Check ids explicitly mapped on findings, plus top product fail/gap mappings."""
+    touched: set[str] = set()
+    for f in findings:
+        touched |= set(f.get("obligation_ids") or [])
+        touched |= set(f.get("tech_check_ids") or [])
+    ranked = sorted(
+        (f for f in findings if f.get("status") in PRODUCT_GAP_STATUSES),
+        key=lambda f: (0 if f.get("status") == "fail" else 1, f.get("priority") or "P2", f.get("id") or ""),
+    )
+    for f in ranked[:top_gaps]:
+        touched |= set(f.get("obligation_ids") or [])
+        touched |= set(f.get("tech_check_ids") or [])
+    return touched
+
+
+def write_framework_point_by_point_reports(
+    run_dir: Path,
+    framework_ids: list[str],
+    findings: list[dict],
+    *,
+    report_mode: str = "touched",
+    top_gaps: int = DEFAULT_FRAMEWORK_TOP_GAPS,
+) -> list[dict]:
     """Emit per-framework point-by-point reports for modules with report_mode=point_by_point."""
     f_paths = _catalog_path_by_kind("framework")
     summaries: list[dict] = []
+    mode = report_mode if report_mode in {"touched", "full"} else "touched"
+    touched_ids = _touched_check_ids(findings, top_gaps=top_gaps) if mode == "touched" else None
+    fw_dir = run_dir / "frameworks"
+    fw_dir.mkdir(parents=True, exist_ok=True)
+
     for fid in framework_ids:
         rel = f_paths.get(fid)
         if not rel:
@@ -186,9 +248,22 @@ def write_framework_point_by_point_reports(run_dir: Path, framework_ids: list[st
         if not checks:
             continue
         rows = []
-        counts = {"pass": 0, "fail": 0, "gap": 0, "suggested": 0, "not_evaluated": 0, "other": 0}
+        counts = {
+            "pass": 0,
+            "fail": 0,
+            "gap": 0,
+            "suggested": 0,
+            "not_evaluated": 0,
+            "needs_manual": 0,
+            "tooling_incomplete": 0,
+            "other": 0,
+            "omitted_untouched": 0,
+        }
         for chk in checks:
             status = _finding_status_for_check(chk["id"], chk.get("control_id", ""), findings)
+            if touched_ids is not None and chk["id"] not in touched_ids and status == "not_evaluated":
+                counts["omitted_untouched"] += 1
+                continue
             if status in counts:
                 counts[status] += 1
             else:
@@ -212,14 +287,16 @@ def write_framework_point_by_point_reports(run_dir: Path, framework_ids: list[st
             "framework_id": fid,
             "display_name": mod.get("display_name"),
             "report_mode": "point_by_point",
+            "framework_report_mode": mode,
             "disclaimer": DISCLAIMER,
             "tech_scope": bool(mod.get("tech_scope")),
+            "total_checks_in_module": len(checks),
             "total_checks": len(rows),
             "counts": counts,
             "checks": rows,
             "out_of_scope_reminders": mod.get("out_of_scope_reminders") or [],
         }
-        write_json(run_dir / "report" / f"framework-{fid}.json", payload)
+        write_json(fw_dir / f"framework-{fid}.json", payload)
 
         rem = mod.get("out_of_scope_reminders") or []
         en_lines = _framework_md_lines(
@@ -229,6 +306,8 @@ def write_framework_point_by_point_reports(run_dir: Path, framework_ids: list[st
             counts=counts,
             reminders=rem,
             lang="en",
+            selection_mode=mode,
+            module_total=len(checks),
         )
         es_lines = _framework_md_lines(
             display_name=mod.get("display_name") or fid,
@@ -237,16 +316,20 @@ def write_framework_point_by_point_reports(run_dir: Path, framework_ids: list[st
             counts=counts,
             reminders=rem,
             lang="es",
+            selection_mode=mode,
+            module_total=len(checks),
         )
-        (run_dir / "report" / f"framework-{fid}.md").write_text("\n".join(en_lines) + "\n", encoding="utf-8")
-        (run_dir / "report" / f"framework-{fid}.es.md").write_text("\n".join(es_lines) + "\n", encoding="utf-8")
+        (fw_dir / f"framework-{fid}.md").write_text("\n".join(en_lines) + "\n", encoding="utf-8")
+        (fw_dir / f"framework-{fid}.es.md").write_text("\n".join(es_lines) + "\n", encoding="utf-8")
         summaries.append(
             {
                 "framework_id": fid,
                 "total_checks": len(rows),
+                "total_checks_in_module": len(checks),
+                "framework_report_mode": mode,
                 "counts": counts,
-                "report_md": f"report/framework-{fid}.md",
-                "report_json": f"report/framework-{fid}.json",
+                "report_md": f"frameworks/framework-{fid}.md",
+                "report_json": f"frameworks/framework-{fid}.json",
             }
         )
     return summaries
@@ -267,15 +350,19 @@ def _framework_md_lines(
     counts: dict,
     reminders: list,
     lang: str,
+    selection_mode: str,
+    module_total: int,
 ) -> list[str]:
+    disclaimer = DISCLAIMER_ES if lang == "es" else DISCLAIMER
+    omitted = counts.get("omitted_untouched", 0)
     if lang == "es":
         lines = [
             f"# Informe punto a punto — {display_name}",
             "",
             f"**Framework:** `{fid}`  ",
-            f"**Checks:** {len(rows)}  ",
+            f"**Modo:** `{selection_mode}` — listados {len(rows)} de {module_total} checks del módulo  ",
             "",
-            f"> {DISCLAIMER}",
+            f"> {disclaimer}",
             "",
             "## Conteos",
             f"- pass: {counts['pass']}",
@@ -283,6 +370,7 @@ def _framework_md_lines(
             f"- gap: {counts['gap']}",
             f"- suggested: {counts['suggested']}",
             f"- not_evaluated: {counts['not_evaluated']} — aún no hay hallazgo mapeado a este check",
+            f"- omitted_untouched: {omitted} — omitidos en modo touched",
             "",
             "## Checks técnicos",
             "",
@@ -300,9 +388,9 @@ def _framework_md_lines(
             f"# Point-by-point report — {display_name}",
             "",
             f"**Framework:** `{fid}`  ",
-            f"**Checks:** {len(rows)}  ",
+            f"**Mode:** `{selection_mode}` — listed {len(rows)} of {module_total} module checks  ",
             "",
-            f"> {DISCLAIMER}",
+            f"> {disclaimer}",
             "",
             "## Counts",
             f"- pass: {counts['pass']}",
@@ -310,6 +398,7 @@ def _framework_md_lines(
             f"- gap: {counts['gap']}",
             f"- suggested: {counts['suggested']}",
             f"- not_evaluated: {counts['not_evaluated']} — no finding mapped to this check yet",
+            f"- omitted_untouched: {omitted} — omitted in touched mode",
             "",
             "## Technical checks",
             "",
@@ -322,6 +411,13 @@ def _framework_md_lines(
             "oos": "## Out of scope (certification / management)",
             "no_rem": "- (no reminders)",
         }
+    if not rows:
+        lines.append(
+            "- (no touched checks in this run — map `tech_check_ids` on findings or use `framework_report_mode: full`)"
+            if lang == "en"
+            else "- (sin checks tocados en este run — mapea `tech_check_ids` en findings o usa `framework_report_mode: full`)"
+        )
+        lines.append("")
     for r in rows:
         title = _pick_lang(r, "title", lang) or r["id"]
         lines.append(f"### [{r['status']}] {title}")
@@ -349,63 +445,263 @@ def _framework_md_lines(
     return lines
 
 
+def _count_findings(findings: list[dict], changes_count: int) -> dict[str, int]:
+    def n(status: str) -> int:
+        return sum(1 for f in findings if f.get("status") == status)
+
+    return {
+        "evaluated": len(findings),
+        "pass": n("pass"),
+        "fail": n("fail"),
+        "gap": n("gap"),
+        "not_collected": n("not_collected"),
+        "tooling_incomplete": n("tooling_incomplete"),
+        "needs_manual": n("needs_manual"),
+        "skipped_by_user": n("skipped_by_user"),
+        "suggested": n("suggested"),
+        "applied": changes_count,
+        "rejected": n("rejected_by_user"),
+    }
+
+
+def _finding_functional_text(f: dict) -> str:
+    functional = f.get("functional")
+    if isinstance(functional, dict):
+        parts = [
+            functional.get("implication") or "",
+            functional.get("why_it_matters") or "",
+            functional.get("risk") or f.get("risk") or "",
+            functional.get("decision") or "",
+        ]
+        return " ".join(p for p in parts if p).strip()
+    if isinstance(functional, str) and functional.strip():
+        return functional.strip()
+    return (f.get("summary") or "").strip()
+
+
+def _finding_technical_block(f: dict, lang: str) -> list[str]:
+    tech = f.get("technical") if isinstance(f.get("technical"), dict) else {}
+    lines: list[str] = []
+    obl = tech.get("obligation_ids") or f.get("obligation_ids") or []
+    tci = tech.get("tech_check_ids") or f.get("tech_check_ids") or []
+    ctrl = tech.get("control_ids") or f.get("control_ids") or []
+    evid = tech.get("evidence_refs") or f.get("evidence_refs") or []
+    rem = tech.get("remediation") or f.get("remediation_id") or ""
+    if lang == "es":
+        if obl:
+            lines.append(f"- **obligaciones:** {', '.join(f'`{x}`' for x in obl)}")
+        if tci:
+            lines.append(f"- **tech_check_ids:** {', '.join(f'`{x}`' for x in tci)}")
+        if ctrl:
+            lines.append(f"- **controles:** {', '.join(f'`{x}`' for x in ctrl)}")
+        if evid:
+            lines.append(f"- **evidencia:** {', '.join(str(x) for x in evid)}")
+        if rem:
+            lines.append(f"- **remediación técnica:** {rem}")
+    else:
+        if obl:
+            lines.append(f"- **obligations:** {', '.join(f'`{x}`' for x in obl)}")
+        if tci:
+            lines.append(f"- **tech_check_ids:** {', '.join(f'`{x}`' for x in tci)}")
+        if ctrl:
+            lines.append(f"- **controls:** {', '.join(f'`{x}`' for x in ctrl)}")
+        if evid:
+            lines.append(f"- **evidence:** {', '.join(str(x) for x in evid)}")
+        if rem:
+            lines.append(f"- **technical remediation:** {rem}")
+    if not lines:
+        lines.append("- (no technical detail recorded)" if lang == "en" else "- (sin detalle técnico registrado)")
+    return lines
+
+
+def _render_findings_md(findings: list[dict], lang: str) -> str:
+    if not findings:
+        return "- (no findings recorded)" if lang == "en" else "- (sin hallazgos registrados)"
+    blocks: list[str] = []
+    for f in findings:
+        status = f.get("status") or "gap"
+        title = f.get("title") or f.get("id") or "finding"
+        priority = f.get("priority") or ""
+        pri = f" · {priority}" if priority else ""
+        evidence_line = ""
+        evid = f.get("evidence_refs") or []
+        if isinstance(f.get("technical"), dict) and f["technical"].get("evidence_refs"):
+            evid = f["technical"]["evidence_refs"]
+        if evid:
+            evidence_line = f"\n- **{'evidencia' if lang == 'es' else 'evidence'}:** {evid[0]}"
+        functional = _finding_functional_text(f) or (
+            "(sin prosa funcional)" if lang == "es" else "(no functional prose)"
+        )
+        tech_lines = "\n".join(_finding_technical_block(f, lang))
+        if lang == "es":
+            blocks.append(
+                f"### [{status}]{pri} {title}\n"
+                f"**Funcional:** {functional}{evidence_line}\n\n"
+                f"**Técnica:**\n{tech_lines}\n"
+            )
+        else:
+            blocks.append(
+                f"### [{status}]{pri} {title}\n"
+                f"**Functional:** {functional}{evidence_line}\n\n"
+                f"**Technical:**\n{tech_lines}\n"
+            )
+    return "\n".join(blocks)
+
+
+def _priority_sorted_findings(findings: list[dict]) -> list[dict]:
+    order = {"P0": 0, "P1": 1, "P2": 2}
+    status_rank = {"fail": 0, "gap": 1, "suggested": 2}
+
+    def key(f: dict) -> tuple:
+        return (
+            order.get(str(f.get("priority") or "P2"), 9),
+            status_rank.get(str(f.get("status") or ""), 9),
+            f.get("id") or "",
+        )
+
+    return sorted(
+        (f for f in findings if f.get("status") in {"fail", "gap", "suggested"}),
+        key=key,
+    )
+
+
 def finalize_report(run_dir: Path) -> None:
+    run_dir = Path(run_dir)
     manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
     findings_idx = json.loads((run_dir / "findings" / "index.json").read_text(encoding="utf-8"))
     rem_idx = json.loads((run_dir / "remediations" / "index.json").read_text(encoding="utf-8"))
     changes_idx = json.loads((run_dir / "changes" / "index.json").read_text(encoding="utf-8"))
 
     findings = findings_idx.get("items", [])
-    counts = {
-        "evaluated": len(findings),
-        "pass": sum(1 for f in findings if f.get("status") == "pass"),
-        "fail": sum(1 for f in findings if f.get("status") == "fail"),
-        "gap": sum(1 for f in findings if f.get("status") in {"gap", "not_collected"}),
-        "suggested": sum(1 for f in findings if f.get("status") == "suggested"),
-        "applied": len(changes_idx.get("items", [])),
-        "rejected": sum(1 for f in findings if f.get("status") == "rejected_by_user"),
-    }
+    changes_items = changes_idx.get("items", [])
+    counts = _count_findings(findings, len(changes_items))
     framework_ids = manifest.get("frameworks") or []
+    fw_mode = manifest.get("framework_report_mode") or "touched"
     reminders = load_out_of_scope_reminders(manifest.get("modules") or [], framework_ids)
-    framework_reports = write_framework_point_by_point_reports(run_dir, framework_ids, findings)
+    (run_dir / "frameworks").mkdir(parents=True, exist_ok=True)
+    framework_reports = write_framework_point_by_point_reports(
+        run_dir, framework_ids, findings, report_mode=fw_mode
+    )
+
+    tooling_findings = [f for f in findings if f.get("status") in NON_PRODUCT_STATUSES]
+    product_findings = [f for f in findings if f.get("status") not in NON_PRODUCT_STATUSES]
+    top_priorities = _priority_sorted_findings(product_findings)[:8]
+
     report = {
         "run_id": manifest["run_id"],
         "mode": manifest["mode"],
         "modules": manifest.get("modules", []),
         "frameworks": framework_ids,
+        "framework_report_mode": fw_mode,
         "disclaimer": DISCLAIMER,
+        "disclaimer_es": DISCLAIMER_ES,
         "findings": findings,
         "evidence_summary": [],
-        "risks": [f.get("risk") for f in findings if f.get("risk")],
+        "risks": [
+            f.get("risk") or (f.get("functional") or {}).get("risk")
+            for f in findings
+            if f.get("risk") or (isinstance(f.get("functional"), dict) and f["functional"].get("risk"))
+        ],
         "remediations": rem_idx.get("items", []),
-        "changes": changes_idx.get("items", []),
+        "changes": changes_items,
         "out_of_scope_reminders": reminders,
         "framework_point_by_point": framework_reports,
         "counts": counts,
+        "index": {
+            "findings": "findings/",
+            "frameworks": "frameworks/",
+            "code": "code/",
+            "platforms": "platforms/",
+            "intake": "intake/",
+            "manifest": "manifest.json",
+            "scope": "scope.md",
+        },
     }
-    write_json(run_dir / "report" / "compliance-report.json", report)
+    write_json(run_dir / "compliance-report.json", report)
 
-    findings_lines = (
-        "\n".join(f"- [{f.get('status')}] {f.get('title')}" for f in findings)
-        or None
-    )
-    risks_lines = "\n".join(f"- {r}" for r in report["risks"]) or None
     rem_lines = (
         "\n".join(f"- {r.get('id')}: {r.get('title', '')}" for r in rem_idx.get("items", []))
         or None
     )
     fw_lines = (
         "\n".join(
-            f"- **{fr['framework_id']}**: {fr['total_checks']} checks → `{fr['report_md']}` "
+            f"- **{fr['framework_id']}**: {fr['total_checks']} listed / "
+            f"{fr.get('total_checks_in_module', fr['total_checks'])} in module → `{fr['report_md']}` "
             f"(pass={fr['counts'].get('pass', 0)}, fail={fr['counts'].get('fail', 0)}, "
-            f"gap={fr['counts'].get('gap', 0)}, not_evaluated={fr['counts'].get('not_evaluated', 0)})"
+            f"gap={fr['counts'].get('gap', 0)}, omitted={fr['counts'].get('omitted_untouched', 0)})"
             for fr in framework_reports
         )
         or None
     )
-    changes_items = changes_idx.get("items", [])
+
+    def _exec_summary(lang: str) -> str:
+        tops = top_priorities
+        if lang == "es":
+            if not tops:
+                top_block = "- (sin prioridades de producto fail/gap en este run)"
+            else:
+                top_block = "\n".join(
+                    f"- **{f.get('priority') or 'P?'}** [{f.get('status')}] {f.get('title')}"
+                    for f in tops
+                )
+            tooling_n = (
+                counts["not_collected"]
+                + counts["tooling_incomplete"]
+                + counts["needs_manual"]
+                + counts["skipped_by_user"]
+            )
+            return (
+                f"- Hallazgos de producto: pass={counts['pass']}, fail={counts['fail']}, gap={counts['gap']}\n"
+                f"- Limitaciones / no recolectado: {tooling_n} "
+                f"(not_collected={counts['not_collected']}, tooling_incomplete={counts['tooling_incomplete']}, "
+                f"needs_manual={counts['needs_manual']}, skipped_by_user={counts['skipped_by_user']})\n"
+                f"- Prioridades:\n{top_block}"
+            )
+        if not tops:
+            top_block = "- (no product fail/gap priorities in this run)"
+        else:
+            top_block = "\n".join(
+                f"- **{f.get('priority') or 'P?'}** [{f.get('status')}] {f.get('title')}"
+                for f in tops
+            )
+        tooling_n = (
+            counts["not_collected"]
+            + counts["tooling_incomplete"]
+            + counts["needs_manual"]
+            + counts["skipped_by_user"]
+        )
+        return (
+            f"- Product findings: pass={counts['pass']}, fail={counts['fail']}, gap={counts['gap']}\n"
+            f"- Tooling / not collected: {tooling_n} "
+            f"(not_collected={counts['not_collected']}, tooling_incomplete={counts['tooling_incomplete']}, "
+            f"needs_manual={counts['needs_manual']}, skipped_by_user={counts['skipped_by_user']})\n"
+            f"- Priorities:\n{top_block}"
+        )
+
+    def _index_md(lang: str) -> str:
+        if lang == "es":
+            return """## Índice del run
+- [Hallazgos](findings/)
+- [Frameworks](frameworks/)
+- [Código / inventario](code/)
+- [Plataformas](platforms/)
+- [Intake](intake/)
+- [Manifest](manifest.json) · [Alcance](scope.md)
+"""
+        return """## Run index
+- [Findings](findings/)
+- [Frameworks](frameworks/)
+- [Code / inventory](code/)
+- [Platforms](platforms/)
+- [Intake](intake/)
+- [Manifest](manifest.json) · [Scope](scope.md)
+"""
 
     def _compliance_md(lang: str) -> str:
+        findings_md = _render_findings_md(findings, lang)
+        risks_raw = report["risks"]
+        risks_lines = "\n".join(f"- {r}" for r in risks_raw if r) or None
+        disclaimer = DISCLAIMER_ES if lang == "es" else DISCLAIMER
         if lang == "es":
             changes_section = (
                 "\n".join(f"- {c.get('id')}: {c.get('summary', '')}" for c in changes_items)
@@ -423,15 +719,31 @@ def finalize_report(run_dir: Path) -> None:
                     "- (sin recordatorios fuera de alcance en los módulos cargados; "
                     "si el módulo es solo técnico, confirma temas de gestión/físico con legal/compliance)"
                 )
+            tooling_section = (
+                "\n".join(
+                    f"- [{f.get('status')}] {f.get('title')}"
+                    for f in tooling_findings
+                )
+                or "- (ninguna limitación de tooling / skip registrada como finding)"
+            )
             return f"""# Informe de cumplimiento
 
 **Run:** {manifest['run_id']}  
-**Modo:** {manifest['mode']}
+**Modo:** {manifest['mode']}  
+**Frameworks report mode:** `{fw_mode}`
 
-> {DISCLAIMER}
+> {disclaimer}
 
+## Resumen ejecutivo
+{_exec_summary('es')}
+
+{_index_md('es')}
 ## Hallazgos
-{findings_lines or '- (sin hallazgos registrados)'}
+{findings_md}
+
+## Limitaciones del tooling / no recolectado
+Estos ítems **no son gaps de producto**:
+{tooling_section}
 
 ## Evidencias
 - Ver carpetas `code/`, `platforms/`, `intake/` de este run.
@@ -449,7 +761,11 @@ def finalize_report(run_dir: Path) -> None:
 - evaluados: {counts['evaluated']}
 - pass: {counts['pass']} — evidencia razonable del control
 - fail: {counts['fail']} — evidencia en contra del control
-- gap/not_collected: {counts['gap']} — falta evidencia o no se recolectó (no es sanción)
+- gap: {counts['gap']} — falta evidencia de producto (no es sanción)
+- not_collected: {counts['not_collected']} — no se recolectó
+- tooling_incomplete: {counts['tooling_incomplete']} — limitación del motor
+- needs_manual: {counts['needs_manual']} — follow-up humano
+- skipped_by_user: {counts['skipped_by_user']} — omitido a propósito
 - suggested: {counts['suggested']} — remediación propuesta, sin aplicar
 - applied: {counts['applied']} — cambio ejecutado en este run
 - rejected: {counts['rejected']} — cambio rechazado por el usuario
@@ -459,13 +775,13 @@ Estos temas **no se evaluaron** en este run técnico. Son recomendaciones de seg
 
 {reminders_section}
 
-## Informes punto a punto (frameworks / certificaciones-guidance)
+## Informes punto a punto (frameworks)
 {fw_lines or '- (ningún framework con report_mode=point_by_point en este run)'}
 
 ## Cómo leer este informe
 - Es un artefacto de **investigación técnica**, no asesoría legal ni certificación ISO/SOC/STAR.
-- Los hallazgos cubren las obligaciones/checks del módulo cargado y la evidencia disponible; un conteo bajo no implica “norma completa revisada” si el módulo o el alcance del run son parciales.
-- Los informes `framework-*.md` detallan **cada check técnico** del estándar seleccionado (readiness), no un certificado.
+- El landing de este run está aquí (raíz), junto a `manifest.json`; el detalle de frameworks está en `frameworks/`.
+- `tooling_incomplete` / `skipped_by_user` / `not_collected` no deben leerse como fallos de tu API.
 """
         changes_section = (
             "\n".join(f"- {c.get('id')}: {c.get('summary', '')}" for c in changes_items)
@@ -483,15 +799,28 @@ Estos temas **no se evaluaron** en este run técnico. Son recomendaciones de seg
                 "- (no out-of-scope reminders in loaded modules; "
                 "if the module is tech-only, confirm management/physical topics with legal/compliance)"
             )
+        tooling_section = (
+            "\n".join(f"- [{f.get('status')}] {f.get('title')}" for f in tooling_findings)
+            or "- (no tooling / skip findings recorded)"
+        )
         return f"""# Compliance report
 
 **Run:** {manifest['run_id']}  
-**Mode:** {manifest['mode']}
+**Mode:** {manifest['mode']}  
+**Frameworks report mode:** `{fw_mode}`
 
-> {DISCLAIMER}
+> {disclaimer}
 
+## Executive summary
+{_exec_summary('en')}
+
+{_index_md('en')}
 ## Findings
-{findings_lines or '- (no findings recorded)'}
+{findings_md}
+
+## Tooling limits / not collected
+These items are **not product gaps**:
+{tooling_section}
 
 ## Evidence
 - See this run's `code/`, `platforms/`, and `intake/` folders.
@@ -509,7 +838,11 @@ Estos temas **no se evaluaron** en este run técnico. Son recomendaciones de seg
 - evaluated: {counts['evaluated']}
 - pass: {counts['pass']} — reasonable evidence for the control
 - fail: {counts['fail']} — evidence against the control
-- gap/not_collected: {counts['gap']} — missing or not collected evidence (not a sanction)
+- gap: {counts['gap']} — missing product evidence (not a sanction)
+- not_collected: {counts['not_collected']} — not collected
+- tooling_incomplete: {counts['tooling_incomplete']} — engine limitation
+- needs_manual: {counts['needs_manual']} — human follow-up
+- skipped_by_user: {counts['skipped_by_user']} — intentionally skipped
 - suggested: {counts['suggested']} — proposed remediation, not applied
 - applied: {counts['applied']} — change executed in this run
 - rejected: {counts['rejected']} — change rejected by the user
@@ -524,20 +857,21 @@ These topics were **not evaluated** in this technical run. They are follow-up re
 
 ## How to read this report
 - This is a **technical investigation** artifact, not legal advice or ISO/SOC/STAR certification.
-- Findings cover loaded module obligations/checks and available evidence; a low count does not mean “full standard reviewed” if the module or run scope is partial.
-- `framework-*.md` reports list **every technical check** for the selected standard (readiness), not a certificate.
+- This landing lives at the run root beside `manifest.json`; framework depth is under `frameworks/`.
+- `tooling_incomplete` / `skipped_by_user` / `not_collected` must not be read as failures of your API.
 """
 
-    (run_dir / "report" / "compliance-report.md").write_text(_compliance_md("en"), encoding="utf-8")
-    (run_dir / "report" / "compliance-report.es.md").write_text(_compliance_md("es"), encoding="utf-8")
+    (run_dir / "compliance-report.md").write_text(_compliance_md("en"), encoding="utf-8")
+    (run_dir / "compliance-report.es.md").write_text(_compliance_md("es"), encoding="utf-8")
 
-    # checksums
+    # checksums (after reports exist)
     lines = []
     for path in sorted(run_dir.rglob("*")):
         if path.is_file() and path.name != "checksums.sha256":
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
             rel = path.relative_to(run_dir).as_posix()
             lines.append(f"{digest}  {rel}")
+    (run_dir / "integrity").mkdir(parents=True, exist_ok=True)
     (run_dir / "integrity" / "checksums.sha256").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -556,6 +890,12 @@ def main() -> int:
     p_init.add_argument("--frameworks", default="")
     p_init.add_argument("--scope", default="read_audit")
     p_init.add_argument("--environment", default="dev")
+    p_init.add_argument(
+        "--framework-report-mode",
+        default="touched",
+        choices=["touched", "full"],
+        help="touched=only mapped checks (+ top gaps); full=entire tech_checks list",
+    )
     p_init.add_argument(
         "--target",
         default=None,
@@ -590,12 +930,13 @@ def main() -> int:
             args.environment,
             target=target,
             out=out,
+            framework_report_mode=args.framework_report_mode,
         )
         print(run_dir)
         return 0
     if args.cmd == "finalize":
         finalize_report(Path(args.run_dir))
-        print(Path(args.run_dir) / "report" / "compliance-report.md")
+        print(Path(args.run_dir) / "compliance-report.md")
         return 0
     if args.cmd == "demo":
         target = Path(args.target) if args.target else None
@@ -608,15 +949,31 @@ def main() -> int:
             "dev",
             target=target,
             out=out,
+            framework_report_mode="touched",
         )
         finding = {
             "id": "finding-demo-1",
             "status": "gap",
+            "priority": "P1",
             "title": "Platform evidence not collected",
             "summary": "Demo finding: infrastructure evidence marked not_collected.",
+            "functional": {
+                "implication": "Without platform evidence we cannot confirm how personal data is protected in infra.",
+                "why_it_matters": "Access and encryption posture remains unknown for users of the service.",
+                "risk": "Unknown residual risk until collectors run with user session access.",
+                "decision": "Renew CLI access and re-run collectors, or accept skipped_by_user for this block.",
+            },
+            "technical": {
+                "obligation_ids": ["security"],
+                "tech_check_ids": [],
+                "control_ids": ["iso27001:access-control"],
+                "evidence_refs": [],
+                "remediation": "Renew platform CLI/MCP session and re-run collectors",
+            },
             "risk": "Unknown residual risk until collectors run with user session access.",
             "jurisdiction_ids": ["eu-gdpr"],
             "obligation_ids": ["security"],
+            "tech_check_ids": [],
             "control_ids": ["iso27001:access-control"],
             "evidence_refs": [],
         }
@@ -624,9 +981,9 @@ def main() -> int:
         write_json(run_dir / "findings" / "index.json", {"items": [finding]})
         rem = {
             "id": "rem-demo-1",
-            "title": "Authenticate AWS/Cloudflare CLI and re-run collectors",
+            "title": "Renew platform CLI/MCP session and re-run collectors",
             "finding_id": "finding-demo-1",
-            "steps": ["User renews CLI session", "Re-run platform collectors", "Update artifacts"],
+            "steps": ["User renews CLI/MCP session", "Re-run platform collectors", "Update artifacts"],
         }
         write_json(run_dir / "remediations" / "rem-demo-1.json", rem)
         write_json(run_dir / "remediations" / "index.json", {"items": [rem]})

@@ -10,7 +10,7 @@ English: [`README.md`](README.md)
 - Registry: jurisdicciones, frameworks, plataformas
 - Scanner de inventario + MCP stdio (opcional)
 - Collectors de solo lectura (sesión CLI del usuario; sin secretos)
-- Artefactos en el **repo auditado**: `privacy-audit/run-<id>/`
+- Artefactos en el **repo auditado**: `privacy-audit/<run_id>/` (informe global en la raíz del run)
 - Adapters: Copilot, Windsurf/Devin, Cursor, Codex, Claude Code
 
 ## Instalar (elige una)
@@ -42,7 +42,7 @@ Instala en el entorno del agente. En **Cursor**, el CLI también crea un **plugi
 | Qué | Dónde |
 |---|---|
 | Skill + registry + collectors | Install del agente |
-| Informe / findings / inventario | `<repo-auditado>/privacy-audit/run-<id>/` |
+| Informe / findings / inventario | `<repo-auditado>/privacy-audit/<run_id>/` — landing `compliance-report.*` en la raíz; detalle en `frameworks/` |
 
 ## Requisitos
 

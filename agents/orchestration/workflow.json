@@ -42,7 +42,7 @@
       "id": "platform_collect",
       "role": "inventory",
       "tools": ["retrieve_platform_checks", "collectors"],
-      "onNoAccess": ["ask_renew", "continue_with_gap"]
+      "onNoAccess": ["ask_retry_or_skip", "persist_user_decision", "skipped_by_user_or_recollect"]
     },
     {
       "id": "map_obligations",
@@ -64,8 +64,10 @@
       "role": "report",
       "required": true,
       "outputs": [
-        "report/compliance-report.md",
-        "report/compliance-report.json",
+        "compliance-report.md",
+        "compliance-report.json",
+        "compliance-report.es.md",
+        "frameworks/",
         "integrity/checksums.sha256"
       ]
     }

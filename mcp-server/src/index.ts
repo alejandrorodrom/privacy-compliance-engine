@@ -151,23 +151,25 @@ server.tool(
 
 server.tool(
   "write_audit_artifact",
-  "Create or finalize audit artifacts under the audited repo (privacy-audit/run-<id>/). No secrets.",
+  "Create or finalize audit artifacts under the audited repo (privacy-audit/<run_id>/). Landing compliance-report.* at run root; frameworks/ for detail. No secrets.",
   {
     action: z.enum(["init", "finalize", "demo"]),
     mode: z.enum(["jurisdiction", "global_standards", "combined"]).optional(),
     modules: z.string().optional(),
     frameworks: z.string().optional(),
+    framework_report_mode: z.enum(["touched", "full"]).optional(),
     run_dir: z.string().optional(),
     target: z.string().optional(),
     out: z.string().optional(),
   },
-  async ({ action, mode, modules, frameworks, run_dir, target, out }) => {
+  async ({ action, mode, modules, frameworks, framework_report_mode, run_dir, target, out }) => {
     const args: string[] = [action];
     if (action === "init" || action === "demo") {
       if (action === "init") {
         args.push("--mode", mode || "global_standards");
         if (modules) args.push("--modules", modules);
         if (frameworks) args.push("--frameworks", frameworks);
+        if (framework_report_mode) args.push("--framework-report-mode", framework_report_mode);
       }
       if (out) args.push("--out", out);
       else if (target) args.push("--target", target);

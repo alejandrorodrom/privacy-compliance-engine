@@ -19,7 +19,9 @@
     "mode": { "type": "string", "enum": ["jurisdiction", "global_standards", "combined"] },
     "modules": { "type": "array", "items": { "type": "string" } },
     "frameworks": { "type": "array", "items": { "type": "string" } },
+    "framework_report_mode": { "type": "string", "enum": ["touched", "full"] },
     "disclaimer": { "type": "string" },
+    "disclaimer_es": { "type": "string" },
     "findings": { "type": "array" },
     "evidence_summary": { "type": "array" },
     "risks": { "type": "array" },
@@ -30,6 +32,11 @@
       "description": "Recommendations for topics outside the technical audit scope of loaded modules.",
       "items": { "type": "object" }
     },
+    "framework_point_by_point": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "index": { "type": "object" },
     "counts": {
       "type": "object",
       "required": ["evaluated", "pass", "fail", "gap", "suggested", "applied", "rejected"],
@@ -38,6 +45,10 @@
         "pass": { "type": "integer" },
         "fail": { "type": "integer" },
         "gap": { "type": "integer" },
+        "not_collected": { "type": "integer" },
+        "tooling_incomplete": { "type": "integer" },
+        "needs_manual": { "type": "integer" },
+        "skipped_by_user": { "type": "integer" },
         "suggested": { "type": "integer" },
         "applied": { "type": "integer" },
         "rejected": { "type": "integer" }

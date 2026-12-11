@@ -3,6 +3,10 @@
 
 Reports relative path, line, category, and identifier name only.
 Never returns source snippets or literal secret/PII values.
+
+Default skips derived/vendor/build noise. Not a compliance verdict: follow
+skills/.../references/signal-categories.md and never treat an empty scan after
+skip as “no personal data”.
 """
 
 from __future__ import annotations
@@ -12,24 +16,59 @@ import json
 import os
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Iterable
 
 SKIP_DIR_NAMES = {
     ".git",
     "node_modules",
+    "bower_components",
     "dist",
     "build",
+    "out",
     ".venv",
     "venv",
     "__pycache__",
     ".tox",
     "coverage",
+    ".nyc_output",
     ".next",
+    ".nuxt",
+    ".output",
+    ".svelte-kit",
+    ".turbo",
+    ".cache",
     "target",
     "vendor",
+    "Pods",
+    "Carthage",
+    ".gradle",
+    ".idea",
+    ".dart_tool",
+    ".pub-cache",
     "audit-runs",
+    "privacy-audit",
+    "gen",
+    "generated",
+    "__generated__",
+    "openapi-generator",
     "registry/sources",
+}
+
+SKIP_PATH_PARTS = {
+    "gen",
+    "generated",
+    "__generated__",
+    "vendor",
+    "node_modules",
+    "bower_components",
+    ".git",
+    ".next",
+    ".nuxt",
+    ".svelte-kit",
+    "Pods",
+    ".dart_tool",
 }
 
 SKIP_FILE_SUFFIXES = {
@@ -56,6 +95,27 @@ SKIP_FILE_SUFFIXES = {
     ".gz",
     ".tar",
 }
+
+SKIP_FILE_NAME_SUFFIXES = (
+    # Go / protobuf / OpenAPI
+    ".gen.go",
+    ".generated.go",
+    ".pb.go",
+    "_generated.go",
+    ".generated.ts",
+    ".generated.js",
+    ".generated.tsx",
+    # Python protobuf / gRPC
+    "_pb2.py",
+    "_pb2_grpc.py",
+    # Java / Kotlin protobuf
+    ".pb.java",
+    # Dart / Flutter
+    ".g.dart",
+    ".freezed.dart",
+    # Rust prost / bindgen noise often under target/ (dir skip); keep suffix for out-of-tree
+    ".rs.bk",
+)
 
 SCAN_SUFFIXES = {
     ".py",
@@ -93,14 +153,29 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("crypto", re.compile(r"\b(encrypt|decrypt|AES|RSA|bcrypt|argon2|pbkdf2|crypto\.subtle|kms)\b", re.I)),
 ]
 
+TOP_PATHS_PER_CATEGORY = 5
+
 
 def should_skip_dir(name: str) -> bool:
     return name in SKIP_DIR_NAMES or name.startswith(".")
 
 
-def should_skip_file(path: Path) -> bool:
+def path_is_generated(path: Path, root: Path) -> bool:
+    try:
+        parts = set(path.relative_to(root).parts)
+    except ValueError:
+        parts = set(path.parts)
+    if parts & SKIP_PATH_PARTS:
+        return True
+    name = path.name.lower()
+    return any(name.endswith(suf) for suf in SKIP_FILE_NAME_SUFFIXES)
+
+
+def should_skip_file(path: Path, root: Path) -> bool:
     name = path.name.lower()
     if name.startswith(".env"):
+        return True
+    if path_is_generated(path, root):
         return True
     if any(name.endswith(suf) for suf in SKIP_FILE_SUFFIXES):
         return True
@@ -115,7 +190,7 @@ def iter_files(root: Path) -> Iterable[Path]:
         dirpath = Path(dirpath_str)
         for filename in filenames:
             path = dirpath / filename
-            if should_skip_file(path):
+            if should_skip_file(path, root):
                 continue
             yield path
 
@@ -159,6 +234,23 @@ def scan_file(root: Path, path: Path) -> list[dict]:
     return signals
 
 
+def summarize_by_category(signals: list[dict], top_n: int = TOP_PATHS_PER_CATEGORY) -> dict[str, dict]:
+    by_cat: dict[str, list[dict]] = {}
+    for sig in signals:
+        by_cat.setdefault(sig["category"], []).append(sig)
+    summary: dict[str, dict] = {}
+    for cat, items in sorted(by_cat.items()):
+        path_counts = Counter(i["path"] for i in items)
+        summary[cat] = {
+            "count": len(items),
+            "unique_paths": len(path_counts),
+            "top_paths": [
+                {"path": path, "count": n} for path, n in path_counts.most_common(top_n)
+            ],
+        }
+    return summary
+
+
 def scan_repository(root: Path) -> dict:
     root = root.resolve()
     all_signals: list[dict] = []
@@ -166,15 +258,28 @@ def scan_repository(root: Path) -> dict:
     for path in iter_files(root):
         files_scanned += 1
         all_signals.extend(scan_file(root, path))
+    by_category = summarize_by_category(all_signals)
     return {
         "root": str(root),
         "files_scanned": files_scanned,
         "signal_count": len(all_signals),
+        "by_category": by_category,
         "signals": all_signals,
         "disclaimer": (
             "Signals are heuristic leads for human investigation only. "
-            "They are not proof of personal data processing or legal compliance."
+            "They are not proof of personal data processing or legal compliance. "
+            "If owned contract or behavior exists only under skipped paths, do not "
+            "treat an empty inventory as clean — see skill signal-categories policy."
         ),
+        "exclusions": {
+            "dirs": sorted(SKIP_DIR_NAMES),
+            "path_parts": sorted(SKIP_PATH_PARTS),
+            "generated_name_suffixes": list(SKIP_FILE_NAME_SUFFIXES),
+            "policy": (
+                "Skip third-party, build output, and dumb generated stubs when owned "
+                "code/spec covers the same contract; otherwise inspect or needs_manual."
+            ),
+        },
     }
 
 

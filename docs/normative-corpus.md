@@ -30,7 +30,7 @@ Conventions:
 - Obligations use `evidence_kinds` of `code` / `application` / `infrastructure` (not process-only).
 - `applicability` states what is in/out of engine scope.
 - Optional `out_of_scope_reminders[]` lists organizational/physical/admin topics to surface at **report close** as follow-ups — not as findings.
-- `scripts/write_audit_artifact.py finalize` merges those reminders into `compliance-report.json` / `.md`.
+- `scripts/write_audit_artifact.py finalize` merges those reminders into run-root `compliance-report.json` / `.md` / `.es.md`.
 - `scripts/_bootstrap_registry.py` **must not overwrite** curated modules (`CURATED_TECH_SCOPE_MODULES`).
 
 ## Tech-scope framework modules (certification readiness)
@@ -54,7 +54,7 @@ Frameworks are **guidance**, never issued certificates. Curated frameworks add d
 Conventions:
 
 - `tech_checks` are granular engineering verification points (more specific than jurisdiction obligations).
-- On `finalize`, emit `report/framework-<id>.md` + `.json` listing **every** check with status (`pass` / `fail` / `gap` / `not_evaluated`).
+- On `finalize`, emit `frameworks/framework-<id>.md` + `.json`. Default `framework_report_mode: touched` lists mapped checks (+ top gaps); `full` lists every check (`pass` / `fail` / `gap` / `not_evaluated`).
 - Paid standards stay `link_only` — do not paste copyrighted ISO/AICPA text; cite and verify officially.
 - Bootstrap must not overwrite curated frameworks (`CURATED_TECH_SCOPE_FRAMEWORKS`).
 - **Latest corpus ≠ certified compliance.** This engine does not issue ISO/SOC/STAR certificates.

@@ -57,7 +57,7 @@ This installs into the agent environment. For **Cursor**, the CLI also creates a
 | Piece | Where |
 |---|---|
 | Skill + registry + collectors | Agent install (plugin or `~/.…/skills/…/engine/`) |
-| Report / findings / inventory | `<audited-repo>/privacy-audit/run-<id>/` |
+| Report / findings / inventory | `<audited-repo>/privacy-audit/<run_id>/` — landing `compliance-report.*` at run root; detail in `frameworks/` |
 
 ### `install_skill.py` flags
 

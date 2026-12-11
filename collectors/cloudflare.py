@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from .base import CheckResult, evaluate_flags, gap, passed, redact, run_cmd
+from .base import CheckResult, evaluate_flags, needs_manual, passed, redact, run_cmd
 
 
 def _whoami() -> dict[str, Any]:
@@ -35,7 +35,7 @@ def _access_review(profile: dict, access_ok: bool) -> CheckResult:
 
 def _encryption(profile: dict, access_ok: bool) -> CheckResult:
     cid = "cloudflare-encryption-tls"
-    return gap(
+    return needs_manual(
         cid,
         "TLS/SSL zone settings require dashboard or authenticated API outside env tokens — manual follow-up.",
         policy="no_env_token_reads",
@@ -45,7 +45,7 @@ def _encryption(profile: dict, access_ok: bool) -> CheckResult:
 
 def _logging(profile: dict, access_ok: bool) -> CheckResult:
     cid = "cloudflare-logging-audit"
-    return gap(
+    return needs_manual(
         cid,
         "Logpush/audit APIs are not probed via environment tokens.",
         policy="no_env_token_reads",
@@ -55,7 +55,7 @@ def _logging(profile: dict, access_ok: bool) -> CheckResult:
 
 def _waf(profile: dict, access_ok: bool) -> CheckResult:
     cid = "cloudflare-waf-dlp"
-    return gap(
+    return needs_manual(
         cid,
         "WAF/Access/Zero Trust posture is dashboard follow-up (no env API token reads).",
         policy="no_env_token_reads",
@@ -85,7 +85,7 @@ def _data_surfaces(profile: dict, access_ok: bool) -> CheckResult:
 
 def _residency(profile: dict, access_ok: bool) -> CheckResult:
     cid = "cloudflare-residency-regions"
-    return gap(
+    return needs_manual(
         cid,
         "Zone/residency listing needs dashboard follow-up without env API tokens.",
         regional_services="manual_followup",
@@ -95,7 +95,7 @@ def _residency(profile: dict, access_ok: bool) -> CheckResult:
 
 def _bot(profile: dict, access_ok: bool) -> CheckResult:
     cid = "cloudflare-bot-privacy"
-    return gap(
+    return needs_manual(
         cid,
         "Bot Fight Mode / Turnstile require dashboard follow-up (no env token reads).",
         policy="no_env_token_reads",

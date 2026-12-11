@@ -4,6 +4,7 @@
   "mode": "combined",
   "modules": [],
   "frameworks": ["iso27701", "iso27001", "nist-pf", "asvs"],
+  "framework_report_mode": "touched",
   "work_scope": "read_audit",
   "environment": "dev",
   "platforms": [],

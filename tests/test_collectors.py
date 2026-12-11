@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 
 from collectors.base import evaluate_flags, redact  # noqa: E402
 from collectors.env_usage import audit_env_usage_hygiene, scan_env_usage  # noqa: E402
-from collectors.runner import collect_platform  # noqa: E402
+from collectors.runner import _load_handlers, collect_platform  # noqa: E402
 
 
 class CollectorTests(unittest.TestCase):
@@ -291,6 +291,44 @@ class CollectorTests(unittest.TestCase):
         )
         self.assertEqual(result.status, "pass")
         self.assertEqual(result.evidence["info"]["iam_users"], 42)
+
+    def test_handlers_load_for_cloudflare_and_digitalocean(self) -> None:
+        for pid in ("cloudflare", "digitalocean"):
+            handlers, err = _load_handlers(pid)
+            self.assertIsNone(err, err)
+            self.assertGreaterEqual(len(handlers), 6, pid)
+
+    def test_skipped_by_user_marks_all_checks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "cloudflare"
+            summary = collect_platform(
+                "cloudflare",
+                out,
+                offline=True,
+                scan_root=ROOT,
+                user_decision="skipped_by_user",
+            )
+            self.assertTrue(all(s == "skipped_by_user" for s in summary["statuses"].values()))
+            access = json.loads((out / "access.json").read_text(encoding="utf-8"))
+            self.assertEqual(access.get("user_decision"), "skipped_by_user")
+
+    def test_cloudflare_manual_followups_are_needs_manual(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "cloudflare"
+            # Force access_ok path with offline False would probe; use handlers directly via online-ish:
+            # offline marks not_collected — instead load handler map and call.
+            handlers, err = _load_handlers("cloudflare")
+            self.assertIsNone(err)
+            profile = json.loads(
+                (ROOT / "registry" / "platforms" / "cloudflare.json").read_text(encoding="utf-8")
+            )
+            result = handlers["cloudflare-encryption-tls"](profile, True)
+            self.assertEqual(result.status, "needs_manual")
+            # Ensure offline collect does not invent product gaps for missing session
+            summary = collect_platform("cloudflare", out, offline=True, scan_root=ROOT)
+            self.assertTrue(
+                all(s in {"not_collected", "skipped_by_user"} for s in summary["statuses"].values())
+            )
 
 
 if __name__ == "__main__":

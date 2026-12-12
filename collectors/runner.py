@@ -91,13 +91,22 @@ def collect_platform(
     inventory_path: Path | str | None = None,
     scan_root: Path | str | None = None,
     user_decision: str | None = None,
+    allow_api_token_reads: bool = False,
 ) -> dict[str, Any]:
     """Collect platform checks.
 
     ``user_decision`` (optional): ``skipped_by_user`` marks all checks skipped after the
     agent asked and the user declined access; ``retry`` is informational only.
+
+    ``allow_api_token_reads`` (default False): child CLIs may inherit API tokens from the
+    user shell; Python never reads token values.
     """
-    set_collector_context(offline=offline, inventory_path=inventory_path, scan_root=scan_root)
+    set_collector_context(
+        offline=offline,
+        inventory_path=inventory_path,
+        scan_root=scan_root,
+        allow_api_token_reads=allow_api_token_reads,
+    )
     try:
         profile = load_platform(ROOT, platform_id)
         probe = profile["access_profile"]["probe"]
@@ -111,6 +120,7 @@ def collect_platform(
             "secret_material": "never_captured",
             "env_values_read": False,
             "env_usage_audited": True,
+            "api_token_reads": "enabled" if allow_api_token_reads else "disabled",
             "checks_planned": [c["id"] for c in profile.get("checks", [])],
             "handlers_loaded": len(handlers),
         }
@@ -206,6 +216,14 @@ def main() -> int:
         choices=["retry", "skipped_by_user"],
         help="Record user choice after access prompt (skipped_by_user marks all checks skipped).",
     )
+    parser.add_argument(
+        "--allow-api-token-reads",
+        action="store_true",
+        help=(
+            "Opt-in: allow child CLIs to inherit API tokens from the user environment "
+            "for read-only API calls. Python never reads or echoes token values."
+        ),
+    )
     args = parser.parse_args()
     summary = collect_platform(
         args.platform,
@@ -214,6 +232,7 @@ def main() -> int:
         inventory_path=args.inventory,
         scan_root=args.root,
         user_decision=args.user_decision,
+        allow_api_token_reads=args.allow_api_token_reads,
     )
     print(json.dumps(summary, indent=2))
     return 0

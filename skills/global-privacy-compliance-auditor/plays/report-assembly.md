@@ -5,7 +5,7 @@
 3. Run `python3 <engine>/scripts/write_audit_artifact.py finalize --run-dir <dir>`.
 4. Confirm presence of:
    - `compliance-report.md` (canonical English) at the **run root** (same level as `manifest.json` / `scope.md`)
-   - `compliance-report.json`
+   - `compliance-report.json` (full findings detail)
    - `compliance-report.es.md` (Spanish localization)
    - For each selected framework with `report_mode: point_by_point`: `frameworks/framework-<id>.md` + `.json` (+ `.es.md`) — default **touched** mode unless manifest sets `framework_report_mode: full`
    - `integrity/checksums.sha256`
@@ -16,11 +16,12 @@
      - **pass** = hay evidencia razonable del control
      - **fail** = evidencia en contra del control esperado
      - **gap** = falta evidencia de producto tras recolectar (no es sanción)
-     - **not_collected** / **skipped_by_user** / **tooling_incomplete** / **needs_manual** = no son gaps de producto; seccionados aparte
+     - **not_collected** / **skipped_by_user** / **tooling_incomplete** / **needs_manual** / **not_applicable** = no son gaps de producto; seccionados aparte
      - **suggested** = remediación propuesta, aún no aplicada
      - **applied** / **rejected** = cambio ejecutado o rechazado por el usuario
    - Priority gaps in plain language; expand acronyms once (ARCO, DSAR, RNPDP, ANPD, EIPD, etc.).
-   - **Fuera de alcance (obligatorio si el módulo trae `out_of_scope_reminders`)**: listar al final como *recomendaciones de seguimiento*, no como findings.
+   - **Fuera de alcance (jurisdicción)** en el informe raíz: solo `out_of_scope_reminders` de módulos de ley local. Los de frameworks viven en `frameworks/framework-*.md` — recomendaciones de seguimiento, no findings.
+   - Landing MD es **corto** (ejecutivo + P0/P1 + links); detalle funcional/técnico en `findings/` + JSON.
    - If frameworks with point-by-point reports were selected: point to `frameworks/framework-<id>.md`. Emphasize readiness ≠ certificate.
    - If the audited repo does not ignore `privacy-audit/`, suggest adding it to `.gitignore` (ask before writing).
    - Reminder: investigation only — not legal advice / not certification.

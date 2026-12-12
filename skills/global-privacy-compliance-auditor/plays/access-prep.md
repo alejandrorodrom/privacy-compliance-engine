@@ -2,7 +2,7 @@
 
 **One pipeline.** The registry is a shortcut, not a gate. Same UX for Cloudflare, Vercel, an unknown PaaS, or anything the user names.
 
-**UX rules:** *probe first, ask only if needed*; after `access_ok`, *deepen with the connector* (MCP/CLI) — never stop at `whoami` / account probe alone. Read-only preferred. Never paste secrets into chat.
+**UX rules:** *probe first, ask only if needed*; after `access_ok`, *deepen with the connector* (MCP/CLI) — never stop at `whoami` / account probe alone. Access OK ≠ useful coverage. Read-only preferred. Never paste secrets into chat. Heuristic: signals of stack/resources guide which controls apply (`not_applicable` / `needs_manual` when a control does not fit — never invent product `gap`).
 
 Persist results under the run: `access-prep.json` (and optional `platforms/adhoc-<slug>/` notes).
 
@@ -11,7 +11,7 @@ Persist results under the run: `access-prep.json` (and optional `platforms/adhoc
 1. **Candidates**
    - Run `python3 <engine>/scripts/suggest_platforms.py --root <audited-repo> [--probe]` (signals → mapped ids + `access_options`).
    - Ask openly (user language): any other cloud/PaaS/DB host not listed?
-   - Merge user-named vendors even if `mapped_id` is null.
+   - Merge user-named vendors even if `mapped_id` is null (**ad-hoc** — do not invent a Python collector).
 
 2. **Environment scan (already present)**
    - List MCP namespaces / plugins / skills already loaded in this agent session (e.g. Cursor dynamic tools / marketplace plugins).
@@ -21,6 +21,7 @@ Persist results under the run: `access-prep.json` (and optional `platforms/adhoc
 3. **Silent read-only probe (before asking)**
    For each candidate:
    - Try CLI `access_profile.probe` (or discovered equivalent) and/or a light MCP `whoami`/list if the connector is loaded.
+   - Prefer local `node_modules/.bin` binaries before `npx`/global PATH (engine collectors do this when `--root` is set).
    - Record in `access-prep.json`:  
      `{ platform_label, mapped_id|null, status: access_ok|access_missing|tooling_missing|skipped_by_user, connector_kind?, setup_url?, validation_note, already_present? }`
    - If `access_ok`: tell the user briefly (“Vercel: sesión OK”) and **do not** request login/token.
@@ -28,9 +29,10 @@ Persist results under the run: `access-prep.json` (and optional `platforms/adhoc
 
 4. **Only if access missing — resolve options (same format always)**
    - **Mapped:** offer `access_options` (prefer mcp → plugin → cli) with `readonly_hint_*` when present.
-   - **Unmapped / thin catalog:** follow `references/access-connectors.md` — search official MCP/plugin/CLI/lib; propose 1–3 options + skip.
-   - Didactic numbered prompt from `references/user-prompts.md` (**Access prep**): connect / retry / skip.
-   - On skip → `skipped_by_user` (not a product gap).
+   - **Unmapped / thin catalog:** follow `references/access-connectors.md` — search official MCP/plugin/CLI/lib; propose 1–3 options + skip. Persist under `platforms/adhoc-<slug>/`.
+   - Didactic numbered prompt from `references/user-prompts.md` (**Access prep**):  
+     **1** credential already in env/`.env` (no paste) · **2** CLI login · **3** skip.
+   - On skip → `skipped_by_user` (not a product gap). Never `gap` because the vendor is “not in the registry”.
 
 5. **Re-probe after user says ready**
    - Same silent checks as step 3. Fail → retry/skip again. Never silent-continue into product `gap`.
@@ -39,7 +41,8 @@ Persist results under the run: `access-prep.json` (and optional `platforms/adhoc
    - Access probe is the **door**, not the ceiling.
    - For **every** platform with `access_ok` (mapped or ad-hoc), use the connected MCP and/or session CLI to gather evidence for relevant checks (TLS, logging, surfaces, residency, IAM posture, etc.).
    - Do **not** leave checks as `needs_manual` solely because the thin Python collector only ran `whoami`.
-   - Use `needs_manual` only when the connector truly cannot expose that control; never invent product `gap` from tooling limits.
+   - Prefer MCP deepen. Optional collector flag `--allow-api-token-reads` lets child CLIs inherit API tokens (Python never reads values) when the user already has them in env.
+   - Use `tooling_incomplete` when the engine/collector cannot deepen; `needs_manual` when a human dashboard review is truly required; `not_applicable` when stack heuristics say the control does not fit.
    - Write evidence under `platforms/<id>/` or `platforms/adhoc-<slug>/` (redacted). Then run engine collectors where a handler exists.
 
 7. **Hand off**
@@ -58,6 +61,13 @@ Persist results under the run: `access-prep.json` (and optional `platforms/adhoc
       "already_present": true,
       "connector_kind": "mcp",
       "validation_note": "plugin-cloudflare whoami ok"
+    },
+    {
+      "platform_label": "SomePaaS",
+      "mapped_id": null,
+      "status": "access_ok",
+      "connector_kind": "cli",
+      "validation_note": "adhoc probe ok"
     }
   ]
 }

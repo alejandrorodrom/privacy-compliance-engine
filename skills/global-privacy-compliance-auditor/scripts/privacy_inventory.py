@@ -49,6 +49,9 @@ SKIP_DIR_NAMES = {
     ".pub-cache",
     "audit-runs",
     "privacy-audit",
+    "security-audit",
+    ".cursor",
+    ".agents",
     "gen",
     "generated",
     "__generated__",
@@ -69,6 +72,10 @@ SKIP_PATH_PARTS = {
     ".svelte-kit",
     "Pods",
     ".dart_tool",
+    "privacy-audit",
+    "security-audit",
+    ".cursor",
+    ".agents",
 }
 
 SKIP_FILE_SUFFIXES = {

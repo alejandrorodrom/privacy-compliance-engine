@@ -5,7 +5,16 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from .base import CheckResult, evaluate_flags, needs_manual, passed, parse_json, run_cmd, scan_root
+from .base import (
+    CheckResult,
+    evaluate_flags,
+    needs_manual,
+    passed,
+    parse_json,
+    run_cmd,
+    scan_root,
+    tooling_incomplete,
+)
 from .env_usage import audit_env_usage_hygiene
 
 
@@ -34,9 +43,10 @@ def _access_review(profile: dict, access_ok: bool) -> CheckResult:
 def _encryption_logging(profile: dict, access_ok: bool) -> CheckResult:
     del profile, access_ok
     cid = "vercel-encryption-logging"
-    return needs_manual(
+    return tooling_incomplete(
         cid,
-        "TLS is default on Vercel; confirm log drains / runtime logs via dashboard or Vercel MCP (not whoami alone).",
+        "Thin collector: TLS is default on Vercel; deepen log drains / runtime logs via Vercel MCP "
+        "(access OK ≠ coverage).",
         deepen_via="vercel_mcp",
         follow_up="Use Vercel MCP to list deployments/logs when connected.",
     )
@@ -54,9 +64,9 @@ def _network(profile: dict, access_ok: bool) -> CheckResult:
             projects=count,
             deepen_via="vercel_mcp",
         )
-    return needs_manual(
+    return tooling_incomplete(
         cid,
-        "Could not list projects via CLI — use Vercel MCP or dashboard for public surface inventory.",
+        "Could not list projects via thin CLI — deepen via Vercel MCP (not a product gap).",
         deepen_via="vercel_mcp",
     )
 
@@ -64,9 +74,9 @@ def _network(profile: dict, access_ok: bool) -> CheckResult:
 def _data_surfaces(profile: dict, access_ok: bool) -> CheckResult:
     del profile, access_ok
     cid = "vercel-data-surfaces"
-    return needs_manual(
+    return tooling_incomplete(
         cid,
-        "Projects/storage/analytics inventory is best via Vercel MCP after access_ok — CLI whoami is not enough.",
+        "Thin collector after whoami: inventory projects/storage via Vercel MCP — not a product gap.",
         deepen_via="vercel_mcp",
     )
 
@@ -74,9 +84,9 @@ def _data_surfaces(profile: dict, access_ok: bool) -> CheckResult:
 def _residency(profile: dict, access_ok: bool) -> CheckResult:
     del profile, access_ok
     cid = "vercel-residency-regions"
-    return needs_manual(
+    return tooling_incomplete(
         cid,
-        "Region/edge localization needs project/deploy detail via MCP or dashboard.",
+        "Region/edge localization needs MCP deepen after access_ok (collector limit, not product gap).",
         deepen_via="vercel_mcp",
     )
 

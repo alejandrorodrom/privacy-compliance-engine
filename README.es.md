@@ -42,9 +42,9 @@ Instala en el entorno del agente. En **Cursor**, el CLI también crea un **plugi
 | Qué | Dónde |
 |---|---|
 | Skill + registry + collectors | Install del agente |
-| Informe / findings / inventario | `<repo-auditado>/privacy-audit/<run_id>/` — landing `compliance-report.*` en la raíz; detalle en `frameworks/` |
+| Informe / findings / inventario | `<repo-auditado>/privacy-audit/<run_id>/` — landing corto `compliance-report.*` (P0/P1) en la raíz; detalle en `findings/` + JSON; frameworks en `frameworks/` |
 
-**Profundidad cloud:** la evidencia live prefiere el **MCP / plugin / CLI de sesión** del usuario (access-prep prueba primero y solo pide si falta). El registry lista conectores conocidos como atajo; vendors no mapeados siguen el mismo flujo buscando conector. Los collectors del motor son thin/solo lectura — no sustituyen un MCP del vendor conectado.
+**Profundidad cloud:** la evidencia live prefiere el **MCP / plugin / CLI de sesión** del usuario (access-prep prueba primero y solo pide si falta). Acceso OK ≠ cobertura — profundizar tras whoami. El registry es un atajo; vendors no mapeados usan el mismo flujo ad-hoc (sin inventar collectors). Collectors solo lectura; `--allow-api-token-reads` opcional (el hijo hereda el token; Python no lee valores). Heurísticas de stack pueden marcar `not_applicable` (p. ej. checks de droplet en cuentas tipo App Platform).
 
 ## Requisitos
 

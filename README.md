@@ -57,9 +57,9 @@ This installs into the agent environment. For **Cursor**, the CLI also creates a
 | Piece | Where |
 |---|---|
 | Skill + registry + collectors | Agent install (plugin or `~/.…/skills/…/engine/`) |
-| Report / findings / inventory | `<audited-repo>/privacy-audit/<run_id>/` — landing `compliance-report.*` at run root; detail in `frameworks/` |
+| Report / findings / inventory | `<audited-repo>/privacy-audit/<run_id>/` — short landing `compliance-report.*` (P0/P1) at run root; full detail in `findings/` + JSON; frameworks under `frameworks/` |
 
-**Cloud depth:** live platform evidence prefers the user’s **official MCP / marketplace plugin / session CLI** (access-prep probes first, asks only if missing). The registry lists known connectors as a shortcut — unmapped vendors follow the same flow via search. Engine collectors stay thin/read-only; they are not a substitute for a connected vendor MCP.
+**Cloud depth:** live platform evidence prefers the user’s **official MCP / marketplace plugin / session CLI** (access-prep probes first, asks only if missing). Access OK ≠ coverage — deepen after whoami. The registry lists known connectors as a shortcut — unmapped vendors follow the same ad-hoc flow (no invented collectors). Engine collectors are read-only; optional `--allow-api-token-reads` lets child CLIs inherit API tokens without Python reading values. Stack heuristics may mark controls `not_applicable` (e.g. droplet checks on App Platform-like accounts).
 
 ### `install_skill.py` flags
 

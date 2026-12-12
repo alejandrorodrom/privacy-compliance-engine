@@ -144,19 +144,20 @@ def _catalog_path_by_kind(kind: str) -> dict[str, str]:
 
 
 def load_out_of_scope_reminders(module_ids: list[str], framework_ids: list[str] | None = None) -> list[dict]:
-    """Collect out_of_scope_reminders from jurisdiction and framework modules in the run."""
+    """Collect out_of_scope_reminders for the run-root landing from jurisdiction modules only.
+
+    Framework reminders stay under ``frameworks/framework-<id>.*`` (see
+    ``write_framework_point_by_point_reports``). ``framework_ids`` is accepted for
+    call-site compatibility and ignored here.
+    """
+    del framework_ids  # frameworks emit their own reminders in frameworks/
     reminders: list[dict] = []
     seen: set[str] = set()
-    sources: list[tuple[str, str, str]] = []
     j_paths = _catalog_path_by_kind("jurisdiction")
-    f_paths = _catalog_path_by_kind("framework")
     for mid in module_ids:
-        if mid in j_paths:
-            sources.append((mid, "jurisdiction", j_paths[mid]))
-    for fid in framework_ids or []:
-        if fid in f_paths:
-            sources.append((fid, "framework", f_paths[fid]))
-    for mid, _kind, rel in sources:
+        rel = j_paths.get(mid)
+        if not rel:
+            continue
         mod_path = ROOT / rel
         if not mod_path.is_file():
             continue
@@ -458,6 +459,7 @@ def _count_findings(findings: list[dict], changes_count: int) -> dict[str, int]:
         "tooling_incomplete": n("tooling_incomplete"),
         "needs_manual": n("needs_manual"),
         "skipped_by_user": n("skipped_by_user"),
+        "not_applicable": n("not_applicable"),
         "suggested": n("suggested"),
         "applied": changes_count,
         "rejected": n("rejected_by_user"),
@@ -514,38 +516,47 @@ def _finding_technical_block(f: dict, lang: str) -> list[str]:
     return lines
 
 
-def _render_findings_md(findings: list[dict], lang: str) -> str:
-    if not findings:
-        return "- (no findings recorded)" if lang == "en" else "- (sin hallazgos registrados)"
-    blocks: list[str] = []
-    for f in findings:
+def _render_priority_findings_md(findings: list[dict], lang: str) -> str:
+    """Short landing list: P0/P1 product fail/gap only; full detail lives in findings/ + JSON."""
+    priority_ok = {"P0", "P1"}
+    selected = [
+        f
+        for f in _priority_sorted_findings(findings)
+        if str(f.get("priority") or "") in priority_ok
+    ]
+    if not selected:
+        if lang == "es":
+            return (
+                "- (sin hallazgos P0/P1 fail/gap en este run — detalle completo en "
+                "`findings/` y `compliance-report.json`)"
+            )
+        return (
+            "- (no P0/P1 fail/gap findings in this run — full detail in "
+            "`findings/` and `compliance-report.json`)"
+        )
+    lines: list[str] = []
+    for f in selected:
         status = f.get("status") or "gap"
         title = f.get("title") or f.get("id") or "finding"
-        priority = f.get("priority") or ""
-        pri = f" · {priority}" if priority else ""
-        evidence_line = ""
-        evid = f.get("evidence_refs") or []
-        if isinstance(f.get("technical"), dict) and f["technical"].get("evidence_refs"):
-            evid = f["technical"]["evidence_refs"]
-        if evid:
-            evidence_line = f"\n- **{'evidencia' if lang == 'es' else 'evidence'}:** {evid[0]}"
-        functional = _finding_functional_text(f) or (
-            "(sin prosa funcional)" if lang == "es" else "(no functional prose)"
+        priority = f.get("priority") or "P?"
+        fid = f.get("id") or ""
+        one = _finding_functional_text(f)
+        if one and len(one) > 180:
+            one = one[:177] + "…"
+        detail = f" — {one}" if one else ""
+        link = f" (`findings/` → `{fid}`)" if fid else " (`findings/`)"
+        lines.append(f"- **{priority}** [{status}] {title}{detail}{link}")
+    if lang == "es":
+        lines.append(
+            "\nDetalle funcional/técnico de todos los hallazgos: carpeta `findings/` "
+            "y `compliance-report.json`."
         )
-        tech_lines = "\n".join(_finding_technical_block(f, lang))
-        if lang == "es":
-            blocks.append(
-                f"### [{status}]{pri} {title}\n"
-                f"**Funcional:** {functional}{evidence_line}\n\n"
-                f"**Técnica:**\n{tech_lines}\n"
-            )
-        else:
-            blocks.append(
-                f"### [{status}]{pri} {title}\n"
-                f"**Functional:** {functional}{evidence_line}\n\n"
-                f"**Technical:**\n{tech_lines}\n"
-            )
-    return "\n".join(blocks)
+    else:
+        lines.append(
+            "\nFull functional/technical detail for all findings: `findings/` "
+            "and `compliance-report.json`."
+        )
+    return "\n".join(lines)
 
 
 def _priority_sorted_findings(findings: list[dict]) -> list[dict]:
@@ -698,10 +709,17 @@ def finalize_report(run_dir: Path) -> None:
 """
 
     def _compliance_md(lang: str) -> str:
-        findings_md = _render_findings_md(findings, lang)
+        findings_md = _render_priority_findings_md(product_findings, lang)
         risks_raw = report["risks"]
         risks_lines = "\n".join(f"- {r}" for r in risks_raw if r) or None
         disclaimer = DISCLAIMER_ES if lang == "es" else DISCLAIMER
+        tooling_short = (
+            "\n".join(
+                f"- [{f.get('status')}] {f.get('title')}"
+                for f in tooling_findings[:25]
+            )
+            or None
+        )
         if lang == "es":
             changes_section = (
                 "\n".join(f"- {c.get('id')}: {c.get('summary', '')}" for c in changes_items)
@@ -716,16 +734,14 @@ def finalize_report(run_dir: Path) -> None:
                 )
             else:
                 reminders_section = (
-                    "- (sin recordatorios fuera de alcance en los módulos cargados; "
-                    "si el módulo es solo técnico, confirma temas de gestión/físico con legal/compliance)"
+                    "- (sin recordatorios de jurisdicción en este run; "
+                    "los de frameworks están en `frameworks/`)"
                 )
-            tooling_section = (
-                "\n".join(
-                    f"- [{f.get('status')}] {f.get('title')}"
-                    for f in tooling_findings
-                )
-                or "- (ninguna limitación de tooling / skip registrada como finding)"
+            tooling_section = tooling_short or (
+                "- (ninguna limitación de tooling / skip registrada como finding)"
             )
+            if len(tooling_findings) > 25:
+                tooling_section += f"\n- … y {len(tooling_findings) - 25} más (ver JSON / findings)"
             return f"""# Informe de cumplimiento
 
 **Run:** {manifest['run_id']}  
@@ -738,11 +754,11 @@ def finalize_report(run_dir: Path) -> None:
 {_exec_summary('es')}
 
 {_index_md('es')}
-## Hallazgos
+## Hallazgos prioritarios (P0/P1)
 {findings_md}
 
 ## Limitaciones del tooling / no recolectado
-Estos ítems **no son gaps de producto**:
+Estos ítems **no son gaps de producto** ({len(tooling_findings)} en total):
 {tooling_section}
 
 ## Evidencias
@@ -766,12 +782,13 @@ Estos ítems **no son gaps de producto**:
 - tooling_incomplete: {counts['tooling_incomplete']} — limitación del motor
 - needs_manual: {counts['needs_manual']} — follow-up humano
 - skipped_by_user: {counts['skipped_by_user']} — omitido a propósito
+- not_applicable: {counts.get('not_applicable', 0)} — no aplica al stack observado
 - suggested: {counts['suggested']} — remediación propuesta, sin aplicar
 - applied: {counts['applied']} — cambio ejecutado en este run
 - rejected: {counts['rejected']} — cambio rechazado por el usuario
 
-## Recordatorios fuera de alcance (no olvidar)
-Estos temas **no se evaluaron** en este run técnico. Son recomendaciones de seguimiento (gestión / físico / trámites / certificación formal), no hallazgos de código:
+## Recordatorios fuera de alcance (jurisdicción)
+Solo módulos de **ley local** en este landing. Recordatorios de frameworks → `frameworks/`. No son hallazgos de código:
 
 {reminders_section}
 
@@ -780,8 +797,8 @@ Estos temas **no se evaluaron** en este run técnico. Son recomendaciones de seg
 
 ## Cómo leer este informe
 - Es un artefacto de **investigación técnica**, no asesoría legal ni certificación ISO/SOC/STAR.
-- El landing de este run está aquí (raíz), junto a `manifest.json`; el detalle de frameworks está en `frameworks/`.
-- `tooling_incomplete` / `skipped_by_user` / `not_collected` no deben leerse como fallos de tu API.
+- Landing corto: P0/P1 aquí; detalle en `findings/` y `compliance-report.json`; frameworks en `frameworks/`.
+- `tooling_incomplete` / `skipped_by_user` / `not_collected` / `not_applicable` no son fallos de producto.
 """
         changes_section = (
             "\n".join(f"- {c.get('id')}: {c.get('summary', '')}" for c in changes_items)
@@ -796,13 +813,12 @@ Estos temas **no se evaluaron** en este run técnico. Son recomendaciones de seg
             )
         else:
             reminders_section = (
-                "- (no out-of-scope reminders in loaded modules; "
-                "if the module is tech-only, confirm management/physical topics with legal/compliance)"
+                "- (no jurisdiction out-of-scope reminders in this run; "
+                "framework reminders live under `frameworks/`)"
             )
-        tooling_section = (
-            "\n".join(f"- [{f.get('status')}] {f.get('title')}" for f in tooling_findings)
-            or "- (no tooling / skip findings recorded)"
-        )
+        tooling_section = tooling_short or "- (no tooling / skip findings recorded)"
+        if len(tooling_findings) > 25:
+            tooling_section += f"\n- … and {len(tooling_findings) - 25} more (see JSON / findings)"
         return f"""# Compliance report
 
 **Run:** {manifest['run_id']}  
@@ -815,11 +831,11 @@ Estos temas **no se evaluaron** en este run técnico. Son recomendaciones de seg
 {_exec_summary('en')}
 
 {_index_md('en')}
-## Findings
+## Priority findings (P0/P1)
 {findings_md}
 
 ## Tooling limits / not collected
-These items are **not product gaps**:
+These items are **not product gaps** ({len(tooling_findings)} total):
 {tooling_section}
 
 ## Evidence
@@ -843,12 +859,13 @@ These items are **not product gaps**:
 - tooling_incomplete: {counts['tooling_incomplete']} — engine limitation
 - needs_manual: {counts['needs_manual']} — human follow-up
 - skipped_by_user: {counts['skipped_by_user']} — intentionally skipped
+- not_applicable: {counts.get('not_applicable', 0)} — not applicable to observed stack
 - suggested: {counts['suggested']} — proposed remediation, not applied
 - applied: {counts['applied']} — change executed in this run
 - rejected: {counts['rejected']} — change rejected by the user
 
-## Out-of-scope reminders (do not forget)
-These topics were **not evaluated** in this technical run. They are follow-up recommendations (management / physical / filings / formal certification), not code findings:
+## Out-of-scope reminders (jurisdiction)
+**Jurisdiction modules only** on this landing. Framework reminders → `frameworks/`. Not code findings:
 
 {reminders_section}
 
@@ -857,8 +874,8 @@ These topics were **not evaluated** in this technical run. They are follow-up re
 
 ## How to read this report
 - This is a **technical investigation** artifact, not legal advice or ISO/SOC/STAR certification.
-- This landing lives at the run root beside `manifest.json`; framework depth is under `frameworks/`.
-- `tooling_incomplete` / `skipped_by_user` / `not_collected` must not be read as failures of your API.
+- Short landing: P0/P1 here; detail in `findings/` and `compliance-report.json`; frameworks under `frameworks/`.
+- `tooling_incomplete` / `skipped_by_user` / `not_collected` / `not_applicable` are not product failures.
 """
 
     (run_dir / "compliance-report.md").write_text(_compliance_md("en"), encoding="utf-8")

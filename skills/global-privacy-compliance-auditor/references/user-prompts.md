@@ -24,21 +24,22 @@ Always localize to the chat language. Prefer Spanish templates when the user wri
 
 ## Access prep (initial — probe first, ask only if missing)
 
-After repo/environment sondeo: platforms with `access_ok` need **no** setup prompt (brief status only). For each **missing** platform (mapped or not), use the same template — registry options or searched connectors:
+After repo/environment sondeo: platforms with `access_ok` need **no** setup prompt (brief status only). For each **missing** platform (mapped or **ad-hoc**), use the same template — registry options or searched connectors. Access OK later still requires deepen (MCP/CLI); whoami alone is not coverage.
 
 > Para **{platform}** no tengo acceso usable todavía ({reason}).
 >
-> Recomendado: **solo lectura** (MCP/plugin/CLI de sesión). No pegues tokens en el chat.
+> Recomendado: **solo lectura** (MCP/plugin/CLI de sesión). No pegues tokens en el chat. “Hazlo tú” = cargar credencial en tu entorno, no pegarla aquí.
 >
-> Opciones:
+> Opciones del conector:
 > {bullets_from_access_options_or_search}
 >
-> **1.** Lo conecto / renuevo en mi entorno y lo reintentas.  
-> **2.** Saltamos este bloque (`skipped_by_user` — no es un gap de producto).
+> **1.** La credencial **ya está** en el env / `.env` del proyecto (sin pegar el valor) — reintenta usándola sin eco.  
+> **2.** Hago login de sesión CLI (`wrangler login`, `doctl auth`, `vercel login`, …) y digo “listo”.  
+> **3.** Saltamos este bloque (`skipped_by_user` — no es un gap de producto).
 >
-> Escribe **1** o **2**. Si eliges 1, dime “listo” cuando termine (sin pegar secretos).
+> Escribe **1**, **2** o **3**.
 
-If a connector is **already loaded** in the agent but probe failed: say so (“Ya veo el plugin X pero la sesión no responde”) and still offer 1/2.
+If a connector is **already loaded** in the agent but probe failed: say so (“Ya veo el plugin X pero la sesión no responde”) and still offer 1/2/3.
 
 ## Access renew (mandatory — never silent skip)
 
@@ -48,14 +49,15 @@ When CLI/session/permission is missing for a platform block **during collect**, 
 >
 > Sirve para revisar: {check_titles_human}.
 >
-> **1.** Instalo o renuevo el acceso en mi entorno y lo reintentas.  
-> **2.** Saltamos este bloque por ahora (`skipped_by_user` — no es un gap de mi producto).
+> **1.** Credencial ya en env / `.env` del proyecto (sin pegar valor) — reintenta.  
+> **2.** Renuevo login CLI / MCP en mi entorno y digo “listo”.  
+> **3.** Saltamos este bloque por ahora (`skipped_by_user` — no es un gap de mi producto).
 >
-> Escribe **1** o **2**.
+> Escribe **1**, **2** o **3**.
 
-Applies to every declared platform, cloud CLI, MCP surface, and **ad-hoc** vendors.  
-On **1**: wait for the user, re-run probe/collector (`--user-decision retry` optional).  
-On **2**: re-run with `--user-decision skipped_by_user` (or write access.json `user_decision`) and continue. Never promote those checks to product `gap`.
+Applies to every declared platform, cloud CLI, MCP surface, and **ad-hoc** vendors (not in `registry/platforms/`).  
+On **1**/**2**: wait for the user, re-run probe/collector (`--user-decision retry` optional; `--allow-api-token-reads` only if they already have tokens in env and want API depth).  
+On **3**: re-run with `--user-decision skipped_by_user` (or write access.json `user_decision`) and continue. Never promote those checks to product `gap`.
 
 ## Production change
 
@@ -70,12 +72,13 @@ On **2**: re-run with `--user-decision skipped_by_user` (or write access.json `u
 > - **not_collected** — no se pudo recolectar (sesión/CLI aún pendiente).  
 > - **tooling_incomplete** — limitación del motor/collector, no de tu API.  
 > - **needs_manual** — hace falta revisión humana / dashboard.  
+> - **not_applicable** — el control no encaja con el stack observado (heurística).  
 > - **skipped_by_user** — omitiste este bloque a propósito.  
 > - **suggested** — remediación propuesta, sin aplicar.  
 > - **applied** — cambio ejecutado en este run.  
 >
 > **Alcance** — Se evaluaron obligaciones del módulo cargado ({n_eval} hallazgos / {n_obligations} obligaciones en el módulo). Un módulo de investigación no equivale a “toda la ley cubierta artículo por artículo” hasta que el corpus esté verificado.
 >
-> **No olvidar (fuera de este run técnico)** — lista corta de `out_of_scope_reminders` del módulo (p. ej. RNPDP, Oficial de Datos, EIPD, Documento de Seguridad, notificación ANPD ≤48 h, plazos ARCO de gestión, controles físicos, contratos de encargo). No son gaps de código; son seguimiento con legal/compliance.
+> **No olvidar (fuera de este run técnico)** — en el informe raíz, solo `out_of_scope_reminders` de la **jurisdicción** (p. ej. RNPDP, Oficial de Datos, EIPD). Los de frameworks están en `frameworks/`. No son gaps de código; son seguimiento con legal/compliance.
 >
 > Si el repo auditado aún no ignora `privacy-audit/`, conviene añadirlo a `.gitignore` (pídelo antes de escribir).

@@ -29,7 +29,7 @@ Conventions:
 
 - Obligations use `evidence_kinds` of `code` / `application` / `infrastructure` (not process-only).
 - `applicability` states what is in/out of engine scope.
-- Optional `out_of_scope_reminders[]` lists organizational/physical/admin topics to surface at **report close** as follow-ups — not as findings.
+- Optional `out_of_scope_reminders[]` lists organizational/physical/admin topics as follow-ups — not as findings. Jurisdiction reminders surface on the **run-root** report; framework reminders stay under `frameworks/framework-<id>.*`.
 - `scripts/write_audit_artifact.py finalize` merges those reminders into run-root `compliance-report.json` / `.md` / `.es.md`.
 - `scripts/_bootstrap_registry.py` **must not overwrite** curated modules (`CURATED_TECH_SCOPE_MODULES`).
 

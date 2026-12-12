@@ -98,15 +98,17 @@ class InstallAndPackageTests(unittest.TestCase):
                     project / rel / "engine" / "registry" / "catalog.json"
                 )
                 self.assertTrue(engine_catalog.is_file(), f"missing {engine_catalog}")
-                self.assertTrue(
-                    (project / rel / "engine" / "scripts" / "write_audit_artifact.py").is_file()
-                )
-                self.assertTrue(
-                    (project / rel / "engine" / "scripts" / "evaluate_obligations.py").is_file()
-                )
-                self.assertTrue(
-                    (project / rel / "engine" / "scripts" / "suggest_platforms.py").is_file()
-                )
+                scripts_dir = project / rel / "engine" / "scripts"
+                for name in (
+                    "write_audit_artifact.py",
+                    "engine_paths.py",
+                    "evaluate_obligations.py",
+                    "suggest_platforms.py",
+                ):
+                    self.assertTrue(
+                        (scripts_dir / name).is_file(),
+                        f"missing essential script {name} under {scripts_dir}",
+                    )
                 gitignore = (project / ".gitignore").read_text(encoding="utf-8")
                 self.assertIn(ignore_needle, gitignore)
             self.assertTrue(
@@ -154,6 +156,17 @@ class InstallAndPackageTests(unittest.TestCase):
                     self.assertTrue(
                         (skill_root / "engine" / "registry" / "catalog.json").is_file()
                     )
+                    engine_scripts = skill_root / "engine" / "scripts"
+                    for name in (
+                        "write_audit_artifact.py",
+                        "engine_paths.py",
+                        "evaluate_obligations.py",
+                        "suggest_platforms.py",
+                    ):
+                        self.assertTrue(
+                            (engine_scripts / name).is_file(),
+                            f"missing essential script {name} for {agent} at {engine_scripts}",
+                        )
                     self.assertFalse((project / ".agents").exists())
                     self.assertFalse((project / ".github" / "skills").exists())
                     self.assertFalse((project / ".devin").exists())
@@ -196,6 +209,17 @@ class InstallAndPackageTests(unittest.TestCase):
                         self.assertTrue(
                             (plugin / "registry" / "catalog.json").is_file()
                         )
+                        plugin_scripts = plugin / "scripts"
+                        for name in (
+                            "write_audit_artifact.py",
+                            "engine_paths.py",
+                            "evaluate_obligations.py",
+                            "suggest_platforms.py",
+                        ):
+                            self.assertTrue(
+                                (plugin_scripts / name).is_file(),
+                                f"missing plugin script {name}",
+                            )
                         self.assertIn("installed plugin", proc.stdout)
 
     def test_update_refreshes_existing_install(self) -> None:
@@ -302,8 +326,11 @@ class AuditArtifactTests(unittest.TestCase):
             self.assertTrue((run_dir / "integrity" / "checksums.sha256").is_file())
             md = (run_dir / "compliance-report.md").read_text(encoding="utf-8")
             self.assertIn("Executive summary", md)
-            self.assertIn("Functional:", md)
-            self.assertIn("Technical:", md)
+            self.assertIn("Priority findings (P0/P1)", md)
+            self.assertIn("findings/", md)
+            self.assertIn("compliance-report.json", md)
+            self.assertNotIn("**Functional:**", md)
+            self.assertNotIn("**Technical:**", md)
 
     def test_init_target_and_out(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -415,10 +442,12 @@ class AuditArtifactTests(unittest.TestCase):
                     md_en = (run_dir / "compliance-report.md").read_text(encoding="utf-8")
                     md_es = (run_dir / "compliance-report.es.md").read_text(encoding="utf-8")
                     self.assertIn("artefacto de investigación", md_es.lower())
-                    self.assertIn("Out-of-scope reminders", md_en)
-                    self.assertIn("Recordatorios fuera de alcance", md_es)
+                    self.assertIn("Out-of-scope reminders (jurisdiction)", md_en)
+                    self.assertIn("Recordatorios fuera de alcance (jurisdicción)", md_es)
                     self.assertIn(needle, md_en)
                     self.assertIn(needle, md_es)
+                    for rem in report.get("out_of_scope_reminders") or []:
+                        self.assertEqual(rem.get("module_id"), module_id)
 
     def test_framework_point_by_point_report_touched_default(self) -> None:
         for framework_id, check_id, min_module_checks in (
@@ -515,11 +544,13 @@ class AuditArtifactTests(unittest.TestCase):
                     fw_md_text = fw_md.read_text(encoding="utf-8")
                     self.assertIn("Point-by-point report", fw_md_text)
                     self.assertNotIn("Informe punto a punto", fw_md_text)
+                    # Framework certification reminders stay under frameworks/, not root landing.
+                    self.assertEqual(main.get("out_of_scope_reminders") or [], [])
                     self.assertTrue(
                         any(
                             "certific"
                             in ((r.get("summary_es") or "") + (r.get("title_es") or "")).lower()
-                            for r in main.get("out_of_scope_reminders") or []
+                            for r in payload.get("out_of_scope_reminders") or []
                         )
                     )
 

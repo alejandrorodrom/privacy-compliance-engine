@@ -312,23 +312,91 @@ class CollectorTests(unittest.TestCase):
             access = json.loads((out / "access.json").read_text(encoding="utf-8"))
             self.assertEqual(access.get("user_decision"), "skipped_by_user")
 
-    def test_cloudflare_manual_followups_are_needs_manual(self) -> None:
+    def test_cloudflare_without_api_token_reads_is_tooling_incomplete(self) -> None:
+        from collectors.base import reset_collector_context, set_collector_context
+
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "cloudflare"
-            # Force access_ok path with offline False would probe; use handlers directly via online-ish:
-            # offline marks not_collected — instead load handler map and call.
             handlers, err = _load_handlers("cloudflare")
             self.assertIsNone(err)
             profile = json.loads(
                 (ROOT / "registry" / "platforms" / "cloudflare.json").read_text(encoding="utf-8")
             )
-            result = handlers["cloudflare-encryption-tls"](profile, True)
-            self.assertEqual(result.status, "needs_manual")
-            # Ensure offline collect does not invent product gaps for missing session
+            set_collector_context(scan_root=ROOT, allow_api_token_reads=False)
+            try:
+                result = handlers["cloudflare-encryption-tls"](profile, True)
+                self.assertEqual(result.status, "tooling_incomplete")
+                self.assertEqual(result.evidence.get("api_token_reads"), "disabled")
+            finally:
+                reset_collector_context()
             summary = collect_platform("cloudflare", out, offline=True, scan_root=ROOT)
             self.assertTrue(
                 all(s in {"not_collected", "skipped_by_user"} for s in summary["statuses"].values())
             )
+            access = json.loads((out / "access.json").read_text(encoding="utf-8"))
+            self.assertEqual(access.get("api_token_reads"), "disabled")
+
+    def test_digitalocean_app_platform_like_skips_droplet_gaps(self) -> None:
+        from collectors import digitalocean as do
+        from collectors.base import reset_collector_context, set_collector_context
+
+        profile = json.loads(
+            (ROOT / "registry" / "platforms" / "digitalocean.json").read_text(encoding="utf-8")
+        )
+
+        def fake_json(cmd: str):
+            if "droplet list" in cmd:
+                return []
+            if "apps list" in cmd:
+                return [{"id": "app-1", "region": "nyc"}]
+            if "databases list" in cmd:
+                return [{"id": "db-1", "engine": "pg", "status": "online", "region": {"slug": "nyc1"}}]
+            if "firewall list" in cmd:
+                return []
+            if "snapshot list" in cmd:
+                return []
+            if "ssh-key list" in cmd:
+                return []
+            if "account get" in cmd:
+                return {"email": "r***@example.com"}
+            if "monitoring alert" in cmd:
+                return []
+            return None
+
+        set_collector_context(scan_root=ROOT, offline=False)
+        try:
+            original = do._json
+            do._json = fake_json  # type: ignore[assignment]
+            try:
+                net = do.HANDLERS["digitalocean-network-exposure"](profile, True)
+                self.assertEqual(net.status, "not_applicable")
+                self.assertEqual(net.evidence.get("stack_heuristic"), "app_platform_like")
+                backup = do.HANDLERS["digitalocean-backup-retention"](profile, True)
+                self.assertIn(backup.status, {"not_applicable", "needs_manual"})
+                access = do.HANDLERS["digitalocean-access-review"](profile, True)
+                self.assertEqual(access.status, "pass")
+            finally:
+                do._json = original  # type: ignore[assignment]
+        finally:
+            reset_collector_context()
+
+    def test_resolve_local_bin_prefers_node_modules(self) -> None:
+        from collectors.base import reset_collector_context, resolve_local_bin, set_collector_context
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bin_dir = root / "node_modules" / ".bin"
+            bin_dir.mkdir(parents=True)
+            fake = bin_dir / "wrangler"
+            fake.write_text("#!/bin/sh\necho ok\n", encoding="utf-8")
+            fake.chmod(0o755)
+            set_collector_context(scan_root=root)
+            try:
+                resolved = resolve_local_bin("wrangler")
+                self.assertIsNotNone(resolved)
+                self.assertEqual(Path(resolved).resolve(), fake.resolve())
+            finally:
+                reset_collector_context()
 
 
 if __name__ == "__main__":

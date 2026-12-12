@@ -21,6 +21,10 @@ Handler = Callable[[dict[str, Any], bool], "CheckResult"]
 _OFFLINE: bool = False
 _INVENTORY_PATH: Path | None = None
 _SCAN_ROOT: Path | None = None
+_ALLOW_API_TOKEN_READS: bool = False
+
+# CLIs commonly installed under node_modules/.bin in JS monorepos.
+_LOCAL_BIN_NAMES = frozenset({"wrangler", "vercel", "firebase", "supabase"})
 
 # Redact common secret shapes from any captured CLI text before persistence.
 _REDACT_PATTERNS = [
@@ -37,7 +41,8 @@ _REDACT_PATTERNS = [
 @dataclass
 class CheckResult:
     check_id: str
-    # pass|fail|gap|not_collected|tooling_incomplete|needs_manual|skipped_by_user|stub
+    # pass|fail|gap|not_collected|tooling_incomplete|needs_manual|skipped_by_user|
+    # not_applicable|stub
     status: str
     summary: str
     evidence: dict[str, Any]
@@ -59,10 +64,12 @@ def set_collector_context(
     offline: bool = False,
     inventory_path: Path | str | None = None,
     scan_root: Path | str | None = None,
+    allow_api_token_reads: bool = False,
 ) -> None:
     """Configure collector session without reading the process environment."""
-    global _OFFLINE, _INVENTORY_PATH, _SCAN_ROOT
+    global _OFFLINE, _INVENTORY_PATH, _SCAN_ROOT, _ALLOW_API_TOKEN_READS
     _OFFLINE = bool(offline)
+    _ALLOW_API_TOKEN_READS = bool(allow_api_token_reads)
     if inventory_path is None or inventory_path == "":
         _INVENTORY_PATH = None
     else:
@@ -74,10 +81,11 @@ def set_collector_context(
 
 
 def reset_collector_context() -> None:
-    global _OFFLINE, _INVENTORY_PATH, _SCAN_ROOT
+    global _OFFLINE, _INVENTORY_PATH, _SCAN_ROOT, _ALLOW_API_TOKEN_READS
     _OFFLINE = False
     _INVENTORY_PATH = None
     _SCAN_ROOT = None
+    _ALLOW_API_TOKEN_READS = False
 
 
 def collector_offline() -> bool:
@@ -86,6 +94,50 @@ def collector_offline() -> bool:
 
 def scan_root() -> Path | None:
     return _SCAN_ROOT
+
+
+def api_token_reads_allowed() -> bool:
+    """True when runner opted into inheriting API tokens for child CLIs (never read in Python)."""
+    return _ALLOW_API_TOKEN_READS
+
+
+def resolve_local_bin(name: str) -> str | None:
+    """Prefer ``scan_root``/ancestors ``node_modules/.bin/<name>``, then PATH."""
+    root = _SCAN_ROOT
+    if root is not None:
+        cur = root.resolve()
+        for _ in range(10):
+            candidate = cur / "node_modules" / ".bin" / name
+            if candidate.is_file():
+                return str(candidate)
+            if cur.parent == cur:
+                break
+            cur = cur.parent
+    return shutil.which(name)
+
+
+def _resolve_cli_parts(parts: list[str], *, allow_npx: bool) -> tuple[list[str], str | None]:
+    """Rewrite argv to local bin when possible. Returns (parts, binary_missing_note)."""
+    if not parts:
+        return parts, "empty_command"
+    binary = parts[0]
+    if binary == "npx" and len(parts) >= 2 and parts[1] in _LOCAL_BIN_NAMES:
+        local = resolve_local_bin(parts[1])
+        if local:
+            return [local, *parts[2:]], None
+        if not allow_npx:
+            return parts, f"binary_missing:{parts[1]}"
+        return parts, None
+    if binary in _LOCAL_BIN_NAMES:
+        local = resolve_local_bin(binary)
+        if local:
+            return [local, *parts[1:]], None
+        if allow_npx and shutil.which("npx") is not None:
+            return ["npx", binary, *parts[1:]], None
+        return parts, f"binary_missing:{binary}"
+    if shutil.which(binary) is None and not (binary == "npx" and allow_npx):
+        return parts, f"binary_missing:{binary}"
+    return parts, None
 
 
 def redact(text: str) -> str:
@@ -111,23 +163,12 @@ def probe_command(command: str) -> tuple[bool, str]:
     if collector_offline():
         return False, "offline_mode"
     parts = shlex.split(command)
-    binary = parts[0]
-    if binary in {"ssh"}:
+    if parts and parts[0] in {"ssh"}:
         return False, "ssh_probe_skipped_in_default_collector"
-    # Prefer local wrangler; if missing, fall back to `npx wrangler …`.
-    if binary == "wrangler" and shutil.which("wrangler") is None:
-        if shutil.which("npx") is None:
-            return False, "binary_missing:wrangler"
-        parts = ["npx", "wrangler", *parts[1:]]
-        binary = "npx"
-    elif binary == "npx":
-        if shutil.which("wrangler") is not None:
-            parts = ["wrangler", *parts[2:]] if len(parts) >= 2 and parts[1] == "wrangler" else parts
-            binary = parts[0]
-        elif shutil.which("npx") is None:
-            return False, "binary_missing:wrangler"
-    if shutil.which(binary) is None:
-        return False, f"binary_missing:{binary}"
+    parts, missing = _resolve_cli_parts(parts, allow_npx=True)
+    if missing:
+        return False, missing
+    binary = Path(parts[0]).name
     try:
         # Inherit the process environment implicitly — do not read or copy it in Python.
         proc = subprocess.run(
@@ -141,8 +182,10 @@ def probe_command(command: str) -> tuple[bool, str]:
         if binary == "gcloud" and proc.returncode == 0:
             ok = bool((proc.stdout or "").strip())
         note = f"exit:{proc.returncode}"
-        if parts[0] == "npx":
+        if binary == "npx":
             note = f"via_npx,{note}"
+        elif "node_modules/.bin" in parts[0].replace("\\", "/"):
+            note = f"via_local_bin,{note}"
         return ok, note
     except Exception as exc:  # noqa: BLE001
         return False, f"error:{type(exc).__name__}"
@@ -160,20 +203,52 @@ def run_cmd(
     parts = shlex.split(args) if isinstance(args, str) else list(args)
     if not parts:
         return CmdResult(False, 127, "", "", binary_missing=True, note="empty_command")
-    binary = parts[0]
-    if binary == "ssh":
+    if parts[0] == "ssh":
         return CmdResult(False, 0, "", "", skipped=True, note="ssh_skipped_by_policy")
-    if binary == "npx":
-        if shutil.which("wrangler") is not None and len(parts) >= 2 and parts[1] == "wrangler":
-            parts = ["wrangler", *parts[2:]]
-            binary = "wrangler"
-        elif not allow_npx:
-            return CmdResult(False, 127, "", "", binary_missing=True, note="binary_missing:wrangler")
-    if shutil.which(binary) is None and not (binary == "npx" and allow_npx):
-        return CmdResult(False, 127, "", "", binary_missing=True, note=f"binary_missing:{binary}")
+    parts, missing = _resolve_cli_parts(parts, allow_npx=allow_npx)
+    if missing:
+        return CmdResult(False, 127, "", "", binary_missing=True, note=missing)
     try:
         proc = subprocess.run(
             parts,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
+        )
+        note = ""
+        if "node_modules/.bin" in parts[0].replace("\\", "/"):
+            note = "via_local_bin"
+        elif Path(parts[0]).name == "npx":
+            note = "via_npx"
+        return CmdResult(
+            ok=proc.returncode == 0,
+            exit_code=proc.returncode,
+            stdout=redact(proc.stdout or ""),
+            stderr=redact(proc.stderr or ""),
+            note=note,
+        )
+    except subprocess.TimeoutExpired:
+        return CmdResult(False, 124, "", "", note="timeout")
+    except Exception as exc:  # noqa: BLE001
+        return CmdResult(False, 1, "", "", note=f"error:{type(exc).__name__}")
+
+
+def run_shell_inherited(command: str, *, timeout: int = 30) -> CmdResult:
+    """Run a shell one-liner that may expand env tokens in the child — Python never reads them.
+
+    Only use when ``api_token_reads_allowed()`` is True. stdout/stderr are redacted.
+    """
+    if collector_offline():
+        return CmdResult(False, 0, "", "", skipped=True, note="offline_mode")
+    if not api_token_reads_allowed():
+        return CmdResult(False, 0, "", "", skipped=True, note="api_token_reads_disabled")
+    if not command or not command.strip():
+        return CmdResult(False, 127, "", "", binary_missing=True, note="empty_command")
+    try:
+        proc = subprocess.run(
+            command,
+            shell=True,
             capture_output=True,
             text=True,
             timeout=timeout,
@@ -184,6 +259,7 @@ def run_cmd(
             exit_code=proc.returncode,
             stdout=redact(proc.stdout or ""),
             stderr=redact(proc.stderr or ""),
+            note="shell_inherited_env",
         )
     except subprocess.TimeoutExpired:
         return CmdResult(False, 124, "", "", note="timeout")
@@ -258,6 +334,16 @@ def needs_manual(check_id: str, summary: str, **evidence: Any) -> CheckResult:
     return CheckResult(
         check_id=check_id,
         status="needs_manual",
+        summary=summary,
+        evidence=evidence,
+    )
+
+
+def not_applicable(check_id: str, summary: str, **evidence: Any) -> CheckResult:
+    """Control does not apply to the observed stack (heuristic) — not a product gap."""
+    return CheckResult(
+        check_id=check_id,
+        status="not_applicable",
         summary=summary,
         evidence=evidence,
     )

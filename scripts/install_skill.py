@@ -306,6 +306,11 @@ def _install_plugin_bundle(dest: Path, *, update: bool, force: bool) -> None:
     skills_dest = dest / "skills" / SKILL_NAME
     shutil.copytree(SKILL_SRC, skills_dest)
 
+    # Marketplace logo / icons (Cursor logo path is assets/logo.svg)
+    assets_src = ROOT / "assets"
+    if assets_src.is_dir():
+        _copy_tree(assets_src, dest / "assets")
+
     # Runtime at plugin root so PLUGIN_ROOT / resolve_engine_root work
     _copy_registry(dest / "registry")
     _copy_tree(ROOT / "collectors", dest / "collectors")

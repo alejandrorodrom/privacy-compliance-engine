@@ -1,6 +1,23 @@
 {
   "name": "global-privacy-compliance-auditor",
+  "displayName": "Global Privacy Compliance Auditor",
   "version": "0.1.0",
-  "description": "Privacy compliance investigation skill: jurisdictional modules, international standards baseline, read-only evidence collection, and privacy-audit artifacts in the target repo. Not a legal opinion or certification.",
-  "keywords": ["privacy", "compliance", "audit", "gdpr", "lgpd"]
+  "description": "Investigate privacy compliance with jurisdictional modules and standards baselines. Collects read-only evidence and writes privacy-audit artifacts in the audited repo. Not legal advice or certification.",
+  "author": {
+    "name": "alejandrorodrom",
+    "url": "https://github.com/alejandrorodrom"
+  },
+  "homepage": "https://github.com/alejandrorodrom/privacy-compliance-engine",
+  "repository": "https://github.com/alejandrorodrom/privacy-compliance-engine",
+  "license": "SEE LICENSE IN REPOSITORY",
+  "icon": "./assets/logo.png",
+  "keywords": [
+    "privacy",
+    "compliance",
+    "audit",
+    "gdpr",
+    "lgpd",
+    "iso27701",
+    "ccpa"
+  ]
 }

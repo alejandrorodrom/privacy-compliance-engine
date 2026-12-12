@@ -10,11 +10,16 @@
         "path": "./"
       },
       "interface": {
-        "displayName": "Global Privacy Compliance Auditor"
+        "displayName": "Global Privacy Compliance Auditor",
+        "shortDescription": "Privacy compliance investigation skill",
+        "developerName": "alejandrorodrom",
+        "brandColor": "#0F766E",
+        "logo": "./assets/logo.svg",
+        "composerIcon": "./assets/logo.svg"
       },
-      "description": "Privacy compliance investigation skill: jurisdictions, standards baseline, collectors, and privacy-audit artifacts in the audited repo. Not legal advice or certification.",
+      "description": "Investigate privacy compliance with jurisdictional modules and standards baselines. Not legal advice or certification.",
       "version": "0.1.0",
-      "category": "Productivity",
+      "category": "Security",
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"

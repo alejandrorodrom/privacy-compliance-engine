@@ -8,7 +8,7 @@
     {
       "name": "global-privacy-compliance-auditor",
       "source": "./",
-      "description": "Privacy compliance investigation skill: jurisdictions, standards baseline, collectors, and privacy-audit artifacts in the audited repo. Not legal advice or certification.",
+      "description": "Investigate privacy compliance with jurisdictional modules and standards baselines. Not legal advice or certification.",
       "version": "0.1.0"
     }
   ]

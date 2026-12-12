@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <title>Global Privacy Compliance Auditor</title>
+  <!-- Marketplace plate (1:1) -->
+  <rect width="512" height="512" rx="96" fill="#FFFFFF"/>
+  <!-- Shield -->
+  <path
+    d="M256 88c-52 28-104 36-148 40v132c0 92 64 160 148 188 84-28 148-96 148-188V128c-44-4-96-12-148-40z"
+    stroke="#0F766E"
+    stroke-width="28"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  <!-- Lock body -->
+  <rect x="208" y="232" width="96" height="88" rx="16" fill="#0F172A"/>
+  <!-- Lock shackle -->
+  <path
+    d="M228 232v-28c0-15.5 12.5-28 28-28s28 12.5 28 28v28"
+    stroke="#0F172A"
+    stroke-width="18"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <!-- Keyhole -->
+  <circle cx="256" cy="266" r="10" fill="#FFFFFF"/>
+  <rect x="251" y="266" width="10" height="22" rx="4" fill="#FFFFFF"/>
+  <!-- Check -->
+  <path
+    d="M286 318l22 22 44-52"
+    stroke="#0F766E"
+    stroke-width="22"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+</svg>

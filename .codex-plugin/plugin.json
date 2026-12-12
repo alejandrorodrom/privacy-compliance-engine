@@ -1,6 +1,43 @@
 {
   "name": "global-privacy-compliance-auditor",
   "version": "0.1.0",
-  "description": "Privacy compliance investigation skill: jurisdictional modules, international standards baseline, read-only evidence collection, and privacy-audit artifacts in the target repo. Not a legal opinion or certification.",
-  "skills": "./skills/"
+  "description": "Investigate privacy compliance with jurisdictional modules and standards baselines. Collects read-only evidence and writes privacy-audit artifacts in the audited repo. Not legal advice or certification.",
+  "author": {
+    "name": "alejandrorodrom",
+    "url": "https://github.com/alejandrorodrom/privacy-compliance-engine"
+  },
+  "homepage": "https://github.com/alejandrorodrom/privacy-compliance-engine",
+  "repository": "https://github.com/alejandrorodrom/privacy-compliance-engine",
+  "license": "SEE LICENSE IN REPOSITORY",
+  "keywords": [
+    "privacy",
+    "compliance",
+    "audit",
+    "gdpr",
+    "lgpd",
+    "iso27701",
+    "ccpa"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Global Privacy Compliance Auditor",
+    "shortDescription": "Privacy compliance investigation skill",
+    "longDescription": "Investigate privacy compliance for a repository and declared platforms using jurisdictional modules and/or international standards (ISO 27701/27001, NIST Privacy Framework, OWASP ASVS). Read-only evidence collection; artifacts under privacy-audit/run-<id>/. Not a legal opinion or certification.",
+    "developerName": "alejandrorodrom",
+    "category": "Security",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "websiteURL": "https://github.com/alejandrorodrom/privacy-compliance-engine",
+    "defaultPrompt": [
+      "Run a privacy compliance investigation on this repository",
+      "Evaluate GDPR / LGPD obligations against collected evidence",
+      "Build a standards baseline (ISO 27701) readiness report"
+    ],
+    "brandColor": "#0F766E",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg",
+    "screenshots": []
+  }
 }

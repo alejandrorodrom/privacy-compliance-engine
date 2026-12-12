@@ -2,16 +2,21 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "global-privacy-compliance-auditor",
   "version": "0.1.0",
-  "description": "Portable Agent Skill for privacy compliance investigation: jurisdictional modules, international standards baseline, read-only evidence collection, and audit artifacts in the target repo. Not a legal opinion or certification.",
+  "description": "Investigate privacy compliance with jurisdictional modules and standards baselines. Collects read-only evidence and writes privacy-audit artifacts in the audited repo. Not legal advice or certification.",
   "keywords": [
     "privacy",
     "compliance",
     "gdpr",
     "lgpd",
     "audit",
-    "iso27701"
+    "iso27701",
+    "ccpa"
   ],
   "license": "SEE LICENSE IN REPOSITORY",
   "repository": "https://github.com/alejandrorodrom/privacy-compliance-engine",
-  "homepage": "https://github.com/alejandrorodrom/privacy-compliance-engine"
+  "homepage": "https://github.com/alejandrorodrom/privacy-compliance-engine",
+  "author": {
+    "name": "alejandrorodrom",
+    "url": "https://github.com/alejandrorodrom"
+  }
 }

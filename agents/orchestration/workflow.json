@@ -22,6 +22,8 @@
       "id": "intake",
       "role": "orchestrator",
       "required": true,
+      "user_label": "initial questionnaire",
+      "user_label_note": "Localize to chat language; never say Intake to the user",
       "loads": "intake_prompts from selected modules",
       "persist": "audit-runs/<run_id>/intake/"
     },
@@ -67,9 +69,11 @@
         "compliance-report.md",
         "compliance-report.json",
         "compliance-report.es.md",
+        "compliance-report.<locale>.md when chat locale is not en/es",
         "frameworks/",
         "integrity/checksums.sha256"
-      ]
+      ],
+      "locale_rule": "User-facing chat and report prose match chat language; tooling baselines are en+es"
     }
   ]
 }

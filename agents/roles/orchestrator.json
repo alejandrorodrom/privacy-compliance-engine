@@ -2,7 +2,7 @@
   "id": "orchestrator",
   "name": "Orchestrator",
   "responsibilities": [
-    "Drive didactic intake and mode/module selection",
+    "Drive didactic initial questionnaire (intake) and mode/module selection with country+law display names in the chat language (any locale)",
     "Enforce permission gates and production change confirmation",
     "Sequence specialist roles without peer-to-peer A2A",
     "Ensure every phase writes audit artifacts"

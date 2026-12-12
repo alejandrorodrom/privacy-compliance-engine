@@ -2,8 +2,9 @@
   "id": "report",
   "name": "Report Author",
   "responsibilities": [
-    "Always emit compliance-report.md/.json/.es.md at the run root (beside manifest.json)",
-    "Put framework point-by-point detail under frameworks/",
+    "Always emit compliance-report.md/.json/.es.md baselines at the run root (beside manifest.json)",
+    "Match user-facing report prose to the chat language; write compliance-report.<locale>.md when locale is not en/es and record report_locale on the manifest",
+    "Put framework point-by-point detail under frameworks/ (locale variants as needed)",
     "Separate functional prose from technical blocks; do not count tooling_incomplete/skipped_by_user as product gaps",
     "Include findings, evidence, risks, remediations by jurisdiction when applicable",
     "Include accepted/applied changes or an explicit none section"

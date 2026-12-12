@@ -21,7 +21,7 @@ Engineering investigation skill. **Not legal advice. Not ISO/SOC/STAR certificat
 5. Code signals ≠ processing proof. Missing evidence ≠ automatic non-compliance. Never promote `tooling_incomplete` / `needs_manual` / `not_applicable` / `not_collected` / `skipped_by_user` to product gaps. Access OK ≠ coverage — deepen via MCP/CLI (optional `--allow-api-token-reads` for inherited API tokens). **Hard gate (heuristic, any vendor):** after `access_ok` on mapped **or** ad-hoc platforms, match session MCP/plugin/CLI by vendor name or search official connectors; deepen and write `mcp-deepen.json` (or explicit `connector_missing`). Do not invent collectors for unmapped vendors. Leaving a block semi-blind while a matching connector is authenticated is an orchestration failure. See `references/mcp-deepen.md`.
 6. Persist every evaluation under `privacy-audit/run-<id>/` in the target repo. Close with **short** run-root `compliance-report.md` + full `.json` (beside `manifest.json`); P0/P1 in MD; framework depth under `frameworks/`.
 7. Progressive disclosure: `list_catalog` / catalog stubs first; `retrieve_module` / platform checks on demand.
-8. User-facing prompts: didactic, numbered, human labels; answer in the user's language. Templates: `references/user-prompts.md`.
+8. User-facing prompts **and report prose**: didactic, numbered, human labels; always match the **chat language** (any language — not only es/en). Templates in `references/user-prompts.md` are meaning/structure; render them in that language. Jurisdiction labels = country/region + law (localize region wording; keep law acronyms). Never say “Intake” — use a natural “initial questionnaire” equivalent.
 
 ## Runtime location
 
@@ -35,14 +35,14 @@ Prefer scripts from the installed skill runtime:
 
 Follow `plays/audit-run.md`. Summary:
 
-1. Ask evaluation mode (jurisdiction / global_standards / combined) using didactic copy.
-2. Select modules / optional frameworks (default **Ninguno** extras; warn hard on **Todos**).
-3. Run intake prompts from selected modules; allow `unknown`.
+1. Detect chat language. Ask evaluation mode (jurisdiction / global_standards / combined) using didactic copy localized from `references/user-prompts.md`. Jurisdiction options = catalog **`display_name`** (country/region — law); never bare module ids alone.
+2. Select modules / optional frameworks (default **None** extras; warn hard on **All**).
+3. Run the **initial questionnaire** in the chat language (internal: intake prompts); allow `unknown`. Do not say “Intake” to the user.
 4. **Access prep** (`plays/access-prep.md`): suggest platforms from the repo; silent read-only probe (CLI/MCP already present); ask to connect **only if missing**; same flow for unmapped vendors (search MCP/plugin/CLI). After `access_ok` on **any** platform, deepen with that connector — do not stop at whoami. Require `mcp-deepen.json` per platform (`deepened` / `connector_missing` / `skipped_by_user`).
 5. Scan code per `plays/code-inventory.md` and `references/signal-categories.md` (skip derived/vendor/build noise only when owned code/spec still covers the contract). Prefer `--output …/privacy_inventory.json` (underscore); evaluator also accepts `privacy-inventory.json`.
 6. Run collectors for mapped platforms; enrich with MCP evidence (`references/mcp-deepen.md`); on missing access follow numbered retry/skip for every platform (including ad-hoc).
 7. **Required:** run `evaluate_obligations.py` for deterministic drafts (`needs_manual` signal leads — re-qualify to pass/gap/fail); then enrich functional prose only. Map obligations ↔ controls ↔ evidence with `tech_check_ids` when a framework mapping exists; write findings with **functional** + **technical** layers + priority.
-8. Emit **compliance report** always at run root (`compliance-report.md` + `.json`; `.es.md` when the user is Spanish). Root MD is short (executive + P0/P1 + links). Jurisdiction `out_of_scope_reminders` at root close; framework reminders only under `frameworks/`. Prefer tech-scope obligations when the module declares that scope. For frameworks with `report_mode: point_by_point`, emit `frameworks/framework-<id>.md` (default **touched**; `full` only if manifest asks) — readiness only, never a certificate.
+8. Emit **compliance report** at run root: tooling baselines `compliance-report.md` (en) + `.es.md` (es) + `.json`; then ensure a **user-facing landing in the chat language** (`plays/report-assembly.md` — write `compliance-report.<locale>.md` when not en/es). Persist `report_locale` on the manifest. Root MD is short (executive + P0/P1 + links). Jurisdiction `out_of_scope_reminders` at root close; framework reminders only under `frameworks/`. Prefer tech-scope obligations when the module declares that scope. For frameworks with `report_mode: point_by_point`, emit `frameworks/framework-<id>.md` (default **touched**; `full` only if manifest asks) — readiness only, never a certificate. Localize framework landings the same way when the chat is not en/es.
 
 ## Tools
 

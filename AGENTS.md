@@ -22,7 +22,7 @@ This repository is an engineering scaffold for a portable privacy-compliance aud
 - Persist **every** evaluation into the **audited repository** under `privacy-audit/run-<id>/` (not into the engine/skill install). Close every run with **short** run-root `compliance-report.md` + full `.json` (beside `manifest.json`); framework depth under `frameworks/`.
 - Jurisdiction `out_of_scope_reminders` surface on the **root** report as follow-ups (not findings). Framework reminders stay under `frameworks/framework-<id>.*`. Tech-scope jurisdiction modules evaluate code/infra only. Tech-scope frameworks (`report_mode: point_by_point`, e.g. `iso27701`) emit a dedicated report under `frameworks/` (default touched) — readiness only, **never** a certificate.
 - Collector statuses `tooling_incomplete` / `needs_manual` / `not_collected` / `skipped_by_user` / `not_applicable` are **not** product gaps; do not inflate findings from them.
-- User-facing questions: didactic, numbered options, human names (not internal ids), confirm before next step; answer in the user's chat language.
+- User-facing questions **and reports**: didactic, numbered options, human names (country/region + law from catalog `display_name` — not bare module ids), confirm before next step; always match the **chat language** (any language the LLM session uses — not only Spanish/English). Call the intake step a natural “initial questionnaire” equivalent (never “Intake”). Tooling may emit en+es baselines; add `compliance-report.<locale>.md` when the chat locale is neither.
 - Distribution: install as a plugin/skill in the agent environment (native marketplace / URL, or `python3 scripts/install_skill.py`). Do not copy the skill into the product under audit.
 
 ## Single skill

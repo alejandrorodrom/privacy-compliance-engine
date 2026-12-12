@@ -24,7 +24,7 @@ Persist results under the run: `access-prep.json` (and optional `platforms/adhoc
    - Prefer local `node_modules/.bin` binaries before `npx`/global PATH (engine collectors do this when `--root` is set).
    - Record in `access-prep.json`:  
      `{ platform_label, mapped_id|null, status: access_ok|access_missing|tooling_missing|skipped_by_user, connector_kind?, setup_url?, validation_note, already_present? }`
-   - If `access_ok`: tell the user briefly (“Vercel: sesión OK”) and **do not** request login/token.
+   - If `access_ok`: tell the user briefly in the **chat language** (e.g. EN: “Vercel: session OK”) and **do not** request login/token.
    - If missing: continue to step 4.
 
 4. **Only if access missing — resolve options (same format always)**

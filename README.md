@@ -10,7 +10,7 @@ Spanish guide: [`README.es.md`](README.es.md)
 
 ## What you get
 
-- Skill: `skills/global-privacy-compliance-auditor/` (intake → scan → collectors → compliance report)
+- Skill: `skills/global-privacy-compliance-auditor/` (initial questionnaire → scan → collectors → compliance report)
 - Registry: jurisdictions, frameworks (ISO/NIST/ASVS baseline + optionals), platforms
 - Read-only inventory scanner + MCP stdio server (optional)
 - Collectors that probe **user-owned** CLI sessions without capturing secrets
@@ -105,9 +105,9 @@ python3 scripts/package_release.py
 
 ## Evaluation modes
 
-Ask first (didactic prompts in the user’s language):
+Ask first (didactic prompts and reports match the chat language — any locale, not only Spanish/English):
 
-1. **jurisdiction** — local law modules  
+1. **jurisdiction** — local law modules (show country/region + law, not bare ids)  
 2. **global_standards** — baseline four frameworks only  
 3. **combined** — law + baseline (+ optional extras)
 

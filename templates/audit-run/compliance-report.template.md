@@ -2,7 +2,8 @@
 
 **Run:** `<run_id>`  
 **Mode:** `<jurisdiction|global_standards|combined>`  
-**Frameworks report mode:** `<touched|full>`
+**Frameworks report mode:** `<touched|full>`  
+**Report locale:** `<en|es|pt-BR|…>` (user-facing landing matches chat language; tooling may also keep en/es baselines)
 
 > Investigation artifact only. Not legal advice. Not ISO/SOC/STAR certification.
 
@@ -12,7 +13,7 @@
 
 ## Run index
 
-- [Findings](findings/) · [Frameworks](frameworks/) · [Code](code/) · [Platforms](platforms/) · [Intake](intake/)
+- [Findings](findings/) · [Frameworks](frameworks/) · [Code](code/) · [Platforms](platforms/) · [Initial questionnaire](intake/)
 
 ## Findings
 

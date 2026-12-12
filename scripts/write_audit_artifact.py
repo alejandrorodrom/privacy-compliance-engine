@@ -77,6 +77,7 @@ def init_run(
     target: Path | None = None,
     out: Path | None = None,
     framework_report_mode: str = "touched",
+    report_locale: str | None = None,
 ) -> Path:
     run_id = new_run_id()
     run_dir = resolve_run_dir(target=target, out=out, run_id=run_id)
@@ -95,6 +96,7 @@ def init_run(
         (run_dir / sub).mkdir(parents=True, exist_ok=True)
 
     mode_fw = framework_report_mode if framework_report_mode in {"touched", "full"} else "touched"
+    locale = (report_locale or "").strip() or None
     manifest = {
         "run_id": run_id,
         "created_at": datetime.now(timezone.utc).isoformat(),
@@ -105,6 +107,10 @@ def init_run(
         "work_scope": scope,
         "environment": environment,
         "disclaimer": DISCLAIMER,
+        # Chat / user-facing locale (BCP-47 when practical). Tooling still emits en+es MD baselines;
+        # agents add compliance-report.<locale>.md for other languages.
+        "report_locale": locale,
+        "user_facing_report": None,
     }
     write_json(run_dir / "manifest.json", manifest)
     (run_dir / "scope.md").write_text(
@@ -123,6 +129,7 @@ def init_run(
             "requested_missing_modules": [],
             "optional_all": False,
             "framework_report_mode": mode_fw,
+            "report_locale": locale,
         },
     )
     write_json(run_dir / "changes" / "index.json", {"items": []})
@@ -606,6 +613,8 @@ def finalize_report(run_dir: Path) -> None:
         "framework_report_mode": fw_mode,
         "disclaimer": DISCLAIMER,
         "disclaimer_es": DISCLAIMER_ES,
+        "report_locale": manifest.get("report_locale"),
+        "user_facing_report": manifest.get("user_facing_report"),
         "findings": findings,
         "evidence_summary": [],
         "risks": [
@@ -696,7 +705,7 @@ def finalize_report(run_dir: Path) -> None:
 - [Frameworks](frameworks/)
 - [Código / inventario](code/)
 - [Plataformas](platforms/)
-- [Intake](intake/)
+- [Cuestionario inicial](intake/)
 - [Manifest](manifest.json) · [Alcance](scope.md)
 """
         return """## Run index
@@ -704,7 +713,7 @@ def finalize_report(run_dir: Path) -> None:
 - [Frameworks](frameworks/)
 - [Code / inventory](code/)
 - [Platforms](platforms/)
-- [Intake](intake/)
+- [Initial questionnaire](intake/)
 - [Manifest](manifest.json) · [Scope](scope.md)
 """
 
@@ -762,7 +771,7 @@ Estos ítems **no son gaps de producto** ({len(tooling_findings)} en total):
 {tooling_section}
 
 ## Evidencias
-- Ver carpetas `code/`, `platforms/`, `intake/` de este run.
+- Ver carpetas `code/`, `platforms/` y el cuestionario inicial (`intake/`) de este run.
 
 ## Riesgos
 {risks_lines or '- (sin riesgos registrados)'}
@@ -839,7 +848,7 @@ These items are **not product gaps** ({len(tooling_findings)} total):
 {tooling_section}
 
 ## Evidence
-- See this run's `code/`, `platforms/`, and `intake/` folders.
+- See this run's `code/`, `platforms/`, and initial questionnaire (`intake/`) folders.
 
 ## Risks
 {risks_lines or '- (no risks recorded)'}
@@ -914,6 +923,14 @@ def main() -> int:
         help="touched=only mapped checks (+ top gaps); full=entire tech_checks list",
     )
     p_init.add_argument(
+        "--report-locale",
+        default=None,
+        help=(
+            "Chat/user-facing locale (e.g. en, es, pt-BR, fr). "
+            "Stored on manifest; MD baselines from finalize remain en+es."
+        ),
+    )
+    p_init.add_argument(
         "--target",
         default=None,
         help="Audited repository root (default: cwd). Ignored when --out is set.",
@@ -948,6 +965,7 @@ def main() -> int:
             target=target,
             out=out,
             framework_report_mode=args.framework_report_mode,
+            report_locale=args.report_locale,
         )
         print(run_dir)
         return 0

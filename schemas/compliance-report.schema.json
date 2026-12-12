@@ -22,6 +22,14 @@
     "framework_report_mode": { "type": "string", "enum": ["touched", "full"] },
     "disclaimer": { "type": "string" },
     "disclaimer_es": { "type": "string" },
+    "report_locale": {
+      "type": ["string", "null"],
+      "description": "Chat/user-facing locale (BCP-47 when practical). Tooling baselines remain en+es MD."
+    },
+    "user_facing_report": {
+      "type": ["string", "null"],
+      "description": "Path to the landing MD meant for the user (e.g. compliance-report.pt-BR.md)."
+    },
     "findings": { "type": "array" },
     "evidence_summary": { "type": "array" },
     "risks": { "type": "array" },

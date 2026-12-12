@@ -1,7 +1,7 @@
 # Play: full audit run
 
 1. Create run via `python3 <engine>/scripts/write_audit_artifact.py init --target <audited-repo> ...` (or MCP `write_audit_artifact`). Default path: `<audited-repo>/privacy-audit/run-<id>/`.
-2. Execute `plays/intake.md` (mode / modules / frameworks as required by SKILL).
+2. Execute `plays/intake.md` — initial questionnaire in the chat language (mode / modules / frameworks as required by SKILL; jurisdiction labels = country/region + law).
 3. Execute **`plays/access-prep.md`** (suggest platforms → silent probe → ask only if missing → deepen with MCP/CLI after `access_ok`). Persist `access-prep.json`.
 4. Execute `plays/code-inventory.md` against the audited repo (`--root <audited-repo>`).
 5. Execute `plays/platform-collect.md` for each mapped platform with access (or `skipped_by_user`). Enrich with MCP evidence for **all** platforms (mapped or ad-hoc) via heuristic connector match — do not stop at whoami; do not invent collectors for unmapped vendors. **Gate:** each `access_ok` platform must have `mcp-deepen.json` under `platforms/<id>/` or `platforms/adhoc-<slug>/` (`deepened` | `connector_missing` | `skipped_by_user`) before report assembly — see `references/mcp-deepen.md`.

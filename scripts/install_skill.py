@@ -32,7 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_SRC = ROOT / "skills" / "global-privacy-compliance-auditor"
 SKILL_NAME = "global-privacy-compliance-auditor"
-VERSION = "0.1.0"
+VERSION = "1.0.0"
 REPO_SLUG = "alejandrorodrom/privacy-compliance-engine"
 REPO_URL = f"https://github.com/{REPO_SLUG}"
 

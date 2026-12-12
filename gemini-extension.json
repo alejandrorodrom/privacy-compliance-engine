@@ -1,6 +1,6 @@
 {
   "name": "global-privacy-compliance-auditor",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Investigate privacy compliance with jurisdictional modules and standards baselines. Collects read-only evidence and writes privacy-audit artifacts in the audited repo. Not legal advice or certification.",
   "mcpServers": {
     "privacy-compliance": {

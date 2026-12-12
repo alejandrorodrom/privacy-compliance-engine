@@ -1,6 +1,6 @@
 {
   "name": "privacy-compliance-engine",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Marketplace for the Global Privacy Compliance Auditor plugin (Codex / ChatGPT desktop).",
   "plugins": [
     {
@@ -18,7 +18,7 @@
         "composerIcon": "./assets/logo.svg"
       },
       "description": "Investigate privacy compliance with jurisdictional modules and standards baselines. Not legal advice or certification.",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "category": "Security",
       "policy": {
         "installation": "AVAILABLE",

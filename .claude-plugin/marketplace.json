@@ -9,7 +9,7 @@
       "name": "global-privacy-compliance-auditor",
       "source": "./",
       "description": "Investigate privacy compliance with jurisdictional modules and standards baselines. Not legal advice or certification.",
-      "version": "0.1.0"
+      "version": "1.0.0"
     }
   ]
 }

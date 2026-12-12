@@ -59,7 +59,7 @@ def resolve_engine_root(start: Path | None = None) -> Path:
     )
 
 
-def engine_marker_payload(version: str = "0.1.0") -> dict:
+def engine_marker_payload(version: str = "1.0.0") -> dict:
     return {
         "name": "privacy-compliance-engine",
         "version": version,

@@ -1,0 +1,76 @@
+# Create vX.Y.Z (and a GitHub Release) when main receives a version bump + CHANGELOG.
+name: Release tag
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "pyproject.toml"
+      - "CHANGELOG.md"
+      - "plugin.json"
+      - ".cursor-plugin/plugin.json"
+      - ".claude-plugin/plugin.json"
+      - ".codex-plugin/plugin.json"
+      - "gemini-extension.json"
+      - "mcp-server/package.json"
+      - "scripts/package_release.py"
+      - "scripts/install_skill.py"
+      - "scripts/detect_release_tag.py"
+      - ".github/workflows/release-tag.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-tag-main
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    name: tag-if-version-bump
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Detect release tag
+        id: detect
+        run: |
+          python3 scripts/detect_release_tag.py \
+            --require-changelog-path-change \
+            --notes-file "${RUNNER_TEMP}/release-notes.md"
+
+      - name: Create tag and GitHub Release
+        if: steps.detect.outputs.should_tag == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.detect.outputs.tag }}
+          NOTES_FILE: ${{ runner.temp }}/release-notes.md
+        run: |
+          set -euo pipefail
+          if [[ ! -s "${NOTES_FILE}" ]]; then
+            echo "error: release notes file is empty; refusing to tag without changelog section" >&2
+            exit 1
+          fi
+
+          if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+            echo "Tag ${TAG} already exists locally; skipping create."
+          else
+            # Annotated tag message = only this version's CHANGELOG section.
+            git tag -a "${TAG}" -F "${NOTES_FILE}"
+            git push origin "refs/tags/${TAG}"
+          fi
+
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            echo "GitHub Release ${TAG} already exists; skipping."
+          else
+            gh release create "${TAG}" \
+              --title "${TAG}" \
+              --notes-file "${NOTES_FILE}" \
+              --verify-tag
+          fi

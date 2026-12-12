@@ -66,12 +66,59 @@ JSON **no** tiene comentarios. No inventes claves `_comment`.
 
 ## Pull requests
 
-Usa la plantilla de PR. Comprobaciones locales antes de la revisión:
+1. Haz fork (o una rama desde `main`) y aplica tus cambios.
+2. Abre un pull request contra `main` con la plantilla de PR.
+3. Mantén el PR enfocado; mejor diffs pequeños y revisables.
+4. Ejecuta las comprobaciones locales de abajo antes de pedir revisión.
+
+Comprobaciones locales:
 
 1. `python3 -m unittest discover -s tests -v`
 2. `python3 scripts/validate_normative_catalog.py` si tocas `registry/`
 3. Build del MCP si tocas `mcp-server/`
 4. Nunca commits con **valores** secretos; los tests solo asertan nombres / patrones
+
+La mayoría de PRs **no** deben subir la versión del producto. Si el cambio es
+visible para usuarios, puedes anotar bajo `## [Unreleased]` en `CHANGELOG.md`.
+Los maintainers abren un PR de release cuando toque publicar.
+
+## Releases (versión + changelog)
+
+Publicar una versión nueva es un PR (o commit) de release deliberado hacia `main`.
+
+En ese cambio hay que actualizar **todo** esto a la vez:
+
+1. **`CHANGELOG.md`** — sección `## [X.Y.Z] — YYYY-MM-DD` solo con las notas de
+   esa versión (Keep a Changelog). Mueve ítems desde `[Unreleased]` si existen.
+2. **Versión canónica** — `pyproject.toml` → `[project].version = "X.Y.Z"`.
+3. **Mantener sincronizados** con el mismo `X.Y.Z`:
+   - `plugin.json`
+   - `.cursor-plugin/plugin.json`
+   - `.claude-plugin/plugin.json`
+   - `.codex-plugin/plugin.json`
+   - `.antigravity-plugin/plugin.json`
+   - `.devin-plugin/plugin.json`
+   - `gemini-extension.json`
+   - `mcp-server/package.json` (reconstruye `mcp-server` para que `dist/` coincida)
+   - `scripts/package_release.py` (`VERSION`)
+   - `scripts/install_skill.py` (`VERSION`)
+   - manifests de marketplace / agentes que lleven `"version"` (p. ej. `.cursor-plugin/marketplace.json`)
+
+Comprobación rápida de consistencia (el mismo helper que usa el tag automático):
+
+```bash
+python3 -c "from scripts.detect_release_tag import version_at, check_sync; v=version_at(None); print(v, check_sync(v))"
+```
+
+Cuando el release llega a `main`, el workflow **Release tag** crea el tag anotado
+`vX.Y.Z` y un GitHub Release. El mensaje del tag y las notas del release son **solo**
+la sección de esa versión en `CHANGELOG.md`. Requisitos del auto-tag:
+
+- la versión en `pyproject.toml` cambió respecto al commit anterior
+- `CHANGELOG.md` cambió en el mismo push y contiene `## [X.Y.Z]`
+- los archivos de versión listados arriba coinciden
+
+No crees tags de release a mano salvo que el workflow no pueda ejecutarse.
 
 ## Comunidad
 

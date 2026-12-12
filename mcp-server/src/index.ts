@@ -105,7 +105,7 @@ function textResult(payload: unknown, isError = false) {
 
 const server = new McpServer({
   name: "privacy-compliance-mcp",
-  version: "0.1.0",
+  version: "1.0.0",
 });
 
 server.tool(

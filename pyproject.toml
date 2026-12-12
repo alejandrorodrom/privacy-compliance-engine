@@ -1,6 +1,6 @@
 [project]
 name = "privacy-compliance-engine"
-version = "0.1.0"
+version = "1.0.0"
 description = "Portable privacy compliance audit scaffold (skill + registry + collectors). Not legal advice or certification."
 readme = "README.md"
 requires-python = ">=3.10"

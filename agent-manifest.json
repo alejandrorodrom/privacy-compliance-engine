@@ -1,6 +1,6 @@
 {
   "name": "global-privacy-compliance-auditor",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "displayName": "Global Privacy Compliance Auditor",
   "description": "Centralized, tool-bounded privacy audit agent scaffold. Investigation only — not legal advice or certification.",
   "status": "draft",

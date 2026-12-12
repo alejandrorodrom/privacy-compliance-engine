@@ -13,7 +13,7 @@ body:
     attributes:
       label: Engine / install version
       description: Tag, commit SHA, or how you installed (plugin URL / `install_skill.py`)
-      placeholder: "0.1.0 or abc1234"
+      placeholder: "1.0.0 or abc1234"
     validations:
       required: true
   - type: input

@@ -327,6 +327,9 @@ class CollectorTests(unittest.TestCase):
                 result = handlers["cloudflare-encryption-tls"](profile, True)
                 self.assertEqual(result.status, "tooling_incomplete")
                 self.assertEqual(result.evidence.get("api_token_reads"), "disabled")
+                follow = (result.evidence.get("agent_followup") or {})
+                self.assertTrue(follow.get("required"))
+                self.assertEqual(follow.get("kind"), "mcp_deepen")
             finally:
                 reset_collector_context()
             summary = collect_platform("cloudflare", out, offline=True, scan_root=ROOT)
@@ -335,6 +338,39 @@ class CollectorTests(unittest.TestCase):
             )
             access = json.loads((out / "access.json").read_text(encoding="utf-8"))
             self.assertEqual(access.get("api_token_reads"), "disabled")
+
+    def test_allow_api_token_reads_mirrors_across_flat_and_package_base(self) -> None:
+        """Regression: script-style ``base`` vs ``collectors.base`` must share the flag."""
+        import collectors.base as pkg_base
+        from collectors.base import reset_collector_context
+
+        collectors_dir = str(ROOT / "collectors")
+        if collectors_dir not in sys.path:
+            sys.path.insert(0, collectors_dir)
+        flat_base = importlib.import_module("base")
+        # Ensure we really have two module objects when both paths are used.
+        self.assertIsNot(flat_base, pkg_base)
+
+        reset_collector_context()
+        try:
+            flat_base.set_collector_context(scan_root=ROOT, allow_api_token_reads=True)
+            self.assertTrue(flat_base.api_token_reads_allowed())
+            self.assertTrue(pkg_base.api_token_reads_allowed())
+
+            profile = json.loads(
+                (ROOT / "registry" / "platforms" / "cloudflare.json").read_text(encoding="utf-8")
+            )
+            # Handler always imports collectors.base — must see the mirrored flag.
+            handlers, err = _load_handlers("cloudflare")
+            self.assertIsNone(err)
+            # Without a real token the API call fails, but status must not claim disabled.
+            result = handlers["cloudflare-encryption-tls"](profile, True)
+            self.assertNotEqual(result.evidence.get("api_token_reads"), "disabled")
+            self.assertEqual(result.evidence.get("api_token_reads"), "enabled")
+        finally:
+            reset_collector_context()
+            if hasattr(flat_base, "reset_collector_context"):
+                flat_base.reset_collector_context()
 
     def test_digitalocean_app_platform_like_skips_droplet_gaps(self) -> None:
         from collectors import digitalocean as do

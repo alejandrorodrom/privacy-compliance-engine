@@ -21,6 +21,6 @@ Prefer: **vendor official** > verified marketplace > CLI session > library.
 ## After they connect
 
 - Re-run a light probe (CLI and/or MCP).  
-- On success: deepen with the connector (not probe-only) per `plays/access-prep.md`.  
-- Persist ad-hoc row in `access-prep.json` with `mapped_id: null` if not in registry.  
+- On success: deepen with the connector (not probe-only) per `plays/access-prep.md` and `references/mcp-deepen.md` (heuristic: same gate for unmapped vendors).  
+- Persist ad-hoc row in `access-prep.json` with `mapped_id: null` if not in registry; write `platforms/adhoc-<slug>/mcp-deepen.json`.  
 - Do **not** invent a jurisdiction module or a Python collector just to proceed.

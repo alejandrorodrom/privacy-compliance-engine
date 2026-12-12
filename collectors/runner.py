@@ -64,12 +64,27 @@ def _ensure_collector_import_paths() -> None:
             sys.path.insert(0, s)
 
 
+def _handler_import_order(platform_id: str) -> list[str]:
+    """Prefer the import style that matches how this runner bound ``base``.
+
+    Script invocation (``python3 collectors/runner.py``) binds flat ``base``.
+    Package invocation binds ``collectors.base``. Loading handlers the other way
+    used to desync ``--allow-api-token-reads`` (mirrored now; order still helps).
+    """
+    package_name = f"collectors.{platform_id}"
+    flat_name = platform_id
+    # Runner module name is ``collectors.runner`` when imported as a package.
+    if __name__.startswith("collectors."):
+        return [package_name, flat_name]
+    return [flat_name, package_name]
+
+
 def _load_handlers(platform_id: str) -> tuple[dict[str, Handler], str | None]:
     """Return (handlers, import_error_note)."""
     _ensure_collector_import_paths()
     errors: list[str] = []
     mod = None
-    for name in (f"collectors.{platform_id}", platform_id):
+    for name in _handler_import_order(platform_id):
         try:
             mod = importlib.import_module(name)
             break

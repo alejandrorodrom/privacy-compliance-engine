@@ -18,7 +18,7 @@ Engineering investigation skill. **Not legal advice. Not ISO/SOC/STAR certificat
 2. Default **read-only**. Suggest remediations without write permission. In **production**, confirm **each** change before apply; otherwise suggest only. Do **not** install or copy this skill into the audit target. Skill + runtime live in the agent environment (user skill install / plugin). Scan the target with `--root` / `--target` / MCP only. Persist audit artifacts under the **audited repo** at `privacy-audit/run-<id>/`.
 3. **Never** read, echo, store, alter, or renew secret **values**. Env/secret **usage** (names, exposure) is auditable. If collectors emit `unrecognized_env_candidates` / `agent_followup`, investigate per `plays/env-usage-agent.md` and record names only. Access is user-side only. If access/CLI missing: **ask** 1=env already loaded · 2=CLI login · 3=skip; on skip record `skipped_by_user` — never silent skip into product `gap`.
 4. Do not invent jurisdiction modules. Offer GitHub suggest link + optional standards mode. Do not invent collectors for unmapped platforms — use ad-hoc MCP/CLI evidence under `platforms/adhoc-<slug>/`.
-5. Code signals ≠ processing proof. Missing evidence ≠ automatic non-compliance. Never promote `tooling_incomplete` / `needs_manual` / `not_applicable` / `not_collected` / `skipped_by_user` to product gaps. Access OK ≠ coverage — deepen via MCP/CLI (optional `--allow-api-token-reads` for inherited API tokens).
+5. Code signals ≠ processing proof. Missing evidence ≠ automatic non-compliance. Never promote `tooling_incomplete` / `needs_manual` / `not_applicable` / `not_collected` / `skipped_by_user` to product gaps. Access OK ≠ coverage — deepen via MCP/CLI (optional `--allow-api-token-reads` for inherited API tokens). **Hard gate (heuristic, any vendor):** after `access_ok` on mapped **or** ad-hoc platforms, match session MCP/plugin/CLI by vendor name or search official connectors; deepen and write `mcp-deepen.json` (or explicit `connector_missing`). Do not invent collectors for unmapped vendors. Leaving a block semi-blind while a matching connector is authenticated is an orchestration failure. See `references/mcp-deepen.md`.
 6. Persist every evaluation under `privacy-audit/run-<id>/` in the target repo. Close with **short** run-root `compliance-report.md` + full `.json` (beside `manifest.json`); P0/P1 in MD; framework depth under `frameworks/`.
 7. Progressive disclosure: `list_catalog` / catalog stubs first; `retrieve_module` / platform checks on demand.
 8. User-facing prompts: didactic, numbered, human labels; answer in the user's language. Templates: `references/user-prompts.md`.
@@ -38,10 +38,10 @@ Follow `plays/audit-run.md`. Summary:
 1. Ask evaluation mode (jurisdiction / global_standards / combined) using didactic copy.
 2. Select modules / optional frameworks (default **Ninguno** extras; warn hard on **Todos**).
 3. Run intake prompts from selected modules; allow `unknown`.
-4. **Access prep** (`plays/access-prep.md`): suggest platforms from the repo; silent read-only probe (CLI/MCP already present); ask to connect **only if missing**; same flow for unmapped vendors (search MCP/plugin/CLI). After `access_ok` on **any** platform, deepen with that connector — do not stop at whoami.
-5. Scan code per `plays/code-inventory.md` and `references/signal-categories.md` (skip derived/vendor/build noise only when owned code/spec still covers the contract).
-6. Run collectors for mapped platforms; enrich with MCP evidence; on missing access follow numbered retry/skip for every platform (including ad-hoc).
-7. **Required:** run `evaluate_obligations.py` for deterministic drafts; then enrich functional prose only. Map obligations ↔ controls ↔ evidence with `tech_check_ids` when a framework mapping exists; write findings with **functional** + **technical** layers + priority.
+4. **Access prep** (`plays/access-prep.md`): suggest platforms from the repo; silent read-only probe (CLI/MCP already present); ask to connect **only if missing**; same flow for unmapped vendors (search MCP/plugin/CLI). After `access_ok` on **any** platform, deepen with that connector — do not stop at whoami. Require `mcp-deepen.json` per platform (`deepened` / `connector_missing` / `skipped_by_user`).
+5. Scan code per `plays/code-inventory.md` and `references/signal-categories.md` (skip derived/vendor/build noise only when owned code/spec still covers the contract). Prefer `--output …/privacy_inventory.json` (underscore); evaluator also accepts `privacy-inventory.json`.
+6. Run collectors for mapped platforms; enrich with MCP evidence (`references/mcp-deepen.md`); on missing access follow numbered retry/skip for every platform (including ad-hoc).
+7. **Required:** run `evaluate_obligations.py` for deterministic drafts (`needs_manual` signal leads — re-qualify to pass/gap/fail); then enrich functional prose only. Map obligations ↔ controls ↔ evidence with `tech_check_ids` when a framework mapping exists; write findings with **functional** + **technical** layers + priority.
 8. Emit **compliance report** always at run root (`compliance-report.md` + `.json`; `.es.md` when the user is Spanish). Root MD is short (executive + P0/P1 + links). Jurisdiction `out_of_scope_reminders` at root close; framework reminders only under `frameworks/`. Prefer tech-scope obligations when the module declares that scope. For frameworks with `report_mode: point_by_point`, emit `frameworks/framework-<id>.md` (default **touched**; `full` only if manifest asks) — readiness only, never a certificate.
 
 ## Tools
@@ -59,6 +59,7 @@ Follow `plays/audit-run.md`. Summary:
 
 - `references/user-prompts.md`
 - `references/access-connectors.md`
+- `references/mcp-deepen.md`
 - `references/signal-categories.md`
 - `plays/code-inventory.md`
 - `plays/access-prep.md`

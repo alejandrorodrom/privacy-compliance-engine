@@ -54,6 +54,24 @@ def _api_depth_meta() -> dict[str, Any]:
     }
 
 
+def _mcp_followup(**extra: Any) -> dict[str, Any]:
+    """Structured follow-up so the agent must deepen via MCP (or record explicit miss)."""
+    return {
+        "agent_followup": {
+            "required": True,
+            "kind": "mcp_deepen",
+            "platform": "cloudflare",
+            "connector_hints": [
+                "plugin-cloudflare-cloudflare",
+                "cloudflare MCP (docs/search/execute/whoami)",
+            ],
+            "on_missing": "tooling_incomplete_explicit",
+            "play": "plays/platform-collect.md#mcp-deepen-gate",
+            **extra,
+        }
+    }
+
+
 def _access_review(profile: dict, access_ok: bool) -> CheckResult:
     del profile
     cid = "cloudflare-access-review"
@@ -89,6 +107,7 @@ def _encryption(profile: dict, access_ok: bool) -> CheckResult:
             "(collector stays semi-blind after whoami without API depth).",
             policy="no_env_token_reads_unless_opt_in",
             **meta,
+            **_mcp_followup(checks=["ssl", "https"]),
         )
     zones = _cf_api_get("zones?per_page=5")
     if not zones or not zones.get("success"):
@@ -133,6 +152,7 @@ def _logging(profile: dict, access_ok: bool) -> CheckResult:
             "Logpush/audit APIs not probed without --allow-api-token-reads or Cloudflare MCP.",
             policy="no_env_token_reads_unless_opt_in",
             **meta,
+            **_mcp_followup(checks=["logpush", "audit"]),
         )
     # Account-level logpush jobs require account id; best-effort first account.
     acct = _cf_api_get("accounts?per_page=1")
@@ -172,6 +192,7 @@ def _waf(profile: dict, access_ok: bool) -> CheckResult:
             "WAF/Access posture needs MCP or --allow-api-token-reads (not whoami alone).",
             policy="no_env_token_reads_unless_opt_in",
             **meta,
+            **_mcp_followup(checks=["waf", "access"]),
         )
     zones = _cf_api_get("zones?per_page=3")
     result = (zones or {}).get("result") if isinstance(zones, dict) else None
@@ -234,6 +255,7 @@ def _residency(profile: dict, access_ok: bool) -> CheckResult:
             "Zone/residency listing needs MCP or --allow-api-token-reads.",
             policy="no_env_token_reads_unless_opt_in",
             **meta,
+            **_mcp_followup(checks=["zones", "residency"]),
         )
     zones = _cf_api_get("zones?per_page=20")
     result = (zones or {}).get("result") if isinstance(zones, dict) else None
@@ -263,6 +285,7 @@ def _bot(profile: dict, access_ok: bool) -> CheckResult:
             "Bot Fight Mode / Turnstile need MCP or --allow-api-token-reads / dashboard.",
             policy="no_env_token_reads_unless_opt_in",
             **meta,
+            **_mcp_followup(checks=["bot_fight", "turnstile", "security_level"]),
         )
     zones = _cf_api_get("zones?per_page=3")
     result = (zones or {}).get("result") if isinstance(zones, dict) else None

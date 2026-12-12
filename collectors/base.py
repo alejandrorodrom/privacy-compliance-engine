@@ -22,6 +22,9 @@ _OFFLINE: bool = False
 _INVENTORY_PATH: Path | None = None
 _SCAN_ROOT: Path | None = None
 _ALLOW_API_TOKEN_READS: bool = False
+# When runner is imported as a script (`from base import …`) and handlers as
+# `collectors.<platform>`, Python loads two module objects. Mirror keeps flags aligned.
+_MIRRORING_CONTEXT: bool = False
 
 # CLIs commonly installed under node_modules/.bin in JS monorepos.
 _LOCAL_BIN_NAMES = frozenset({"wrangler", "vercel", "firebase", "supabase"})
@@ -59,6 +62,48 @@ class CmdResult:
     note: str = ""
 
 
+def _apply_mirrored_context(
+    *,
+    offline: bool,
+    inventory_path: Path | None,
+    scan_root: Path | None,
+    allow_api_token_reads: bool,
+) -> None:
+    """Apply session flags locally without mirroring (used by sibling sync)."""
+    global _OFFLINE, _INVENTORY_PATH, _SCAN_ROOT, _ALLOW_API_TOKEN_READS
+    _OFFLINE = bool(offline)
+    _ALLOW_API_TOKEN_READS = bool(allow_api_token_reads)
+    _INVENTORY_PATH = inventory_path
+    _SCAN_ROOT = scan_root
+
+
+def _mirror_context_to_siblings() -> None:
+    """Keep flat ``base`` and package ``collectors.base`` session flags identical."""
+    global _MIRRORING_CONTEXT
+    if _MIRRORING_CONTEXT:
+        return
+    import sys
+
+    state = {
+        "offline": _OFFLINE,
+        "inventory_path": _INVENTORY_PATH,
+        "scan_root": _SCAN_ROOT,
+        "allow_api_token_reads": _ALLOW_API_TOKEN_READS,
+    }
+    this = sys.modules.get(__name__)
+    _MIRRORING_CONTEXT = True
+    try:
+        for mod_name in ("base", "collectors.base"):
+            mod = sys.modules.get(mod_name)
+            if mod is None or mod is this:
+                continue
+            apply = getattr(mod, "_apply_mirrored_context", None)
+            if callable(apply):
+                apply(**state)
+    finally:
+        _MIRRORING_CONTEXT = False
+
+
 def set_collector_context(
     *,
     offline: bool = False,
@@ -67,25 +112,33 @@ def set_collector_context(
     allow_api_token_reads: bool = False,
 ) -> None:
     """Configure collector session without reading the process environment."""
-    global _OFFLINE, _INVENTORY_PATH, _SCAN_ROOT, _ALLOW_API_TOKEN_READS
-    _OFFLINE = bool(offline)
-    _ALLOW_API_TOKEN_READS = bool(allow_api_token_reads)
+    inv: Path | None
     if inventory_path is None or inventory_path == "":
-        _INVENTORY_PATH = None
+        inv = None
     else:
-        _INVENTORY_PATH = Path(inventory_path)
+        inv = Path(inventory_path)
+    root: Path | None
     if scan_root is None or scan_root == "":
-        _SCAN_ROOT = Path.cwd()
+        root = Path.cwd()
     else:
-        _SCAN_ROOT = Path(scan_root)
+        root = Path(scan_root)
+    _apply_mirrored_context(
+        offline=bool(offline),
+        inventory_path=inv,
+        scan_root=root,
+        allow_api_token_reads=bool(allow_api_token_reads),
+    )
+    _mirror_context_to_siblings()
 
 
 def reset_collector_context() -> None:
-    global _OFFLINE, _INVENTORY_PATH, _SCAN_ROOT, _ALLOW_API_TOKEN_READS
-    _OFFLINE = False
-    _INVENTORY_PATH = None
-    _SCAN_ROOT = None
-    _ALLOW_API_TOKEN_READS = False
+    _apply_mirrored_context(
+        offline=False,
+        inventory_path=None,
+        scan_root=None,
+        allow_api_token_reads=False,
+    )
+    _mirror_context_to_siblings()
 
 
 def collector_offline() -> bool:

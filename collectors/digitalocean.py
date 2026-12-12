@@ -17,6 +17,23 @@ from .base import (
 )
 
 
+def _mcp_followup(**extra: Any) -> dict[str, Any]:
+    return {
+        "agent_followup": {
+            "required": True,
+            "kind": "mcp_deepen",
+            "platform": "digitalocean",
+            "connector_hints": [
+                "plugin-digitalocean-digitalocean",
+                "DigitalOcean MCP (find_tools/invoke_tool)",
+            ],
+            "on_missing": "tooling_incomplete_explicit",
+            "play": "plays/platform-collect.md#mcp-deepen-gate",
+            **extra,
+        }
+    }
+
+
 def _json(cmd: str) -> Any:
     res = run_cmd(cmd)
     if not res.ok:
@@ -253,6 +270,7 @@ def _backup(profile: dict, access_ok: bool) -> CheckResult:
                 "No droplets; confirm managed database backup windows in DO control panel "
                 "(droplet backup check not applicable).",
                 **info,
+                **_mcp_followup(checks=["databases_backups"]),
             )
         return not_applicable(
             cid,

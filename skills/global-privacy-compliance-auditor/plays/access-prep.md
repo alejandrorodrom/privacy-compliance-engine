@@ -37,12 +37,14 @@ Persist results under the run: `access-prep.json` (and optional `platforms/adhoc
 5. **Re-probe after user says ready**
    - Same silent checks as step 3. Fail → retry/skip again. Never silent-continue into product `gap`.
 
-6. **Depth after access_ok (universal — every platform)**
+6. **Depth after access_ok (universal — every platform) — hard gate**
    - Access probe is the **door**, not the ceiling.
    - For **every** platform with `access_ok` (mapped or ad-hoc), use the connected MCP and/or session CLI to gather evidence for relevant checks (TLS, logging, surfaces, residency, IAM posture, etc.).
-   - Do **not** leave checks as `needs_manual` solely because the thin Python collector only ran `whoami`.
+   - Do **not** leave checks as `needs_manual` / `tooling_incomplete` solely because the thin Python collector only ran `whoami`.
+   - **Heuristic match** (mapped or unmapped): if any MCP/plugin/CLI in session matches the vendor (name/product/endpoint), deepen **now** per `references/mcp-deepen.md` and write `platforms/<id>/mcp-deepen.json` or `platforms/adhoc-<slug>/mcp-deepen.json`. Skipping while authenticated is an orchestration failure — not “collector did its best”.
+   - **No match after session + official search:** write `mcp-deepen.json` with `status: connector_missing` and what you searched. Still not a product `gap`. Never invent a collector just because the vendor is missing from the registry.
    - Prefer MCP deepen. Optional collector flag `--allow-api-token-reads` lets child CLIs inherit API tokens (Python never reads values) when the user already has them in env.
-   - Use `tooling_incomplete` when the engine/collector cannot deepen; `needs_manual` when a human dashboard review is truly required; `not_applicable` when stack heuristics say the control does not fit.
+   - Use `tooling_incomplete` when the engine/collector cannot deepen **and** MCP is unavailable/refused; `needs_manual` when a human dashboard review is truly required; `not_applicable` when stack heuristics say the control does not fit.
    - Write evidence under `platforms/<id>/` or `platforms/adhoc-<slug>/` (redacted). Then run engine collectors where a handler exists.
 
 7. **Hand off**

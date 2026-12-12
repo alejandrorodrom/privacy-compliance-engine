@@ -57,6 +57,7 @@ def _load_inventory(run_dir: Path, inventory_path: Path | None) -> dict[str, Any
         return json.loads(inventory_path.read_text(encoding="utf-8"))
     candidates = [
         run_dir / "code" / "privacy_inventory.json",
+        run_dir / "code" / "privacy-inventory.json",  # hyphenated alias (MCP / older runs)
         run_dir / "code" / "inventory.json",
         run_dir / "code" / "signals.json",
     ]
@@ -66,8 +67,36 @@ def _load_inventory(run_dir: Path, inventory_path: Path | None) -> dict[str, Any
     return {}
 
 
+def _normalize_category_entry(value: Any) -> dict[str, Any]:
+    """Accept both ``{count, top_paths}`` objects and legacy integer counts."""
+    if isinstance(value, dict):
+        count = value.get("count")
+        if count is None and isinstance(value.get("top_paths"), list):
+            count = len(value["top_paths"])
+        top_paths = value.get("top_paths") or []
+        if not isinstance(top_paths, list):
+            top_paths = []
+        return {
+            "count": int(count or 0),
+            "unique_paths": int(value.get("unique_paths") or 0),
+            "top_paths": top_paths,
+        }
+    if isinstance(value, bool):
+        return {"count": int(value), "unique_paths": 0, "top_paths": []}
+    if isinstance(value, (int, float)):
+        return {"count": int(value), "unique_paths": 0, "top_paths": []}
+    return {"count": 0, "unique_paths": 0, "top_paths": []}
+
+
+def _by_category(inventory: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    raw = inventory.get("by_category") or {}
+    if not isinstance(raw, dict):
+        return {}
+    return {str(k): _normalize_category_entry(v) for k, v in raw.items()}
+
+
 def _categories_present(inventory: dict[str, Any]) -> set[str]:
-    by_cat = inventory.get("by_category") or {}
+    by_cat = _by_category(inventory)
     if by_cat:
         return {k for k, v in by_cat.items() if (v.get("count") or 0) > 0}
     cats = {s.get("category") for s in inventory.get("signals") or [] if s.get("category")}
@@ -75,9 +104,15 @@ def _categories_present(inventory: dict[str, Any]) -> set[str]:
 
 
 def _evidence_for_category(inventory: dict[str, Any], category: str, limit: int = 3) -> list[str]:
-    by_cat = inventory.get("by_category") or {}
+    by_cat = _by_category(inventory)
     if category in by_cat:
-        return [p["path"] for p in (by_cat[category].get("top_paths") or [])[:limit]]
+        paths: list[str] = []
+        for item in (by_cat[category].get("top_paths") or [])[:limit]:
+            if isinstance(item, dict) and item.get("path"):
+                paths.append(str(item["path"]))
+            elif isinstance(item, str):
+                paths.append(item)
+        return paths
     refs: list[str] = []
     for sig in inventory.get("signals") or []:
         if sig.get("category") == category:
@@ -135,6 +170,8 @@ def _match_categories(obl: dict[str, Any], categories: set[str]) -> list[str]:
 def _priority_for(status: str, categories: list[str]) -> str:
     if status == "fail":
         return "P0"
+    if status in {"gap", "needs_manual"} and ("auth" in categories or "pii_field" in categories):
+        return "P1"
     if "auth" in categories or "pii_field" in categories:
         return "P1"
     return "P2"
@@ -183,7 +220,8 @@ def evaluate_run(
                 evid = []
                 for cat in matched:
                     evid.extend(_evidence_for_category(inventory, cat))
-                status = "gap"  # signal is a lead, not proof of control
+                # Signal leads are investigation drafts — never inflate product gap/fail counts.
+                status = "needs_manual"
                 priority = _priority_for(status, matched)
                 functional = {
                     "implication": (
@@ -194,23 +232,21 @@ def evaluate_run(
                         "Unreviewed signal categories can hide retention, access, or transfer risks for users."
                     ),
                     "risk": "Residual uncertainty until evidence of the control is confirmed.",
-                    "decision": "Review the cited paths and document the control, or accept a product gap.",
+                    "decision": (
+                        "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths "
+                        "and platform evidence — do not treat this draft as a product gap."
+                    ),
                 }
-                summary = f"Inventory signals ({', '.join(matched)}) map to obligation `{oid}` — investigate."
+                summary = (
+                    f"Inventory signals ({', '.join(matched)}) map to obligation `{oid}` — "
+                    "needs_manual review (not a product gap yet)."
+                )
             else:
-                status = "not_evaluated"
-                priority = "P2"
-                evid = []
-                functional = {
-                    "implication": "No inventory category matched this tech-scope obligation automatically.",
-                    "why_it_matters": "Absence of a code signal is not proof of compliance or non-processing.",
-                    "risk": "Unknown until manually reviewed or platform evidence is collected.",
-                    "decision": "Leave for analyst review or map platform collector evidence.",
-                }
-                summary = f"No automatic signal match for obligation `{oid}`."
+                # No automatic match: skip entirely (do not write a fake gap).
+                continue
             finding = {
                 "id": f"finding-auto-{mid}-{oid}".replace("/", "-")[:120],
-                "status": status if status != "not_evaluated" else "gap",
+                "status": status,
                 "priority": priority,
                 "title": title[:200],
                 "summary": summary,
@@ -228,16 +264,10 @@ def evaluate_run(
                 "tech_check_ids": tech_check_ids,
                 "control_ids": control_ids,
                 "evidence_refs": evid[:6],
-                "evidence_status": "signal_found" if matched else "not_collected",
+                "evidence_status": "signal_found",
                 "source": "evaluate_obligations",
+                "draft_kind": "signal_lead",
             }
-            # Keep not_evaluated drafts out of product gap inflation when no signal matched.
-            if not matched:
-                finding["status"] = "not_applicable"
-                finding["summary"] = (
-                    f"No automatic signal match for obligation `{oid}` (draft skipped for product gap counts)."
-                )
-                continue
             drafts.append(finding)
 
     findings_dir = run_dir / "findings"

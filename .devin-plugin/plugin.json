@@ -1,0 +1,16 @@
+{
+  "name": "global-privacy-compliance-auditor",
+  "version": "0.1.0",
+  "description": "Investigate privacy compliance with jurisdictional modules and standards baselines. Collects read-only evidence and writes privacy-audit artifacts in the audited repo. Not legal advice or certification.",
+  "author": {
+    "name": "Alejandro Rodriguez Romero",
+    "email": "support@rodriguezrom.com",
+    "url": "https://rodriguezrom.com"
+  },
+  "homepage": "https://rodriguezrom.com/plugins/privacy-compliance-engine",
+  "repository": "https://github.com/alejandrorodrom/privacy-compliance-engine",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://rodriguezrom.com/plugins/privacy-compliance-engine/privacy",
+  "termsOfServiceUrl": "https://rodriguezrom.com/plugins/privacy-compliance-engine/terms",
+  "supportUrl": "https://rodriguezrom.com/plugins/privacy-compliance-engine/support"
+}

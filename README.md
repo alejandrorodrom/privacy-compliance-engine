@@ -10,7 +10,7 @@ One skill + data modules (laws, standards, platforms). Install into your coding 
 
 > **Not legal advice. Not ISO / SOC / STAR certification.** Binding law modules outrank frameworks; platform checks are a plus, never a substitute for either.
 
-Español: [`README.es.md`](README.es.md)
+Product page: [rodriguezrom.com/plugins/privacy-compliance-engine](https://rodriguezrom.com/plugins/privacy-compliance-engine) · Español: [`README.es.md`](README.es.md)
 
 ## Table of contents
 
@@ -78,10 +78,12 @@ python3 scripts/install_skill.py --help
 | **VS Code + Copilot** | Command Palette → *Chat: Install Plugin from Source* → `https://github.com/alejandrorodrom/privacy-compliance-engine` |
 | **Claude Code** | `/plugin install alejandrorodrom/privacy-compliance-engine` |
 | **Codex** | `codex plugin marketplace add alejandrorodrom/privacy-compliance-engine` then `codex plugin add global-privacy-compliance-auditor@privacy-compliance-engine` |
-| **Devin / Windsurf** | Customize → Plugins → *Add plugin* → *From repository* → `alejandrorodrom/privacy-compliance-engine` |
-| **Gemini CLI** | `python3 scripts/install_skill.py --agent gemini` (preferred; ships engine runtime) |
+| **Devin / Windsurf** | Customize → Plugins → *Add plugin* → *From repository* → `alejandrorodrom/privacy-compliance-engine` (ships `.devin-plugin/plugin.json`) · Windsurf also via `--agent windsurf` |
+| **Gemini CLI** | Preferred: `python3 scripts/install_skill.py --agent gemini` (ships `engine/` runtime). Also: `gemini extensions install https://github.com/alejandrorodrom/privacy-compliance-engine` (`gemini-extension.json`) |
 | **OpenCode** | `python3 scripts/install_skill.py --agent opencode` |
 | **Antigravity** | `agy plugin install https://github.com/alejandrorodrom/privacy-compliance-engine` or `--agent antigravity` |
+
+Install today is from **GitHub / this repo** (or `install_skill.py`). Curated agent-store listings are not published yet — see [`docs/local-marketplace.md`](docs/local-marketplace.md).
 
 Adapters: [`adapters/cursor/`](adapters/cursor/), [`adapters/claude-code/`](adapters/claude-code/), [`adapters/codex/`](adapters/codex/), [`adapters/vscode-copilot/`](adapters/vscode-copilot/), [`adapters/windsurf/`](adapters/windsurf/), [`adapters/gemini/`](adapters/gemini/), [`adapters/opencode/`](adapters/opencode/), [`adapters/antigravity/`](adapters/antigravity/).
 

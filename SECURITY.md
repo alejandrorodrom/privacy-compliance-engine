@@ -14,7 +14,7 @@ Please **do not** open a public GitHub issue for security vulnerabilities.
 Prefer one of:
 
 1. [GitHub Security Advisories](https://github.com/alejandrorodrom/privacy-compliance-engine/security/advisories/new) (private report) — preferred, or
-2. Contact the maintainer via [GitHub profile](https://github.com/alejandrorodrom) if advisories are unavailable.
+2. Email [support@rodriguezrom.com](mailto:support@rodriguezrom.com) if advisories are unavailable.
 
 Include:
 

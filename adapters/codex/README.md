@@ -19,8 +19,10 @@ python3 scripts/install_skill.py --agent codex --update
 
 → `~/.agents/skills/…` and `~/.codex/skills/…` + `engine/` runtime.
 
-Manifests: `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`.
+Manifests: `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`. Listing fields keep `displayName` / `shortDescription` ≤ 30 characters; screenshots live under `assets/screenshots/`.
 
 MCP: `install_skill.py --agent codex` installs `engine/mcp-server` + `mcp.registration.json` and merges into `~/.codex/mcp.json` when that file is used. Skill Python scripts remain the fallback.
+
+**OpenAI Plugin Directory** (ChatGPT / Codex curated store) is a separate process: developer identity verification, ZIP upload, and — for local stdio MCP — partner allowlist or a skills-only package. GitHub marketplace install above does not require that.
 
 Investigation aid only.

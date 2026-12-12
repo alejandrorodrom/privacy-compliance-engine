@@ -6,7 +6,7 @@ Install the **Global Privacy Compliance Auditor** skill/plugin in Devin / Windsu
 
 In Devin Desktop / Devin Local: **Customize → Plugins → Add plugin → From repository** → `alejandrorodrom/privacy-compliance-engine` (personal/user scope).
 
-Optional CLI: `devin plugins install` (see Devin docs). Prefer global/personal scope so audited apps stay clean.
+This repo ships `.devin-plugin/plugin.json` (Devin plugin manifest). Optional CLI: `devin plugins install` (see Devin docs). Prefer global/personal scope so audited apps stay clean.
 
 Artifacts: `<app>/privacy-audit/run-<id>/`.
 

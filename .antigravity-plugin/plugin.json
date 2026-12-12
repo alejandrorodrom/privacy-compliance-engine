@@ -1,4 +1,5 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "global-privacy-compliance-auditor",
   "displayName": "Global Privacy Compliance Auditor",
   "version": "0.1.0",
@@ -20,10 +21,14 @@
     "ccpa"
   ],
   "author": {
-    "name": "alejandrorodrom",
-    "url": "https://github.com/alejandrorodrom"
+    "name": "Alejandro Rodriguez Romero",
+    "email": "support@rodriguezrom.com",
+    "url": "https://rodriguezrom.com"
   },
-  "homepage": "https://github.com/alejandrorodrom/privacy-compliance-engine",
+  "homepage": "https://rodriguezrom.com/plugins/privacy-compliance-engine",
   "repository": "https://github.com/alejandrorodrom/privacy-compliance-engine",
-  "license": "SEE LICENSE IN REPOSITORY"
+  "license": "MIT",
+  "privacyPolicyUrl": "https://rodriguezrom.com/plugins/privacy-compliance-engine/privacy",
+  "termsOfServiceUrl": "https://rodriguezrom.com/plugins/privacy-compliance-engine/terms",
+  "supportUrl": "https://rodriguezrom.com/plugins/privacy-compliance-engine/support"
 }

@@ -2,7 +2,7 @@
 
 Install the **Global Privacy Compliance Auditor** skill (+ engine runtime) for Gemini CLI.
 
-## Happy path — one command
+## Happy path — one command (recommended)
 
 ```bash
 python3 scripts/install_skill.py --agent gemini
@@ -14,16 +14,24 @@ python3 scripts/install_skill.py --agent gemini
 
 Then open the **app** repo and ask for the privacy audit. Artifacts: `privacy-audit/run-<id>/`.
 
-## Optional native (skill only)
+## Native extension (gallery / whole repo)
 
-Gemini’s own installer copies the `SKILL.md` folder but **not** our engine runtime:
+Root `gemini-extension.json` enables:
+
+```bash
+gemini extensions install https://github.com/alejandrorodrom/privacy-compliance-engine
+```
+
+That path loads skills under `skills/` and the bundled `privacy-compliance` MCP (`${extensionPath}`). For gallery indexing, add the GitHub topic `gemini-cli-extension` on the public repo (About). Prefer `install_skill.py` when you want the mirrored `engine/` layout beside the skill.
+
+## Optional — skill folder only
+
+Gemini’s skill installer copies the `SKILL.md` folder but **not** our engine runtime:
 
 ```bash
 gemini skills install https://github.com/alejandrorodrom/privacy-compliance-engine \
   --path skills/global-privacy-compliance-auditor
 ```
-
-Prefer `install_skill.py` so collectors/registry/MCP ship under `engine/`.
 
 ## MCP
 

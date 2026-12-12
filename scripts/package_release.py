@@ -116,6 +116,9 @@ def package_plugin() -> Path:
     pairs: list[tuple[Path, str]] = []
     for rel in (
         "plugin.json",
+        "gemini-extension.json",
+        "mcp.json",
+        ".mcp.json",
         ".cursor-plugin/plugin.json",
         ".cursor-plugin/marketplace.json",
         ".codex-plugin/plugin.json",
@@ -123,6 +126,12 @@ def package_plugin() -> Path:
         ".claude-plugin/marketplace.json",
         ".github/plugin/marketplace.json",
         ".agents/plugins/marketplace.json",
+        ".antigravity-plugin/plugin.json",
+        ".devin-plugin/plugin.json",
+        "assets/logo.svg",
+        "assets/logo.png",
+        "assets/screenshots/questionnaire.png",
+        "assets/screenshots/compliance-report.png",
     ):
         src = ROOT / rel
         if src.is_file():

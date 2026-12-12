@@ -12,6 +12,12 @@ agy plugin install ./privacy-compliance-engine
 
 This repo ships `.antigravity-plugin/plugin.json` so Antigravity can treat it as a plugin.
 
+Before a Marketplace partner submit, validate locally:
+
+```bash
+agy plugin validate --strict .
+```
+
 ## Alternative — one command
 
 ```bash

@@ -3,12 +3,13 @@
   "version": "0.1.0",
   "description": "Investigate privacy compliance with jurisdictional modules and standards baselines. Collects read-only evidence and writes privacy-audit artifacts in the audited repo. Not legal advice or certification.",
   "author": {
-    "name": "alejandrorodrom",
-    "url": "https://github.com/alejandrorodrom/privacy-compliance-engine"
+    "name": "Alejandro Rodriguez Romero",
+    "email": "support@rodriguezrom.com",
+    "url": "https://rodriguezrom.com"
   },
-  "homepage": "https://github.com/alejandrorodrom/privacy-compliance-engine",
+  "homepage": "https://rodriguezrom.com/plugins/privacy-compliance-engine",
   "repository": "https://github.com/alejandrorodrom/privacy-compliance-engine",
-  "license": "SEE LICENSE IN REPOSITORY",
+  "license": "MIT",
   "keywords": [
     "privacy",
     "compliance",
@@ -20,16 +21,16 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Global Privacy Compliance Auditor",
-    "shortDescription": "Privacy compliance investigation skill",
+    "displayName": "Privacy Compliance Auditor",
+    "shortDescription": "Repo privacy audit skill",
     "longDescription": "Investigate privacy compliance for a repository and declared platforms using jurisdictional modules and/or international standards (ISO 27701/27001, NIST Privacy Framework, OWASP ASVS). Read-only evidence collection; artifacts under privacy-audit/run-<id>/. Not a legal opinion or certification.",
-    "developerName": "alejandrorodrom",
+    "developerName": "Alejandro Rodriguez Romero",
     "category": "Security",
     "capabilities": [
       "Interactive",
       "Read"
     ],
-    "websiteURL": "https://github.com/alejandrorodrom/privacy-compliance-engine",
+    "websiteURL": "https://rodriguezrom.com/plugins/privacy-compliance-engine",
     "defaultPrompt": [
       "Run a privacy compliance investigation on this repository",
       "Evaluate GDPR / LGPD obligations against collected evidence",
@@ -38,6 +39,12 @@
     "brandColor": "#0F766E",
     "composerIcon": "./assets/logo.svg",
     "logo": "./assets/logo.svg",
-    "screenshots": []
-  }
+    "screenshots": [
+      "./assets/screenshots/questionnaire.png",
+      "./assets/screenshots/compliance-report.png"
+    ]
+  },
+  "privacyPolicyUrl": "https://rodriguezrom.com/plugins/privacy-compliance-engine/privacy",
+  "termsOfServiceUrl": "https://rodriguezrom.com/plugins/privacy-compliance-engine/terms",
+  "supportUrl": "https://rodriguezrom.com/plugins/privacy-compliance-engine/support"
 }

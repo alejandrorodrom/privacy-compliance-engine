@@ -10,9 +10,9 @@
         "path": "./"
       },
       "interface": {
-        "displayName": "Global Privacy Compliance Auditor",
-        "shortDescription": "Privacy compliance investigation skill",
-        "developerName": "alejandrorodrom",
+        "displayName": "Privacy Compliance Auditor",
+        "shortDescription": "Repo privacy audit skill",
+        "developerName": "Alejandro Rodriguez Romero",
         "brandColor": "#0F766E",
         "logo": "./assets/logo.svg",
         "composerIcon": "./assets/logo.svg"

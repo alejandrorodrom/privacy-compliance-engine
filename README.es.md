@@ -10,7 +10,7 @@ Un skill + módulos de datos (leyes, estándares, plataformas). Instálalo en tu
 
 > **No es asesoría legal. No es certificación ISO / SOC / STAR.** Los módulos de ley vinculante tienen prioridad sobre los frameworks; los checks de plataforma son un plus, nunca un sustituto.
 
-English: [`README.md`](README.md)
+Página del producto: [rodriguezrom.com/plugins/privacy-compliance-engine](https://rodriguezrom.com/plugins/privacy-compliance-engine) · English: [`README.md`](README.md)
 
 ## Tabla de contenidos
 
@@ -78,10 +78,12 @@ python3 scripts/install_skill.py --help
 | **VS Code + Copilot** | Command Palette → *Chat: Install Plugin from Source* → `https://github.com/alejandrorodrom/privacy-compliance-engine` |
 | **Claude Code** | `/plugin install alejandrorodrom/privacy-compliance-engine` |
 | **Codex** | `codex plugin marketplace add alejandrorodrom/privacy-compliance-engine` y luego `codex plugin add global-privacy-compliance-auditor@privacy-compliance-engine` |
-| **Devin / Windsurf** | Customize → Plugins → *Add plugin* → *From repository* → `alejandrorodrom/privacy-compliance-engine` |
-| **Gemini CLI** | `python3 scripts/install_skill.py --agent gemini` (preferido; incluye runtime) |
+| **Devin / Windsurf** | Customize → Plugins → *Add plugin* → *From repository* → `alejandrorodrom/privacy-compliance-engine` (incluye `.devin-plugin/plugin.json`) · Windsurf también con `--agent windsurf` |
+| **Gemini CLI** | Preferido: `python3 scripts/install_skill.py --agent gemini` (incluye runtime `engine/`). También: `gemini extensions install https://github.com/alejandrorodrom/privacy-compliance-engine` (`gemini-extension.json`) |
 | **OpenCode** | `python3 scripts/install_skill.py --agent opencode` |
 | **Antigravity** | `agy plugin install https://github.com/alejandrorodrom/privacy-compliance-engine` o `--agent antigravity` |
+
+Hoy la instalación es desde **GitHub / este repo** (o `install_skill.py`). Los listings en tiendas curadas de agentes **aún no están publicados** — ver [`docs/local-marketplace.md`](docs/local-marketplace.md).
 
 Adapters: [`adapters/cursor/`](adapters/cursor/), [`adapters/claude-code/`](adapters/claude-code/), [`adapters/codex/`](adapters/codex/), [`adapters/vscode-copilot/`](adapters/vscode-copilot/), [`adapters/windsurf/`](adapters/windsurf/), [`adapters/gemini/`](adapters/gemini/), [`adapters/opencode/`](adapters/opencode/), [`adapters/antigravity/`](adapters/antigravity/).
 

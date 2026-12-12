@@ -15,7 +15,7 @@ parchean; actualiza.
 Prefiere una de estas opciones:
 
 1. [GitHub Security Advisories](https://github.com/alejandrorodrom/privacy-compliance-engine/security/advisories/new) (reporte privado) — preferido, o
-2. Contactar al mantenedor vía el [perfil de GitHub](https://github.com/alejandrorodrom) si los advisories no están disponibles.
+2. Escribir a [support@rodriguezrom.com](mailto:support@rodriguezrom.com) si los advisories no están disponibles.
 
 Incluye:
 

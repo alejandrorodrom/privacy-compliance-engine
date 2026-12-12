@@ -23,6 +23,7 @@ class ManifestTests(unittest.TestCase):
             "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
         )
         self.assertEqual(payload.get("name"), "global-privacy-compliance-auditor")
+        self.assertEqual(payload.get("license"), "MIT")
 
     def test_client_marketplaces_exist(self) -> None:
         paths = [
@@ -33,13 +34,65 @@ class ManifestTests(unittest.TestCase):
             ROOT / ".cursor-plugin" / "marketplace.json",
             ROOT / ".cursor-plugin" / "plugin.json",
             ROOT / ".antigravity-plugin" / "plugin.json",
+            ROOT / ".devin-plugin" / "plugin.json",
             ROOT / ".agents" / "plugins" / "marketplace.json",
+            ROOT / "gemini-extension.json",
         ]
         for path in paths:
             with self.subTest(path=str(path.relative_to(ROOT))):
                 self.assertTrue(path.is_file(), f"missing {path}")
                 payload = json.loads(path.read_text(encoding="utf-8"))
                 self.assertTrue(payload.get("name") or payload.get("plugins") is not None)
+
+    def test_spdx_license_mit_on_plugin_manifests(self) -> None:
+        paths = [
+            ROOT / "plugin.json",
+            ROOT / ".cursor-plugin" / "plugin.json",
+            ROOT / ".claude-plugin" / "plugin.json",
+            ROOT / ".codex-plugin" / "plugin.json",
+            ROOT / ".antigravity-plugin" / "plugin.json",
+            ROOT / ".devin-plugin" / "plugin.json",
+        ]
+        for path in paths:
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                payload = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(payload.get("license"), "MIT")
+
+    def test_codex_listing_limits_and_screenshots(self) -> None:
+        codex = json.loads(
+            (ROOT / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8")
+        )
+        iface = codex["interface"]
+        self.assertLessEqual(len(iface["displayName"]), 30)
+        self.assertLessEqual(len(iface["shortDescription"]), 30)
+        shots = iface.get("screenshots") or []
+        self.assertGreaterEqual(len(shots), 2)
+        for rel in shots:
+            path = ROOT / rel.lstrip("./")
+            self.assertTrue(path.is_file(), f"missing screenshot {rel}")
+        agents = json.loads(
+            (ROOT / ".agents" / "plugins" / "marketplace.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        entry_iface = agents["plugins"][0]["interface"]
+        self.assertLessEqual(len(entry_iface["displayName"]), 30)
+        self.assertLessEqual(len(entry_iface["shortDescription"]), 30)
+
+    def test_antigravity_and_gemini_manifests(self) -> None:
+        anti = json.loads(
+            (ROOT / ".antigravity-plugin" / "plugin.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            anti.get("$schema"),
+            "https://antigravity.google/schemas/v1/plugin.json",
+        )
+        gemini = json.loads((ROOT / "gemini-extension.json").read_text(encoding="utf-8"))
+        server = gemini["mcpServers"]["privacy-compliance"]
+        self.assertIn("${extensionPath}", server["args"][0])
+        self.assertEqual(
+            server["env"]["PRIVACY_ENGINE_ROOT"], "${extensionPath}"
+        )
 
     def test_mcp_plugin_manifests(self) -> None:
         mcp = json.loads((ROOT / "mcp.json").read_text(encoding="utf-8"))
@@ -667,6 +720,12 @@ class InstallAndPackageTests(unittest.TestCase):
         with zipfile.ZipFile(plugin_zip) as zf:
             names = zf.namelist()
             self.assertIn("plugin.json", names)
+            self.assertIn("gemini-extension.json", names)
+            self.assertIn("mcp.json", names)
+            self.assertIn(".mcp.json", names)
+            self.assertIn(".devin-plugin/plugin.json", names)
+            self.assertIn(".antigravity-plugin/plugin.json", names)
+            self.assertIn("assets/screenshots/questionnaire.png", names)
             self.assertTrue(any(n.endswith("marketplace.json") for n in names))
             self.assertTrue(any("registry/catalog.json" in n for n in names))
 

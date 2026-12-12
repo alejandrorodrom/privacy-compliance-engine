@@ -12,11 +12,19 @@
     "iso27701",
     "ccpa"
   ],
-  "license": "SEE LICENSE IN REPOSITORY",
+  "license": "MIT",
   "repository": "https://github.com/alejandrorodrom/privacy-compliance-engine",
-  "homepage": "https://github.com/alejandrorodrom/privacy-compliance-engine",
+  "homepage": "https://rodriguezrom.com/plugins/privacy-compliance-engine",
   "author": {
-    "name": "alejandrorodrom",
-    "url": "https://github.com/alejandrorodrom"
+    "name": "Alejandro Rodriguez Romero",
+    "email": "support@rodriguezrom.com",
+    "url": "https://rodriguezrom.com"
+  },
+  "extensions": {
+    "com.rodriguezrom.publisher": {
+      "privacyPolicyUrl": "https://rodriguezrom.com/plugins/privacy-compliance-engine/privacy",
+      "termsOfServiceUrl": "https://rodriguezrom.com/plugins/privacy-compliance-engine/terms",
+      "supportUrl": "https://rodriguezrom.com/plugins/privacy-compliance-engine/support"
+    }
   }
 }

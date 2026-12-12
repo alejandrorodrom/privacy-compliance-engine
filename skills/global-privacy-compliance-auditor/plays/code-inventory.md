@@ -6,7 +6,7 @@
 3. Prefer the `by_category` summary (counts + top paths) for triage; drill into individual `signals` only when a category matters for an obligation.
 4. Apply the **derived / vendor / build noise policy** in `references/signal-categories.md`.
 5. Persist the inventory under `code/`; never store source snippets or secret values.
-6. Optionally run `evaluate_obligations.py --run-dir <dir>` to draft findings from categories → tech-scope obligations; then enrich functional prose.
+6. Optionally run `evaluate_obligations.py --run-dir <dir>` to draft findings for every tech-scope obligation (signal matches + `module_coverage`); then enrich functional prose.
 
 ## Noise vs owned code
 

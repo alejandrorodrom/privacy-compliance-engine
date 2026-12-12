@@ -912,7 +912,13 @@ def main() -> int:
 
     p_init = sub.add_parser("init")
     p_init.add_argument("--mode", required=True, choices=["jurisdiction", "global_standards", "combined"])
-    p_init.add_argument("--modules", default="")
+    p_init.add_argument(
+        "--modules",
+        "--jurisdictions",
+        dest="modules",
+        default="",
+        help="Comma-separated jurisdiction module ids (--jurisdictions is an alias)",
+    )
     p_init.add_argument("--frameworks", default="")
     p_init.add_argument("--scope", default="read_audit")
     p_init.add_argument("--environment", default="dev")

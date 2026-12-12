@@ -19,7 +19,7 @@ Prerequisite: `plays/access-prep.md` already ran (silent probe; ask only if miss
    - Ask with numbered options from `references/user-prompts.md` (**1** env already loaded · **2** CLI login · **3** skip). **Do not continue silently.**
    - On **1**/**2**: wait for the user, re-run the collector.
    - On **3**: re-run with `--user-decision skipped_by_user`. Statuses are `skipped_by_user`, **not** product `gap`.
-9. Never promote `tooling_incomplete`, `needs_manual`, `not_collected`, `not_applicable`, or `skipped_by_user` into product `gap` findings. Prefer MCP evidence over leaving thin-collector placeholders when the connector can answer. `evaluate_obligations` drafts are `needs_manual` signal leads — re-qualify to pass/gap/fail only after review.
+9. Never promote `tooling_incomplete`, `needs_manual`, `not_collected`, `not_applicable`, or `skipped_by_user` into product `gap` findings. Prefer MCP evidence over leaving thin-collector placeholders when the connector can answer. `evaluate_obligations` may set `pass`/`gap` under strong deterministic rules; remaining drafts stay `needs_manual` for analyst/LLM re-qualification.
 10. For `vps`, pass `--inventory path.json` (explicit flag). Default SSH probes are skipped.
 11. Never write tokens into artifacts; stdout is redacted before persistence.
 

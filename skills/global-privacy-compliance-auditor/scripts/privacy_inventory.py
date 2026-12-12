@@ -18,8 +18,6 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
-from typing import Iterable
-
 SKIP_DIR_NAMES = {
     ".git",
     "node_modules",
@@ -57,6 +55,13 @@ SKIP_DIR_NAMES = {
     "__generated__",
     "openapi-generator",
     "registry/sources",
+    # Derived / historical data — not product source of truth
+    "backups",
+    "tmp",
+    "temp",
+    "fixtures",
+    "testdata",
+    "dumps",
 }
 
 SKIP_PATH_PARTS = {
@@ -76,6 +81,12 @@ SKIP_PATH_PARTS = {
     "security-audit",
     ".cursor",
     ".agents",
+    "backups",
+    "tmp",
+    "temp",
+    "fixtures",
+    "testdata",
+    "dumps",
 }
 
 SKIP_FILE_SUFFIXES = {
@@ -101,7 +112,11 @@ SKIP_FILE_SUFFIXES = {
     ".zip",
     ".gz",
     ".tar",
+    ".dump",
 }
+
+# Historical SQL dumps / deltas (live migrations/schema *.sql still scanned)
+SKIP_SQL_NAME_MARKERS = ("delta", "backup", "dump")
 
 SKIP_FILE_NAME_SUFFIXES = (
     # Go / protobuf / OpenAPI
@@ -178,6 +193,15 @@ def path_is_generated(path: Path, root: Path) -> bool:
     return any(name.endswith(suf) for suf in SKIP_FILE_NAME_SUFFIXES)
 
 
+def is_noisy_sql_dump(name: str) -> bool:
+    """Skip historical dump/delta SQL; keep live migration/schema SQL."""
+    lower = name.lower()
+    if not lower.endswith(".sql"):
+        return False
+    stem = lower[:-4]
+    return any(marker in stem for marker in SKIP_SQL_NAME_MARKERS)
+
+
 def should_skip_file(path: Path, root: Path) -> bool:
     name = path.name.lower()
     if name.startswith(".env"):
@@ -186,20 +210,41 @@ def should_skip_file(path: Path, root: Path) -> bool:
         return True
     if any(name.endswith(suf) for suf in SKIP_FILE_SUFFIXES):
         return True
+    if is_noisy_sql_dump(name):
+        return True
     if path.suffix.lower() not in SCAN_SUFFIXES:
         return True
     return False
 
 
-def iter_files(root: Path) -> Iterable[Path]:
+_DERIVED_DIR_NAMES = frozenset(
+    {"backups", "tmp", "temp", "fixtures", "testdata", "dumps", "privacy-audit", "security-audit"}
+)
+
+
+def iter_files(root: Path) -> tuple[list[Path], int]:
+    """Return (scannable files, count of skipped derived dirs/files)."""
+    files: list[Path] = []
+    skipped_derived = 0
     for dirpath_str, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if not should_skip_dir(d)]
+        kept: list[str] = []
+        for d in dirnames:
+            if should_skip_dir(d):
+                if d in _DERIVED_DIR_NAMES:
+                    skipped_derived += 1
+                continue
+            kept.append(d)
+        dirnames[:] = kept
         dirpath = Path(dirpath_str)
         for filename in filenames:
             path = dirpath / filename
             if should_skip_file(path, root):
+                name = path.name.lower()
+                if name.endswith(".dump") or is_noisy_sql_dump(name):
+                    skipped_derived += 1
                 continue
-            yield path
+            files.append(path)
+    return files, skipped_derived
 
 
 def scan_file(root: Path, path: Path) -> list[dict]:
@@ -261,14 +306,15 @@ def summarize_by_category(signals: list[dict], top_n: int = TOP_PATHS_PER_CATEGO
 def scan_repository(root: Path) -> dict:
     root = root.resolve()
     all_signals: list[dict] = []
-    files_scanned = 0
-    for path in iter_files(root):
-        files_scanned += 1
+    paths, skipped_derived = iter_files(root)
+    for path in paths:
         all_signals.extend(scan_file(root, path))
+    files_scanned = len(paths)
     by_category = summarize_by_category(all_signals)
     return {
         "root": str(root),
         "files_scanned": files_scanned,
+        "skipped_derived": skipped_derived,
         "signal_count": len(all_signals),
         "by_category": by_category,
         "signals": all_signals,
@@ -282,9 +328,11 @@ def scan_repository(root: Path) -> dict:
             "dirs": sorted(SKIP_DIR_NAMES),
             "path_parts": sorted(SKIP_PATH_PARTS),
             "generated_name_suffixes": list(SKIP_FILE_NAME_SUFFIXES),
+            "sql_name_markers": list(SKIP_SQL_NAME_MARKERS),
             "policy": (
-                "Skip third-party, build output, and dumb generated stubs when owned "
-                "code/spec covers the same contract; otherwise inspect or needs_manual."
+                "Skip third-party, build output, dumb generated stubs, and derived "
+                "data (backups/dumps/fixtures/tmp) when owned code/spec covers the "
+                "same contract; otherwise inspect or needs_manual."
             ),
         },
     }

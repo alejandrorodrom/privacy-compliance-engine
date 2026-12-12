@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Product pages for marketplace listings (homepage, privacy, terms, support).
 - CONTRIBUTING (EN/ES) + PR template: how to open PRs, when to touch `CHANGELOG.md`, and how release version bumps auto-tag on `main`.
 
+### Fixed
+
+- Release tag workflow: set git identity before annotated `git tag -a` (exit 128), and allow `workflow_dispatch` recovery when a version tag was never created.
+
 ### Notes
 
 - Not legal advice. Does not issue ISO, SOC, STAR, or similar certificates.

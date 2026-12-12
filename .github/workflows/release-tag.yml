@@ -1,4 +1,5 @@
 # Create vX.Y.Z (and a GitHub Release) when main receives a version bump + CHANGELOG.
+# workflow_dispatch: retag/create release for the current pyproject version if missing.
 name: Release tag
 
 on:
@@ -17,6 +18,7 @@ on:
       - "scripts/install_skill.py"
       - "scripts/detect_release_tag.py"
       - ".github/workflows/release-tag.yml"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -41,9 +43,14 @@ jobs:
       - name: Detect release tag
         id: detect
         run: |
-          python3 scripts/detect_release_tag.py \
-            --require-changelog-path-change \
-            --notes-file "${RUNNER_TEMP}/release-notes.md"
+          set -euo pipefail
+          args=(--notes-file "${RUNNER_TEMP}/release-notes.md")
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            args+=(--allow-unchanged-version)
+          else
+            args+=(--require-changelog-path-change)
+          fi
+          python3 scripts/detect_release_tag.py "${args[@]}"
 
       - name: Create tag and GitHub Release
         if: steps.detect.outputs.should_tag == 'true'
@@ -58,8 +65,15 @@ jobs:
             exit 1
           fi
 
+          # Annotated tags require a committer identity on the runner.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
             echo "Tag ${TAG} already exists locally; skipping create."
+          elif git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null 2>&1; then
+            echo "Tag ${TAG} already exists on origin; fetching."
+            git fetch origin "refs/tags/${TAG}:refs/tags/${TAG}"
           else
             # Annotated tag message = only this version's CHANGELOG section.
             git tag -a "${TAG}" -F "${NOTES_FILE}"

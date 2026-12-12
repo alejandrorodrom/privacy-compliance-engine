@@ -164,6 +164,14 @@ def main() -> int:
         default="",
         help="When tagging, write changelog notes for this version to this path",
     )
+    parser.add_argument(
+        "--allow-unchanged-version",
+        action="store_true",
+        help=(
+            "Tag the current pyproject version even if it did not change in this "
+            "commit (for workflow_dispatch recovery when a tag was never created)"
+        ),
+    )
     args = parser.parse_args()
 
     head = args.head
@@ -184,8 +192,8 @@ def main() -> int:
 
     changelog_text = _read_text_at(head, "CHANGELOG.md")
     if changelog_text is None:
-        if version_changed:
-            print("error: version bumped but CHANGELOG.md is missing", file=sys.stderr)
+        if version_changed or args.allow_unchanged_version:
+            print("error: version bump/tag requested but CHANGELOG.md is missing", file=sys.stderr)
             return 1
         emit_output("should_tag", "false")
         emit_output("reason", "no_changelog")
@@ -196,13 +204,18 @@ def main() -> int:
     changelog_touched = "CHANGELOG.md" in files
     has_heading = changelog_has_version(changelog_text, version)
 
-    if not version_changed:
+    if not version_changed and not args.allow_unchanged_version:
         emit_output("should_tag", "false")
         emit_output("reason", "version_unchanged")
         emit_output("version", version)
         return 0
 
-    if args.require_changelog_path_change and not changelog_touched:
+    if (
+        version_changed
+        and args.require_changelog_path_change
+        and not changelog_touched
+        and not args.allow_unchanged_version
+    ):
         print(
             "error: version bumped but CHANGELOG.md was not modified in this push",
             file=sys.stderr,
@@ -236,7 +249,10 @@ def main() -> int:
         notes_path.parent.mkdir(parents=True, exist_ok=True)
         notes_path.write_text(notes, encoding="utf-8")
     emit_output("should_tag", "true")
-    emit_output("reason", "version_bump")
+    emit_output(
+        "reason",
+        "version_bump" if version_changed else "manual_or_missing_tag",
+    )
     emit_output("version", version)
     emit_output("tag", tag)
     return 0

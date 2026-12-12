@@ -69,8 +69,16 @@ class AgentSkillLayout:
     docs: str
     native_hint: str
     # Full plugin install paths (user scope). When set, CLI creates a plugin
-    # bundle there (parity with native "From GitHub Repository").
+    # bundle there (parity with native "From GitHub Repository") and MCP is
+    # embedded in that plugin — never also merged into user mcp.json.
     plugin_user_paths: tuple[Path, ...] = ()
+    # MCP manifests copied into the local plugin root. Never ship Claude's
+    # .mcp.json (${CLAUDE_PLUGIN_ROOT}) into non-Claude plugin dirs — wrong
+    # expansion / auto-discovery can displace the pinned mcp.json.
+    plugin_mcp_manifests: tuple[str, ...] = ("mcp.json",)
+    # Extra user MCP paths to scrub when this agent embeds plugin MCP
+    # (shared hosts, e.g. Gemini CLI file vs Antigravity plugin).
+    mcp_heal_extra_paths: tuple[Path, ...] = ()
 
 
 AGENT_LAYOUTS: dict[str, AgentSkillLayout] = {
@@ -84,6 +92,9 @@ AGENT_LAYOUTS: dict[str, AgentSkillLayout] = {
         plugin_user_paths=(
             Path.home() / ".cursor" / "plugins" / "local" / SKILL_NAME,
         ),
+        # Never ship .mcp.json into Cursor plugins — CLAUDE_PLUGIN_ROOT is not
+        # expanded there and can displace the pinned mcp.json on discovery.
+        plugin_mcp_manifests=("mcp.json",),
         gitignore=(".agents/", ".cursor/skills/"),
         docs="https://cursor.com/docs/plugins",
         native_hint=(
@@ -189,6 +200,10 @@ AGENT_LAYOUTS: dict[str, AgentSkillLayout] = {
         plugin_user_paths=(
             Path.home() / ".gemini" / "config" / "plugins" / SKILL_NAME,
         ),
+        plugin_mcp_manifests=("mcp.json",),
+        # Gemini CLI shares the ~/.gemini tree; scrub both so --agent all
+        # cannot leave a second privacy-compliance next to the plugin MCP.
+        mcp_heal_extra_paths=(Path.home() / ".gemini" / "mcp.json",),
         gitignore=(".agents/",),
         docs="https://antigravity.google/docs/skills.md",
         native_hint=(
@@ -227,7 +242,8 @@ MCP_SERVER_FILES = (
 # Absolute-path MCP entry written for agents that do not expand plugin vars.
 MCP_SERVER_NAME = "privacy-compliance"
 
-# User-level MCP config merge targets (skill / CLI installs).
+# User-level MCP config paths. Agents with plugin_user_paths use these only
+# to *heal* (remove) stale dual registrations — never to merge.
 USER_MCP_CONFIG_PATHS: dict[str, tuple[Path, ...]] = {
     "cursor": (Path.home() / ".cursor" / "mcp.json",),
     "claude-code": (
@@ -247,6 +263,40 @@ USER_MCP_CONFIG_PATHS: dict[str, tuple[Path, ...]] = {
     "opencode": (Path.home() / ".config" / "opencode" / "mcp.json",),
     "antigravity": (Path.home() / ".gemini" / "config" / "mcp_config.json",),
 }
+
+
+def _layout_embeds_plugin_mcp(layout: AgentSkillLayout) -> bool:
+    """True when user-scope install ships MCP inside a local plugin bundle."""
+    return bool(layout.plugin_user_paths)
+
+
+def _plugin_mcp_root_if_present(layout: AgentSkillLayout) -> Path | None:
+    """Return first plugin root that already embeds privacy-compliance MCP."""
+    for root in layout.plugin_user_paths:
+        if (root / "mcp.json").is_file() or (root / "mcp-server" / "run.mjs").is_file():
+            return root
+    return None
+
+
+def _assert_mcp_layout_invariants() -> None:
+    """Fail fast if a layout would reintroduce dual MCP registration."""
+    for agent, layout in AGENT_LAYOUTS.items():
+        if not layout.plugin_user_paths:
+            if layout.plugin_mcp_manifests != ("mcp.json",) and layout.plugin_mcp_manifests != ():
+                # Non-plugin agents ignore manifests; keep default harmless.
+                pass
+            continue
+        if not layout.plugin_mcp_manifests:
+            raise SystemExit(
+                f"MCP invariant: agent {agent!r} has plugin_user_paths but "
+                "empty plugin_mcp_manifests"
+            )
+        if ".mcp.json" in layout.plugin_mcp_manifests:
+            raise SystemExit(
+                f"MCP invariant: agent {agent!r} must not ship .mcp.json into "
+                "a local plugin (CLAUDE_PLUGIN_ROOT breaks non-Claude hosts). "
+                "Repo-root .mcp.json remains for native Claude installs only."
+            )
 
 
 def _ensure_gitignore(project_root: Path, entries: tuple[str, ...]) -> None:
@@ -410,12 +460,21 @@ def _install_mcp_server(engine_root: Path, *, skip_build: bool = False) -> None:
     _write_mcp_registration(engine_root)
 
 
-def _copy_plugin_mcp_manifests(plugin_dest: Path) -> None:
-    """Ship Cursor mcp.json + Claude .mcp.json at plugin root (native discovery)."""
-    for name in ("mcp.json", ".mcp.json"):
+def _copy_plugin_mcp_manifests(
+    plugin_dest: Path, *, names: tuple[str, ...]
+) -> None:
+    """Ship selected MCP manifests at plugin root (native discovery + pin)."""
+    for name in names:
         src = ROOT / name
         if src.is_file():
             shutil.copy2(src, plugin_dest / name)
+    # Drop stale Claude-only manifest from older Cursor plugin installs so
+    # auto-discovery cannot prefer ${CLAUDE_PLUGIN_ROOT} over the pin.
+    if ".mcp.json" not in names:
+        stale = plugin_dest / ".mcp.json"
+        if stale.is_file():
+            stale.unlink()
+            print(f"  mcp: removed stale {stale.name} from plugin (Cursor pin uses mcp.json)")
 
 
 def _merge_user_mcp_config(path: Path, engine_root: Path) -> bool:
@@ -439,12 +498,99 @@ def _merge_user_mcp_config(path: Path, engine_root: Path) -> bool:
     return True
 
 
-def _register_mcp_for_agent(agent: str, engine_root: Path, *, scope: str) -> None:
+def _remove_user_mcp_entry(path: Path) -> bool:
+    """Remove privacy-compliance from a user MCP JSON file if present."""
+    if not path.is_file():
+        return False
+    try:
+        loaded = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        print(f"  mcp heal: skip unreadable {path}")
+        return False
+    if not isinstance(loaded, dict):
+        return False
+    servers = loaded.get("mcpServers")
+    if not isinstance(servers, dict) or MCP_SERVER_NAME not in servers:
+        return False
+    del servers[MCP_SERVER_NAME]
+    loaded["mcpServers"] = servers
+    path.write_text(json.dumps(loaded, indent=2) + "\n", encoding="utf-8")
+    return True
+
+
+def _heal_paths_for_agent(agent: str, layout: AgentSkillLayout) -> tuple[Path, ...]:
+    """User MCP paths to scrub when this agent embeds plugin MCP."""
+    primary = USER_MCP_CONFIG_PATHS.get(agent, ())
+    return tuple(dict.fromkeys((*primary, *layout.mcp_heal_extra_paths)))
+
+
+def _heal_plugin_mcp_dual_registration(agent: str, layout: AgentSkillLayout) -> None:
+    """Drop stale user-mcp.json copies when the plugin already embeds MCP."""
+    removed = []
+    for path in _heal_paths_for_agent(agent, layout):
+        try:
+            if _remove_user_mcp_entry(path):
+                removed.append(path)
+        except OSError as exc:
+            print(f"  mcp heal: could not update {path}: {exc}")
+    if removed:
+        print(
+            "  mcp heal: removed stale "
+            f"'{MCP_SERVER_NAME}' from "
+            + ", ".join(str(p) for p in removed)
+        )
+
+
+def _sibling_plugin_blocks_user_merge(agent: str) -> Path | None:
+    """If another agent’s plugin already embeds MCP on a shared host, skip merge."""
+    # Gemini CLI user mcp.json must not coexist with Antigravity plugin MCP.
+    if agent == "gemini":
+        return _plugin_mcp_root_if_present(AGENT_LAYOUTS["antigravity"])
+    return None
+
+
+def _register_mcp_for_agent(
+    agent: str,
+    engine_root: Path,
+    *,
+    scope: str,
+    layout: AgentSkillLayout,
+) -> None:
     """Merge absolute MCP entry into known user configs (user scope only)."""
     if scope != "user":
         return
+    if _layout_embeds_plugin_mcp(layout):
+        # Invariant: plugin agents never merge — heal path is separate.
+        raise SystemExit(
+            f"MCP invariant: refused user-mcp merge for plugin agent {agent!r}"
+        )
+    blocked_by = _sibling_plugin_blocks_user_merge(agent)
+    if blocked_by is not None:
+        # Shared host already has plugin MCP — scrub this agent’s user paths.
+        removed = []
+        for path in USER_MCP_CONFIG_PATHS.get(agent, ()):
+            try:
+                if _remove_user_mcp_entry(path):
+                    removed.append(path)
+            except OSError as exc:
+                print(f"  mcp heal: could not update {path}: {exc}")
+        print(
+            f"  mcp: skip user merge for {agent} — plugin MCP already at "
+            f"{blocked_by} (one registration path only)"
+            + (
+                f"; removed stale entry from {', '.join(str(p) for p in removed)}"
+                if removed
+                else ""
+            )
+        )
+        return
     paths = USER_MCP_CONFIG_PATHS.get(agent, ())
     if not paths:
+        reg = engine_root / "mcp.registration.json"
+        print(
+            f"  mcp: no user config path for {agent}; "
+            f"import {reg} manually if needed"
+        )
         return
     written = []
     for path in paths:
@@ -510,7 +656,12 @@ def _install_copy(
 
 
 def _install_plugin_bundle(
-    dest: Path, *, update: bool, force: bool, skip_mcp_build: bool = False
+    dest: Path,
+    *,
+    update: bool,
+    force: bool,
+    skip_mcp_build: bool = False,
+    mcp_manifests: tuple[str, ...] = ("mcp.json", ".mcp.json"),
 ) -> None:
     """Install as a Cursor-style local plugin (parity with From GitHub Repository)."""
     _prepare_dest(dest, update=update, force=force)
@@ -577,15 +728,31 @@ def _install_plugin_bundle(
             raise SystemExit(f"missing essential script: {src}")
         shutil.copy2(src, scripts_dest / name)
 
-    _copy_plugin_mcp_manifests(dest)
-    # Also ship plugin meta for dual-format clones / other harnesses.
-    for meta_name in (".claude-plugin", ".codex-plugin", ".antigravity-plugin"):
+    _copy_plugin_mcp_manifests(dest, names=mcp_manifests)
+    # Host-specific plugin meta only — never drop Claude's .claude-plugin
+    # (pin → .mcp.json) into Cursor/Antigravity local plugins.
+    if ".cursor" in dest.parts and "plugins" in dest.parts:
+        host_metas: tuple[str, ...] = ()  # .cursor-plugin written above
+    elif ".gemini" in dest.parts and "plugins" in dest.parts:
+        host_metas = (".antigravity-plugin",)
+    else:
+        host_metas = (".claude-plugin", ".codex-plugin", ".antigravity-plugin")
+    for meta_name in host_metas:
         meta_src = ROOT / meta_name
         if meta_src.is_dir():
             meta_dest = dest / meta_name
             if meta_dest.exists():
                 shutil.rmtree(meta_dest)
             shutil.copytree(meta_src, meta_dest)
+    # Scrub cross-host metas left by older installers.
+    allowed_metas = set(host_metas) | {".cursor-plugin"}
+    for stale_meta in (".claude-plugin", ".codex-plugin", ".antigravity-plugin"):
+        if stale_meta in allowed_metas:
+            continue
+        stale_path = dest / stale_meta
+        if stale_path.is_dir():
+            shutil.rmtree(stale_path)
+            print(f"  plugin: removed stale {stale_meta}/ from {dest}")
 
     _install_mcp_server(dest, skip_build=skip_mcp_build)
 
@@ -651,8 +818,9 @@ def _install_agent(
     print(f"docs: {layout.docs}")
 
     engine_roots: list[Path] = []
+    plugin_installed = False
 
-    # User-scope plugin install (Cursor): same model as From GitHub Repository.
+    # User-scope plugin install (Cursor / Antigravity): same model as From GitHub.
     if scope == "user" and layout.plugin_user_paths:
         for plugin_dest in layout.plugin_user_paths:
             _install_plugin_bundle(
@@ -660,8 +828,10 @@ def _install_agent(
                 update=update,
                 force=force,
                 skip_mcp_build=skip_mcp_build,
+                mcp_manifests=layout.plugin_mcp_manifests,
             )
             engine_roots.append(plugin_dest)
+            plugin_installed = True
 
     parents = _dest_parents(layout, scope=scope, project_root=project_root)
     for parent in parents:
@@ -674,9 +844,31 @@ def _install_agent(
         )
         engine_roots.append(skill_dest / "engine")
 
-    if register_mcp and engine_roots:
-        # Prefer plugin root when present; else first skill engine.
-        _register_mcp_for_agent(agent, engine_roots[0], scope=scope)
+    # Invariant: exactly one registration path per user-scope install.
+    # plugin_user_paths → embed MCP in plugin + heal user configs (never merge).
+    # else → optional user-config merge (or skip if a sibling plugin already embeds).
+    if scope == "user" and _layout_embeds_plugin_mcp(layout):
+        if not plugin_installed:
+            print(
+                f"  mcp warning: {agent} expects plugin MCP under "
+                f"{', '.join(str(p) for p in layout.plugin_user_paths)} "
+                "but no plugin was installed this run"
+            )
+        _heal_plugin_mcp_dual_registration(agent, layout)
+        pin = (
+            layout.plugin_mcp_manifests[0]
+            if layout.plugin_mcp_manifests
+            else "mcp.json"
+        )
+        print(f"  mcp: plugin-embedded only ({pin})")
+        if register_mcp is False:
+            print(
+                "  note: --no-register-mcp is a no-op for plugin MCP agents"
+            )
+    elif register_mcp and engine_roots:
+        _register_mcp_for_agent(
+            agent, engine_roots[0], scope=scope, layout=layout
+        )
 
     print(layout.native_hint)
 
@@ -737,10 +929,12 @@ def main() -> int:
         default=True,
         help=(
             "With --scope user, merge privacy-compliance into known agent MCP "
-            "config files (default: true)"
+            "config files (default: true; skipped when the plugin embeds MCP)"
         ),
     )
     args = parser.parse_args()
+
+    _assert_mcp_layout_invariants()
 
     if not SKILL_SRC.is_dir():
         raise SystemExit(f"skill source missing: {SKILL_SRC}")
@@ -776,7 +970,7 @@ def main() -> int:
     )
     print(
         "MCP: plugin installs ship mcp.json / .mcp.json; skill installs ship "
-        "engine/mcp-server + mcp.registration.json. User-scope also merges "
+        "engine/mcp-server + mcp.registration.json. User-scope may merge "
         f"'{MCP_SERVER_NAME}' into known agent MCP configs (disable with "
         "--no-register-mcp)."
     )

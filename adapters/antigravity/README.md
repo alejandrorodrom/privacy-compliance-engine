@@ -31,6 +31,6 @@ Then open the app workspace and ask for the privacy audit. Artifacts: `privacy-a
 
 ## MCP
 
-Merges into `~/.gemini/config/mcp_config.json` on user-scope installs (not `~/.gemini/mcp.json`, which is reserved for Gemini CLI). Vendor MCPs stay separate for live deepen.
+Ships with the local plugin via `mcp.json`. Vendor MCPs stay separate for live deepen. (`~/.gemini/mcp.json` remains reserved for Gemini CLI.)
 
 Investigation aid only — not certification or legal opinion.

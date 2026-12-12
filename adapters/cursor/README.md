@@ -50,7 +50,7 @@ python3 scripts/install_skill.py --agent cursor --scope project --project-root .
 
 Two different MCP roles:
 
-1. **privacy-compliance MCP** (this repo’s `mcp-server/`) — facade over catalog + engine scripts. Shipped with the plugin via root `mcp.json` (`${CURSOR_PLUGIN_ROOT}`). `install_skill.py --agent cursor` also builds `mcp-server/` into the local plugin and merges the entry into `~/.cursor/mcp.json`.
+1. **privacy-compliance MCP** (this repo’s `mcp-server/`) — facade over catalog + engine scripts. Shipped with the plugin via root `mcp.json` (`${CURSOR_PLUGIN_ROOT}`). `install_skill.py --agent cursor` builds `mcp-server/` into the local plugin.
 2. **Vendor MCPs** (Cloudflare, DigitalOcean, …) — live platform deepen after `access_ok` (`references/mcp-deepen.md`). Not a substitute for (1).
 
 After install: Reload Window, confirm **privacy-compliance** under Customize → MCPs (toggle off if unused). Call `engine_info` once to verify paths. Artifacts still go under the **audited app** (`privacy-audit/`).

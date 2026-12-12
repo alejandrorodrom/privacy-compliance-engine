@@ -256,6 +256,12 @@ class InstallAndPackageTests(unittest.TestCase):
                         self.assertTrue(
                             (plugin / ".cursor-plugin" / "plugin.json").is_file()
                         )
+                        cursor_pin = json.loads(
+                            (plugin / ".cursor-plugin" / "plugin.json").read_text(
+                                encoding="utf-8"
+                            )
+                        )
+                        self.assertEqual(cursor_pin.get("mcpServers"), "./mcp.json")
                         self.assertTrue(
                             (
                                 plugin
@@ -267,6 +273,25 @@ class InstallAndPackageTests(unittest.TestCase):
                         self.assertTrue(
                             (plugin / "registry" / "catalog.json").is_file()
                         )
+                        self.assertTrue((plugin / "mcp.json").is_file())
+                        # Cursor must not ship Claude's .mcp.json / meta (wrong env var).
+                        self.assertFalse((plugin / ".mcp.json").is_file())
+                        self.assertFalse((plugin / ".claude-plugin").exists())
+                        self.assertTrue(
+                            (plugin / "mcp-server" / "run.mjs").is_file()
+                        )
+                        # Plugin-embedded MCP only — no dual merge into user mcp.json.
+                        cursor_mcp = fake_home / ".cursor" / "mcp.json"
+                        if cursor_mcp.is_file():
+                            merged = json.loads(
+                                cursor_mcp.read_text(encoding="utf-8")
+                            )
+                            self.assertNotIn(
+                                "privacy-compliance",
+                                merged.get("mcpServers", {}),
+                            )
+                        self.assertIn("plugin-embedded only", proc.stdout)
+                        self.assertIn("installed plugin", proc.stdout)
                     if agent == "antigravity":
                         plugin = (
                             fake_home
@@ -302,16 +327,34 @@ class InstallAndPackageTests(unittest.TestCase):
                                 f"missing plugin script {name}",
                             )
                         self.assertTrue((plugin / "mcp.json").is_file())
-                        self.assertTrue((plugin / ".mcp.json").is_file())
+                        self.assertFalse((plugin / ".mcp.json").is_file())
+                        self.assertFalse((plugin / ".claude-plugin").exists())
                         self.assertTrue(
                             (plugin / "mcp-server" / "run.mjs").is_file()
                         )
-                        cursor_mcp = fake_home / ".cursor" / "mcp.json"
-                        self.assertTrue(cursor_mcp.is_file())
-                        merged = json.loads(cursor_mcp.read_text(encoding="utf-8"))
-                        self.assertIn(
-                            "privacy-compliance", merged.get("mcpServers", {})
+                        # Plugin-embedded MCP — do not also merge user config.
+                        ag_mcp = (
+                            fake_home
+                            / ".gemini"
+                            / "config"
+                            / "mcp_config.json"
                         )
+                        if ag_mcp.is_file():
+                            merged = json.loads(ag_mcp.read_text(encoding="utf-8"))
+                            self.assertNotIn(
+                                "privacy-compliance",
+                                merged.get("mcpServers", {}),
+                            )
+                        gemini_cli_mcp = fake_home / ".gemini" / "mcp.json"
+                        if gemini_cli_mcp.is_file():
+                            merged = json.loads(
+                                gemini_cli_mcp.read_text(encoding="utf-8")
+                            )
+                            self.assertNotIn(
+                                "privacy-compliance",
+                                merged.get("mcpServers", {}),
+                            )
+                        self.assertIn("plugin-embedded only", proc.stdout)
                         self.assertIn("installed plugin", proc.stdout)
 
     def test_update_refreshes_existing_install(self) -> None:
@@ -363,6 +406,242 @@ class InstallAndPackageTests(unittest.TestCase):
             )
             self.assertTrue((plugin / "ENGINE_ROOT.json").is_file())
             self.assertTrue((plugin / "plugin.json").is_file())
+
+    def test_cursor_update_heals_dual_mcp_registration(self) -> None:
+        """Older installers merged ~/.cursor/mcp.json + plugin MCP; update heals."""
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_home = Path(tmp) / "fake-home"
+            env = os.environ.copy()
+            env["HOME"] = str(fake_home)
+            plugin = (
+                fake_home
+                / ".cursor"
+                / "plugins"
+                / "local"
+                / "global-privacy-compliance-auditor"
+            )
+            plugin.mkdir(parents=True)
+            (plugin / ".mcp.json").write_text(
+                json.dumps(
+                    {
+                        "mcpServers": {
+                            "privacy-compliance": {
+                                "command": "node",
+                                "args": [
+                                    "${CLAUDE_PLUGIN_ROOT}/mcp-server/run.mjs"
+                                ],
+                            }
+                        }
+                    }
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            cursor_mcp = fake_home / ".cursor" / "mcp.json"
+            cursor_mcp.parent.mkdir(parents=True, exist_ok=True)
+            cursor_mcp.write_text(
+                json.dumps(
+                    {
+                        "mcpServers": {
+                            "privacy-compliance": {
+                                "command": "node",
+                                "args": ["/tmp/fake/run.mjs"],
+                            },
+                            "other-server": {"command": "echo"},
+                        }
+                    }
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts" / "install_skill.py"),
+                    "--agent",
+                    "cursor",
+                    "--update",
+                    "--skip-mcp-build",
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+                env=env,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+            self.assertTrue((plugin / "mcp.json").is_file())
+            self.assertFalse((plugin / ".mcp.json").is_file())
+            self.assertIn("mcp heal", proc.stdout)
+            merged = json.loads(cursor_mcp.read_text(encoding="utf-8"))
+            self.assertNotIn("privacy-compliance", merged.get("mcpServers", {}))
+            self.assertIn("other-server", merged.get("mcpServers", {}))
+
+    def test_mcp_layout_invariants(self) -> None:
+        """Layouts must not reintroduce dual plugin + .mcp.json registration."""
+        import importlib.util
+
+        path = ROOT / "scripts" / "install_skill.py"
+        spec = importlib.util.spec_from_file_location("install_skill_under_test", path)
+        assert spec and spec.loader
+        inst = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = inst
+        spec.loader.exec_module(inst)
+        inst._assert_mcp_layout_invariants()
+        for agent, layout in inst.AGENT_LAYOUTS.items():
+            with self.subTest(agent=agent):
+                if layout.plugin_user_paths:
+                    self.assertTrue(
+                        layout.plugin_mcp_manifests,
+                        f"{agent} plugin MCP manifests empty",
+                    )
+                    self.assertNotIn(
+                        ".mcp.json",
+                        layout.plugin_mcp_manifests,
+                        f"{agent} must not ship Claude .mcp.json into local plugin",
+                    )
+
+    def test_every_agent_single_mcp_registration_path(self) -> None:
+        """User-scope: plugin agents never merge; skill agents merge once."""
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_home = Path(tmp) / "fake-home"
+            env = os.environ.copy()
+            env["HOME"] = str(fake_home)
+            agents = [
+                "cursor",
+                "vscode-copilot",
+                "claude-code",
+                "codex",
+                "windsurf",
+                "gemini",
+                "opencode",
+                "antigravity",
+            ]
+            plugin_agents = {"cursor", "antigravity"}
+            user_mcp_rel = {
+                "cursor": [".cursor/mcp.json"],
+                "claude-code": [".claude/mcp.json", ".mcp.json"],
+                "vscode-copilot": [".copilot/mcp.json", ".vscode/mcp.json"],
+                "codex": [".codex/mcp.json"],
+                "windsurf": [
+                    ".config/devin/mcp_config.json",
+                    ".codeium/windsurf/mcp_config.json",
+                ],
+                "gemini": [".gemini/mcp.json"],
+                "opencode": [".config/opencode/mcp.json"],
+                "antigravity": [
+                    ".gemini/config/mcp_config.json",
+                    ".gemini/mcp.json",
+                ],
+            }
+            for agent in agents:
+                with self.subTest(agent=agent):
+                    proc = subprocess.run(
+                        [
+                            sys.executable,
+                            str(ROOT / "scripts" / "install_skill.py"),
+                            "--agent",
+                            agent,
+                            "--force",
+                            "--skip-mcp-build",
+                        ],
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                        env=env,
+                    )
+                    self.assertEqual(
+                        proc.returncode, 0, proc.stderr + proc.stdout
+                    )
+                    for rel in user_mcp_rel[agent]:
+                        path = fake_home / rel
+                        if agent in plugin_agents:
+                            if path.is_file():
+                                data = json.loads(
+                                    path.read_text(encoding="utf-8")
+                                )
+                                self.assertNotIn(
+                                    "privacy-compliance",
+                                    data.get("mcpServers", {}),
+                                    f"{agent} must not merge into {rel}",
+                                )
+                        else:
+                            self.assertTrue(
+                                path.is_file(),
+                                f"{agent} should write {rel}",
+                            )
+                            data = json.loads(path.read_text(encoding="utf-8"))
+                            self.assertIn(
+                                "privacy-compliance",
+                                data.get("mcpServers", {}),
+                            )
+
+    def test_agent_all_does_not_dual_register_gemini_family(self) -> None:
+        """--agent all: Antigravity plugin MCP wins; Gemini CLI file stays clean."""
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_home = Path(tmp) / "fake-home"
+            env = os.environ.copy()
+            env["HOME"] = str(fake_home)
+            gemini_mcp = fake_home / ".gemini" / "mcp.json"
+            gemini_mcp.parent.mkdir(parents=True)
+            gemini_mcp.write_text(
+                json.dumps(
+                    {
+                        "mcpServers": {
+                            "privacy-compliance": {
+                                "command": "node",
+                                "args": ["/tmp/stale/run.mjs"],
+                            }
+                        }
+                    }
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts" / "install_skill.py"),
+                    "--agent",
+                    "all",
+                    "--force",
+                    "--skip-mcp-build",
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+                env=env,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+            plugin = (
+                fake_home
+                / ".gemini"
+                / "config"
+                / "plugins"
+                / "global-privacy-compliance-auditor"
+            )
+            self.assertTrue((plugin / "mcp.json").is_file())
+            self.assertFalse((plugin / ".mcp.json").is_file())
+            if gemini_mcp.is_file():
+                data = json.loads(gemini_mcp.read_text(encoding="utf-8"))
+                self.assertNotIn(
+                    "privacy-compliance", data.get("mcpServers", {})
+                )
+            cursor_plugin = (
+                fake_home
+                / ".cursor"
+                / "plugins"
+                / "local"
+                / "global-privacy-compliance-auditor"
+            )
+            self.assertTrue((cursor_plugin / "mcp.json").is_file())
+            self.assertFalse((cursor_plugin / ".mcp.json").is_file())
+            self.assertFalse((cursor_plugin / ".claude-plugin").exists())
+            cursor_mcp = fake_home / ".cursor" / "mcp.json"
+            if cursor_mcp.is_file():
+                data = json.loads(cursor_mcp.read_text(encoding="utf-8"))
+                self.assertNotIn(
+                    "privacy-compliance", data.get("mcpServers", {})
+                )
 
     def test_package_release_creates_three_zips_with_engine(self) -> None:
         proc = subprocess.run(

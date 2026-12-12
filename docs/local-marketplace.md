@@ -45,7 +45,7 @@ Shipped for every install path:
 |---|---|
 | Native Cursor / Agent Plugins | Root `mcp.json` (`${CURSOR_PLUGIN_ROOT}`) |
 | Native Claude Code | Root `.mcp.json` (`${CLAUDE_PLUGIN_ROOT}`) |
-| `install_skill.py` (all agents) | Copies `mcp-server/` + `run.mjs`, builds when Node is available, writes `mcp.registration.json`, merges into known user MCP configs (`--no-register-mcp` to skip) |
+| `install_skill.py` (all agents) | Copies `mcp-server/` + `run.mjs`, builds when Node is available, writes `mcp.registration.json`; plugin agents embed MCP in the local plugin, others merge into known user MCP configs (`--no-register-mcp` to skip) |
 
 Launcher: `mcp-server/run.mjs` (builds `dist/` on first start if missing). Verify with MCP tool `engine_info`. Artifacts still target the audited repo (`privacy-audit/`).
 

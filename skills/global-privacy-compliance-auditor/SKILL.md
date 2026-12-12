@@ -65,7 +65,7 @@ Prefer **Python scripts from the engine install** (always available after skill/
 - Artifact writer flags: `init --target <repo> …` (landing report at run root; `--framework-report-mode touched|full`)
 - Collectors flags: `--platform <id> --out <run>/platforms/<id> --root <repo> [--user-decision skipped_by_user] [--allow-api-token-reads]`
 - Registry: `registry/catalog.json`, `registry/jurisdictions/`, `registry/frameworks/`, `registry/platforms/`
-- MCP registration: plugin installs ship `mcp.json` / `.mcp.json`; `install_skill.py` installs `mcp-server/run.mjs` under the engine/plugin root and merges into user MCP configs. Set `PRIVACY_ENGINE_ROOT` only for manual setups.
+- MCP registration: plugin installs ship `mcp.json` / `.mcp.json`; `install_skill.py` installs `mcp-server/run.mjs` under the engine/plugin root and merges into user MCP configs where applicable. Set `PRIVACY_ENGINE_ROOT` only for manual setups.
 
 ## References
 

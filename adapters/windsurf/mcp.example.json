@@ -2,9 +2,12 @@
   "mcpServers": {
     "privacy-compliance": {
       "command": "node",
-      "args": ["/absolute/path/to/privacy-compliance-engine/mcp-server/dist/index.js"],
-      "cwd": "/absolute/path/to/privacy-compliance-engine",
-      "env": {}
+      "args": [
+        "/absolute/path/to/install/engine/mcp-server/run.mjs"
+      ],
+      "env": {
+        "PRIVACY_ENGINE_ROOT": "/absolute/path/to/install/engine"
+      }
     }
   }
 }

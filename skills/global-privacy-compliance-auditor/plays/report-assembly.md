@@ -2,7 +2,7 @@
 
 1. Ensure findings/remediations/changes indexes exist under the run dir in the **audited repo** (`privacy-audit/<id>/`).
 2. **Required** when inventory exists: run `python3 <engine>/scripts/evaluate_obligations.py --run-dir <dir> --root <audited-repo>` first (deterministic drafts). The chat only enriches functional prose afterward — do not hand-author the full draft set that this script should produce. Write **functional** finding prose in the **chat language**.
-3. Run `python3 <engine>/scripts/write_audit_artifact.py finalize --run-dir <dir>`.
+3. Run `python3 <engine>/scripts/write_audit_artifact.py finalize --run-dir <dir>` (or MCP `write_audit_artifact` action `finalize`).
    - Tooling always emits English + Spanish baselines: `compliance-report.md` (en) and `compliance-report.es.md` (es), plus `compliance-report.json`.
 4. **Locale for the user (hard rule)** — match the chat language (any language, not only es/en):
    - Detect/confirm `report_locale` (BCP-47 when practical: `en`, `es`, `pt-BR`, `fr`, …). Persist it on `manifest.json`.

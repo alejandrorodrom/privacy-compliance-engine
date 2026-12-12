@@ -21,4 +21,6 @@ python3 scripts/install_skill.py --agent codex --update
 
 Manifests: `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`.
 
+MCP: `install_skill.py --agent codex` installs `engine/mcp-server` + `mcp.registration.json` and merges into `~/.codex/mcp.json` when that file is used. Skill Python scripts remain the fallback.
+
 Investigation aid only.

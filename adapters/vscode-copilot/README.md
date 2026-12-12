@@ -21,8 +21,8 @@ python3 scripts/install_skill.py --agent vscode-copilot --update
 
 → `~/.copilot/skills/…` and `~/.agents/skills/…` (+ `engine/` runtime). The script also prints the native Install-from-Source hint.
 
-## MCP (optional)
+## MCP
 
-Build MCP from this engine; register stdio with plugin/engine root. Keep audit outputs on the target repo.
+`install_skill.py --agent vscode-copilot` installs `engine/mcp-server` (with `run.mjs`), writes `mcp.registration.json`, and merges into `~/.copilot/mcp.json` / `~/.vscode/mcp.json` when those configs exist. Native “Install Plugin from Source” also ships root `mcp.json` from this repo. See `adapters/vscode-copilot/mcp.example.json`. Keep audit outputs on the target repo.
 
 Investigation aid only — not legal advice or certification.

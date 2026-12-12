@@ -1,6 +1,6 @@
 # Play: code inventory
 
-1. Run `privacy_inventory.py --root <audited-repo> --output <run>/code/privacy_inventory.json` (underscore — preferred; evaluator also accepts `privacy-inventory.json`) or MCP `scan_repository_privacy_signals`.
+1. Run `privacy_inventory.py --root <audited-repo> --output <run>/code/privacy_inventory.json` (underscore — preferred; evaluator also accepts `privacy-inventory.json`) or MCP `scan_repository_privacy_signals` with `run_dir=<run>` (writes the same path).
    Default skips include `privacy-audit/`, `security-audit/`, `.cursor/`, `.agents/`, and usual vendor/build noise — do not rescind those to “find more signals”.
 2. Treat output as **investigation leads**, not proof of personal-data processing.
 3. Prefer the `by_category` summary (counts + top paths) for triage; drill into individual `signals` only when a category matters for an obligation.

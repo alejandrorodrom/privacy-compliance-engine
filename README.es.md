@@ -4,80 +4,141 @@
 
 # Global Privacy Compliance Auditor
 
-Scaffold de ingeniería para **investigaciones** de privacidad/cumplimiento sobre repositorios y plataformas cloud declaradas. Un skill portable + módulos de datos (leyes, estándares, plataformas). **No es asesoría legal. No es certificación ISO/SOC/STAR.**
+**Investigaciones de privacidad/cumplimiento sobre repositorios y plataformas cloud declaradas — como skill portable de agente.**
+
+Un skill + módulos de datos (leyes, estándares, plataformas). Instálalo en tu agente de código, abre la app a auditar y pide una revisión de privacidad. Los artefactos quedan en ese repo bajo `privacy-audit/`.
+
+> **No es asesoría legal. No es certificación ISO / SOC / STAR.** Los módulos de ley vinculante tienen prioridad sobre los frameworks; los checks de plataforma son un plus, nunca un sustituto.
 
 English: [`README.md`](README.md)
 
+## Tabla de contenidos
+
+- [Cómo funciona](#cómo-funciona)
+- [Instalar](#instalar)
+- [Después de instalar](#después-de-instalar)
+- [Qué incluye](#qué-incluye)
+- [Modos de evaluación](#modos-de-evaluación)
+- [Límites duros](#límites-duros)
+- [Requisitos](#requisitos)
+- [Inicio rápido (desarrolladores)](#inicio-rápido-desarrolladores)
+- [Docs](#docs)
+
+## Cómo funciona
+
+```
+  CUESTIONARIO      SCAN           COLLECT         EVALUAR         INFORME
+ ┌──────────┐    ┌──────────┐   ┌──────────┐   ┌──────────┐   ┌──────────┐
+ │ Modo +   │───▶│ Inventario│──▶│ Plataforma│──▶│ Ley /    │──▶│ privacy- │
+ │ alcance  │    │ señales  │   │ MCP/CLI  │   │ estándares│   │ audit/   │
+ └──────────┘    └──────────┘   └──────────┘   └──────────┘   └──────────┘
+  idioma chat     solo lectura   sesión usuario   módulos        run-<id>/
+```
+
+1. **Cuestionario inicial** — modo de evaluación, jurisdicciones/frameworks, contexto del producto (cualquier idioma del chat).
+2. **Inventario de código** — señales de solo lectura (identificadores; nunca valores de secretos).
+3. **Evidencia de plataforma** — sondea tu sesión CLI/MCP; pregunta solo si falta acceso; profundiza tras whoami.
+4. **Evaluación** — módulos de ley primero, luego frameworks de orientación, luego plus-checks de plataforma.
+5. **Informe** — landing corto `compliance-report.*` (P0/P1) + JSON completo en el repo **auditado**.
+
+El skill y el runtime viven en el **entorno del agente**. **No** copies este tooling dentro del producto bajo auditoría.
+
+## Instalar
+
+Instala en el agente y luego abre la app que quieras auditar.
+
+### Camino más rápido (cualquier agente soportado)
+
+Desde un checkout de este motor:
+
+```bash
+python3 scripts/install_skill.py                  # menú didáctico
+python3 scripts/install_skill.py --agent cursor   # + vscode-copilot | claude-code | codex | windsurf | gemini | opencode | antigravity | all
+python3 scripts/install_skill.py --agent all --update
+```
+
+| Flag | Default | Notas |
+|---|---|---|
+| `--agent` | *(menú si se omite)* | `cursor`, `vscode-copilot`, `claude-code`, `codex`, `windsurf`, `gemini`, `opencode`, `antigravity`, `all` |
+| `--scope` | `user` | `user` o `project` (project solo para este monorepo) |
+| `--update` | off | Refresca un install existente |
+| `--force` | off | Sobrescribe sin el mensaje más suave de update |
+| `--register-mcp` | on (scope user) | Fusiona `privacy-compliance` en configs MCP conocidas; `--no-register-mcp` para omitir |
+| `--skip-mcp-build` | off | Copia `mcp-server/` sin `npm ci` / build (offline) |
+
+```bash
+python3 scripts/install_skill.py --help
+```
+
+### Install nativo (por plataforma)
+
+| Plataforma | Install en un paso |
+|---|---|
+| **Grok Build** (Cursor) | Customize → Plugins → **+ Add** → **From GitHub Repository** → `alejandrorodrom/privacy-compliance-engine` · flag CLI: `--agent cursor` (las rutas siguen en `~/.cursor/`) |
+| **VS Code + Copilot** | Command Palette → *Chat: Install Plugin from Source* → `https://github.com/alejandrorodrom/privacy-compliance-engine` |
+| **Claude Code** | `/plugin install alejandrorodrom/privacy-compliance-engine` |
+| **Codex** | `codex plugin marketplace add alejandrorodrom/privacy-compliance-engine` y luego `codex plugin add global-privacy-compliance-auditor@privacy-compliance-engine` |
+| **Devin / Windsurf** | Customize → Plugins → *Add plugin* → *From repository* → `alejandrorodrom/privacy-compliance-engine` |
+| **Gemini CLI** | `python3 scripts/install_skill.py --agent gemini` (preferido; incluye runtime) |
+| **OpenCode** | `python3 scripts/install_skill.py --agent opencode` |
+| **Antigravity** | `agy plugin install https://github.com/alejandrorodrom/privacy-compliance-engine` o `--agent antigravity` |
+
+Adapters: [`adapters/cursor/`](adapters/cursor/), [`adapters/claude-code/`](adapters/claude-code/), [`adapters/codex/`](adapters/codex/), [`adapters/vscode-copilot/`](adapters/vscode-copilot/), [`adapters/windsurf/`](adapters/windsurf/), [`adapters/gemini/`](adapters/gemini/), [`adapters/opencode/`](adapters/opencode/), [`adapters/antigravity/`](adapters/antigravity/).
+
+| Qué | Dónde |
+|---|---|
+| Skill + registry + collectors + MCP | Install del agente (plugin con `mcp.json` / `.mcp.json`, o `…/engine/` + `mcp-server/`) |
+| Informe / findings / inventario | `<repo-auditado>/privacy-audit/<run_id>/` |
+
+## Después de instalar
+
+En el **repo de la app**, pide en lenguaje natural (cualquier locale), por ejemplo:
+
+- “Haz una auditoría de cumplimiento de privacidad de este repositorio”
+- “Revisión GDPR / LGPD / CCPA con informe de cumplimiento”
+- “Solo baseline de estándares (ISO 27701 / 27001, NIST Privacy Framework, ASVS)”
+
+El agente debería cargar `global-privacy-compliance-auditor`, correr el cuestionario y escribir `privacy-audit/run-<id>/`.
+
+**MCP del motor vs MCP de vendor:** el install también cablea el MCP stdio **privacy-compliance** (mismos scripts que el skill; se puede apagar en la UI del agente). La **profundidad cloud** sigue usando tu MCP **de vendor** / plugin del marketplace / CLI de sesión tras `access_ok` — acceso OK ≠ cobertura; profundizar tras whoami. Vendors no mapeados usan el mismo flujo ad-hoc (sin inventar collectors). `--allow-api-token-reads` opcional deja que los CLI hijos hereden tokens de API sin que Python lea valores.
+
 ## Qué incluye
 
-- Skill: `skills/global-privacy-compliance-auditor/` (cuestionario inicial → scan → collectors → informe de cumplimiento)
-- Registry: jurisdicciones, frameworks (baseline ISO/NIST/ASVS + opcionales), plataformas
-- Scanner de inventario de solo lectura + servidor MCP stdio (opcional)
-- Collectors que sondean sesiones CLI **del usuario** sin capturar secretos
-- Artefactos de auditoría en el **repo auditado**: `privacy-audit/run-<id>/`
-- Adapters: Copilot, Windsurf/Devin, Cursor, Codex, Claude Code
+| Capa | Contenido |
+|---|---|
+| **Skill** | `skills/global-privacy-compliance-auditor/` — cuestionario → scan → collectors → informe |
+| **Jurisdicciones (12)** | Perú LPDP, Colombia 1581, México LFPDPPP, Ecuador LOPDP, Brasil LGPD, Chile, UE GDPR, California CCPA/CPRA, UK GDPR, Argentina 25.326, Uruguay 18.331, Canadá PIPEDA |
+| **Frameworks** | Baseline: ISO 27701, ISO 27001, NIST PF, OWASP ASVS · Opcionales: CSA CCM/CAIQ, NIST CSF, ISO 29134/42001, CIS, OECD, SOC 2 TSC, IAPP (informativo) |
+| **Plataformas (13)** | AWS, GCP, Azure, Cloudflare, DigitalOcean, Supabase, Firebase, Fly, Render, Railway, Netlify, Vercel, VPS genérico |
+| **Collectors** | Probes de solo lectura de **tus** sesiones CLI (nombres/exposición) |
+| **MCP** | Fachada stdio incluida en `mcp-server/` (`run.mjs` + `mcp.json` / `.mcp.json` en la raíz); mismos scripts del skill. Los MCP de vendor son aparte (solo profundidad live) |
+| **Adapters** | Grok Build (Cursor), Claude Code, Codex, VS Code Copilot, Windsurf/Devin, Gemini CLI, OpenCode, Antigravity |
 
-## Orden de autoridad
+¿Falta un país? [Sugiere un módulo de jurisdicción](https://github.com/alejandrorodrom/privacy-compliance-engine/issues/new?template=suggest-jurisdiction-module.yml) o usa el modo **global_standards**.
 
-1. Módulos de ley vinculante  
-2. Frameworks de orientación (baseline ISO 27701/27001, NIST PF, ASVS)  
-3. Checks plus de plataforma  
+## Modos de evaluación
+
+Pregunta primero (prompts e informes siguen el **idioma del chat**):
+
+1. **jurisdiction** — módulos de ley local (país/región + nombre de la ley, no ids crudos)
+2. **global_standards** — solo los cuatro frameworks baseline
+3. **combined** — ley + baseline (+ extras opcionales)
+
+## Límites duros
+
+- **Solo lectura por defecto** — en producción hay que confirmar cada cambio; sin permiso de escritura, solo sugerir
+- **Nunca** leer, eco ni guardar **valores** de secretos (tokens/contraseñas/API keys)
+- Las señales de código son pistas de investigación, no prueba de tratamiento de datos personales
+- Evidencia ausente ≠ incumplimiento automático; estados como `needs_manual` / `skipped_by_user` **no** son gaps de producto
+- Esta herramienta **no** emite certificados ISO / SOC / STAR
+- El runtime autónomo del orquestador es **solo spec** en este starter
 
 ## Requisitos
 
 | Runtime | Versión | Notas |
 |---|---|---|
 | **Python** | **≥ 3.10** | Scripts, collectors, tests. **Solo stdlib** — no hace falta `pip install` para el motor. |
-| **Node.js** | **≥ 20** | Solo si compilas/ejecutas el servidor MCP (`mcp-server/`). Ver `mcp-server/package.json`. |
-
-## Instalar (elige una)
-
-Instala el skill/plugin en el **entorno del agente** y luego abre la app que quieras auditar. **No** copies tooling dentro del repo del producto.
-
-### Opción A — Nativo (por plataforma)
-
-| Plataforma | Install en un paso |
-|---|---|
-| **VS Code + Copilot** | Command Palette → *Chat: Install Plugin from Source* → pega `https://github.com/alejandrorodrom/privacy-compliance-engine` (o Add Marketplace → `alejandrorodrom/privacy-compliance-engine`) |
-| **Claude Code** | `/plugin install alejandrorodrom/privacy-compliance-engine` |
-| **Codex** | `codex plugin marketplace add alejandrorodrom/privacy-compliance-engine` y luego `codex plugin add global-privacy-compliance-auditor@privacy-compliance-engine` |
-| **Devin / Windsurf** | Customize → Plugins → *Add plugin* → *From repository* → `alejandrorodrom/privacy-compliance-engine` |
-| **Cursor** | Customize → Plugins → **+ Add** → **From GitHub Repository** → `alejandrorodrom/privacy-compliance-engine` |
-
-Luego: abre el **repo de la app** → pide la auditoría de privacidad → los artefactos aparecen en `privacy-audit/` de ese repo.
-
-### Opción B — Un solo comando (cualquier plataforma)
-
-Desde un checkout de este motor (desarrolladores / fallback si la UI no está disponible):
-
-```bash
-python3 scripts/install_skill.py                  # menú didáctico
-python3 scripts/install_skill.py --agent cursor   # o: vscode-copilot | claude-code | codex | windsurf | all
-python3 scripts/install_skill.py --agent all --update
-```
-
-Instala en el entorno del agente. En **Cursor**, el CLI también crea un **plugin local** en `~/.cursor/plugins/local/` (mismo modelo que *From GitHub Repository*). En otros agentes: skill + runtime portable `engine/` en los dirs de skills del usuario. Tras un `git pull` de este repo, vuelve a correr con `--update`.
-
-| Qué | Dónde |
-|---|---|
-| Skill + registry + collectors | Install del agente (plugin o `~/.…/skills/…/engine/`) |
-| Informe / findings / inventario | `<repo-auditado>/privacy-audit/<run_id>/` — landing corto `compliance-report.*` (P0/P1) en la raíz del run; detalle en `findings/` + JSON; frameworks en `frameworks/` |
-
-**Profundidad cloud:** la evidencia live prefiere el **MCP oficial / plugin del marketplace / CLI de sesión** del usuario (access-prep prueba primero y solo pregunta si falta). Acceso OK ≠ cobertura — profundizar tras whoami. El registry lista conectores conocidos como atajo; vendors no mapeados siguen el mismo flujo ad-hoc (sin inventar collectors). Los collectors del motor son solo lectura; `--allow-api-token-reads` opcional deja que los CLI hijos hereden tokens de API sin que Python lea valores. Heurísticas de stack pueden marcar controles `not_applicable` (p. ej. checks de droplet en cuentas tipo App Platform).
-
-### Flags de `install_skill.py`
-
-| Flag | Default | Notas |
-|---|---|---|
-| `--agent` | *(menú si se omite)* | `cursor`, `vscode-copilot`, `claude-code`, `codex`, `windsurf`, `all` |
-| `--scope` | `user` | `user` o `project` (project solo para este monorepo) |
-| `--update` | off | Refresca un install existente |
-| `--force` | off | Sobrescribe sin el mensaje más suave de update |
-| `--project-root` | `.` | Solo con `--scope project` |
-
-```bash
-python3 scripts/install_skill.py --help
-```
+| **Node.js** | **≥ 20** | Para el MCP incluido (`install_skill` lo construye si hay `npm`; `run.mjs` puede construir en el primer arranque). El skill en Python funciona sin Node. |
 
 ## Inicio rápido (desarrolladores)
 
@@ -96,34 +157,21 @@ python3 skills/global-privacy-compliance-auditor/scripts/privacy_inventory.py \
 python3 scripts/suggest_platforms.py --root /path/to/app
 python3 scripts/suggest_platforms.py --root /path/to/app --probe
 
-# MCP (opcional)
-cd mcp-server && npm install && npm run build
+# El MCP viene con el plugin / install_skill (mcp.json + mcp-server/run.mjs)
+# Rebuild manual si hace falta:
+cd mcp-server && npm ci && npm run build
 
 # Empaquetar ZIPs
 python3 scripts/package_release.py
 ```
 
-## Modos de evaluación
-
-Pregunta primero (prompts didácticos e informes siguen el idioma del chat — cualquier locale, no solo español/inglés):
-
-1. **jurisdiction** — módulos de ley local (mostrar país/localidad + ley, no ids crudos)  
-2. **global_standards** — solo los cuatro frameworks baseline  
-3. **combined** — ley + baseline (+ extras opcionales)
-
-País ausente → plantilla de issue en GitHub + modo estándares opcional. Ver `.github/ISSUE_TEMPLATE/suggest-jurisdiction-module.yml`.
-
-## Límites duros
-
-- Solo lectura por defecto; en producción hace falta confirmar cada cambio  
-- Nunca leer/eco/guardar secretos  
-- Señales ≠ prueba de tratamiento; huecos ≠ incumplimiento automático  
-- El runtime autónomo del orquestador es **solo spec** en este starter  
-
 ## Docs
 
-- [`CONTRIBUTING.md`](CONTRIBUTING.md) — convenciones de comentarios / docstrings  
-- [`docs/architecture-patterns.md`](docs/architecture-patterns.md)  
-- [`docs/normative-corpus.md`](docs/normative-corpus.md)  
-- [`docs/local-marketplace.md`](docs/local-marketplace.md)  
-- Adapters en `adapters/*/`
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) / [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) — setup, scripts, estándares
+- [`SECURITY.md`](SECURITY.md) / [`SECURITY.es.md`](SECURITY.es.md) — reporte de vulnerabilidades
+- [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) — Contributor Covenant
+- [`LICENSE`](LICENSE) — MIT
+- [`docs/architecture-patterns.md`](docs/architecture-patterns.md)
+- [`docs/normative-corpus.md`](docs/normative-corpus.md)
+- [`docs/local-marketplace.md`](docs/local-marketplace.md)
+- [`AGENTS.md`](AGENTS.md) — instrucciones de proyecto para agentes que trabajan en este repo

@@ -25,6 +25,8 @@ python3 scripts/install_skill.py --agent claude-code --update
 
 → `~/.claude/skills/…` + `engine/` runtime.
 
-Manifests in this repo: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`.
+Manifests in this repo: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, root `.mcp.json` (privacy-compliance MCP via `${CLAUDE_PLUGIN_ROOT}`).
+
+Native plugin install discovers `.mcp.json`. CLI `install_skill.py --agent claude-code` copies `engine/mcp-server`, writes `mcp.registration.json`, and merges into `~/.claude/mcp.json` when present. Vendor cloud MCPs stay separate.
 
 Investigation aid only — not legal advice or certification.

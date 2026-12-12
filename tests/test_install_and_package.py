@@ -32,6 +32,7 @@ class ManifestTests(unittest.TestCase):
             ROOT / ".codex-plugin" / "plugin.json",
             ROOT / ".cursor-plugin" / "marketplace.json",
             ROOT / ".cursor-plugin" / "plugin.json",
+            ROOT / ".antigravity-plugin" / "plugin.json",
             ROOT / ".agents" / "plugins" / "marketplace.json",
         ]
         for path in paths:
@@ -39,6 +40,26 @@ class ManifestTests(unittest.TestCase):
                 self.assertTrue(path.is_file(), f"missing {path}")
                 payload = json.loads(path.read_text(encoding="utf-8"))
                 self.assertTrue(payload.get("name") or payload.get("plugins") is not None)
+
+    def test_mcp_plugin_manifests(self) -> None:
+        mcp = json.loads((ROOT / "mcp.json").read_text(encoding="utf-8"))
+        self.assertIn("privacy-compliance", mcp["mcpServers"])
+        self.assertIn("CURSOR_PLUGIN_ROOT", mcp["mcpServers"]["privacy-compliance"]["args"][0])
+        claude = json.loads((ROOT / ".mcp.json").read_text(encoding="utf-8"))
+        self.assertIn("privacy-compliance", claude["mcpServers"])
+        self.assertIn(
+            "CLAUDE_PLUGIN_ROOT",
+            claude["mcpServers"]["privacy-compliance"]["args"][0],
+        )
+        cursor_plugin = json.loads(
+            (ROOT / ".cursor-plugin" / "plugin.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(cursor_plugin.get("mcpServers"), "./mcp.json")
+        claude_plugin = json.loads(
+            (ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(claude_plugin.get("mcpServers"), "./.mcp.json")
+        self.assertTrue((ROOT / "mcp-server" / "run.mjs").is_file())
 
 
 class InstallAndPackageTests(unittest.TestCase):
@@ -73,6 +94,21 @@ class InstallAndPackageTests(unittest.TestCase):
                     ".agents/skills/global-privacy-compliance-auditor",
                     ".agents/",
                 ),
+                (
+                    "gemini",
+                    ".gemini/skills/global-privacy-compliance-auditor",
+                    ".gemini/skills/",
+                ),
+                (
+                    "opencode",
+                    ".opencode/skills/global-privacy-compliance-auditor",
+                    ".opencode/",
+                ),
+                (
+                    "antigravity",
+                    ".agents/skills/global-privacy-compliance-auditor",
+                    ".agents/",
+                ),
             ]:
                 proc = subprocess.run(
                     [
@@ -85,6 +121,7 @@ class InstallAndPackageTests(unittest.TestCase):
                         "--project-root",
                         str(project),
                         "--force",
+                        "--skip-mcp-build",
                     ],
                     capture_output=True,
                     text=True,
@@ -109,6 +146,12 @@ class InstallAndPackageTests(unittest.TestCase):
                         (scripts_dir / name).is_file(),
                         f"missing essential script {name} under {scripts_dir}",
                     )
+                mcp_run = project / rel / "engine" / "mcp-server" / "run.mjs"
+                self.assertTrue(mcp_run.is_file(), f"missing {mcp_run}")
+                mcp_reg = project / rel / "engine" / "mcp.registration.json"
+                self.assertTrue(mcp_reg.is_file(), f"missing {mcp_reg}")
+                reg = json.loads(mcp_reg.read_text(encoding="utf-8"))
+                self.assertIn("privacy-compliance", reg.get("mcpServers", {}))
                 gitignore = (project / ".gitignore").read_text(encoding="utf-8")
                 self.assertIn(ignore_needle, gitignore)
             self.assertTrue(
@@ -133,6 +176,9 @@ class InstallAndPackageTests(unittest.TestCase):
                 ("claude-code", fake_home / ".claude" / "skills"),
                 ("codex", fake_home / ".agents" / "skills"),
                 ("windsurf", fake_home / ".config" / "devin" / "skills"),
+                ("gemini", fake_home / ".gemini" / "skills"),
+                ("opencode", fake_home / ".config" / "opencode" / "skills"),
+                ("antigravity", fake_home / ".gemini" / "config" / "skills"),
             ]
             for agent, user_skills in cases:
                 with self.subTest(agent=agent):
@@ -143,6 +189,7 @@ class InstallAndPackageTests(unittest.TestCase):
                             "--agent",
                             agent,
                             "--force",
+                            "--skip-mcp-build",
                         ],
                         capture_output=True,
                         text=True,
@@ -167,6 +214,14 @@ class InstallAndPackageTests(unittest.TestCase):
                             (engine_scripts / name).is_file(),
                             f"missing essential script {name} for {agent} at {engine_scripts}",
                         )
+                    self.assertTrue(
+                        (skill_root / "engine" / "mcp-server" / "run.mjs").is_file(),
+                        f"missing mcp-server for {agent}",
+                    )
+                    self.assertTrue(
+                        (skill_root / "engine" / "mcp.registration.json").is_file(),
+                        f"missing mcp.registration.json for {agent}",
+                    )
                     self.assertFalse((project / ".agents").exists())
                     self.assertFalse((project / ".github" / "skills").exists())
                     self.assertFalse((project / ".devin").exists())
@@ -176,6 +231,9 @@ class InstallAndPackageTests(unittest.TestCase):
                         "codex": fake_home / ".codex" / "skills",
                         "vscode-copilot": fake_home / ".agents" / "skills",
                         "windsurf": fake_home / ".agents" / "skills",
+                        "gemini": fake_home / ".agents" / "skills",
+                        "opencode": fake_home / ".agents" / "skills",
+                        "antigravity": fake_home / ".gemini" / "skills",
                     }
                     if agent in also_documented:
                         self.assertTrue(
@@ -209,6 +267,29 @@ class InstallAndPackageTests(unittest.TestCase):
                         self.assertTrue(
                             (plugin / "registry" / "catalog.json").is_file()
                         )
+                    if agent == "antigravity":
+                        plugin = (
+                            fake_home
+                            / ".gemini"
+                            / "config"
+                            / "plugins"
+                            / "global-privacy-compliance-auditor"
+                        )
+                        self.assertTrue((plugin / "plugin.json").is_file())
+                        self.assertTrue(
+                            (plugin / ".antigravity-plugin" / "plugin.json").is_file()
+                        )
+                        self.assertTrue(
+                            (
+                                plugin
+                                / "skills"
+                                / "global-privacy-compliance-auditor"
+                                / "SKILL.md"
+                            ).is_file()
+                        )
+                        self.assertTrue(
+                            (plugin / "registry" / "catalog.json").is_file()
+                        )
                         plugin_scripts = plugin / "scripts"
                         for name in (
                             "write_audit_artifact.py",
@@ -220,6 +301,17 @@ class InstallAndPackageTests(unittest.TestCase):
                                 (plugin_scripts / name).is_file(),
                                 f"missing plugin script {name}",
                             )
+                        self.assertTrue((plugin / "mcp.json").is_file())
+                        self.assertTrue((plugin / ".mcp.json").is_file())
+                        self.assertTrue(
+                            (plugin / "mcp-server" / "run.mjs").is_file()
+                        )
+                        cursor_mcp = fake_home / ".cursor" / "mcp.json"
+                        self.assertTrue(cursor_mcp.is_file())
+                        merged = json.loads(cursor_mcp.read_text(encoding="utf-8"))
+                        self.assertIn(
+                            "privacy-compliance", merged.get("mcpServers", {})
+                        )
                         self.assertIn("installed plugin", proc.stdout)
 
     def test_update_refreshes_existing_install(self) -> None:
@@ -233,6 +325,7 @@ class InstallAndPackageTests(unittest.TestCase):
                 str(ROOT / "scripts" / "install_skill.py"),
                 "--agent",
                 "cursor",
+                "--skip-mcp-build",
             ]
             first = subprocess.run(
                 [*cmd_base, "--force"],

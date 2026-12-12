@@ -20,8 +20,8 @@ python3 scripts/install_skill.py --agent windsurf --update
 
 Also installs into documented legacy paths when using `--scope project` on this monorepo only.
 
-## MCP (optional)
+## MCP
 
-User config: `~/.config/devin/mcp_config.json` pointing at a built `mcp-server/dist/index.js`. Keep run outputs on the audited repo.
+`install_skill.py --agent windsurf` installs `engine/mcp-server` + `mcp.registration.json` and merges into `~/.config/devin/mcp_config.json` / `~/.codeium/windsurf/mcp_config.json` when present. See `adapters/windsurf/mcp.example.json`. **Vendor** MCPs are only for live deepen. Keep run outputs on the audited repo.
 
 Investigation aid only — not certification or legal opinion.

@@ -46,14 +46,26 @@ Follow `plays/audit-run.md`. Summary:
 
 ## Tools
 
-- Script: `scripts/privacy_inventory.py --root <path> --output <json>`
-- Platforms heuristic: `python3 <engine>/scripts/suggest_platforms.py --root <path> [--probe]`
+Prefer **Python scripts from the engine install** (always available after skill/plugin install). The optional **privacy-compliance MCP** (`mcp-server/`) is a stdio facade over the **same** scripts — use it when registered; otherwise call Python directly. Do **not** confuse it with **vendor** MCPs (Cloudflare, DigitalOcean, …) used only for live platform deepen (`references/mcp-deepen.md`).
+
+| Step | Python (engine) | privacy-compliance MCP tool |
+|---|---|---|
+| Catalog stubs | read `registry/catalog.json` | `list_catalog` |
+| Full module | read `registry/jurisdictions\|frameworks/…` | `retrieve_module` |
+| Platform profile | read `registry/platforms/<id>.json` | `retrieve_platform_checks` |
+| Init / finalize run | `scripts/write_audit_artifact.py` | `write_audit_artifact` |
+| Code inventory | `scripts/privacy_inventory.py` (skill) / play path | `scan_repository_privacy_signals` (`run_dir` → `code/privacy_inventory.json`) |
+| Suggest platforms | `scripts/suggest_platforms.py` | `suggest_platforms` |
+| Collectors | `collectors/runner.py` | `run_platform_collector` |
+| Draft findings | `scripts/evaluate_obligations.py` | `evaluate_obligations` |
+| Layout debug | — | `engine_info` |
+| Live cloud depth | vendor CLI | **vendor** MCP/plugin (not this server) |
+
 - Play: `plays/code-inventory.md`, `plays/access-prep.md`
-- Deterministic drafts: `python3 <engine>/scripts/evaluate_obligations.py --run-dir <dir> [--root <repo>]` (**shipped in engine install**)
-- Artifact writer: `python3 <engine>/scripts/write_audit_artifact.py init --target <repo> ...` (landing report at run root; `--framework-report-mode touched|full`)
-- Collectors: `python3 <engine>/collectors/runner.py --platform <id> --out <run>/platforms/<id> --root <repo> [--user-decision skipped_by_user] [--allow-api-token-reads]`
-- MCP: `list_catalog`, `retrieve_module`, `retrieve_platform_checks`, `scan_repository_privacy_signals`, `write_audit_artifact` — plus **vendor** MCP/plugins for live depth
+- Artifact writer flags: `init --target <repo> …` (landing report at run root; `--framework-report-mode touched|full`)
+- Collectors flags: `--platform <id> --out <run>/platforms/<id> --root <repo> [--user-decision skipped_by_user] [--allow-api-token-reads]`
 - Registry: `registry/catalog.json`, `registry/jurisdictions/`, `registry/frameworks/`, `registry/platforms/`
+- MCP registration: plugin installs ship `mcp.json` / `.mcp.json`; `install_skill.py` installs `mcp-server/run.mjs` under the engine/plugin root and merges into user MCP configs. Set `PRIVACY_ENGINE_ROOT` only for manual setups.
 
 ## References
 

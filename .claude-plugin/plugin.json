@@ -19,5 +19,6 @@
     "lgpd",
     "iso27701",
     "ccpa"
-  ]
+  ],
+  "mcpServers": "./.mcp.json"
 }

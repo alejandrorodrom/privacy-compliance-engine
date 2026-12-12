@@ -15,6 +15,8 @@ Plugin mark: [`assets/logo.svg`](../assets/logo.svg) (512×512, referenced from 
 | Codex / ChatGPT | `.codex-plugin/plugin.json` + `.agents/plugins/marketplace.json` |
 | Devin / Windsurf | `skills/*/SKILL.md` (Install *From repository*) |
 | Cursor | `.cursor-plugin/marketplace.json` + `.cursor-plugin/plugin.json` (Customize → Plugins → From GitHub Repository); fallback `install_skill.py` |
+| Antigravity | `.antigravity-plugin/plugin.json` (`agy plugin install`); fallback `install_skill.py --agent antigravity` |
+| Gemini CLI / OpenCode | Skill dirs via `install_skill.py --agent gemini\|opencode` (engine runtime included) |
 
 ## Native install (summary)
 
@@ -23,15 +25,28 @@ Plugin mark: [`assets/logo.svg`](../assets/logo.svg) (512×512, referenced from 
 - **Codex:** `codex plugin marketplace add owner/repo` then `codex plugin add …`
 - **Devin:** Customize → Plugins → From repository
 - **Cursor:** Customize → Plugins → + Add → From GitHub Repository → `owner/repo`
+- **Antigravity:** `agy plugin install https://github.com/owner/repo`
+- **Gemini / OpenCode:** prefer `install_skill.py` so `engine/` ships with the skill
 
 ## Unified fallback
 
 ```bash
 python3 scripts/install_skill.py --agent all --update
+# or one host: --agent gemini | opencode | antigravity | …
 ```
 
-## MCP (optional)
+## MCP (bundled)
 
-Build once: `cd mcp-server && npm install && npm run build`. Point stdio MCP at `mcp-server/dist/index.js` with engine/plugin root as cwd when using a full checkout. Artifact outputs should still target the audited repo (`privacy-audit/`).
+**privacy-compliance MCP** (`mcp-server/`) wraps the same engine scripts the skill uses. **Vendor** MCPs are separate (live deepen only).
+
+Shipped for every install path:
+
+| Path | How MCP is wired |
+|---|---|
+| Native Cursor / Agent Plugins | Root `mcp.json` (`${CURSOR_PLUGIN_ROOT}`) |
+| Native Claude Code | Root `.mcp.json` (`${CLAUDE_PLUGIN_ROOT}`) |
+| `install_skill.py` (all agents) | Copies `mcp-server/` + `run.mjs`, builds when Node is available, writes `mcp.registration.json`, merges into known user MCP configs (`--no-register-mcp` to skip) |
+
+Launcher: `mcp-server/run.mjs` (builds `dist/` on first start if missing). Verify with MCP tool `engine_info`. Artifacts still target the audited repo (`privacy-audit/`).
 
 Disclaimer: investigation aid only; not legal advice; not certification.

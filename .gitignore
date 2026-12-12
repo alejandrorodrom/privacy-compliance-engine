@@ -1,3 +1,7 @@
+# Local scratch (repo-config clones, etc.)
+.tmp-refs*/
+.tmp-refs-path
+
 # Runtime / local
 audit-runs/*
 !audit-runs/.gitkeep

@@ -27,5 +27,6 @@
     "audit",
     "gdpr"
   ],
-  "skills": "./skills/"
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
 }

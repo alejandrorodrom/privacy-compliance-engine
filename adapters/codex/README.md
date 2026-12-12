@@ -1,4 +1,6 @@
-# Adapter: Codex / ChatGPT desktop
+# <img src="../../assets/logo.svg" alt="" width="36" height="36" align="top"> Adapter: Codex / ChatGPT desktop
+
+Install the **Global Privacy Compliance Auditor** plugin in Codex.
 
 ## Happy path (native)
 

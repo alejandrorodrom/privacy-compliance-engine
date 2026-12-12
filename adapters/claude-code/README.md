@@ -1,4 +1,6 @@
-# Adapter: Claude Code
+# <img src="../../assets/logo.svg" alt="" width="36" height="36" align="top"> Adapter: Claude Code
+
+Install the **Global Privacy Compliance Auditor** plugin in Claude Code.
 
 ## Happy path (native)
 

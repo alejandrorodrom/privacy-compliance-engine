@@ -1,6 +1,6 @@
-# Plugin assets
+# <img src="logo.svg" alt="" width="36" height="36" align="top"> Plugin assets
 
-Marketplace / plugin list icons for Cursor, Claude Code, Codex, and Agent Plugins.
+Marketplace / plugin list icons for Cursor, Claude Code, Codex, and Agent Plugins. Also used in the root README hero.
 
 | File | Size | Used as |
 |---|---|---|

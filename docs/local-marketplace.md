@@ -1,8 +1,10 @@
-# Local marketplaces & plugin install
+# <img src="../assets/logo.svg" alt="" width="36" height="36" align="top"> Local marketplaces & plugin install
 
 This repository is both the **plugin** and a **marketplace catalog** for several agent clients. Prefer installing into the agent environment; write audit artifacts under the audited app at `privacy-audit/run-<id>/`.
 
 Repo slug: `alejandrorodrom/privacy-compliance-engine`
+
+Plugin mark: [`assets/logo.svg`](../assets/logo.svg) (512×512, referenced from Cursor / Claude / Codex manifests).
 
 ## Manifests shipped
 

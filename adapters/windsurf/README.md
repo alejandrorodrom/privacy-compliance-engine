@@ -1,4 +1,6 @@
-# Adapter: Windsurf / Devin Local
+# <img src="../../assets/logo.svg" alt="" width="36" height="36" align="top"> Adapter: Windsurf / Devin Local
+
+Install the **Global Privacy Compliance Auditor** skill/plugin in Devin / Windsurf.
 
 ## Happy path (native)
 

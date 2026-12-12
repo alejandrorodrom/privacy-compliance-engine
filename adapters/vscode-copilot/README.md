@@ -1,4 +1,6 @@
-# Adapter: GitHub Copilot (VS Code)
+# <img src="../../assets/logo.svg" alt="" width="36" height="36" align="top"> Adapter: GitHub Copilot (VS Code)
+
+Install the **Global Privacy Compliance Auditor** plugin for Copilot / Agent Plugins.
 
 ## Happy path (native)
 

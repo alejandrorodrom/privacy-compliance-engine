@@ -1,4 +1,8 @@
-# Global Privacy Compliance Auditor (starter)
+<p align="center">
+  <img src="assets/logo.svg" alt="Global Privacy Compliance Auditor" width="128" height="128">
+</p>
+
+# Global Privacy Compliance Auditor
 
 Engineering scaffold for privacy/compliance **investigations** of repositories and declared cloud platforms. One portable skill + data modules (laws, standards, platforms). **Not legal advice. Not ISO/SOC/STAR certification.**
 

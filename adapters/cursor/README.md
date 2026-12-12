@@ -1,4 +1,6 @@
-# Adapter: Cursor
+# <img src="../../assets/logo.svg" alt="" width="36" height="36" align="top"> Adapter: Cursor
+
+Install the **Global Privacy Compliance Auditor** plugin in Cursor.
 
 ## Happy path (native)
 

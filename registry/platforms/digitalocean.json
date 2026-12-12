@@ -9,9 +9,44 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate so `doctl account get` works (`doctl auth init`). Do not paste tokens.",
-    "user_setup_hint_es": "Autent\u00edcate para que `doctl account get` funcione (`doctl auth init`). No pegues tokens.",
-    "probe": "doctl account get"
+    "readonly_recommended": true,
+    "user_setup_hint_en": "Prefer DigitalOcean MCP router (OAuth) or `doctl auth init`. Probe first; never paste tokens.",
+    "user_setup_hint_es": "Preferible MCP DigitalOcean (OAuth) o `doctl auth init`. Prueba primero; no pegues tokens.",
+    "probe": "doctl account get",
+    "access_options": [
+      {
+        "kind": "mcp",
+        "id": "digitalocean-mcp",
+        "title_en": "DigitalOcean MCP Router",
+        "title_es": "Router MCP DigitalOcean",
+        "setup_url": "https://docs.digitalocean.com/reference/mcp/",
+        "setup_hint_en": "Connect https://mcp.digitalocean.com/mcp with OAuth.",
+        "setup_hint_es": "Conecta https://mcp.digitalocean.com/mcp con OAuth.",
+        "readonly_hint_en": "Use OAuth; avoid storing API tokens in chat or git.",
+        "readonly_hint_es": "Usa OAuth; no guardes tokens API en chat ni git.",
+        "cursor_marketplace_url": "https://cursor.com/marketplace/digitalocean",
+        "mcp_endpoint": "https://mcp.digitalocean.com/mcp"
+      },
+      {
+        "kind": "plugin",
+        "id": "digitalocean-cursor",
+        "title_en": "DigitalOcean Cursor plugin",
+        "title_es": "Plugin DigitalOcean (Cursor)",
+        "setup_url": "https://cursor.com/marketplace/digitalocean",
+        "setup_hint_en": "Install from Cursor marketplace.",
+        "setup_hint_es": "Instala desde el marketplace de Cursor.",
+        "cursor_marketplace_url": "https://cursor.com/marketplace/digitalocean"
+      },
+      {
+        "kind": "cli",
+        "id": "doctl",
+        "title_en": "doctl CLI session",
+        "title_es": "Sesión doctl CLI",
+        "setup_url": "https://docs.digitalocean.com/reference/doctl/reference/auth/init/",
+        "setup_hint_en": "Run `doctl auth init` or `doctl auth login`, then `doctl account get`.",
+        "setup_hint_es": "Ejecuta `doctl auth init` o `doctl auth login`, luego `doctl account get`."
+      }
+    ]
   },
   "checks": [
     {
@@ -65,7 +100,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Cloud firewalls; droplets with public IPv4.",
-      "description_es": "Firewalls; droplets con IPv4 p\u00fablica.",
+      "description_es": "Firewalls; droplets con IPv4 pública.",
       "privacy_signals": [
         "firewalls",
         "public_droplets"

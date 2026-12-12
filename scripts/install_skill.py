@@ -150,6 +150,8 @@ target repo at privacy-audit/run-<id>/.
 ESSENTIAL_SCRIPTS = (
     "write_audit_artifact.py",
     "engine_paths.py",
+    "evaluate_obligations.py",
+    "suggest_platforms.py",
 )
 
 

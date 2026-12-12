@@ -1,0 +1,158 @@
+{
+  "id": "vercel",
+  "display_name": "Vercel",
+  "priority": "high",
+  "reference_skills": [
+    {
+      "name": "vercel-mcp",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp"
+    }
+  ],
+  "access_profile": {
+    "readonly_recommended": true,
+    "user_setup_hint_en": "Prefer Vercel MCP (OAuth) or `vercel login`. Probe first; never paste tokens.",
+    "user_setup_hint_es": "Preferible MCP Vercel (OAuth) o `vercel login`. Prueba primero; no pegues tokens.",
+    "probe": "vercel whoami",
+    "access_options": [
+      {
+        "kind": "mcp",
+        "id": "vercel-mcp",
+        "title_en": "Vercel MCP",
+        "title_es": "MCP Vercel",
+        "setup_url": "https://vercel.com/docs/agent-resources/vercel-mcp",
+        "setup_hint_en": "Connect https://mcp.vercel.com (OAuth) or run `npx -y add-mcp https://mcp.vercel.com -g` / `vercel mcp`.",
+        "setup_hint_es": "Conecta https://mcp.vercel.com (OAuth) o ejecuta `npx -y add-mcp https://mcp.vercel.com -g` / `vercel mcp`.",
+        "readonly_hint_en": "OAuth grants account access; prefer read-oriented prompts during privacy audits.",
+        "readonly_hint_es": "OAuth otorga acceso a la cuenta; preferible prompts de lectura en auditorías de privacidad.",
+        "mcp_endpoint": "https://mcp.vercel.com"
+      },
+      {
+        "kind": "cli",
+        "id": "vercel-cli",
+        "title_en": "Vercel CLI session",
+        "title_es": "Sesión Vercel CLI",
+        "setup_url": "https://vercel.com/docs/cli",
+        "setup_hint_en": "Run `vercel login` then `vercel whoami`. Prefer local node_modules/.bin/vercel.",
+        "setup_hint_es": "Ejecuta `vercel login` y luego `vercel whoami`. Preferible node_modules/.bin/vercel local."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "vercel-access-review",
+      "title": "Vercel account / team access posture",
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect",
+        "csa-ccm:iam"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "vercel whoami / MCP account signals.",
+      "description_es": "whoami Vercel / señales de cuenta MCP.",
+      "privacy_signals": [
+        "whoami",
+        "teams"
+      ]
+    },
+    {
+      "id": "vercel-encryption-logging",
+      "title": "Vercel TLS / logging readiness",
+      "control_ids": [
+        "iso27001:cryptography",
+        "iso27001:logging",
+        "asvs:v12"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "HTTPS defaults and deployment/log leads via CLI or MCP.",
+      "description_es": "HTTPS y pistas de deploys/logs vía CLI o MCP.",
+      "privacy_signals": [
+        "https",
+        "logs"
+      ]
+    },
+    {
+      "id": "vercel-network-exposure",
+      "title": "Vercel public surface / edge exposure",
+      "control_ids": [
+        "iso27001:network",
+        "asvs:v14",
+        "csa-ccm:ivs"
+      ],
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Projects/deployments public surface inventory.",
+      "description_es": "Inventario de superficie pública proyectos/deploys.",
+      "privacy_signals": [
+        "projects",
+        "deployments"
+      ]
+    },
+    {
+      "id": "vercel-data-surfaces",
+      "title": "Vercel projects / storage / analytics surfaces",
+      "control_ids": [
+        "iso27701:pii-inventory",
+        "nist-pf:identify",
+        "csa-ccm:dsp"
+      ],
+      "evidence_kinds": [
+        "infrastructure",
+        "application"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Projects, env usage hygiene, analytics leads (names only).",
+      "description_es": "Proyectos, higiene de env, pistas de analytics (solo nombres).",
+      "privacy_signals": [
+        "projects",
+        "env",
+        "analytics"
+      ]
+    },
+    {
+      "id": "vercel-residency-regions",
+      "title": "Vercel region / edge localization signals",
+      "control_ids": [
+        "iso27701:controller",
+        "csa-ccm:dsp",
+        "nist-pf:govern"
+      ],
+      "evidence_kinds": [
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Deployment region / edge region leads when readable.",
+      "description_es": "Regiones de deploy / edge cuando sean legibles.",
+      "privacy_signals": [
+        "regions"
+      ]
+    },
+    {
+      "id": "vercel-secrets-hygiene",
+      "title": "Vercel env / secret usage hygiene",
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v2",
+        "csa-ccm:iam"
+      ],
+      "evidence_kinds": [
+        "code",
+        "infrastructure"
+      ],
+      "collector_status": "implemented",
+      "description_en": "Env name usage patterns only — never secret values.",
+      "description_es": "Solo patrones de uso de nombres de env — nunca valores.",
+      "privacy_signals": [
+        "env_names"
+      ]
+    }
+  ]
+}

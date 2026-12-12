@@ -9,9 +9,44 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate locally so `aws sts get-caller-identity` works (SSO/profile). Do not paste secrets into chat.",
-    "user_setup_hint_es": "Autent\u00edcate en tu entorno para que `aws sts get-caller-identity` funcione (SSO/perfil). No pegues secretos en el chat.",
-    "probe": "aws sts get-caller-identity"
+    "readonly_recommended": true,
+    "user_setup_hint_en": "Prefer AWS MCP Server (OAuth or SigV4) or local AWS CLI SSO. Probe first; never paste secrets.",
+    "user_setup_hint_es": "Preferible AWS MCP Server (OAuth o SigV4) o AWS CLI SSO. Prueba primero; no pegues secretos.",
+    "probe": "aws sts get-caller-identity",
+    "access_options": [
+      {
+        "kind": "mcp",
+        "id": "aws-mcp",
+        "title_en": "AWS MCP Server",
+        "title_es": "AWS MCP Server",
+        "setup_url": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/mcp-server.html",
+        "setup_hint_en": "Connect https://aws-mcp.us-east-1.api.aws/mcp (pick your region). Prefer read-only where available.",
+        "setup_hint_es": "Conecta https://aws-mcp.us-east-1.api.aws/mcp (elige tu región). Preferible solo-lectura si está disponible.",
+        "readonly_hint_en": "SigV4 can enable read-only mode; use least-privilege IAM.",
+        "readonly_hint_es": "SigV4 puede activar modo solo-lectura; usa IAM de mínimo privilegio.",
+        "cursor_marketplace_url": "https://cursor.com/marketplace/aws/aws-core",
+        "mcp_endpoint": "https://aws-mcp.us-east-1.api.aws/mcp"
+      },
+      {
+        "kind": "plugin",
+        "id": "aws-core",
+        "title_en": "AWS Core Cursor plugin",
+        "title_es": "Plugin AWS Core (Cursor)",
+        "setup_url": "https://cursor.com/marketplace/aws/aws-core",
+        "setup_hint_en": "Install aws-core from Cursor marketplace / Agent Toolkit.",
+        "setup_hint_es": "Instala aws-core desde marketplace Cursor / Agent Toolkit.",
+        "cursor_marketplace_url": "https://cursor.com/marketplace/aws/aws-core"
+      },
+      {
+        "kind": "cli",
+        "id": "aws-cli",
+        "title_en": "AWS CLI session",
+        "title_es": "Sesión AWS CLI",
+        "setup_url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html",
+        "setup_hint_en": "Configure SSO/profile so `aws sts get-caller-identity` works.",
+        "setup_hint_es": "Configura SSO/perfil para que `aws sts get-caller-identity` funcione."
+      }
+    ]
   },
   "checks": [
     {
@@ -27,7 +62,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Account summary, MFA on root/password policy, IAM user/key counts.",
-      "description_es": "Resumen de cuenta, MFA/root/pol\u00edtica de contrase\u00f1as, conteos IAM.",
+      "description_es": "Resumen de cuenta, MFA/root/política de contraseñas, conteos IAM.",
       "privacy_signals": [
         "mfa",
         "root_access_keys",
@@ -88,7 +123,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Security groups with 0.0.0.0/0 on sensitive ports; public RDS/S3 ACL leads.",
-      "description_es": "Security groups 0.0.0.0/0 en puertos sensibles; pistas RDS/S3 p\u00fablicos.",
+      "description_es": "Security groups 0.0.0.0/0 en puertos sensibles; pistas RDS/S3 públicos.",
       "privacy_signals": [
         "open_sg_ingress",
         "public_rds",
@@ -130,7 +165,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Caller identity ARN/account (no secrets); configured region; opted-in regions list size.",
-      "description_es": "Identidad de cuenta (sin secretos); regi\u00f3n configurada; regiones opt-in.",
+      "description_es": "Identidad de cuenta (sin secretos); región configurada; regiones opt-in.",
       "privacy_signals": [
         "account_id_present",
         "default_region",
@@ -149,7 +184,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "AWS Backup vaults; RDS backup retention days sample.",
-      "description_es": "Vaults de AWS Backup; retenci\u00f3n de backups RDS.",
+      "description_es": "Vaults de AWS Backup; retención de backups RDS.",
       "privacy_signals": [
         "backup_vaults",
         "rds_backup_retention"
@@ -168,7 +203,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Audit env/secret *usage* (code names + Secrets Manager/SSM names only). Never read values.",
-      "description_es": "Audita *uso* de env/secretos (nombres en c\u00f3digo + Secrets Manager/SSM). Nunca lee valores.",
+      "description_es": "Audita *uso* de env/secretos (nombres en código + Secrets Manager/SSM). Nunca lee valores.",
       "privacy_signals": [
         "env_usage_names",
         "client_exposure",

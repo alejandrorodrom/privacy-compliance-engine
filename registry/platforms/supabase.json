@@ -9,9 +9,33 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Run `supabase login` locally so `supabase projects list` works. Do not paste access tokens.",
-    "user_setup_hint_es": "Ejecuta `supabase login` para que `supabase projects list` funcione. No pegues tokens.",
-    "probe": "supabase projects list"
+    "readonly_recommended": true,
+    "user_setup_hint_en": "Prefer Supabase MCP with read_only=true, or `supabase login`. Probe first.",
+    "user_setup_hint_es": "Preferible MCP Supabase con read_only=true, o `supabase login`. Prueba primero.",
+    "probe": "supabase projects list",
+    "access_options": [
+      {
+        "kind": "mcp",
+        "id": "supabase-mcp",
+        "title_en": "Supabase MCP",
+        "title_es": "MCP Supabase",
+        "setup_url": "https://supabase.com/docs/guides/ai-tools/mcp",
+        "setup_hint_en": "Connect https://mcp.supabase.com/mcp with OAuth; append read_only=true and project_ref when possible.",
+        "setup_hint_es": "Conecta https://mcp.supabase.com/mcp con OAuth; añade read_only=true y project_ref si puedes.",
+        "readonly_hint_en": "Use ?read_only=true for audit sessions.",
+        "readonly_hint_es": "Usa ?read_only=true en sesiones de auditoría.",
+        "mcp_endpoint": "https://mcp.supabase.com/mcp"
+      },
+      {
+        "kind": "cli",
+        "id": "supabase-cli",
+        "title_en": "Supabase CLI session",
+        "title_es": "Sesión Supabase CLI",
+        "setup_url": "https://supabase.com/docs/reference/cli/introduction",
+        "setup_hint_en": "Run `supabase login` then `supabase projects list`.",
+        "setup_hint_es": "Ejecuta `supabase login` y luego `supabase projects list`."
+      }
+    ]
   },
   "checks": [
     {
@@ -47,7 +71,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Project region + SSL/DB connection leads; advisory on log drains.",
-      "description_es": "Regi\u00f3n del proyecto + SSL; log drains.",
+      "description_es": "Región del proyecto + SSL; log drains.",
       "privacy_signals": [
         "project_region",
         "ssl",
@@ -68,7 +92,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "RLS enabled tables vs public tables when DB inspect available.",
-      "description_es": "Tablas con RLS vs p\u00fablicas si hay inspect DB.",
+      "description_es": "Tablas con RLS vs públicas si hay inspect DB.",
       "privacy_signals": [
         "rls_enabled",
         "public_tables"
@@ -88,7 +112,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Audit whether code references Supabase anon/service keys via env names; never dump key values.",
-      "description_es": "Audita si el c\u00f3digo referencia keys Supabase v\u00eda nombres de env; nunca vuelca valores.",
+      "description_es": "Audita si el código referencia keys Supabase vía nombres de env; nunca vuelca valores.",
       "privacy_signals": [
         "env_usage_names",
         "service_role_exposure"
@@ -128,7 +152,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Project regions from CLI listing.",
-      "description_es": "Regiones de proyectos v\u00eda CLI.",
+      "description_es": "Regiones de proyectos vía CLI.",
       "privacy_signals": [
         "regions"
       ]
@@ -145,7 +169,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Plan/PITR hints when exposed by CLI; otherwise structured gap.",
-      "description_es": "Pistas de plan/PITR v\u00eda CLI; si no, gap estructurado.",
+      "description_es": "Pistas de plan/PITR vía CLI; si no, gap estructurado.",
       "privacy_signals": [
         "pitr",
         "backups"

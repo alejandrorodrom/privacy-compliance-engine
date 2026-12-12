@@ -9,9 +9,43 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate locally so `az account show` works. Do not paste secrets into chat.",
-    "user_setup_hint_es": "Autent\u00edcate para que `az account show` funcione. No pegues secretos en el chat.",
-    "probe": "az account show"
+    "readonly_recommended": true,
+    "user_setup_hint_en": "Prefer Azure MCP with --read-only, or `az login`. Probe first.",
+    "user_setup_hint_es": "Preferible Azure MCP con --read-only, o `az login`. Prueba primero.",
+    "probe": "az account show",
+    "access_options": [
+      {
+        "kind": "mcp",
+        "id": "azure-mcp",
+        "title_en": "Azure MCP Server",
+        "title_es": "Azure MCP Server",
+        "setup_url": "https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/",
+        "setup_hint_en": "Run `npx -y @azure/mcp@latest server start` with read-only when possible.",
+        "setup_hint_es": "Ejecuta `npx -y @azure/mcp@latest server start` en solo-lectura si puedes.",
+        "readonly_hint_en": "Pass --read-only to block write operations.",
+        "readonly_hint_es": "Usa --read-only para bloquear escrituras.",
+        "cursor_marketplace_url": "https://cursor.com/marketplace/azure"
+      },
+      {
+        "kind": "plugin",
+        "id": "azure-cursor",
+        "title_en": "Azure Cursor plugin",
+        "title_es": "Plugin Azure (Cursor)",
+        "setup_url": "https://cursor.com/marketplace/azure",
+        "setup_hint_en": "Install Azure plugin from Cursor marketplace.",
+        "setup_hint_es": "Instala el plugin Azure desde el marketplace de Cursor.",
+        "cursor_marketplace_url": "https://cursor.com/marketplace/azure"
+      },
+      {
+        "kind": "cli",
+        "id": "az",
+        "title_en": "Azure CLI session",
+        "title_es": "Sesión Azure CLI",
+        "setup_url": "https://learn.microsoft.com/en-us/cli/azure/authenticate-azure-cli",
+        "setup_hint_en": "Run `az login` then `az account show`.",
+        "setup_hint_es": "Ejecuta `az login` y luego `az account show`."
+      }
+    ]
   },
   "checks": [
     {
@@ -27,7 +61,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Subscription context; role assignment counts; privileged role leads.",
-      "description_es": "Contexto de suscripci\u00f3n; conteos RBAC; roles privilegiados.",
+      "description_es": "Contexto de suscripción; conteos RBAC; roles privilegiados.",
       "privacy_signals": [
         "subscription",
         "role_assignments",
@@ -86,7 +120,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "NSG rules allowing Internet; public IPs count.",
-      "description_es": "NSG abiertos a Internet; IPs p\u00fablicas.",
+      "description_es": "NSG abiertos a Internet; IPs públicas.",
       "privacy_signals": [
         "open_nsg",
         "public_ips"
@@ -127,7 +161,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Subscription tenant/cloud; resource locations distribution.",
-      "description_es": "Tenant/cloud; distribuci\u00f3n de locations.",
+      "description_es": "Tenant/cloud; distribución de locations.",
       "privacy_signals": [
         "tenant_id_present",
         "locations"
@@ -163,7 +197,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Audit env/secret *usage* (code names + Key Vault names). Never read secret values.",
-      "description_es": "Audita *uso* de env/secretos (nombres en c\u00f3digo + Key Vault). Nunca lee valores.",
+      "description_es": "Audita *uso* de env/secretos (nombres en código + Key Vault). Nunca lee valores.",
       "privacy_signals": [
         "env_usage_names",
         "client_exposure",

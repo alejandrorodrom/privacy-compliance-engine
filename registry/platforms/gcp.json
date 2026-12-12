@@ -9,9 +9,32 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate locally so `gcloud auth list` shows an active account. Do not paste secrets into chat.",
-    "user_setup_hint_es": "Autent\u00edcate para que `gcloud auth list` muestre una cuenta activa. No pegues secretos en el chat.",
-    "probe": "gcloud auth list --filter=status:ACTIVE --format=value(account)"
+    "readonly_recommended": true,
+    "user_setup_hint_en": "Prefer Google Cloud remote MCP endpoints + IAM, or `gcloud auth login`. Probe first.",
+    "user_setup_hint_es": "Preferible MCP remoto Google Cloud + IAM, o `gcloud auth login`. Prueba primero.",
+    "probe": "gcloud auth list --filter=status:ACTIVE --format=value(account)",
+    "access_options": [
+      {
+        "kind": "mcp",
+        "id": "gcp-mcp",
+        "title_en": "Google Cloud MCP servers",
+        "title_es": "Servidores MCP Google Cloud",
+        "setup_url": "https://docs.cloud.google.com/mcp/overview",
+        "setup_hint_en": "Enable product MCP endpoints for services you use; grant roles/mcp.toolUser + resource IAM.",
+        "setup_hint_es": "Habilita endpoints MCP de los productos que uses; otorga roles/mcp.toolUser + IAM de recurso.",
+        "readonly_hint_en": "Use least-privilege IAM for MCP tool calls.",
+        "readonly_hint_es": "Usa IAM de mínimo privilegio para llamadas MCP."
+      },
+      {
+        "kind": "cli",
+        "id": "gcloud",
+        "title_en": "gcloud CLI session",
+        "title_es": "Sesión gcloud CLI",
+        "setup_url": "https://cloud.google.com/sdk/docs/authorizing",
+        "setup_hint_en": "Run `gcloud auth login` / ADC so the probe lists an active account.",
+        "setup_hint_es": "Ejecuta `gcloud auth login` / ADC para que el probe liste una cuenta activa."
+      }
+    ]
   },
   "checks": [
     {
@@ -27,7 +50,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Active account present; service accounts count; project IAM policy bindings size.",
-      "description_es": "Cuenta activa; conteo de service accounts; tama\u00f1o de bindings IAM.",
+      "description_es": "Cuenta activa; conteo de service accounts; tamaño de bindings IAM.",
       "privacy_signals": [
         "active_account",
         "service_accounts",
@@ -127,7 +150,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Configured project and compute/region settings (no credentials).",
-      "description_es": "Proyecto y regi\u00f3n configurados (sin credenciales).",
+      "description_es": "Proyecto y región configurados (sin credenciales).",
       "privacy_signals": [
         "project_id",
         "compute_region",
@@ -165,7 +188,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Audit env/secret *usage* (code names + Secret Manager names only). Never read values.",
-      "description_es": "Audita *uso* de env/secretos (nombres en c\u00f3digo + Secret Manager). Nunca lee valores.",
+      "description_es": "Audita *uso* de env/secretos (nombres en código + Secret Manager). Nunca lee valores.",
       "privacy_signals": [
         "env_usage_names",
         "client_exposure",

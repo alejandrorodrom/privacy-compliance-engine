@@ -38,27 +38,30 @@ Follow `plays/audit-run.md`. Summary:
 1. Ask evaluation mode (jurisdiction / global_standards / combined) using didactic copy.
 2. Select modules / optional frameworks (default **Ninguno** extras; warn hard on **Todos**).
 3. Run intake prompts from selected modules; allow `unknown`.
-4. Ask work scope + environment + platforms; probe access without capturing secrets; on missing access ask 1/2 before continuing.
+4. **Access prep** (`plays/access-prep.md`): suggest platforms from the repo; silent read-only probe (CLI/MCP already present); ask to connect **only if missing**; same flow for unmapped vendors (search MCP/plugin/CLI). After `access_ok` on **any** platform, deepen with that connector — do not stop at whoami.
 5. Scan code per `plays/code-inventory.md` and `references/signal-categories.md` (skip derived/vendor/build noise only when owned code/spec still covers the contract).
-6. Run collectors for declared platforms; on missing access/CLI/MCP follow the numbered retry/skip prompt for every platform.
-7. Prefer `evaluate_obligations.py` for deterministic drafts; map obligations ↔ controls ↔ evidence with `tech_check_ids` when a framework mapping exists; write findings with **functional** + **technical** layers + priority.
+6. Run collectors for mapped platforms; enrich with MCP evidence; on missing access follow numbered retry/skip for every platform (including ad-hoc).
+7. **Required:** run `evaluate_obligations.py` for deterministic drafts; then enrich functional prose only. Map obligations ↔ controls ↔ evidence with `tech_check_ids` when a framework mapping exists; write findings with **functional** + **technical** layers + priority.
 8. Emit **compliance report** always at run root (`compliance-report.md` + `.json`; `.es.md` when the user is Spanish). If the module has `out_of_scope_reminders`, list them at the end as follow-up recommendations (not findings). Prefer tech-scope obligations (`code` / `application` / `infrastructure`) when the module declares that scope. For frameworks with `report_mode: point_by_point`, emit `frameworks/framework-<id>.md` (default **touched** checks + top gaps; `full` only if manifest asks) — readiness only, never a certificate.
 
 ## Tools
 
 - Script: `scripts/privacy_inventory.py --root <path> --output <json>`
-- Play: `plays/code-inventory.md`
-- Deterministic drafts: `python3 <engine>/scripts/evaluate_obligations.py --run-dir <dir> [--root <repo>]`
+- Platforms heuristic: `python3 <engine>/scripts/suggest_platforms.py --root <path> [--probe]`
+- Play: `plays/code-inventory.md`, `plays/access-prep.md`
+- Deterministic drafts: `python3 <engine>/scripts/evaluate_obligations.py --run-dir <dir> [--root <repo>]` (**shipped in engine install**)
 - Artifact writer: `python3 <engine>/scripts/write_audit_artifact.py init --target <repo> ...` (landing report at run root; `--framework-report-mode touched|full`)
 - Collectors: `python3 <engine>/collectors/runner.py --platform <id> --out <run>/platforms/<id> [--user-decision skipped_by_user]`
-- MCP: `list_catalog`, `retrieve_module`, `retrieve_platform_checks`, `scan_repository_privacy_signals`, `write_audit_artifact`
+- MCP: `list_catalog`, `retrieve_module`, `retrieve_platform_checks`, `scan_repository_privacy_signals`, `write_audit_artifact` — plus **vendor** MCP/plugins for live depth
 - Registry: `registry/catalog.json`, `registry/jurisdictions/`, `registry/frameworks/`, `registry/platforms/`
 
 ## References
 
 - `references/user-prompts.md`
+- `references/access-connectors.md`
 - `references/signal-categories.md`
 - `plays/code-inventory.md`
+- `plays/access-prep.md`
 - `plays/audit-run.md`
 - `plays/intake.md`
 - `plays/platform-collect.md`

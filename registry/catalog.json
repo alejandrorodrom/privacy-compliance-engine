@@ -546,6 +546,17 @@
       "module_path": "registry/platforms/netlify.json"
     },
     {
+      "id": "vercel",
+      "kind": "platform",
+      "display_name": "Vercel",
+      "type": "guidance",
+      "canonical_url": "https://vercel.com/docs/agent-resources/vercel-mcp",
+      "review_status": "unverified",
+      "redistribution": "link_only",
+      "update_policy": "latest",
+      "module_path": "registry/platforms/vercel.json"
+    },
+    {
       "id": "vps",
       "kind": "platform",
       "display_name": "Generic VPS (SSH)",

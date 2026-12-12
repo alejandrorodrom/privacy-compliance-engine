@@ -101,6 +101,12 @@ class InstallAndPackageTests(unittest.TestCase):
                 self.assertTrue(
                     (project / rel / "engine" / "scripts" / "write_audit_artifact.py").is_file()
                 )
+                self.assertTrue(
+                    (project / rel / "engine" / "scripts" / "evaluate_obligations.py").is_file()
+                )
+                self.assertTrue(
+                    (project / rel / "engine" / "scripts" / "suggest_platforms.py").is_file()
+                )
                 gitignore = (project / ".gitignore").read_text(encoding="utf-8")
                 self.assertIn(ignore_needle, gitignore)
             self.assertTrue(

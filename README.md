@@ -59,6 +59,8 @@ This installs into the agent environment. For **Cursor**, the CLI also creates a
 | Skill + registry + collectors | Agent install (plugin or `~/.…/skills/…/engine/`) |
 | Report / findings / inventory | `<audited-repo>/privacy-audit/<run_id>/` — landing `compliance-report.*` at run root; detail in `frameworks/` |
 
+**Cloud depth:** live platform evidence prefers the user’s **official MCP / marketplace plugin / session CLI** (access-prep probes first, asks only if missing). The registry lists known connectors as a shortcut — unmapped vendors follow the same flow via search. Engine collectors stay thin/read-only; they are not a substitute for a connected vendor MCP.
+
 ### `install_skill.py` flags
 
 | Flag | Default | Notes |
@@ -85,6 +87,10 @@ python3 scripts/write_audit_artifact.py demo --target /path/to/app
 # Inventory scan (identifiers only)
 python3 skills/global-privacy-compliance-auditor/scripts/privacy_inventory.py \
   --root /path/to/app --output /tmp/privacy-inventory.json
+
+# Suggest platforms from repo signals (+ optional CLI probes)
+python3 scripts/suggest_platforms.py --root /path/to/app
+python3 scripts/suggest_platforms.py --root /path/to/app --probe
 
 # MCP (optional)
 cd mcp-server && npm install && npm run build

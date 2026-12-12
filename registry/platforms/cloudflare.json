@@ -9,9 +9,44 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate with `wrangler login` so `wrangler whoami` works. Collectors never read env tokens.",
-    "user_setup_hint_es": "Autent\u00edcate con `wrangler login` para que `wrangler whoami` funcione. Los collectors nunca leen tokens del entorno.",
-    "probe": "wrangler whoami"
+    "readonly_recommended": true,
+    "user_setup_hint_en": "Prefer Cloudflare MCP/plugin (OAuth) or `wrangler login`. Probe first; never paste tokens in chat.",
+    "user_setup_hint_es": "Preferible MCP/plugin Cloudflare (OAuth) o `wrangler login`. Prueba primero; no pegues tokens en el chat.",
+    "probe": "wrangler whoami",
+    "access_options": [
+      {
+        "kind": "mcp",
+        "id": "cloudflare-mcp",
+        "title_en": "Cloudflare API MCP",
+        "title_es": "MCP API Cloudflare",
+        "setup_url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+        "setup_hint_en": "Add remote MCP https://mcp.cloudflare.com/mcp (OAuth). Then use search/execute for zone/TLS/WAF reads.",
+        "setup_hint_es": "Añade MCP remoto https://mcp.cloudflare.com/mcp (OAuth). Luego usa search/execute para lecturas zone/TLS/WAF.",
+        "readonly_hint_en": "Prefer OAuth with least privilege; avoid write scopes when possible.",
+        "readonly_hint_es": "Preferible OAuth con mínimo privilegio; evita scopes de escritura si puedes.",
+        "cursor_marketplace_url": "https://cursor.com/marketplace/cloudflare",
+        "mcp_endpoint": "https://mcp.cloudflare.com/mcp"
+      },
+      {
+        "kind": "plugin",
+        "id": "cloudflare-cursor",
+        "title_en": "Cloudflare Cursor plugin",
+        "title_es": "Plugin Cloudflare (Cursor)",
+        "setup_url": "https://cursor.com/marketplace/cloudflare",
+        "setup_hint_en": "Install from Cursor marketplace (skills + MCP).",
+        "setup_hint_es": "Instala desde el marketplace de Cursor (skills + MCP).",
+        "cursor_marketplace_url": "https://cursor.com/marketplace/cloudflare"
+      },
+      {
+        "kind": "cli",
+        "id": "wrangler",
+        "title_en": "Wrangler CLI session",
+        "title_es": "Sesión Wrangler CLI",
+        "setup_url": "https://developers.cloudflare.com/workers/wrangler/commands/",
+        "setup_hint_en": "Run `wrangler login` then `wrangler whoami`. Prefer local node_modules/.bin/wrangler.",
+        "setup_hint_es": "Ejecuta `wrangler login` y luego `wrangler whoami`. Preferible node_modules/.bin/wrangler local."
+      }
+    ]
   },
   "checks": [
     {
@@ -127,7 +162,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Zones list; Regional Services / data localization hints when present.",
-      "description_es": "Zonas; pistas de Regional Services / localizaci\u00f3n.",
+      "description_es": "Zonas; pistas de Regional Services / localización.",
       "privacy_signals": [
         "zones",
         "regional_services"

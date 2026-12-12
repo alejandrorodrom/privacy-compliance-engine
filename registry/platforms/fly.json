@@ -9,9 +9,30 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate so `fly auth whoami` works. Do not paste tokens.",
-    "user_setup_hint_es": "Autent\u00edcate para que `fly auth whoami` funcione. No pegues tokens.",
-    "probe": "fly auth whoami"
+    "readonly_recommended": true,
+    "user_setup_hint_en": "Prefer `fly setup agent` / `fly mcp server` or `fly auth login`. Probe first.",
+    "user_setup_hint_es": "Preferible `fly setup agent` / `fly mcp server` o `fly auth login`. Prueba primero.",
+    "probe": "fly auth whoami",
+    "access_options": [
+      {
+        "kind": "mcp",
+        "id": "fly-mcp",
+        "title_en": "Fly.io MCP (flyctl)",
+        "title_es": "MCP Fly.io (flyctl)",
+        "setup_url": "https://docs.fly.io/model-context-protocol/flyctl-server",
+        "setup_hint_en": "Run `fly setup agent` or `fly mcp server --cursor` to wire MCP.",
+        "setup_hint_es": "Ejecuta `fly setup agent` o `fly mcp server --cursor` para cablear MCP."
+      },
+      {
+        "kind": "cli",
+        "id": "flyctl",
+        "title_en": "flyctl session",
+        "title_es": "Sesión flyctl",
+        "setup_url": "https://fly.io/docs/flyctl/auth-login/",
+        "setup_hint_en": "Run `fly auth login` then `fly auth whoami`.",
+        "setup_hint_es": "Ejecuta `fly auth login` y luego `fly auth whoami`."
+      }
+    ]
   },
   "checks": [
     {
@@ -66,7 +87,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Public services / IPs on apps.",
-      "description_es": "Servicios p\u00fablicos / IPs.",
+      "description_es": "Servicios públicos / IPs.",
       "privacy_signals": [
         "services",
         "ips"
@@ -124,7 +145,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Audit Fly secret *names* + code env usage; never read secret values.",
-      "description_es": "Audita *nombres* de secrets Fly + uso en c\u00f3digo; nunca valores.",
+      "description_es": "Audita *nombres* de secrets Fly + uso en código; nunca valores.",
       "privacy_signals": [
         "env_usage_names",
         "fly_secret_names"

@@ -44,6 +44,8 @@ Instala en el entorno del agente. En **Cursor**, el CLI también crea un **plugi
 | Skill + registry + collectors | Install del agente |
 | Informe / findings / inventario | `<repo-auditado>/privacy-audit/<run_id>/` — landing `compliance-report.*` en la raíz; detalle en `frameworks/` |
 
+**Profundidad cloud:** la evidencia live prefiere el **MCP / plugin / CLI de sesión** del usuario (access-prep prueba primero y solo pide si falta). El registry lista conectores conocidos como atajo; vendors no mapeados siguen el mismo flujo buscando conector. Los collectors del motor son thin/solo lectura — no sustituyen un MCP del vendor conectado.
+
 ## Requisitos
 
 | Runtime | Versión |

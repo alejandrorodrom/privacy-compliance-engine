@@ -9,9 +9,31 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate so `netlify status` works. Do not paste tokens.",
-    "user_setup_hint_es": "Autent\u00edcate para que `netlify status` funcione. No pegues tokens.",
-    "probe": "netlify status"
+    "readonly_recommended": true,
+    "user_setup_hint_en": "Prefer Netlify remote MCP or `netlify login`. Probe first.",
+    "user_setup_hint_es": "Preferible MCP remoto Netlify o `netlify login`. Prueba primero.",
+    "probe": "netlify status",
+    "access_options": [
+      {
+        "kind": "mcp",
+        "id": "netlify-mcp",
+        "title_en": "Netlify MCP",
+        "title_es": "MCP Netlify",
+        "setup_url": "https://docs.netlify.com/build/build-with-ai/agent-setup-guides/agent-setup-overview/",
+        "setup_hint_en": "Connect https://mcp.netlify.com/mcp (or `npx -y add-mcp https://mcp.netlify.com/mcp`).",
+        "setup_hint_es": "Conecta https://mcp.netlify.com/mcp (o `npx -y add-mcp https://mcp.netlify.com/mcp`).",
+        "mcp_endpoint": "https://mcp.netlify.com/mcp"
+      },
+      {
+        "kind": "cli",
+        "id": "netlify-cli",
+        "title_en": "Netlify CLI session",
+        "title_es": "Sesión Netlify CLI",
+        "setup_url": "https://docs.netlify.com/cli/get-started/",
+        "setup_hint_en": "Run `netlify login` then `netlify status`.",
+        "setup_hint_es": "Ejecuta `netlify login` y luego `netlify status`."
+      }
+    ]
   },
   "checks": [
     {
@@ -67,7 +89,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Public sites, forms, and functions inventory leads.",
-      "description_es": "Sites p\u00fablicos, forms y functions.",
+      "description_es": "Sites públicos, forms y functions.",
       "privacy_signals": [
         "sites",
         "forms",
@@ -127,7 +149,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Audit Netlify env *usage* from code names; never `env:list` value dumps.",
-      "description_es": "Audita *uso* de env Netlify desde nombres en c\u00f3digo; nunca dumps de valores.",
+      "description_es": "Audita *uso* de env Netlify desde nombres en código; nunca dumps de valores.",
       "privacy_signals": [
         "env_usage_names",
         "client_exposure"

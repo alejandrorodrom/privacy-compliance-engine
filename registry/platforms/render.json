@@ -9,9 +9,33 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate so `render whoami` works. Do not paste API keys.",
-    "user_setup_hint_es": "Autent\u00edcate para que `render whoami` funcione. No pegues API keys.",
-    "probe": "render whoami"
+    "readonly_recommended": true,
+    "user_setup_hint_en": "Prefer Render MCP (OAuth) or Render CLI login. MCP can mutate — prefer read prompts. Probe first.",
+    "user_setup_hint_es": "Preferible MCP Render (OAuth) o CLI Render. El MCP puede mutar — preferible prompts de lectura. Prueba primero.",
+    "probe": "render whoami",
+    "access_options": [
+      {
+        "kind": "mcp",
+        "id": "render-mcp",
+        "title_en": "Render MCP",
+        "title_es": "MCP Render",
+        "setup_url": "https://render.com/docs/mcp-server",
+        "setup_hint_en": "Connect https://mcp.render.com/mcp via OAuth. Avoid write prompts during privacy audits.",
+        "setup_hint_es": "Conecta https://mcp.render.com/mcp con OAuth. Evita prompts de escritura en auditorías de privacidad.",
+        "readonly_hint_en": "MCP can change env vars / deploys — stay read-oriented.",
+        "readonly_hint_es": "El MCP puede cambiar env/deploys — mantén orientación a lectura.",
+        "mcp_endpoint": "https://mcp.render.com/mcp"
+      },
+      {
+        "kind": "cli",
+        "id": "render-cli",
+        "title_en": "Render CLI session",
+        "title_es": "Sesión Render CLI",
+        "setup_url": "https://render.com/docs/cli",
+        "setup_hint_en": "Authenticate CLI then `render whoami`.",
+        "setup_hint_es": "Autentica el CLI y luego `render whoami`."
+      }
+    ]
   },
   "checks": [
     {
@@ -65,7 +89,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Public web services vs private services.",
-      "description_es": "Servicios web p\u00fablicos vs privados.",
+      "description_es": "Servicios web públicos vs privados.",
       "privacy_signals": [
         "public_services",
         "private_services"
@@ -124,7 +148,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Audit Render env *usage* from code names; never `render env` value dumps.",
-      "description_es": "Audita *uso* de env Render desde nombres en c\u00f3digo; nunca dumps de valores.",
+      "description_es": "Audita *uso* de env Render desde nombres en código; nunca dumps de valores.",
       "privacy_signals": [
         "env_usage_names",
         "client_exposure"

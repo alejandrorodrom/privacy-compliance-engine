@@ -9,9 +9,23 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Provide SSH access when ready. Default collector does not open SSH. Optionally pass `--inventory path.json` to the runner (never via env vars).",
-    "user_setup_hint_es": "Prepara acceso SSH cuando puedas. El collector por defecto no abre SSH. Opcional: `--inventory path.json` en el runner (nunca v\u00eda variables de entorno).",
-    "probe": "ssh -G hostname"
+    "readonly_recommended": true,
+    "user_setup_hint_en": "Provide an explicit inventory JSON via --inventory. Default SSH probes are skipped. No generic MCP.",
+    "user_setup_hint_es": "Pasa un inventario JSON explícito con --inventory. Los probes SSH por defecto se omiten. No hay MCP genérico.",
+    "probe": "ssh -G hostname",
+    "access_options": [
+      {
+        "kind": "cli",
+        "id": "vps-inventory",
+        "title_en": "Explicit VPS inventory file",
+        "title_es": "Archivo de inventario VPS explícito",
+        "setup_url": "https://github.com/alejandrorodrom/privacy-compliance-engine",
+        "setup_hint_en": "Pass `--inventory path.json` to the collector. Do not paste host credentials into chat.",
+        "setup_hint_es": "Pasa `--inventory path.json` al collector. No pegues credenciales de host en el chat.",
+        "readonly_hint_en": "Inventory is names/config only — never secret values.",
+        "readonly_hint_es": "El inventario es solo nombres/config — nunca valores secretos."
+      }
+    ]
   },
   "checks": [
     {
@@ -26,8 +40,8 @@
         "infrastructure"
       ],
       "collector_status": "implemented",
-      "description_en": "SSH key-only auth, sudoers, shared root usage \u2014 via inventory or structured gap.",
-      "description_es": "SSH solo-llave, sudoers, root compartido \u2014 inventario o gap.",
+      "description_en": "SSH key-only auth, sudoers, shared root usage — via inventory or structured gap.",
+      "description_es": "SSH solo-llave, sudoers, root compartido — inventario o gap.",
       "privacy_signals": [
         "ssh_keys_only",
         "sudo",
@@ -66,7 +80,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "journald/syslog, auditd, remote log shipping.",
-      "description_es": "journald/syslog, auditd, env\u00edo remoto de logs.",
+      "description_es": "journald/syslog, auditd, envío remoto de logs.",
       "privacy_signals": [
         "syslog",
         "auditd",
@@ -127,7 +141,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Provider/region from inventory for transfer assessments.",
-      "description_es": "Proveedor/regi\u00f3n del inventario para transferencias.",
+      "description_es": "Proveedor/región del inventario para transferencias.",
       "privacy_signals": [
         "provider",
         "region",
@@ -146,7 +160,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Backup jobs, offsite copies, retention days.",
-      "description_es": "Jobs de backup, copias offsite, retenci\u00f3n.",
+      "description_es": "Jobs de backup, copias offsite, retención.",
       "privacy_signals": [
         "backups",
         "offsite",
@@ -166,7 +180,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Unattended upgrades, CVE exposure window, CIS-oriented hardening.",
-      "description_es": "Upgrades autom\u00e1ticos, ventana de CVEs, hardening CIS.",
+      "description_es": "Upgrades automáticos, ventana de CVEs, hardening CIS.",
       "privacy_signals": [
         "unattended_upgrades",
         "os_version",

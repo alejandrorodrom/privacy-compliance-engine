@@ -1,10 +1,12 @@
 # Play: full audit run
 
 1. Create run via `python3 <engine>/scripts/write_audit_artifact.py init --target <audited-repo> ...` (or MCP `write_audit_artifact`). Default path: `<audited-repo>/privacy-audit/run-<id>/`.
-2. Execute `plays/intake.md`.
-3. Execute `plays/code-inventory.md` against the audited repo (`--root <audited-repo>`).
-4. Execute `plays/platform-collect.md` for each declared platform.
-5. Map obligations/controls; write per-check evaluation files under `privacy-audit/<id>/`.
-6. Execute `plays/report-assembly.md`.
-7. Stop when `compliance-report.md`, `compliance-report.json` (run **root**, beside `manifest.json`), and `integrity/checksums.sha256` exist under that run directory. Framework detail lives under `frameworks/`.
-8. Tell the user where the run lives in **their** repo (`privacy-audit/...`). Do not write audit artifacts into the engine/skill install.
+2. Execute `plays/intake.md` (mode / modules / frameworks as required by SKILL).
+3. Execute **`plays/access-prep.md`** (suggest platforms → silent probe → ask only if missing → deepen with MCP/CLI after `access_ok`). Persist `access-prep.json`.
+4. Execute `plays/code-inventory.md` against the audited repo (`--root <audited-repo>`).
+5. Execute `plays/platform-collect.md` for each mapped platform with access (or `skipped_by_user`). Enrich with MCP evidence from access-prep for **all** platforms (mapped or ad-hoc) — do not stop at whoami.
+6. **Required:** `python3 <engine>/scripts/evaluate_obligations.py --run-dir <dir> --root <audited-repo>` for deterministic finding drafts; then enrich functional prose only (do not invent the draft set by hand).
+7. Map obligations/controls; write per-check evaluation files under `privacy-audit/<id>/`.
+8. Execute `plays/report-assembly.md`.
+9. Stop when `compliance-report.md`, `compliance-report.json` (run **root**, beside `manifest.json`), and `integrity/checksums.sha256` exist under that run directory. Framework detail lives under `frameworks/`.
+10. Tell the user where the run lives in **their** repo (`privacy-audit/...`). Do not write audit artifacts into the engine/skill install.

@@ -9,9 +9,30 @@
     }
   ],
   "access_profile": {
-    "user_setup_hint_en": "Authenticate with `firebase login` so `firebase projects:list` works. Do not paste tokens.",
-    "user_setup_hint_es": "Autent\u00edcate con `firebase login` para `firebase projects:list`. No pegues tokens.",
-    "probe": "firebase projects:list"
+    "readonly_recommended": true,
+    "user_setup_hint_en": "Prefer Firebase MCP (`firebase-tools mcp`) or `firebase login`. Probe first.",
+    "user_setup_hint_es": "Preferible MCP Firebase (`firebase-tools mcp`) o `firebase login`. Prueba primero.",
+    "probe": "firebase projects:list",
+    "access_options": [
+      {
+        "kind": "mcp",
+        "id": "firebase-mcp",
+        "title_en": "Firebase MCP server",
+        "title_es": "MCP Firebase",
+        "setup_url": "https://firebase.google.com/docs/ai-assistance/mcp-server",
+        "setup_hint_en": "Configure `npx -y firebase-tools@latest mcp` (uses Firebase CLI credentials).",
+        "setup_hint_es": "Configura `npx -y firebase-tools@latest mcp` (usa credenciales del CLI Firebase)."
+      },
+      {
+        "kind": "cli",
+        "id": "firebase-cli",
+        "title_en": "Firebase CLI session",
+        "title_es": "Sesión Firebase CLI",
+        "setup_url": "https://firebase.google.com/docs/cli",
+        "setup_hint_en": "Run `firebase login` then `firebase projects:list`.",
+        "setup_hint_es": "Ejecuta `firebase login` y luego `firebase projects:list`."
+      }
+    ]
   },
   "checks": [
     {
@@ -129,7 +150,7 @@
       ],
       "collector_status": "implemented",
       "description_en": "Audit Functions/env *usage* from code names; never `functions:config:get` values.",
-      "description_es": "Audita *uso* de Functions/env desde nombres en c\u00f3digo; nunca valores de config:get.",
+      "description_es": "Audita *uso* de Functions/env desde nombres en código; nunca valores de config:get.",
       "privacy_signals": [
         "env_usage_names",
         "client_exposure"

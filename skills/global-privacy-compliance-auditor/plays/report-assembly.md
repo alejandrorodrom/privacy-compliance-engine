@@ -1,7 +1,7 @@
 # Play: report assembly
 
 1. Ensure findings/remediations/changes indexes exist under the run dir in the **audited repo** (`privacy-audit/<id>/`).
-2. Prefer running `python3 <engine>/scripts/evaluate_obligations.py --run-dir <dir> --root <audited-repo>` first when inventory exists (deterministic drafts); then enrich functional prose.
+2. **Required** when inventory exists: run `python3 <engine>/scripts/evaluate_obligations.py --run-dir <dir> --root <audited-repo>` first (deterministic drafts). The chat only enriches functional prose afterward — do not hand-author the full draft set that this script should produce.
 3. Run `python3 <engine>/scripts/write_audit_artifact.py finalize --run-dir <dir>`.
 4. Confirm presence of:
    - `compliance-report.md` (canonical English) at the **run root** (same level as `manifest.json` / `scope.md`)

@@ -69,7 +69,12 @@ def _materialize_skill_with_engine(staging: Path) -> Path:
     shutil.copytree(ROOT / "collectors", engine / "collectors")
     scripts = engine / "scripts"
     scripts.mkdir(parents=True, exist_ok=True)
-    for name in ("write_audit_artifact.py", "engine_paths.py"):
+    for name in (
+        "write_audit_artifact.py",
+        "engine_paths.py",
+        "evaluate_obligations.py",
+        "suggest_platforms.py",
+    ):
         shutil.copy2(ROOT / "scripts" / name, scripts / name)
     marker = {
         "name": "privacy-compliance-engine",
@@ -135,7 +140,12 @@ def package_plugin() -> Path:
     _copy_registry(plugin_engine / "registry")
     shutil.copytree(ROOT / "collectors", plugin_engine / "collectors")
     (plugin_engine / "scripts").mkdir(parents=True, exist_ok=True)
-    for name in ("write_audit_artifact.py", "engine_paths.py"):
+    for name in (
+        "write_audit_artifact.py",
+        "engine_paths.py",
+        "evaluate_obligations.py",
+        "suggest_platforms.py",
+    ):
         shutil.copy2(ROOT / "scripts" / name, plugin_engine / "scripts" / name)
     for path in _iter_files(plugin_engine):
         pairs.append((path, path.relative_to(plugin_engine).as_posix()))

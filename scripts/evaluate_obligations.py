@@ -55,7 +55,7 @@ _CONSENT_ID = re.compile(r"(?i)(consent)")
 _PROCESSOR_ID = re.compile(r"(?i)(processor|outsourced|cross_border|transfer)")
 _ENCRYPT_ID = re.compile(r"(?i)(encrypt|crypto|transit|rest|db_storage|hardening|backup|iam_auth)")
 
-# Obligation keyword → platform check_id substrings for infra pass linkage
+# Obligation keyword → platform check_id substrings for infra pass linkage.
 _PLATFORM_CHECK_HINTS: dict[str, tuple[str, ...]] = {
     "encrypt": ("encrypt", "tls", "ssl", "crypto", "https"),
     "transit": ("encrypt", "tls", "ssl", "https", "network"),
@@ -90,7 +90,7 @@ def _load_inventory(run_dir: Path, inventory_path: Path | None) -> dict[str, Any
         return json.loads(inventory_path.read_text(encoding="utf-8"))
     candidates = [
         run_dir / "code" / "privacy_inventory.json",
-        run_dir / "code" / "privacy-inventory.json",  # hyphenated alias (MCP / older runs)
+        run_dir / "code" / "privacy-inventory.json",  # Hyphenated alias (MCP / older runs).
         run_dir / "code" / "inventory.json",
         run_dir / "code" / "signals.json",
     ]
@@ -109,7 +109,7 @@ def _load_intake(run_dir: Path) -> dict[str, Any]:
             except json.JSONDecodeError:
                 return {}
             if isinstance(data, dict):
-                # Flatten {answers: {...}} wrappers
+                # Intake JSON may nest answers; flatten before key lookups.
                 if isinstance(data.get("answers"), dict):
                     flat = dict(data)
                     flat.update(data["answers"])
@@ -311,7 +311,7 @@ def _obligation_title(obl: dict[str, Any], oid: str) -> str:
         or obl.get("summary")
         or oid
     )
-    # Never fall back to raw topic alone
+    # Never fall back to a bare topic label as the finding title.
     if title == obl.get("topic"):
         title = obl.get("summary") or oid
     return str(title)[:200]
@@ -320,7 +320,7 @@ def _obligation_title(obl: dict[str, Any], oid: str) -> str:
 def _intake_truthy(intake: dict[str, Any], key: str) -> bool | None:
     """Return True/False when intake answers clearly; None if unknown/absent."""
     if key not in intake and key + "_answer" not in intake:
-        # nested answers list form: [{id, answer}, ...]
+        # Nested list form: ``[{id, answer}, ...]``.
         items = intake.get("items") or intake.get("prompts") or []
         if isinstance(items, list):
             for item in items:
@@ -349,7 +349,6 @@ def _coerce_truthy(raw: Any) -> bool | None:
     if isinstance(raw, list):
         if not raw:
             return False
-        # non-empty list of channels/jobs → present
         return True
     text = str(raw).strip().lower()
     if text in {"", "unknown", "n/a", "na", "none", "null", "unsure", "?"}:
@@ -358,7 +357,6 @@ def _coerce_truthy(raw: Any) -> bool | None:
         return False
     if text in {"yes", "true", "y", "1", "present", "si", "sí"}:
         return True
-    # Free-text describing presence
     if any(w in text for w in ("none", "no hay", "not present", "absent", "sin ")):
         return False
     return True
@@ -372,7 +370,6 @@ def _paths_suggest_control(inventory: dict[str, Any], patterns: re.Pattern[str])
     for path in _all_inventory_paths(inventory):
         if patterns.search(path):
             return True
-    # Also scan signal identifiers lightly
     for sig in inventory.get("signals") or []:
         ident = str(sig.get("identifier") or "")
         if patterns.search(ident):
@@ -422,12 +419,12 @@ def _classify_obligation(
     notes: list[str] = []
     linked = _linked_platform_checks(oid, tech_check_ids, platform_statuses)
 
-    # Stack N/A from collectors: all linked checks not_applicable
+    # All linked collector checks are stack N/A → obligation not applicable.
     if linked and all(st == "not_applicable" for st in linked.values()):
         notes.extend(f"platform:{cid}={st}" for cid, st in sorted(linked.items())[:4])
         return "not_applicable", "stack_na", "platform_na", notes
 
-    # Infra positive → pass
+    # Positive infra evidence can yield pass; collector fail never auto-fails here.
     if linked:
         statuses = set(linked.values())
         if statuses <= {"pass", "not_applicable"} and "pass" in statuses:
@@ -435,7 +432,6 @@ def _classify_obligation(
             return "pass", "control_observed", "platform_pass", notes
         if "fail" in statuses:
             notes.extend(f"platform:{cid}={st}" for cid, st in sorted(linked.items())[:4])
-            # Do not auto-fail from evaluator
             kind = "signal_lead" if matched else "module_coverage"
             return "needs_manual", kind, "platform_fail_review", notes
 
@@ -447,18 +443,17 @@ def _classify_obligation(
     has_consent_signals = "consent" in categories
     has_transfer = "transfer" in categories
 
-    # Retention → gap only under strong preconditions
+    # Retention gap only under strong preconditions (PII + no jobs/hint).
     if _RETENTION_ID.search(oid):
         purge_hint = _paths_suggest_control(
             inventory, re.compile(r"(?i)(retention|purge|ttl|expire|anonymiz)")
         )
         if has_pii and retention_answer is not True and not purge_hint:
-            # absent or unknown intake + no code hint
             if retention_answer is False or retention_answer is None:
                 notes.append("rule:retention_missing_with_pii")
                 return "gap", "control_missing", "rule_retention", notes
 
-    # Rights → gap only when PII + channel absent + no code hints
+    # Rights gap only when PII is present, channel absent, and no code hints.
     if _RIGHTS_ID.search(oid):
         rights_hint = _paths_suggest_control(
             inventory,
@@ -472,17 +467,16 @@ def _classify_obligation(
             notes.append("rule:rights_claimed_but_no_code_hint")
             return "needs_manual", kind, "intake_vs_code", notes
 
-    # Consent: gap only with marketing/tracking and zero consent signals
+    # Consent gap only with marketing/tracking and zero consent signals.
     if _CONSENT_ID.search(oid):
         if has_tracking and not has_consent_signals:
             notes.append("rule:tracking_without_consent_signals")
             return "gap", "control_missing", "rule_consent", notes
         if marketing_answer is False and not has_tracking:
+            # Do not force N/A: consent may still apply for lawful basis elsewhere.
             notes.append("rule:no_marketing_stack")
-            # not forcing N/A for consent generally — still may apply for lawful basis
-            pass
 
-    # Processor / cross-border: needs_manual when transfer/cloud; else module_coverage
+    # Processor / cross-border: needs_manual when transfer/cloud; else module_coverage.
     if _PROCESSOR_ID.search(oid):
         if has_transfer or platform_statuses:
             kind = "signal_lead" if matched else "module_coverage"
@@ -654,7 +648,7 @@ def evaluate_run(
             evid: list[str] = []
             for cat in matched:
                 evid.extend(_evidence_for_category(inventory, cat))
-            # Prefer control-hint paths when module_coverage / rights / retention
+            # Prefer control-hint paths when module_coverage / rights / retention.
             if draft_kind in {"module_coverage", "control_missing"} or not evid:
                 for p in _control_hint_paths(inventory):
                     if p not in evid:
@@ -772,7 +766,7 @@ def main() -> int:
             ROOT / "skills" / "global-privacy-compliance-auditor" / "scripts" / "privacy_inventory.py"
         )
         if not inv_script.is_file():
-            # skill/engine layout
+            # Fallback when the skill is unpacked without a nested engine/.
             alt = ROOT / "scripts" / "privacy_inventory.py"
             inv_script = alt if alt.is_file() else inv_script
         if inv_script.is_file():

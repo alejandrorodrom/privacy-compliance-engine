@@ -49,7 +49,6 @@ def main() -> int:
     if args.update and stale_ids:
         cmd = [sys.executable, str(ROOT / "scripts" / "fetch_normative_sources.py"), "--only", ",".join(stale_ids)]
         subprocess.check_call(cmd)
-        # refresh statuses after update
         return main_after_update(args.json)
 
     payload = {"results": report, "stale": stale_ids}
@@ -64,7 +63,7 @@ def main() -> int:
 
 
 def main_after_update(as_json: bool) -> int:
-    # re-enter without --update to avoid loops
+    # Re-enter without --update to avoid recursive refresh loops.
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     report = []
     stale_ids = []

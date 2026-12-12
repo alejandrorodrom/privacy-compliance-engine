@@ -44,7 +44,7 @@ def expand_asvs(mod: dict) -> dict:
                 "title": f"{cid} {r['chapter_name']}",
                 "summary": f"OWASP ASVS 5.0 chapter {cid} — {r['chapter_name']}.",
             }
-    # Keep legacy control ids used by mappings
+    # Keep legacy control ids used by mappings.
     legacy = [
         {
             "id": "asvs:v5-auth",
@@ -60,7 +60,7 @@ def expand_asvs(mod: dict) -> dict:
     controls = list(chapters.values()) + legacy
 
     chapter_to_control = {c: chapters[c]["id"] for c in chapters}
-    # Map V6/V13 reqs also acceptable under legacy ids — keep primary as chapter id
+    # Map V6/V13 reqs under legacy ids; keep the primary as the chapter id.
     checks = []
     for r in reqs:
         req_id = r["req_id"]  # e.g. V1.1.1
@@ -68,13 +68,13 @@ def expand_asvs(mod: dict) -> dict:
         control_id = chapter_to_control[chapter]
         level = r.get("L") or "?"
         desc = (r.get("req_description") or "").strip()
-        # Strip leading "Verify that" for shorter titles
+        # Strip leading "Verify that" for shorter titles.
         title_en = desc
         if title_en.lower().startswith("verify that "):
             title_en = title_en[12:]
         title_en = title_en[0].upper() + title_en[1:] if title_en else req_id
         title_en_short = title_en if len(title_en) <= 160 else title_en[:157] + "..."
-        title_es = f"{req_id}: {title_en_short}"  # ES mirrors EN for official ASVS wording
+        title_es = f"{req_id}: {title_en_short}"  # ES mirrors EN for official ASVS wording.
         checks.append(
             {
                 "id": f"asvs-tc-{req_id.lower().replace('.', '-')}",
@@ -139,8 +139,8 @@ def expand_nist_csf(mod: dict) -> dict:
     controls = [
         {"id": cid, "title": title, "summary": summary} for cid, title, summary in fn_meta.values()
     ]
-    # Documentary-heavy categories → still listed as checks but flagged in hints;
-    # pure awareness (PR.AT) kept as checks with documentary note in verify_hints.
+    # Documentary-heavy categories stay as checks but are flagged in hints;
+    # pure awareness (PR.AT) keeps a documentary note in verify_hints.
     checks = []
     for sid, stmt in sorted(subcats.items()):
         fn = sid.split(".")[0]
@@ -209,7 +209,7 @@ def expand_nist_pf(mod: dict) -> dict:
     for sid, stmt in sorted(subcats.items()):
         fn = sid.split(".")[0]
         control_id = fn_meta[fn][0]
-        cat = sid.rsplit("-", 1)[0]  # ID.IM-P
+        cat = sid.rsplit("-", 1)[0]  # e.g. ID.IM-P
         documentary = any(
             x in sid
             for x in (
@@ -260,7 +260,7 @@ def expand_nist_pf(mod: dict) -> dict:
         f"({len(checks)} subcategorías). Ítems de política/awareness pueden ser documentales. "
         "No es certificación NIST ni Profile Current/Target. Verificar Core 1.1 cuando se estabilice."
     )
-    # ensure certific word in reminders for tests
+    # Ensure "certific*" wording remains in reminders (asserted by package tests).
     rem = mod.get("out_of_scope_reminders") or []
     if not any("certific" in ((r.get("summary_es") or "") + (r.get("title_es") or "")).lower() for r in rem):
         rem.insert(
@@ -396,7 +396,7 @@ def expand_csa_ccm(mod: dict) -> dict:
             "title": f"CCM {d}",
             "summary": f"CSA CCM v4.1.1 domain {d} controls.",
         }
-    # legacy aliases for mappings
+    # Legacy aliases retained for existing platform mappings.
     uniq.setdefault("csa-ccm:iam", {"id": "csa-ccm:iam", "title": "IAM", "summary": "CCM IAM domain."})
     uniq.setdefault("csa-ccm:cek", {"id": "csa-ccm:cek", "title": "CEK", "summary": "CCM CEK domain."})
     uniq.setdefault(
@@ -518,7 +518,7 @@ def expand_csa_caiq(mod: dict) -> dict:
                 "summary": f"CAIQ questions for CCM domain {pref} — {title}.",
             }
         )
-    # Legacy process controls kept for mappings / intake continuity
+    # Legacy process controls kept for mappings / intake continuity.
     for legacy in (
         ("csa-caiq:self-assessment", "Self-assessment process", "Legacy id: CAIQ process/scope."),
         ("csa-caiq:ssrm", "SSRM", "Legacy id: shared responsibility."),
@@ -592,7 +592,7 @@ def expand_csa_caiq(mod: dict) -> dict:
         "completos, due diligence contractual y envío al STAR Registry."
     )
     rem = mod.get("out_of_scope_reminders") or []
-    # Refresh official-form reminder for 283 1:1 IDs
+    # Keep the official-form reminder in sync with the 283 1:1 IDs.
     rem = [r for r in rem if r.get("id") != "remind_caiq_official_form"]
     rem.insert(
         0 if not rem else (1 if rem[0].get("id") == "remind_caiq_star_cert" else 0),
@@ -640,7 +640,7 @@ def expand_iso27001(mod: dict) -> dict:
         "A.7": ("iso27001:physical", "Annex A.7 Physical controls"),
         "A.8": ("iso27001:technological", "Annex A.8 Technological controls"),
     }
-    # keep legacy ids used in platform mappings
+    # Keep legacy ids used in platform mappings.
     controls = [
         {"id": "iso27001:access-control", "title": "Access control (legacy)", "summary": "Legacy mapping id — prefer Annex A.5/A.8 access themes."},
         {"id": "iso27001:cryptography", "title": "Cryptography (legacy)", "summary": "Legacy mapping id — prefer A.8.24."},
@@ -672,7 +672,7 @@ def expand_iso27001(mod: dict) -> dict:
             "A.5.36",
             "A.5.37",
         }
-        # refine: A.8 are technological; most A.5 mixed
+        # A.8 controls are technological; most A.5 items stay mixed/documentary.
         if prefix == "A.8":
             documentary = False
         if aid in physical or aid in people_doc:
@@ -749,7 +749,6 @@ def expand_soc2(mod: dict) -> dict:
         "P": ("soc2:privacy", "Privacy (P) criteria"),
     }
     controls = [{"id": cid, "title": title, "summary": f"AICPA TSC {title}."} for cid, title in series.values()]
-    # dedupe by id
     uniq = {c["id"]: c for c in controls}
     controls = list(uniq.values())
 
@@ -900,7 +899,7 @@ def expand_oecd(mod: dict) -> dict:
     principles = [
         (it["control_id"], it["title"], it["summary"]) for it in src["items"]
     ]
-    # unique controls (accountability appears twice for programme sub-item)
+    # Dedupe controls: accountability appears twice for a programme sub-item.
     seen_c = {}
     for i, t, s in principles:
         seen_c.setdefault(i, {"id": i, "title": t if i != "oecd:accountability" else "Accountability", "summary": s})
@@ -1037,7 +1036,7 @@ def expand_iso29134(mod: dict) -> dict:
         "report-scope": ("iso29134:report", "PIA report scope (cl. 7.3)"),
         "report-risk": ("iso29134:risk", "PIA report risk assessment (cl. 7.5)"),
     }
-    # Preserve useful legacy control ids
+    # Preserve useful legacy control ids.
     controls_map = {
         "iso29134:prepare": {"id": "iso29134:prepare", "title": "Preparing grounds for PIA", "summary": "ISO/IEC 29134:2023 clause 5."},
         "iso29134:process": {"id": "iso29134:process", "title": "PIA process general", "summary": "ISO/IEC 29134:2023 clause 6.1."},
@@ -1078,7 +1077,7 @@ def expand_iso29134(mod: dict) -> dict:
         if len(full) > 180:
             full = full[:177] + "..."
         slug = cid.replace(".", "-")
-        # Prefer engineering evidence on perform/flows/treatment; documentary elsewhere
+        # Prefer engineering evidence on perform/flows/treatment; documentary elsewhere.
         eng = cid.startswith(("6.4", "6.5.3", "6.5.5", "7.5", "7.6"))
         checks.append(
             {
@@ -1156,7 +1155,7 @@ def expand_iapp_info(mod: dict) -> dict:
         {"id": f"iapp:cipt-d{d.lower()}", "title": domain_titles[d], "summary": f"IAPP CIPT BoK v4 Domain {d}."}
         for d in ("I", "II", "III", "IV", "V")
     ]
-    # Legacy control ids
+    # Legacy control ids retained for mappings.
     controls.extend(
         [
             {
@@ -1249,7 +1248,7 @@ def expand_iapp_info(mod: dict) -> dict:
                 "citation": "IAPP certification programs",
             },
         )
-    # Ensure CIPM/CIPP reminder
+    # Ensure CIPM/CIPP reminder text remains present.
     if not any(r.get("id") == "remind_iapp_cipm_cipp" for r in rem):
         rem.append(
             {

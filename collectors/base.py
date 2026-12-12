@@ -44,8 +44,8 @@ _REDACT_PATTERNS = [
 @dataclass
 class CheckResult:
     check_id: str
-    # pass|fail|gap|not_collected|tooling_incomplete|needs_manual|skipped_by_user|
-    # not_applicable|stub
+    # Allowed: pass|fail|gap|not_collected|tooling_incomplete|needs_manual|
+    # skipped_by_user|not_applicable|stub.
     status: str
     summary: str
     evidence: dict[str, Any]

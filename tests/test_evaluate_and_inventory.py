@@ -142,10 +142,10 @@ class EvaluateObligationsTests(unittest.TestCase):
             self.assertTrue(auto)
             self.assertTrue(any(f.get("tech_check_ids") is not None for f in auto))
             self.assertTrue(any(f.get("functional") for f in auto))
-            # Every tech-scope obligation gets a draft (signal_lead or module_coverage)
+            # Every tech-scope obligation gets a draft (signal_lead or module_coverage).
             kinds = {f.get("draft_kind") for f in auto}
             self.assertTrue(kinds & {"signal_lead", "module_coverage", "control_missing", "control_observed", "stack_na"})
-            # Titles must not be bare topic labels
+            # Titles must not be bare topic labels.
             for f in auto:
                 self.assertNotEqual(f.get("title"), "rights")
                 self.assertNotEqual(f.get("title"), "other")
@@ -165,7 +165,7 @@ class EvaluateObligationsTests(unittest.TestCase):
             coverage = [f for f in auto if f.get("draft_kind") == "module_coverage"]
             self.assertTrue(coverage)
             self.assertTrue(all(f.get("status") == "needs_manual" for f in coverage))
-            # Distinct obligations — no topic bucket collapse
+            # Distinct obligations — no topic-bucket collapse.
             oids = [f.get("obligation_ids", [None])[0] for f in auto]
             self.assertEqual(len(oids), len(set(oids)))
 
@@ -283,7 +283,7 @@ class ReportStatusTaxonomyTests(unittest.TestCase):
         self.assertEqual(counts["fail"], 1)
         self.assertEqual(counts["tooling_incomplete"], 1)
         self.assertEqual(counts["needs_manual"], 1)
-        # Product gap surface = fail + gap only
+        # Product gap surface is fail + gap only.
         product = counts["gap"] + counts["fail"]
         self.assertEqual(product, 2)
 

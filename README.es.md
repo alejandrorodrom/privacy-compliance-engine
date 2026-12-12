@@ -122,6 +122,7 @@ País ausente → plantilla de issue en GitHub + modo estándares opcional. Ver 
 
 ## Docs
 
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — convenciones de comentarios / docstrings  
 - [`docs/architecture-patterns.md`](docs/architecture-patterns.md)  
 - [`docs/normative-corpus.md`](docs/normative-corpus.md)  
 - [`docs/local-marketplace.md`](docs/local-marketplace.md)  

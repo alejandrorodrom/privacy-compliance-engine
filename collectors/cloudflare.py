@@ -263,7 +263,7 @@ def _residency(profile: dict, access_ok: bool) -> CheckResult:
         return tooling_incomplete(cid, "Could not list zones for residency signals.", **meta)
     regions: dict[str, int] = {}
     for zone in result:
-        # name + status only; no secrets
+        # Persist name/status tallies only — never zone secrets or tokens.
         status = str(zone.get("status") or "unknown")
         regions[status] = regions.get(status, 0) + 1
     return passed(

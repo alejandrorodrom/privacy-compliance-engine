@@ -6,7 +6,7 @@ api_key = "REDACTED_PLACEHOLDER_NOT_A_REAL_SECRET"
 
 
 def track_event():
-    # tracking signal identifier
+    # Synthetic tracking identifier for scanner fixture tests.
     mixpanel = True
     return mixpanel
 

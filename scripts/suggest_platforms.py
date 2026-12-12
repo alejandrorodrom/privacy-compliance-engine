@@ -20,7 +20,7 @@ from engine_paths import resolve_engine_root  # noqa: E402
 
 ROOT = resolve_engine_root()
 
-# (platform_id, relative path or glob-ish file name, weight)
+# Tuple shape: (platform_id, relative path or glob-ish file name, weight).
 SIGNAL_FILES: list[tuple[str, str]] = [
     ("cloudflare", "wrangler.toml"),
     ("cloudflare", "wrangler.json"),
@@ -97,7 +97,7 @@ def _scan_dep_files(root: Path) -> str:
                 blobs.append(path.read_text(encoding="utf-8", errors="ignore")[:200_000])
             except OSError:
                 continue
-    # monorepo: a few nested package.json
+    # Also probe one level of nested package.json (common monorepo layout).
     for path in list(root.glob("*/package.json"))[:20]:
         try:
             blobs.append(path.read_text(encoding="utf-8", errors="ignore")[:80_000])

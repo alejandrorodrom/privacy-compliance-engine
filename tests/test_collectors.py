@@ -96,9 +96,8 @@ class CollectorTests(unittest.TestCase):
             tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
             for node in ast.walk(tree):
                 if isinstance(node, ast.Attribute) and node.attr == "environ":
-                    # Allow string patterns in env_usage scanner source via Attribute on names
-                    # only fail if it's os.environ style load in runtime code outside comments.
-                    # AST Attribute environ on os is banned.
+                    # Allow Attribute(.environ) inside env_usage pattern source strings;
+                    # ban only runtime ``os.environ`` loads.
                     if isinstance(node.value, ast.Name) and node.value.id == "os":
                         self.fail(f"{path.name} references os.environ")
                 if isinstance(node, ast.Call):
@@ -126,7 +125,7 @@ class CollectorTests(unittest.TestCase):
             self.assertFalse(usage["values_read"])
             self.assertIn("API_SECRET", usage["env_names_referenced"])
             self.assertIn("NEXT_PUBLIC_API_SECRET", usage["client_exposed_sensitive_names"])
-            # Ensure raw .env value never appears in evidence blob
+            # Ensure a raw .env value never appears in the evidence blob.
             blob = json.dumps(usage)
             self.assertNotIn("super-secret-value", blob)
             result = audit_env_usage_hygiene(
@@ -348,7 +347,7 @@ class CollectorTests(unittest.TestCase):
         if collectors_dir not in sys.path:
             sys.path.insert(0, collectors_dir)
         flat_base = importlib.import_module("base")
-        # Ensure we really have two module objects when both paths are used.
+        # Regression: flat ``base`` and ``collectors.base`` must be distinct modules.
         self.assertIsNot(flat_base, pkg_base)
 
         reset_collector_context()

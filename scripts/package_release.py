@@ -114,7 +114,6 @@ def package_plugin() -> Path:
     staging.mkdir(parents=True, exist_ok=True)
 
     pairs: list[tuple[Path, str]] = []
-    # Root + client manifests
     for rel in (
         "plugin.json",
         ".cursor-plugin/plugin.json",
@@ -134,7 +133,7 @@ def package_plugin() -> Path:
         arc = Path("skills") / SKILL_NAME / path.relative_to(skill_dest)
         pairs.append((path, arc.as_posix()))
 
-    # Full engine also at plugin root so PLUGIN_ROOT resolves registry/
+    # Full engine also at plugin root so PLUGIN_ROOT resolves registry/.
     plugin_engine = staging / "plugin_root"
     plugin_engine.mkdir(parents=True, exist_ok=True)
     _copy_registry(plugin_engine / "registry")

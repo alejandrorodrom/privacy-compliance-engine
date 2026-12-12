@@ -20,7 +20,7 @@ def _projects() -> list[dict]:
     data = _json("supabase projects list -o json")
     if isinstance(data, list):
         return data
-    # Fallback non-json listing
+    # Fallback when JSON listing is unavailable.
     res = run_cmd("supabase projects list")
     if not res.ok:
         return []
@@ -75,10 +75,10 @@ def _encryption_logging(profile: dict, access_ok: bool) -> CheckResult:
 
 def _rls(profile: dict, access_ok: bool) -> CheckResult:
     cid = "supabase-rls"
-    # Prefer inspect when linked; otherwise structured gap.
+    # Prefer inspect when linked; otherwise emit a structured gap.
     policies = run_cmd("supabase inspect db policies --output json")
     if not policies.ok:
-        # older/alternate
+        # Retry without --output json for older CLI builds.
         policies = run_cmd("supabase inspect db policies")
     if not policies.ok:
         return gap(

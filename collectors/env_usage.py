@@ -171,7 +171,7 @@ _NAME_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
         "import_meta_env_idx",
         re.compile(r"\bimport\.meta\.env\[\s*[`'\"]([A-Za-z_][A-Za-z0-9_]*)[`'\"]\s*\]"),
     ),
-    # NestJS / @nestjs/config
+    # --- NestJS / @nestjs/config ---
     (
         "nestjs_config_get",
         re.compile(
@@ -286,7 +286,7 @@ _NAME_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
             r"""(?:os\.)?environ\.setdefault\(\s*[`'\"]([A-Za-z_][A-Za-z0-9_]*)[`'\"]"""
         ),
     ),
-    # django-environ / environs / python-decouple
+    # --- django-environ / environs / python-decouple ---
     (
         "python_env_helper",
         re.compile(
@@ -752,7 +752,7 @@ def _normalize_name(raw: str, *, pattern: str) -> str | None:
     name = raw.strip()
     if not name:
         return None
-    # Spring/Nest dotted keys → keep last segment + full for sensitivity checks.
+    # Spring/Nest dotted keys: keep last segment and full key for sensitivity checks.
     if pattern in {"shell_brace_env", "shell_export_name"} and name in _SHELL_NOISE:
         return None
     if pattern == "compose_env_map_key" and name in _COMPOSE_MAP_NOISE:
@@ -813,7 +813,6 @@ def _guess_names_from_line(line: str) -> list[str]:
             continue
         if len(token) < 2:
             continue
-        # Prefer env-ish tokens (snake/upper or known prefixes).
         if (
             token.isupper()
             or "_" in token
@@ -821,7 +820,6 @@ def _guess_names_from_line(line: str) -> list[str]:
             or _SENSITIVE_NAME.search(token)
         ):
             guesses.append(token)
-    # Dedupe preserve order
     seen: set[str] = set()
     out: list[str] = []
     for g in guesses:

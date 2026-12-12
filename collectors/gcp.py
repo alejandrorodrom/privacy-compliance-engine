@@ -197,7 +197,7 @@ def _secrets(profile: dict, access_ok: bool) -> CheckResult:
         for item in secrets:
             n = item.get("name") or item.get("Name")
             if isinstance(n, str):
-                # projects/.../secrets/NAME → NAME
+                # Normalize ``projects/.../secrets/NAME`` down to ``NAME``.
                 names.append(n.rsplit("/", 1)[-1])
     return audit_env_usage_hygiene(
         "gcp-secrets-hygiene",

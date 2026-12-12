@@ -107,7 +107,6 @@ def main() -> int:
             failed += 1
         else:
             errors = validate_module(module_path, kind)
-            # version freshness hint
             source_meta = ROOT / "registry" / "sources" / entry["id"] / "source.json"
             if entry.get("redistribution") == "link_only":
                 item["update_check"] = "link_only"

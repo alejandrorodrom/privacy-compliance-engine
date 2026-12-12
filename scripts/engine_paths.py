@@ -39,15 +39,15 @@ def resolve_engine_root(start: Path | None = None) -> Path:
     if here.is_file():
         here = here.parent
 
-    # Installed layout: <skill>/engine/scripts/engine_paths.py → engine/
+    # Installed layout: <skill>/engine/scripts/engine_paths.py → engine/.
     if here.name == "scripts" and here.parent.name == "engine" and _looks_like_engine(here.parent):
         return here.parent
 
-    # Monorepo layout: <repo>/scripts/engine_paths.py → repo root
+    # Monorepo layout: <repo>/scripts/engine_paths.py → repo root.
     if here.name == "scripts" and _looks_like_engine(here.parent):
         return here.parent
 
-    # Nested under skill/engine without being in scripts/
+    # Nested under skill/engine without being in scripts/.
     for parent in [here, *here.parents]:
         if parent.name == "engine" and _looks_like_engine(parent):
             return parent

@@ -55,7 +55,7 @@ SKIP_DIR_NAMES = {
     "__generated__",
     "openapi-generator",
     "registry/sources",
-    # Derived / historical data — not product source of truth
+    # Derived / historical data — not product source of truth.
     "backups",
     "tmp",
     "temp",
@@ -115,11 +115,11 @@ SKIP_FILE_SUFFIXES = {
     ".dump",
 }
 
-# Historical SQL dumps / deltas (live migrations/schema *.sql still scanned)
+# Historical SQL dumps / deltas (live migrations/schema *.sql still scanned).
 SKIP_SQL_NAME_MARKERS = ("delta", "backup", "dump")
 
 SKIP_FILE_NAME_SUFFIXES = (
-    # Go / protobuf / OpenAPI
+    # --- Go / protobuf / OpenAPI ---
     ".gen.go",
     ".generated.go",
     ".pb.go",
@@ -127,15 +127,15 @@ SKIP_FILE_NAME_SUFFIXES = (
     ".generated.ts",
     ".generated.js",
     ".generated.tsx",
-    # Python protobuf / gRPC
+    # --- Python protobuf / gRPC ---
     "_pb2.py",
     "_pb2_grpc.py",
-    # Java / Kotlin protobuf
+    # --- Java / Kotlin protobuf ---
     ".pb.java",
-    # Dart / Flutter
+    # --- Dart / Flutter ---
     ".g.dart",
     ".freezed.dart",
-    # Rust prost / bindgen noise often under target/ (dir skip); keep suffix for out-of-tree
+    # --- Rust prost / bindgen (target/ skipped; keep suffix for out-of-tree) ---
     ".rs.bk",
 )
 
@@ -163,7 +163,7 @@ SCAN_SUFFIXES = {
     ".md",
 }
 
-# identifier-oriented patterns only (no value capture groups used in output)
+# Identifier-oriented patterns only (no value capture groups used in output).
 PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("pii_field", re.compile(r"(?i)(?<![A-Za-z0-9])([A-Za-z0-9_]*(?:email|e_mail|phone|ssn|national_id|passport|date_of_birth|\bdob\b|address_line|postal_code|zip_code|credit_card|card_number|iban|tax_id|\bdni\b|curp|\bcpf\b|\brfc\b)[A-Za-z0-9_]*)")),
     ("auth", re.compile(r"(?i)(?<![A-Za-z0-9])([A-Za-z0-9_]*(?:password|passwd|password_hash|api_key|apikey|access_token|refresh_token|client_secret|private_key|bearer|oauth|session_id)[A-Za-z0-9_]*)")),
@@ -255,7 +255,7 @@ def scan_file(root: Path, path: Path) -> list[dict]:
         return signals
     rel = path.relative_to(root).as_posix()
     for line_no, line in enumerate(text.splitlines(), start=1):
-        # Skip likely secret assignments entirely (do not report values)
+        # Skip likely secret assignments entirely (do not report values).
         if re.search(r"(api[_-]?key|secret|token|password)\s*=\s*['\"][^'\"]+['\"]", line, re.I):
             m = re.search(r"\b([A-Za-z_][A-Za-z0-9_]*(?:key|secret|token|password)[A-Za-z0-9_]*)\b", line, re.I)
             if m:
@@ -272,7 +272,7 @@ def scan_file(root: Path, path: Path) -> list[dict]:
         for category, pattern in PATTERNS:
             for match in pattern.finditer(line):
                 ident = match.group(0)
-                # Prefer named identifier group when present
+                # Prefer the named identifier group when present.
                 if match.lastindex:
                     ident = match.group(1) or ident
                 signals.append(

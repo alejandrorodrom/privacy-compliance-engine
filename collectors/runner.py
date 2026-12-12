@@ -23,7 +23,7 @@ try:
         tooling_incomplete,
         write_check,
     )
-except ImportError:  # script-style: python3 collectors/runner.py
+except ImportError:  # Script-style: ``python3 collectors/runner.py``.
     from base import (
         CheckResult,
         Handler,
@@ -73,7 +73,6 @@ def _handler_import_order(platform_id: str) -> list[str]:
     """
     package_name = f"collectors.{platform_id}"
     flat_name = platform_id
-    # Runner module name is ``collectors.runner`` when imported as a package.
     if __name__.startswith("collectors."):
         return [package_name, flat_name]
     return [flat_name, package_name]
@@ -193,7 +192,7 @@ def collect_platform(
             write_check(out_dir, result)
             results.append(result)
 
-        # Refresh access.json with final status tallies (product vs tooling).
+        # Persist final per-check statuses (product vs tooling taxonomy).
         access["statuses"] = {r.check_id: r.status for r in results}
         (out_dir / "access.json").write_text(json.dumps(access, indent=2) + "\n", encoding="utf-8")
 

@@ -17,7 +17,7 @@ CATALOG = ROOT / "registry" / "catalog.json"
 SOURCES = ROOT / "registry" / "sources"
 MANIFEST = SOURCES / "manifest.json"
 
-# Avoid MITM issues in some CI sandboxes while still using TLS when available
+# Avoid MITM issues in some CI sandboxes while still using TLS when available.
 CTX = ssl.create_default_context()
 
 
@@ -98,7 +98,7 @@ def main() -> int:
         out_dir = SOURCES / eid
         out_dir.mkdir(parents=True, exist_ok=True)
         if status and 200 <= status < 300 and data:
-            # Store as raw payload; prefer .html/.json by content-type
+            # Store as raw payload; prefer .html/.json by content-type.
             ext = ".bin"
             if "json" in ctype:
                 ext = ".json"

@@ -2,7 +2,7 @@
 """Install the portable skill/plugin (+ runtime) for agent platforms.
 
 Happy paths:
-  python3 scripts/install_skill.py                  # didactic menu
+  python3 scripts/install_skill.py                  # interactive menu
   python3 scripts/install_skill.py --agent cursor
   python3 scripts/install_skill.py --agent all --update
 
@@ -262,7 +262,7 @@ def _install_plugin_bundle(dest: Path, *, update: bool, force: bool) -> None:
     _prepare_dest(dest, update=update, force=force)
     dest.mkdir(parents=True, exist_ok=True)
 
-    # Agent Plugins 1.0 root manifest
+    # Agent Plugins 1.0 root manifest.
     root_plugin = ROOT / "plugin.json"
     if root_plugin.is_file():
         shutil.copy2(root_plugin, dest / "plugin.json")
@@ -281,7 +281,7 @@ def _install_plugin_bundle(dest: Path, *, update: bool, force: bool) -> None:
             encoding="utf-8",
         )
 
-    # Cursor plugin overlay
+    # Cursor plugin overlay.
     cursor_meta = dest / ".cursor-plugin"
     cursor_meta.mkdir(parents=True, exist_ok=True)
     src_cursor_plugin = ROOT / ".cursor-plugin" / "plugin.json"
@@ -302,16 +302,16 @@ def _install_plugin_bundle(dest: Path, *, update: bool, force: bool) -> None:
             encoding="utf-8",
         )
 
-    # Skills (no nested engine — runtime lives at plugin root)
+    # Skills only — runtime lives at plugin root (no nested engine/).
     skills_dest = dest / "skills" / SKILL_NAME
     shutil.copytree(SKILL_SRC, skills_dest)
 
-    # Marketplace logo / icons (Cursor logo path is assets/logo.svg)
+    # Marketplace logo / icons (Cursor expects assets/logo.svg).
     assets_src = ROOT / "assets"
     if assets_src.is_dir():
         _copy_tree(assets_src, dest / "assets")
 
-    # Runtime at plugin root so PLUGIN_ROOT / resolve_engine_root work
+    # Runtime at plugin root so PLUGIN_ROOT / resolve_engine_root work.
     _copy_registry(dest / "registry")
     _copy_tree(ROOT / "collectors", dest / "collectors")
     scripts_dest = dest / "scripts"

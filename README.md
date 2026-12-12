@@ -122,6 +122,7 @@ Missing country → GitHub issue template + optional standards mode. See `.githu
 
 ## Docs
 
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — comment / docstring conventions  
 - [`docs/architecture-patterns.md`](docs/architecture-patterns.md)  
 - [`docs/normative-corpus.md`](docs/normative-corpus.md)  
 - [`docs/local-marketplace.md`](docs/local-marketplace.md)  

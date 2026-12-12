@@ -107,7 +107,7 @@ def init_run(
         "work_scope": scope,
         "environment": environment,
         "disclaimer": DISCLAIMER,
-        # Chat / user-facing locale (BCP-47 when practical). Tooling still emits en+es MD baselines;
+        # Chat locale (BCP-47 when practical). Tooling emits en+es MD baselines;
         # agents add compliance-report.<locale>.md for other languages.
         "report_locale": locale,
         "user_facing_report": None,
@@ -157,7 +157,7 @@ def load_out_of_scope_reminders(module_ids: list[str], framework_ids: list[str] 
     ``write_framework_point_by_point_reports``). ``framework_ids`` is accepted for
     call-site compatibility and ignored here.
     """
-    del framework_ids  # frameworks emit their own reminders in frameworks/
+    del framework_ids  # Framework reminders stay under frameworks/.
     reminders: list[dict] = []
     seen: set[str] = set()
     j_paths = _catalog_path_by_kind("jurisdiction")
@@ -183,7 +183,7 @@ def _finding_status_for_check(check_id: str, control_id: str, findings: list[dic
 
     Do not match solely on shared control_id — one control maps to many tech_checks.
     """
-    del control_id  # kept for call-site clarity / future weighted matching
+    del control_id  # Kept for call-site signature / future weighted matching.
     matched = []
     for f in findings:
         ids = set(f.get("obligation_ids") or []) | set(f.get("tech_check_ids") or [])
@@ -890,7 +890,7 @@ These items are **not product gaps** ({len(tooling_findings)} total):
     (run_dir / "compliance-report.md").write_text(_compliance_md("en"), encoding="utf-8")
     (run_dir / "compliance-report.es.md").write_text(_compliance_md("es"), encoding="utf-8")
 
-    # checksums (after reports exist)
+    # Integrity checksums must include the report files written above.
     lines = []
     for path in sorted(run_dir.rglob("*")):
         if path.is_file() and path.name != "checksums.sha256":

@@ -1,6 +1,6 @@
 {
   "name": "global-privacy-compliance-auditor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "displayName": "Global Privacy Compliance Auditor",
   "description": "Portable skill + deterministic Python engine for privacy investigations. Investigation only — not legal advice or certification. agents/ is orchestration spec only (no autonomous runtime).",
   "status": "stable",

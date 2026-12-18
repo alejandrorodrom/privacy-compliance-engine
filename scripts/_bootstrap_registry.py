@@ -770,7 +770,7 @@ def main() -> None:
         )
 
     catalog = {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "disclaimer": DISCLAIMER,
         "contribution": {
             "suggest_module_url": "https://github.com/alejandrorodrom/privacy-compliance-engine/issues/new?template=suggest-jurisdiction-module.yml"

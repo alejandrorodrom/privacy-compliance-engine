@@ -1,0 +1,66 @@
+{
+  "run_id": "example-sanitized",
+  "created_at": "2026-12-12T21:45:12.241782+00:00",
+  "mode": "combined",
+  "modules": [
+    "eu-gdpr"
+  ],
+  "frameworks": [
+    "iso27701",
+    "iso27001",
+    "nist-pf",
+    "asvs"
+  ],
+  "framework_report_mode": "touched",
+  "work_scope": "read_audit",
+  "environment": "demo",
+  "disclaimer": "This compliance report is an investigation artifact only. It is not a legal opinion, certification (ISO/SOC/STAR/etc.), or proof of compliance or non-compliance.",
+  "report_locale": "en",
+  "user_facing_report": null,
+  "demo": {
+    "fixture": "tests/fixtures/sample_repo",
+    "note": "Synthetic identifiers only. Catalog modules are unverified research aids — not legal advice or official validation."
+  },
+  "catalog_review_status": {
+    "selected_total": 5,
+    "by_status": {
+      "unverified": 5
+    },
+    "unverified_count": 5,
+    "all_unverified": true,
+    "entries": [
+      {
+        "id": "eu-gdpr",
+        "display_name": "Europa (UE) — GDPR",
+        "review_status": "unverified",
+        "kind": "jurisdiction"
+      },
+      {
+        "id": "iso27701",
+        "display_name": "ISO/IEC 27701",
+        "review_status": "unverified",
+        "kind": "framework"
+      },
+      {
+        "id": "iso27001",
+        "display_name": "ISO/IEC 27001",
+        "review_status": "unverified",
+        "kind": "framework"
+      },
+      {
+        "id": "nist-pf",
+        "display_name": "NIST Privacy Framework",
+        "review_status": "unverified",
+        "kind": "framework"
+      },
+      {
+        "id": "asvs",
+        "display_name": "OWASP ASVS",
+        "review_status": "unverified",
+        "kind": "framework"
+      }
+    ],
+    "disclaimer": "Catalog modules are research stubs (review_status=unverified unless marked otherwise). Not legal advice. Verify cited articles against the official text before publication.",
+    "disclaimer_es": "Los módulos del catálogo son stubs de investigación (review_status=unverified salvo marca en contrario). No es asesoría legal. Cotejar artículos citados con el texto oficial antes de publicar."
+  }
+}

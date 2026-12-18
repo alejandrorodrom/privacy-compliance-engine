@@ -20,7 +20,7 @@ from .base import (
 
 
 def _whoami() -> dict[str, Any]:
-    wr = run_cmd(["wrangler", "whoami"], allow_npx=True, timeout=20)
+    wr = run_cmd(["wrangler", "whoami"], timeout=20)
     return {
         "wrangler_ok": wr.ok,
         "wrangler_note": wr.note or f"exit:{wr.exit_code}",
@@ -234,7 +234,7 @@ def _data_surfaces(profile: dict, access_ok: bool) -> CheckResult:
         ("r2", ["wrangler", "r2", "bucket", "list"]),
         ("d1", ["wrangler", "d1", "list"]),
     ):
-        res = run_cmd(cmd, allow_npx=True, timeout=20)
+        res = run_cmd(cmd, timeout=20)
         if res.ok and res.stdout.strip():
             counts[key] = 1
     return passed(

@@ -12,6 +12,18 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 VERSION = "1.0.0"
 SKILL_NAME = "global-privacy-compliance-auditor"
+ESSENTIAL_SCRIPTS = (
+    "write_audit_artifact.py",
+    "engine_paths.py",
+    "evaluate_obligations.py",
+    "inspection_runtime.py",
+    "suggest_platforms.py",
+)
+
+
+def engine_script_names() -> tuple[str, ...]:
+    libs = sorted(p.name for p in (ROOT / "scripts").glob("*_inspection_fixture_lib.py"))
+    return ESSENTIAL_SCRIPTS + tuple(libs)
 
 
 def should_exclude_starter(path: Path) -> bool:
@@ -69,12 +81,7 @@ def _materialize_skill_with_engine(staging: Path) -> Path:
     shutil.copytree(ROOT / "collectors", engine / "collectors")
     scripts = engine / "scripts"
     scripts.mkdir(parents=True, exist_ok=True)
-    for name in (
-        "write_audit_artifact.py",
-        "engine_paths.py",
-        "evaluate_obligations.py",
-        "suggest_platforms.py",
-    ):
+    for name in engine_script_names():
         shutil.copy2(ROOT / "scripts" / name, scripts / name)
     marker = {
         "name": "privacy-compliance-engine",
@@ -148,12 +155,7 @@ def package_plugin() -> Path:
     _copy_registry(plugin_engine / "registry")
     shutil.copytree(ROOT / "collectors", plugin_engine / "collectors")
     (plugin_engine / "scripts").mkdir(parents=True, exist_ok=True)
-    for name in (
-        "write_audit_artifact.py",
-        "engine_paths.py",
-        "evaluate_obligations.py",
-        "suggest_platforms.py",
-    ):
+    for name in engine_script_names():
         shutil.copy2(ROOT / "scripts" / name, plugin_engine / "scripts" / name)
     for path in _iter_files(plugin_engine):
         pairs.append((path, path.relative_to(plugin_engine).as_posix()))

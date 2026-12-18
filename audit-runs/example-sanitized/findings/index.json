@@ -1,0 +1,1588 @@
+{
+  "items": [
+    {
+      "id": "finding-auto-eu-gdpr-tech_pii_inventory",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Inventariar en código/esquemas/config dónde viven datos personales y categorías especiales (tablas, buckets, logs, colas, analytics, backups) y qué sistemas los tratan.",
+      "summary": "Inventory signals (pii_field, tracking) map to obligation `tech_pii_inventory` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (pii_field, tracking) relate to `tech_pii_inventory` (GDPR Arts. 4, 5, 30, 32): Inventariar en código/esquemas/config dónde viven datos personales y categorías especiales (tablas, buckets, logs, colas, analytics, backups) y qué sistemas los tratan. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_pii_inventory"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:privacy-management",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Arts. 4, 5, 30, 32",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_pii_inventory"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_lawful_basis_signals",
+      "status": "needs_manual",
+      "priority": "P2",
+      "title": "Modelar en producto la base jurídica del tratamiento (art. 6: consentimiento, contrato, obligación legal, interés vital, interés público, interés legítimo) y no capturar sin base aplicable.",
+      "summary": "Inventory signals (tracking) map to obligation `tech_lawful_basis_signals` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (tracking) relate to `tech_lawful_basis_signals` (GDPR Art. 6): Modelar en producto la base jurídica del tratamiento (art. 6: consentimiento, contrato, obligación legal, interés vital, interés público, interés legítimo) y no capturar sin base aplicable. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_lawful_basis_signals"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:pii-controllers",
+          "nist-pf:protect"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Art. 6",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_lawful_basis_signals"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "nist-pf:protect"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_consent_capture",
+      "status": "gap",
+      "priority": "P1",
+      "title": "Cuando aplique consentimiento: libre, específico, informado e inequívoco; acción afirmativa clara; granularidad por finalidades; carga de la prueba del responsable; persistir prueba.",
+      "summary": "Obligation `tech_consent_capture` — deterministic control_missing (product gap).",
+      "functional": {
+        "implication": "Strong negative pattern for `tech_consent_capture` (GDPR Arts. 4(11), 7): Cuando aplique consentimiento: libre, específico, informado e inequívoco; acción afirmativa clara; granularidad por finalidades; carga de la prueba del responsable; persistir prueba. No adequate technical control evidence was found under deterministic rules.",
+        "why_it_matters": "Missing technical controls for this obligation can leave data subjects without operable protection (retention, rights, or consent) in the product stack.",
+        "risk": "Elevated residual risk until a control is implemented or evidenced.",
+        "decision": "Treat as product gap; implement or evidence the control, then re-run evaluation."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_consent_capture"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:pii-controllers",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Arts. 4(11), 7",
+        "remediation": "Implement or evidence the control in code/platforms; update status after review.",
+        "rule_notes": [
+          "rule:tracking_without_consent_signals"
+        ]
+      },
+      "risk": "Elevated residual risk until a control is implemented or evidenced.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_consent_capture"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "rule_consent",
+      "source": "evaluate_obligations",
+      "draft_kind": "control_missing"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_consent_withdraw",
+      "status": "gap",
+      "priority": "P1",
+      "title": "Retirada del consentimiento tan fácil como darlo; efecto en flags/jobs/downstream; no condicionar el servicio a consentimiento innecesario.",
+      "summary": "Obligation `tech_consent_withdraw` — deterministic control_missing (product gap).",
+      "functional": {
+        "implication": "Strong negative pattern for `tech_consent_withdraw` (GDPR Art. 7(3)–(4)): Retirada del consentimiento tan fácil como darlo; efecto en flags/jobs/downstream; no condicionar el servicio a consentimiento innecesario. No adequate technical control evidence was found under deterministic rules.",
+        "why_it_matters": "Missing technical controls for this obligation can leave data subjects without operable protection (retention, rights, or consent) in the product stack.",
+        "risk": "Elevated residual risk until a control is implemented or evidenced.",
+        "decision": "Treat as product gap; implement or evidence the control, then re-run evaluation."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_consent_withdraw"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:pii-controllers",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Art. 7(3)–(4)",
+        "remediation": "Implement or evidence the control in code/platforms; update status after review.",
+        "rule_notes": [
+          "rule:tracking_without_consent_signals"
+        ]
+      },
+      "risk": "Elevated residual risk until a control is implemented or evidenced.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_consent_withdraw"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "rule_consent",
+      "source": "evaluate_obligations",
+      "draft_kind": "control_missing"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_special_categories",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Detectar categorías especiales (art. 9) y datos relativos a condenas/infracciones (art. 10); restringir a excepciones aplicables; acceso/cifrado reforzados.",
+      "summary": "Inventory signals (pii_field, auth) map to obligation `tech_special_categories` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (pii_field, auth) relate to `tech_special_categories` (GDPR Arts. 9–10): Detectar categorías especiales (art. 9) y datos relativos a condenas/infracciones (art. 10); restringir a excepciones aplicables; acceso/cifrado reforzados. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_special_categories"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27001:access-control",
+          "asvs:v5-data-protection",
+          "iso27701:privacy-management"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Arts. 9–10",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_special_categories"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-data-protection",
+        "iso27701:privacy-management"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_purpose_limitation",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Finalidades determinadas, explícitas y legítimas en código; no tratar de forma incompatible; nueva base/información si cambia la finalidad.",
+      "summary": "Obligation `tech_purpose_limitation` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Tech-scope obligation `tech_purpose_limitation` (GDPR Arts. 5(1)(b), 6(4)) has no matching inventory signal yet: Finalidades determinadas, explícitas y legítimas en código; no tratar de forma incompatible; nueva base/información si cambia la finalidad. Confirm whether the control exists in code/platforms.",
+        "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
+        "risk": "Unknown until control presence is confirmed or ruled out.",
+        "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_purpose_limitation"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:pii-controllers",
+          "nist-pf:protect"
+        ],
+        "evidence_refs": [],
+        "citation": "GDPR Arts. 5(1)(b), 6(4)",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Unknown until control presence is confirmed or ruled out.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_purpose_limitation"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "nist-pf:protect"
+      ],
+      "evidence_refs": [],
+      "evidence_status": "no_signal",
+      "source": "evaluate_obligations",
+      "draft_kind": "module_coverage"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_data_minimization",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Adecuación, pertinencia y limitación a lo necesario; sin PII sobrante en logs/debug/telemetría.",
+      "summary": "Inventory signals (pii_field) map to obligation `tech_data_minimization` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (pii_field) relate to `tech_data_minimization` (GDPR Art. 5(1)(c)): Adecuación, pertinencia y limitación a lo necesario; sin PII sobrante en logs/debug/telemetría. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_data_minimization"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:privacy-management",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Art. 5(1)(c)",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_data_minimization"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_accuracy",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Exactitud y actualización; soporte técnico de rectificación de datos inexactos.",
+      "summary": "Inventory signals (pii_field) map to obligation `tech_accuracy` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (pii_field) relate to `tech_accuracy` (GDPR Arts. 5(1)(d), 16): Exactitud y actualización; soporte técnico de rectificación de datos inexactos. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_accuracy"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "asvs:v5-data-protection",
+          "nist-pf:protect"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Arts. 5(1)(d), 16",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_accuracy"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "asvs:v5-data-protection",
+        "nist-pf:protect"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_transparency_notices",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Información clara y accesible al interesado (arts. 12–14): identidad del responsable, finalidades, bases, destinatarios, transferencias, plazos, derechos, contacto DPO si aplica.",
+      "summary": "Obligation `tech_transparency_notices` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Tech-scope obligation `tech_transparency_notices` (GDPR Arts. 12–14) has no matching inventory signal yet: Información clara y accesible al interesado (arts. 12–14): identidad del responsable, finalidades, bases, destinatarios, transferencias, plazos, derechos, contacto DPO si aplica. Confirm whether the control exists in code/platforms.",
+        "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
+        "risk": "Unknown until control presence is confirmed or ruled out.",
+        "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_transparency_notices"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:privacy-management",
+          "nist-pf:protect"
+        ],
+        "evidence_refs": [],
+        "citation": "GDPR Arts. 12–14",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Unknown until control presence is confirmed or ruled out.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_transparency_notices"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:privacy-management",
+        "nist-pf:protect"
+      ],
+      "evidence_refs": [],
+      "evidence_status": "no_signal",
+      "source": "evaluate_obligations",
+      "draft_kind": "module_coverage"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_rights_access",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Canal técnico para derecho de acceso (copia de datos y metadatos del art. 15).",
+      "summary": "Inventory signals (pii_field, auth) map to obligation `tech_rights_access` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (pii_field, auth) relate to `tech_rights_access` (GDPR Art. 15): Canal técnico para derecho de acceso (copia de datos y metadatos del art. 15). Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_rights_access"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:pii-controllers",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Art. 15",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_rights_access"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_rights_rectify",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "API/UI de rectificación; propagar correcciones a destinatarios cuando proceda (art. 19).",
+      "summary": "Obligation `tech_rights_rectify` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Tech-scope obligation `tech_rights_rectify` (GDPR Arts. 16, 19) has no matching inventory signal yet: API/UI de rectificación; propagar correcciones a destinatarios cuando proceda (art. 19). Confirm whether the control exists in code/platforms.",
+        "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
+        "risk": "Unknown until control presence is confirmed or ruled out.",
+        "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_rights_rectify"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:pii-controllers",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [],
+        "citation": "GDPR Arts. 16, 19",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Unknown until control presence is confirmed or ruled out.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_rights_rectify"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [],
+      "evidence_status": "no_signal",
+      "source": "evaluate_obligations",
+      "draft_kind": "module_coverage"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_rights_erasure",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Supresión («derecho al olvido») cuando procedan las causales del art. 17; borrado en stores/backups/downstream según diseño.",
+      "summary": "Obligation `tech_rights_erasure` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Tech-scope obligation `tech_rights_erasure` (GDPR Art. 17) has no matching inventory signal yet: Supresión («derecho al olvido») cuando procedan las causales del art. 17; borrado en stores/backups/downstream según diseño. Confirm whether the control exists in code/platforms.",
+        "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
+        "risk": "Unknown until control presence is confirmed or ruled out.",
+        "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_rights_erasure"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:pii-controllers",
+          "asvs:v5-data-protection",
+          "nist-pf:protect"
+        ],
+        "evidence_refs": [],
+        "citation": "GDPR Art. 17",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Unknown until control presence is confirmed or ruled out.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_rights_erasure"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection",
+        "nist-pf:protect"
+      ],
+      "evidence_refs": [],
+      "evidence_status": "no_signal",
+      "source": "evaluate_obligations",
+      "draft_kind": "module_coverage"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_rights_restriction",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Restricción del tratamiento (art. 18): marcar/bloquear procesamiento mientras se resuelve contestación o reclamación.",
+      "summary": "Obligation `tech_rights_restriction` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Tech-scope obligation `tech_rights_restriction` (GDPR Art. 18) has no matching inventory signal yet: Restricción del tratamiento (art. 18): marcar/bloquear procesamiento mientras se resuelve contestación o reclamación. Confirm whether the control exists in code/platforms.",
+        "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
+        "risk": "Unknown until control presence is confirmed or ruled out.",
+        "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_rights_restriction"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:pii-controllers",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [],
+        "citation": "GDPR Art. 18",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Unknown until control presence is confirmed or ruled out.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_rights_restriction"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [],
+      "evidence_status": "no_signal",
+      "source": "evaluate_obligations",
+      "draft_kind": "module_coverage"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_rights_portability",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Portabilidad en formato estructurado, de uso común y lectura mecánica; transmisión directa a otro responsable cuando sea técnicamente posible.",
+      "summary": "Obligation `tech_rights_portability` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Tech-scope obligation `tech_rights_portability` (GDPR Art. 20) has no matching inventory signal yet: Portabilidad en formato estructurado, de uso común y lectura mecánica; transmisión directa a otro responsable cuando sea técnicamente posible. Confirm whether the control exists in code/platforms.",
+        "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
+        "risk": "Unknown until control presence is confirmed or ruled out.",
+        "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_rights_portability"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:pii-controllers",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [],
+        "citation": "GDPR Art. 20",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Unknown until control presence is confirmed or ruled out.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_rights_portability"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [],
+      "evidence_status": "no_signal",
+      "source": "evaluate_obligations",
+      "draft_kind": "module_coverage"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_rights_object",
+      "status": "needs_manual",
+      "priority": "P2",
+      "title": "Oposición al tratamiento basado en interés legítimo/interés público y a marketing directo; efecto inmediato en flags/pipelines de marketing.",
+      "summary": "Inventory signals (tracking) map to obligation `tech_rights_object` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (tracking) relate to `tech_rights_object` (GDPR Art. 21): Oposición al tratamiento basado en interés legítimo/interés público y a marketing directo; efecto inmediato en flags/pipelines de marketing. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_rights_object"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:pii-controllers",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Art. 21",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_rights_object"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:pii-controllers",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_automated_decisions",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Si hay decisiones automatizadas/perfiles con efectos jurídicos o significativamente similares: salvaguardas, intervención humana, derecho a expresar punto de vista e impugnación.",
+      "summary": "Obligation `tech_automated_decisions` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Tech-scope obligation `tech_automated_decisions` (GDPR Art. 22) has no matching inventory signal yet: Si hay decisiones automatizadas/perfiles con efectos jurídicos o significativamente similares: salvaguardas, intervención humana, derecho a expresar punto de vista e impugnación. Confirm whether the control exists in code/platforms.",
+        "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
+        "risk": "Unknown until control presence is confirmed or ruled out.",
+        "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_automated_decisions"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:privacy-management",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [],
+        "citation": "GDPR Art. 22",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Unknown until control presence is confirmed or ruled out.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_automated_decisions"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [],
+      "evidence_status": "no_signal",
+      "source": "evaluate_obligations",
+      "draft_kind": "module_coverage"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_rights_channel",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Medios electrónicos para ejercer derechos; facilitar el ejercicio (art. 12); autenticación razonable de identidad.",
+      "summary": "Obligation `tech_rights_channel` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Tech-scope obligation `tech_rights_channel` (GDPR Art. 12) has no matching inventory signal yet: Medios electrónicos para ejercer derechos; facilitar el ejercicio (art. 12); autenticación razonable de identidad. Confirm whether the control exists in code/platforms.",
+        "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
+        "risk": "Unknown until control presence is confirmed or ruled out.",
+        "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_rights_channel"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:privacy-management",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [],
+        "citation": "GDPR Art. 12",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Unknown until control presence is confirmed or ruled out.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_rights_channel"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [],
+      "evidence_status": "no_signal",
+      "source": "evaluate_obligations",
+      "draft_kind": "module_coverage"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_storage_limitation",
+      "status": "needs_manual",
+      "priority": "P2",
+      "title": "Limitación del plazo de conservación; jobs de TTL/purga en stores, logs y backups digitales alineados a finalidad.",
+      "summary": "Inventory signals (storage) map to obligation `tech_storage_limitation` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (storage) relate to `tech_storage_limitation` (GDPR Art. 5(1)(e)): Limitación del plazo de conservación; jobs de TTL/purga en stores, logs y backups digitales alineados a finalidad. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_storage_limitation"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:privacy-management",
+          "iso27001:access-control",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Art. 5(1)(e)",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": [
+          "rule:retention_intake_unknown"
+        ]
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_storage_limitation"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:privacy-management",
+        "iso27001:access-control",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "intake_unknown",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_privacy_by_design_default",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Protección de datos desde el diseño y por defecto: medidas técnicas que implementen principios (minimización, seudonimización) por defecto.",
+      "summary": "Inventory signals (pii_field, auth) map to obligation `tech_privacy_by_design_default` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (pii_field, auth) relate to `tech_privacy_by_design_default` (GDPR Art. 25): Protección de datos desde el diseño y por defecto: medidas técnicas que implementen principios (minimización, seudonimización) por defecto. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_privacy_by_design_default"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:privacy-management",
+          "asvs:v5-data-protection",
+          "nist-pf:protect"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Art. 25",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_privacy_by_design_default"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection",
+        "nist-pf:protect"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_iam_authn_authz",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Autenticación/autorización fuerte; control de acceso; separación de roles admin vs app.",
+      "summary": "Inventory signals (auth) map to obligation `tech_iam_authn_authz` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (auth) relate to `tech_iam_authn_authz` (GDPR Art. 32): Autenticación/autorización fuerte; control de acceso; separación de roles admin vs app. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_iam_authn_authz"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27001:access-control",
+          "asvs:v5-auth",
+          "nist-pf:protect"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Art. 32",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_iam_authn_authz"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-auth",
+        "nist-pf:protect"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_security_of_processing",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Medidas técnicas adecuadas al riesgo: confidencialidad, integridad, disponibilidad y resiliencia; seudonimización/cifrado; capacidad de restauración; evaluación regular de eficacia.",
+      "summary": "Inventory signals (auth) map to obligation `tech_security_of_processing` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (auth) relate to `tech_security_of_processing` (GDPR Art. 32): Medidas técnicas adecuadas al riesgo: confidencialidad, integridad, disponibilidad y resiliencia; seudonimización/cifrado; capacidad de restauración; evaluación regular de eficacia. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_security_of_processing"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27001:access-control",
+          "nist-pf:protect"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Art. 32",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_security_of_processing"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_audit_logs",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Logs de acceso/cambio a PII con retención controlada; sin volcar PII innecesaria; soporte a accountability y detección de incidentes.",
+      "summary": "Inventory signals (pii_field, auth) map to obligation `tech_audit_logs` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (pii_field, auth) relate to `tech_audit_logs` (GDPR Arts. 5(2), 32): Logs de acceso/cambio a PII con retención controlada; sin volcar PII innecesaria; soporte a accountability y detección de incidentes. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_audit_logs"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27001:access-control",
+          "nist-pf:protect"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Arts. 5(2), 32",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_audit_logs"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_anti_exfiltration",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Controles técnicos contra acceso/revelación no autorizados (egress, secrets, least privilege en APIs y buckets).",
+      "summary": "Inventory signals (auth) map to obligation `tech_anti_exfiltration` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (auth) relate to `tech_anti_exfiltration` (GDPR Art. 32): Controles técnicos contra acceso/revelación no autorizados (egress, secrets, least privilege en APIs y buckets). Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_anti_exfiltration"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27001:access-control",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Art. 32",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_anti_exfiltration"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_encryption_transit_rest",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Cifrado en tránsito y en reposo para almacenes/canales con datos personales, especialmente categorías especiales.",
+      "summary": "Inventory signals (pii_field, auth, storage) map to obligation `tech_encryption_transit_rest` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (pii_field, auth, storage) relate to `tech_encryption_transit_rest` (GDPR Art. 32(1)(a)): Cifrado en tránsito y en reposo para almacenes/canales con datos personales, especialmente categorías especiales. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_encryption_transit_rest"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27001:cryptography",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Art. 32(1)(a)",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_encryption_transit_rest"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_digital_backups",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Backups digitales con controles de acceso, cifrado y alineación a retención/supresión; restauración de disponibilidad.",
+      "summary": "Inventory signals (auth) map to obligation `tech_digital_backups` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (auth) relate to `tech_digital_backups` (GDPR Art. 32(1)(c)): Backups digitales con controles de acceso, cifrado y alineación a retención/supresión; restauración de disponibilidad. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_digital_backups"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27001:access-control",
+          "nist-pf:protect"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Art. 32(1)(c)",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_digital_backups"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_processor_bindings",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Encargados (processors) solo tratan bajo instrucciones documentadas; scope de integraciones SaaS/cloud; prohibir usos distintos; sub-encargados controlados.",
+      "summary": "Obligation `tech_processor_bindings` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Tech-scope obligation `tech_processor_bindings` (GDPR Art. 28) has no matching inventory signal yet: Encargados (processors) solo tratan bajo instrucciones documentadas; scope de integraciones SaaS/cloud; prohibir usos distintos; sub-encargados controlados. Confirm whether the control exists in code/platforms.",
+        "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
+        "risk": "Unknown until control presence is confirmed or ruled out.",
+        "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_processor_bindings"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:privacy-management",
+          "iso27001:access-control"
+        ],
+        "evidence_refs": [],
+        "citation": "GDPR Art. 28",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Unknown until control presence is confirmed or ruled out.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_processor_bindings"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:privacy-management",
+        "iso27001:access-control"
+      ],
+      "evidence_refs": [],
+      "evidence_status": "no_signal",
+      "source": "evaluate_obligations",
+      "draft_kind": "module_coverage"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_outsourced_platforms",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Inventariar plataformas externalizadas que tratan PII; bindings/permisos mínimos; señales de que el encargado ayuda en derechos e incidentes.",
+      "summary": "Inventory signals (pii_field) map to obligation `tech_outsourced_platforms` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (pii_field) relate to `tech_outsourced_platforms` (GDPR Arts. 28, 32): Inventariar plataformas externalizadas que tratan PII; bindings/permisos mínimos; señales de que el encargado ayuda en derechos e incidentes. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_outsourced_platforms"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:privacy-management",
+          "iso27001:access-control",
+          "nist-pf:protect"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Arts. 28, 32",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_outsourced_platforms"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:privacy-management",
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_cross_border_transfer",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Mapear transferencias fuera del EEE (regiones cloud, CDNs, vendors); señales de necesidad de mecanismo válido (adecuación, SCC, BCR, excepciones art. 49).",
+      "summary": "Obligation `tech_cross_border_transfer` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Tech-scope obligation `tech_cross_border_transfer` (GDPR Arts. 44–49) has no matching inventory signal yet: Mapear transferencias fuera del EEE (regiones cloud, CDNs, vendors); señales de necesidad de mecanismo válido (adecuación, SCC, BCR, excepciones art. 49). Confirm whether the control exists in code/platforms.",
+        "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
+        "risk": "Unknown until control presence is confirmed or ruled out.",
+        "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_cross_border_transfer"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:privacy-management",
+          "nist-pf:protect",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [],
+        "citation": "GDPR Arts. 44–49",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Unknown until control presence is confirmed or ruled out.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_cross_border_transfer"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:privacy-management",
+        "nist-pf:protect",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [],
+      "evidence_status": "no_signal",
+      "source": "evaluate_obligations",
+      "draft_kind": "module_coverage"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_children",
+      "status": "needs_manual",
+      "priority": "P2",
+      "title": "Si hay servicios de la sociedad de la información a menores: verificar edad; consentimiento parental cuando aplique (umbral art. 8 / derecho del Estado miembro, típicamente 13–16).",
+      "summary": "Inventory signals (tracking) map to obligation `tech_children` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (tracking) relate to `tech_children` (GDPR Art. 8): Si hay servicios de la sociedad de la información a menores: verificar edad; consentimiento parental cuando aplique (umbral art. 8 / derecho del Estado miembro, típicamente 13–16). Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_children"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27701:privacy-management",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Art. 8",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_children"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27701:privacy-management",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_incident_detect_escalate",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Detección/escalamiento técnico de violaciones de seguridad para habilitar notificación a la autoridad (≤72 h cuando proceda) y al interesado si hay alto riesgo.",
+      "summary": "Inventory signals (auth) map to obligation `tech_incident_detect_escalate` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (auth) relate to `tech_incident_detect_escalate` (GDPR Arts. 33–34): Detección/escalamiento técnico de violaciones de seguridad para habilitar notificación a la autoridad (≤72 h cuando proceda) y al interesado si hay alto riesgo. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_incident_detect_escalate"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27001:access-control",
+          "nist-pf:protect"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Arts. 33–34",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_incident_detect_escalate"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27001:access-control",
+        "nist-pf:protect"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_db_storage_hardening",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Endurecer DB/object storage: acceso restringido, cifrado, sin exposición pública de PII, segregación de entornos.",
+      "summary": "Inventory signals (pii_field, auth, storage) map to obligation `tech_db_storage_hardening` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (pii_field, auth, storage) relate to `tech_db_storage_hardening` (GDPR Art. 32): Endurecer DB/object storage: acceso restringido, cifrado, sin exposición pública de PII, segregación de entornos. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_db_storage_hardening"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27001:access-control",
+          "iso27001:cryptography",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Art. 32",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_db_storage_hardening"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27001:access-control",
+        "iso27001:cryptography",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_secrets_and_admin_separation",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Secretos fuera del código; rotación; separación de privilegios admin; seudonimización donde reduzca riesgo de atribución.",
+      "summary": "Inventory signals (auth) map to obligation `tech_secrets_and_admin_separation` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (auth) relate to `tech_secrets_and_admin_separation` (GDPR Arts. 4(5), 25, 32): Secretos fuera del código; rotación; separación de privilegios admin; seudonimización donde reduzca riesgo de atribución. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_secrets_and_admin_separation"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27001:access-control",
+          "asvs:v5-auth",
+          "asvs:v5-data-protection"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Arts. 4(5), 25, 32",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_secrets_and_admin_separation"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-auth",
+        "asvs:v5-data-protection"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_least_privilege_ops",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Acceso operativo a PII con mínimo privilegio; just-in-time/admin break-glass documentado en config/IAM.",
+      "summary": "Inventory signals (pii_field, auth) map to obligation `tech_least_privilege_ops` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (pii_field, auth) relate to `tech_least_privilege_ops` (GDPR Art. 32): Acceso operativo a PII con mínimo privilegio; just-in-time/admin break-glass documentado en config/IAM. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_least_privilege_ops"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27001:access-control",
+          "asvs:v5-auth"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Art. 32",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_least_privilege_ops"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27001:access-control",
+        "asvs:v5-auth"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    },
+    {
+      "id": "finding-auto-eu-gdpr-tech_integrity_confidentiality",
+      "status": "needs_manual",
+      "priority": "P1",
+      "title": "Integridad y confidencialidad en el ciclo de vida digital: controles contra alteración, pérdida y tratamiento no autorizado.",
+      "summary": "Inventory signals (auth) map to obligation `tech_integrity_confidentiality` — needs_manual review (not a product gap yet).",
+      "functional": {
+        "implication": "Inventory signals (auth) relate to `tech_integrity_confidentiality` (GDPR Art. 5(1)(f)): Integridad y confidencialidad en el ciclo de vida digital: controles contra alteración, pérdida y tratamiento no autorizado. Confirm whether personal data is processed and this control is in place.",
+        "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+        "risk": "Residual uncertainty until evidence of the control is confirmed.",
+        "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+      },
+      "technical": {
+        "obligation_ids": [
+          "tech_integrity_confidentiality"
+        ],
+        "tech_check_ids": [],
+        "control_ids": [
+          "iso27001:access-control",
+          "iso27001:cryptography",
+          "nist-pf:protect"
+        ],
+        "evidence_refs": [
+          "app.py"
+        ],
+        "citation": "GDPR Art. 5(1)(f)",
+        "remediation": "Confirm control evidence in code/platforms; update status after review.",
+        "rule_notes": []
+      },
+      "risk": "Residual uncertainty until evidence of the control is confirmed.",
+      "jurisdiction_ids": [
+        "eu-gdpr"
+      ],
+      "obligation_ids": [
+        "tech_integrity_confidentiality"
+      ],
+      "tech_check_ids": [],
+      "control_ids": [
+        "iso27001:access-control",
+        "iso27001:cryptography",
+        "nist-pf:protect"
+      ],
+      "evidence_refs": [
+        "app.py"
+      ],
+      "evidence_status": "signal_found",
+      "source": "evaluate_obligations",
+      "draft_kind": "signal_lead"
+    }
+  ]
+}

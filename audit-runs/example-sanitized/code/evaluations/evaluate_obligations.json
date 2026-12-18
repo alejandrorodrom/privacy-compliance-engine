@@ -1,0 +1,22 @@
+{
+  "run_id": "example-sanitized",
+  "categories_present": [
+    "auth",
+    "pii_field",
+    "storage",
+    "tracking"
+  ],
+  "drafts_proposed": 34,
+  "drafts_added": 34,
+  "findings_total": 34,
+  "status_counts": {
+    "needs_manual": 32,
+    "gap": 2
+  },
+  "draft_kind_counts": {
+    "signal_lead": 22,
+    "control_missing": 2,
+    "module_coverage": 10
+  },
+  "platform_checks_seen": 0
+}

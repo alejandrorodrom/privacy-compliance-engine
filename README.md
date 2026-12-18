@@ -9,6 +9,8 @@
 One skill + data modules (laws, standards, platforms). Install into your coding agent, open the app under audit, and ask for a privacy review. Artifacts land in that repo under `privacy-audit/`.
 
 > **Not legal advice. Not ISO / SOC / STAR certification.** Binding law modules outrank frameworks; platform checks are a plus, never a substitute for either.
+>
+> **Catalog status:** every jurisdiction/framework entry in `registry/catalog.json` is currently `review_status: unverified` (research stubs). Treat cites as investigation leads and verify against the official text before publishing.
 
 Product page: [rodriguezrom.com/plugins/privacy-compliance-engine](https://rodriguezrom.com/plugins/privacy-compliance-engine) · Español: [`README.es.md`](README.es.md)
 
@@ -49,11 +51,11 @@ Install into the agent, then open the app you want to audit.
 
 ### Fastest path (any supported agent)
 
-From a checkout of this engine:
-
 ```bash
+git clone https://github.com/alejandrorodrom/privacy-compliance-engine.git
+cd privacy-compliance-engine
 python3 scripts/install_skill.py                  # didactic menu
-python3 scripts/install_skill.py --agent cursor   # + vscode-copilot | claude-code | codex | windsurf | gemini | opencode | antigravity | all
+python3 scripts/install_skill.py --agent cursor   # cursor | vscode-copilot | claude-code | codex | windsurf | gemini | opencode | antigravity | all
 python3 scripts/install_skill.py --agent all --update
 ```
 
@@ -74,7 +76,7 @@ python3 scripts/install_skill.py --help
 
 | Platform | One-step install |
 |---|---|
-| **Grok Build** (Cursor) | Customize → Plugins → **+ Add** → **From GitHub Repository** → `alejandrorodrom/privacy-compliance-engine` · CLI flag: `--agent cursor` (paths still under `~/.cursor/`) |
+| **Cursor** | Customize → Plugins → **+ Add** → **From GitHub Repository** → `alejandrorodrom/privacy-compliance-engine` · CLI: `--agent cursor` |
 | **VS Code + Copilot** | Command Palette → *Chat: Install Plugin from Source* → `https://github.com/alejandrorodrom/privacy-compliance-engine` |
 | **Claude Code** | `/plugin install alejandrorodrom/privacy-compliance-engine` |
 | **Codex** | `codex plugin marketplace add alejandrorodrom/privacy-compliance-engine` then `codex plugin add global-privacy-compliance-auditor@privacy-compliance-engine` |
@@ -100,7 +102,9 @@ In the **app repo**, ask in plain language (any locale), for example:
 - “GDPR / LGPD / CCPA review with a compliance report”
 - “Standards baseline only (ISO 27701 / 27001, NIST Privacy Framework, ASVS)”
 
-The agent should load `global-privacy-compliance-auditor`, run the questionnaire, and write `privacy-audit/run-<id>/`.
+The agent should load `global-privacy-compliance-auditor`, run the questionnaire, and write `privacy-audit/<run_id>/`.
+
+Sample output (synthetic fixture): [`audit-runs/example-sanitized/compliance-report.md`](audit-runs/example-sanitized/compliance-report.md).
 
 **Engine MCP vs vendor MCP:** install also wires the **privacy-compliance** stdio MCP (same scripts as the skill; toggle in the agent UI). **Cloud depth** still uses your **vendor** MCP / marketplace plugin / session CLI after `access_ok` — access OK ≠ coverage; deepen after whoami. Unmapped vendors use the same ad-hoc flow (no invented collectors). Optional `--allow-api-token-reads` lets child CLIs inherit API tokens without Python reading values.
 
@@ -114,7 +118,7 @@ The agent should load `global-privacy-compliance-auditor`, run the questionnaire
 | **Platforms (13)** | AWS, GCP, Azure, Cloudflare, DigitalOcean, Supabase, Firebase, Fly, Render, Railway, Netlify, Vercel, generic VPS |
 | **Collectors** | Read-only probes of **your** CLI sessions (names/exposure only) |
 | **MCP** | Bundled stdio facade under `mcp-server/` (`run.mjs` + root `mcp.json` / `.mcp.json`); same engine scripts as the skill. Vendor MCPs are separate (live deepen only) |
-| **Adapters** | Grok Build (Cursor), Claude Code, Codex, VS Code Copilot, Windsurf/Devin, Gemini CLI, OpenCode, Antigravity |
+| **Adapters** | Cursor, Claude Code, Codex, VS Code Copilot, Windsurf/Devin, Gemini CLI, OpenCode, Antigravity |
 
 Missing country? [Suggest a jurisdiction module](https://github.com/alejandrorodrom/privacy-compliance-engine/issues/new?template=suggest-jurisdiction-module.yml) or use **global_standards** mode.
 
@@ -128,28 +132,33 @@ Ask first (prompts and reports match the **chat language**):
 
 ## Hard limits
 
-- **Read-only by default** — production writes need per-change confirmation; without write permission, suggest only
-- **Never** read, echo, or store secret **values** (tokens/passwords/API keys)
+- **Read-only by default** — production writes need per-change confirmation; without write permission, suggest only. Collectors resolve CLIs from PATH (not audited-repo `node_modules/.bin` / `npx`) unless you opt in.
+- **Secret values:** collectors and inventory report **names / patterns only** — never intentionally read, echo, or store token/password values. Do not paste secrets into chat.
 - Code signals are investigation leads, not proof of personal-data processing
-- Missing evidence ≠ automatic non-compliance; collector statuses like `needs_manual` / `skipped_by_user` are **not** product gaps
-- This tool does **not** issue ISO / SOC / STAR certificates
-- Orchestrator autonomous runtime is **spec only** in this starter
+- Missing evidence ≠ automatic non-compliance; `needs_manual` / `not_collected` / `skipped_by_user` / `tooling_incomplete` are **not** product gaps
+- This tool does **not** issue ISO / SOC / STAR certificates; catalog modules are `unverified` research stubs
+- `agents/` orchestration is **spec only** — runtime is the portable skill + deterministic engine driven by your coding agent
+- Framework point-by-point reports (ASVS / NIST PF / ISO) are readiness checklists mapped from modules — not automated certification verdicts
 
 ## Requirements
 
 | Runtime | Version | Notes |
 |---|---|---|
-| **Python** | **≥ 3.10** | Scripts, collectors, tests. **Stdlib only** — no `pip install` for the engine itself. |
+| **Python** | **≥ 3.10** | Scripts, collectors, tests. Audit runtime is **stdlib only**. Catalog validation also needs `pip install 'jsonschema>=4.18'`. |
 | **Node.js** | **≥ 20** | For the bundled MCP (`install_skill` builds it when `npm` is available; `run.mjs` can build on first start). Skill Python path works without Node. |
 
 ## Developer quick start
 
 ```bash
-# Validate catalog
+# Validate catalog (needs jsonschema)
+python3 -m pip install 'jsonschema>=4.18'
 python3 scripts/validate_normative_catalog.py
 
-# Demo audit run + report (writes under cwd/privacy-audit/ by default)
+# Demo audit run (real pipeline on tests/fixtures/sample_repo → privacy-audit/)
 python3 scripts/write_audit_artifact.py demo --target /path/to/app
+
+# Published sanitized example (committed under audit-runs/example-sanitized/)
+python3 scripts/rebuild_sample_audit_run.py --clean
 
 # Inventory scan (identifiers only)
 python3 skills/global-privacy-compliance-auditor/scripts/privacy_inventory.py \
@@ -176,4 +185,5 @@ python3 scripts/package_release.py
 - [`docs/architecture-patterns.md`](docs/architecture-patterns.md)
 - [`docs/normative-corpus.md`](docs/normative-corpus.md)
 - [`docs/local-marketplace.md`](docs/local-marketplace.md)
+- [`audit-runs/example-sanitized/`](audit-runs/example-sanitized/) — reproducible sanitized sample report (catalog modules are `unverified`)
 - [`AGENTS.md`](AGENTS.md) — project instructions for agents working on this repo

@@ -193,6 +193,8 @@ class InstallAndPackageTests(unittest.TestCase):
                     "write_audit_artifact.py",
                     "engine_paths.py",
                     "evaluate_obligations.py",
+                    "inspection_runtime.py",
+                    "co_inspection_fixture_lib.py",
                     "suggest_platforms.py",
                 ):
                     self.assertTrue(
@@ -261,6 +263,8 @@ class InstallAndPackageTests(unittest.TestCase):
                         "write_audit_artifact.py",
                         "engine_paths.py",
                         "evaluate_obligations.py",
+                        "inspection_runtime.py",
+                        "co_inspection_fixture_lib.py",
                         "suggest_platforms.py",
                     ):
                         self.assertTrue(
@@ -373,6 +377,8 @@ class InstallAndPackageTests(unittest.TestCase):
                             "write_audit_artifact.py",
                             "engine_paths.py",
                             "evaluate_obligations.py",
+                            "inspection_runtime.py",
+                            "co_inspection_fixture_lib.py",
                             "suggest_platforms.py",
                         ):
                             self.assertTrue(
@@ -708,8 +714,12 @@ class InstallAndPackageTests(unittest.TestCase):
         dist = ROOT / "dist"
         zips = list(dist.glob("*.zip"))
         self.assertGreaterEqual(len(zips), 3)
-        skill_zip = next(p for p in zips if "skill-" in p.name)
-        plugin_zip = next(p for p in zips if "plugin-" in p.name)
+        skill_zip = max(
+            (p for p in zips if "skill-" in p.name), key=lambda p: p.stat().st_mtime
+        )
+        plugin_zip = max(
+            (p for p in zips if "plugin-" in p.name), key=lambda p: p.stat().st_mtime
+        )
         with zipfile.ZipFile(skill_zip) as zf:
             names = zf.namelist()
             self.assertTrue(any(n.endswith("SKILL.md") for n in names))
@@ -717,8 +727,15 @@ class InstallAndPackageTests(unittest.TestCase):
                 any(n.endswith("engine/registry/catalog.json") for n in names),
                 names[:20],
             )
+            for script in ("inspection_runtime.py", "co_inspection_fixture_lib.py"):
+                self.assertTrue(
+                    any(n.endswith(f"engine/scripts/{script}") for n in names),
+                    f"skill zip missing engine/scripts/{script}",
+                )
         with zipfile.ZipFile(plugin_zip) as zf:
             names = zf.namelist()
+            self.assertIn("scripts/inspection_runtime.py", names)
+            self.assertIn("scripts/co_inspection_fixture_lib.py", names)
             self.assertIn("plugin.json", names)
             self.assertIn("gemini-extension.json", names)
             self.assertIn("mcp.json", names)
@@ -747,7 +764,7 @@ class AuditArtifactTests(unittest.TestCase):
                 check=False,
                 cwd=str(ROOT),
             )
-            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
             run_dir = Path(proc.stdout.strip()).resolve()
             self.assertEqual(run_dir.parent, (target / "privacy-audit").resolve())
             self.assertTrue((run_dir / "compliance-report.md").is_file())
@@ -755,6 +772,31 @@ class AuditArtifactTests(unittest.TestCase):
             self.assertTrue((run_dir / "compliance-report.es.md").is_file())
             self.assertTrue((run_dir / "frameworks").is_dir())
             self.assertTrue((run_dir / "integrity" / "checksums.sha256").is_file())
+            self.assertTrue((run_dir / "code" / "privacy_inventory.json").is_file())
+            self.assertTrue((run_dir / "platforms" / "cloudflare" / "summary.json").is_file())
+            plat = json.loads(
+                (run_dir / "platforms" / "cloudflare" / "summary.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(plat.get("collector_status"), "not_collected")
+            findings = json.loads((run_dir / "findings" / "index.json").read_text(encoding="utf-8")).get(
+                "items"
+            ) or []
+            self.assertGreater(len(findings), 0)
+            for finding in findings:
+                blob = " ".join(
+                    [
+                        str(finding.get("status") or ""),
+                        str(finding.get("title") or ""),
+                        str(finding.get("summary") or ""),
+                        " ".join(str(x) for x in (finding.get("evidence_refs") or [])),
+                    ]
+                ).lower()
+                if "not_collected" in blob or "not collected" in blob:
+                    self.assertNotIn(
+                        finding.get("status"),
+                        {"gap", "fail"},
+                        msg=f"not_collected must not be a product gap: {finding.get('id')}",
+                    )
             md = (run_dir / "compliance-report.md").read_text(encoding="utf-8")
             self.assertIn("Executive summary", md)
             self.assertIn("Priority findings (P0/P1)", md)
@@ -762,6 +804,9 @@ class AuditArtifactTests(unittest.TestCase):
             self.assertIn("compliance-report.json", md)
             self.assertNotIn("**Functional:**", md)
             self.assertNotIn("**Technical:**", md)
+            # Old didactic anti-pattern: sole finding was P1 [gap] for not_collected.
+            self.assertNotIn("Platform evidence not collected", md)
+            self.assertNotRegex(md, r"\[gap\].*not_collected")
 
     def test_init_target_and_out(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -1045,17 +1090,218 @@ class EnginePathsTests(unittest.TestCase):
         self.assertEqual(Path(proc.stdout.strip()).resolve(), ROOT.resolve())
 
 
+def _load_catalog_validator():
+    import importlib.util
+
+    path = ROOT / "scripts" / "validate_normative_catalog.py"
+    spec = importlib.util.spec_from_file_location("validate_normative_catalog", path)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
+def _conforming_jurisdiction() -> dict:
+    core = [
+        ("project_name", False),
+        ("stack", True),
+        ("infrastructure", True),
+        ("data_stores", True),
+        ("data_categories", True),
+        ("data_subjects", True),
+        ("integrations_egress", True),
+        ("rights_tech_channel", True),
+        ("retention_jobs", True),
+        ("marketing_channels", True),
+        ("security_observability", True),
+    ]
+    prompts = [
+        {
+            "id": prompt_id,
+            "question_en": "Question text for the structural fixture.",
+            "question_es": "Pregunta de la prueba estructural del módulo.",
+            "why_en": "Why this structural question exists.",
+            "why_es": "Por qué existe esta pregunta estructural.",
+            "allow_unknown": allow_unknown,
+        }
+        for prompt_id, allow_unknown in core
+    ]
+    return {
+        "id": "co-1581",
+        "display_name": "Colombia — Ley 1581",
+        "jurisdiction": "CO",
+        "type": "binding",
+        "canonical_url": "https://example.com/law",
+        "citation": "Ley 1581",
+        "effective_dates": {"law_enacted": "2012-10-17"},
+        "applicability": "Alcance técnico de prueba para el schema maestro de jurisdicción.",
+        "review_status": "unverified",
+        "redistribution": "link_only",
+        "update_policy": "latest",
+        "source_language": "es",
+        "version": "research-structure",
+        "version_check_url": "https://example.com/check",
+        "requirements_status": "populated",
+        "requirements_status_note": "Inventario parcial de prueba estructural.",
+        "normative_instruments": [
+            {
+                "id": "co-law-1581",
+                "name": "Ley 1581 de 2012",
+                "instrument_type": "law",
+                "source_nature": "binding",
+                "official_url": "https://example.com/law",
+                "effective_status": "in_force",
+                "verified_at": "2026-12-13",
+                "notes": "Instrumento de prueba.",
+            }
+        ],
+        "source_nature_taxonomy": {
+            "allowed": [
+                "binding",
+                "recommended",
+                "guidance",
+                "conditional",
+                "contractual_framework",
+                "not_in_force_internationally",
+            ],
+            "notes": "Taxonomía cerrada de naturaleza por instrumento.",
+        },
+        "obligations": [
+            {
+                "id": "tech_pii_inventory",
+                "topic": "other",
+                "summary": "Inventario técnico de prueba, sin afirmar cobertura.",
+                "citation": "Ley 1581",
+                "evidence_kinds": ["code"],
+                "runtime_applicability": {
+                    "classification": "baseline",
+                    "condition": "Hay datos personales.",
+                    "default_state": "applicable",
+                    "unknown_resolution": "requires_review",
+                    "not_applicable_justification": "Sin datos personales.",
+                    "runtime_states": ["applicable", "not_applicable", "requires_review", "not_assessed"],
+                },
+                "normative_evidence": [
+                    {
+                        "reference_id": "co-law-1581-art4",
+                        "instrument_id": "co-law-1581",
+                        "instrument": "Ley 1581",
+                        "article": "4",
+                        "numeral": None,
+                        "official_source_url": "https://example.com/law",
+                        "official_page": None,
+                        "official_excerpt": "Extracto de prueba ya presente.",
+                        "normative_requirement": "Definición.",
+                        "technical_mapping": "Qué mira el escáner.",
+                        "requirement_nature": "definicion_normativa",
+                        "applicability_conditions": "Siempre.",
+                        "verification_status": "verified",
+                        "evidence_role": "primary",
+                    }
+                ],
+                "normative_validation": {
+                    "reference_count": 1,
+                    "primary_reference_count": 1,
+                    "shared_reference_count": 0,
+                    "context_only_reference_count": 0,
+                },
+                "technical_coverage_status": "pending",
+            }
+        ],
+        "inspection_checks": [],
+        "intake_prompts": prompts,
+        "framework_mappings": [
+            {"obligation_id": "tech_pii_inventory", "control_ids": ["iso27701:pii-inventory"]}
+        ],
+        "control_mappings": [
+            {"obligation_id": "tech_pii_inventory", "control_ids": ["iso27701:pii-inventory"]}
+        ],
+        "mapping_policy": {
+            "canonical_relation": "framework_mappings",
+            "control_mappings": "generated_alias_of_framework_mappings — do not edit independently",
+            "semantics": "Complementary frameworks only; never the local legal basis for Colombia.",
+            "normative_basis": "obligations[].normative_evidence + normative_instruments",
+            "inspection_checks": "not_specified",
+            "module_type_field": "schema requires type=binding; per-instrument nature is source_nature_taxonomy",
+        },
+        "out_of_scope_reminders": [
+            {
+                "id": "remind_registration",
+                "title_es": "Inscripción",
+                "title_en": "Registration",
+                "summary_es": "Fuera del motor técnico de esta pasada.",
+                "summary_en": "Outside the technical engine for this pass.",
+                "citation": "Ley 1581",
+            }
+        ],
+        "coverage_model": {
+            "scope": "tech_only",
+            "covers": ["technical_controls_investigable_in_code_app_infra"],
+            "does_not_cover": ["full_legal_obligation_universe"],
+            "claim_forbidden": "No afirmar cobertura integral de la Ley 1581 ni certificación.",
+            "modality_note": "Las obligaciones son pistas técnicas, no el régimen jurídico completo.",
+            "semantic_dimensions": {
+                "requirement_nature": "Clase de disposición normativa. No expresa cobertura del escáner.",
+                "applicability_conditions": "Cuándo aplica la disposición.",
+                "verification_status": "Correspondencia con el texto oficial, no cobertura del escáner.",
+                "technical_coverage_status": "Cuánto puede ver el escáner. Separado de verification_status.",
+                "technical_mapping": "Qué comprueba el escáner y qué queda fuera.",
+                "evidence_role": "primary, shared o context_only.",
+                "anti_pattern": "No usar verification_status para límites del motor.",
+            },
+            "gapfill_pass": "structure-test",
+        },
+        "catalogue_changelog": {
+            "evaluated_at": "2026-12-13",
+            "decision": "structure_aligned_review_status_unchanged",
+            "removed_obligation_ids": [],
+            "merged_into": {},
+            "split_from": {},
+            "added_obligation_ids": [],
+            "obligation_actions": {"tech_pii_inventory": "CONSERVAR"},
+            "priority_next": [],
+        },
+        "disclaimer": "Research scaffold. Unverified. Not legal advice.",
+        "validation": {
+            "checked_at": "2026-12-13",
+            "dates_status": "unchecked",
+            "citation_spot_check": "not_this_pass",
+            "notes": "Fixture mínimo para probar el schema.",
+            "stale_risk": "medium",
+            "catalogue_maturity": "partial_under_review",
+            "coverage_note": "Prueba.",
+            "counts_from_technical_coverage_status": {"pending": 1},
+            "obligation_ids": ["tech_pii_inventory"],
+            "normative_evidence_nature_counts": {"definicion_normativa": 1},
+            "normative_evidence_verification_counts": {"verified": 1},
+            "runtime_applicability_defined_count": 1,
+            "runtime_applicability_total_obligations": 1,
+            "inspection_checks_count": 0,
+            "inspection_checks_status": "not_specified",
+            "obligations_with_specified_checks": 0,
+            "fixtures_status": "not_specified",
+        },
+    }
+
+
 class ValidateCatalogTests(unittest.TestCase):
-    def test_validate_catalog_passes(self) -> None:
-        proc = subprocess.run(
-            [sys.executable, str(ROOT / "scripts" / "validate_normative_catalog.py")],
-            capture_output=True,
-            text=True,
-            check=False,
-            cwd=str(ROOT),
-        )
-        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
-        self.assertIn('"failed": 0', proc.stdout)
+    def test_conforming_jurisdiction_passes_master_schema(self) -> None:
+        module = _load_catalog_validator()
+        validator = module.jurisdiction_validator()
+        controls = module.load_framework_control_ids()
+        errors = module.validate_jurisdiction(_conforming_jurisdiction(), validator, controls)
+        self.assertEqual(errors, [], "\n".join(errors))
+
+    def test_loose_root_and_catalogue_action_fail(self) -> None:
+        module = _load_catalog_validator()
+        validator = module.jurisdiction_validator()
+        controls = module.load_framework_control_ids()
+        data = _conforming_jurisdiction()
+        data["law_url"] = "https://example.com/loose"
+        data["obligations"][0]["catalogue_action"] = "MODIFICAR"
+        errors = module.validate_jurisdiction(data, validator, controls)
+        self.assertTrue(any(item.startswith("schema:(root):") for item in errors), errors)
+        self.assertTrue(any("catalogue_action" in item for item in errors), errors)
 
 
 if __name__ == "__main__":

@@ -8,12 +8,37 @@ from typing import Any
 from .base import CheckResult, evaluate_flags, gap, parse_json, passed, run_cmd, scan_root
 from .env_usage import audit_env_usage_hygiene
 
+# Align with AWS: public HTTP(S) alone is not an automatic fail.
+SENSITIVE_PORTS = {22, 3389, 3306, 5432, 6379, 27017, 9200, 1433}
+
 
 def _json(args: list[str] | str) -> Any:
     res = run_cmd(args)
     if not res.ok:
         return None
     return parse_json(res.stdout)
+
+
+def _ports_from_nsg_rule(rule: dict[str, Any]) -> set[int]:
+    raw = rule.get("destinationPortRange") or rule.get("destinationPortRanges") or "*"
+    ports: set[int] = set()
+    values = raw if isinstance(raw, list) else [raw]
+    for item in values:
+        text = str(item or "").strip()
+        if not text or text == "*":
+            return set(SENSITIVE_PORTS)  # treat * as potentially sensitive
+        if "-" in text:
+            try:
+                a, b = text.split("-", 1)
+                ports.update(range(int(a), int(b) + 1))
+            except ValueError:
+                continue
+        else:
+            try:
+                ports.add(int(text))
+            except ValueError:
+                continue
+    return ports
 
 
 def _access_review(profile: dict, access_ok: bool) -> CheckResult:
@@ -87,21 +112,35 @@ def _network(profile: dict, access_ok: bool) -> CheckResult:
     open_nsg = 0
     for nsg in nsgs:
         for rule in nsg.get("securityRules") or []:
-            if (
-                str(rule.get("direction", "")).lower() == "inbound"
-                and str(rule.get("access", "")).lower() == "allow"
-                and str(rule.get("sourceAddressPrefix", "")) in {"*", "Internet", "0.0.0.0/0"}
-            ):
+            if str(rule.get("provisioningState", "Succeeded")).lower() not in {
+                "succeeded",
+                "",
+            }:
+                continue
+            if str(rule.get("direction", "")).lower() != "inbound":
+                continue
+            if str(rule.get("access", "")).lower() != "allow":
+                continue
+            src = str(rule.get("sourceAddressPrefix") or "")
+            prefixes = rule.get("sourceAddressPrefixes") or []
+            world = src in {"*", "Internet", "0.0.0.0/0"} or any(
+                p in {"*", "Internet", "0.0.0.0/0"} for p in prefixes
+            )
+            if not world:
+                continue
+            ports = _ports_from_nsg_rule(rule)
+            # Public 80/443 alone is not a fail; sensitive admin/DB ports are.
+            if ports & SENSITIVE_PORTS or ports == set(SENSITIVE_PORTS):
                 open_nsg += 1
     return evaluate_flags(
         cid,
         ok_signals={"nsgs_readable": nsgs_raw is not None},
         warn_signals={"public_ips_present": len(public_ips) > 0},
-        fail_signals={"internet_allow_rules": open_nsg > 0},
-        info={"open_nsg": open_nsg, "public_ips": len(public_ips)},
-        summary_pass="No broad Internet-allow NSG rules detected.",
+        fail_signals={"internet_allow_sensitive_ports": open_nsg > 0},
+        info={"open_nsg_sensitive": open_nsg, "public_ips": len(public_ips)},
+        summary_pass="No Internet-allow NSG rules on sensitive ports detected.",
         summary_gap="NSG/public IP posture needs review.",
-        summary_fail="NSG inbound allow from Internet/* detected.",
+        summary_fail="NSG inbound allow from Internet/* on sensitive ports detected.",
     )
 
 

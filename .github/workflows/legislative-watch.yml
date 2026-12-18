@@ -1,0 +1,40 @@
+name: Legislative watch
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: legislative-watch
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check pending legislative changes and deadlines
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Compare official sources (OEIL, Diputados) with registry/sources/legislative-watch.json
+        run: |
+          set +e
+          python3 scripts/check_legislative_watch.py | tee watch.txt
+          code=${PIPESTATUS[0]}
+          {
+            echo "## Legislative watch"
+            echo '```'
+            cat watch.txt
+            echo '```'
+            if [ "$code" = "3" ]; then
+              echo "A watched procedure changed. Re-read the procedure file; only an Official Journal publication opens a module pass. Then run \`python3 scripts/check_legislative_watch.py --update\` and commit."
+              echo ""
+              echo "A \`[deadline DUE]\` line is a term that has expired: follow its action, then set \`status: reviewed\` and \`reviewed_at\` on that entry by hand (\`--update\` never closes a deadline)."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"

@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "disclaimer": "Research backlog entry. Unverified. Not legal advice. Not a certification. Signals and mappings are investigation aids only.",
   "contribution": {
-    "suggest_module_url": "https://github.com/OWNER/privacy-compliance-engine/issues/new?template=suggest-jurisdiction-module.yml"
+    "suggest_module_url": "https://github.com/alejandrorodrom/privacy-compliance-engine/issues/new?template=suggest-jurisdiction-module.yml"
   },
   "baseline_frameworks": [
     "iso27701",
@@ -28,13 +28,13 @@
       "display_name": "Perú — LPDP",
       "type": "binding",
       "jurisdiction": "PE",
-      "canonical_url": "https://www.gob.pe/institucion/anpd/normas-legales/6554453-n-016-2024-jus",
+      "canonical_url": "https://www.gob.pe/institucion/minjus/informes-publicaciones/7575393-primera-edicion-oficial-del-compendio-sobre-proteccion-de-datos-personales-normativa-y-criterios-interpretativos-relevantes-actualizada-al-22-11-2025",
       "review_status": "unverified",
       "redistribution": "link_only",
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/pe-lpdp.json",
       "source_language": "es",
-      "citation": "Ley N.º 29733; Reglamento D.S. N.º 016-2024-JUS — verify official current text"
+      "citation": "Ley 29733; D.S. 016-2024-JUS (tech normative-evidence v20-freeze); tech-scope stub"
     },
     {
       "id": "co-1581",
@@ -53,7 +53,7 @@
     {
       "id": "mx-lfpdppp",
       "kind": "jurisdiction",
-      "display_name": "México — LFPDPPP",
+      "display_name": "México — LFPDPPP (2025)",
       "type": "binding",
       "jurisdiction": "MX",
       "canonical_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf",
@@ -62,7 +62,7 @@
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/mx-lfpdppp.json",
       "source_language": "es",
-      "citation": "LFPDPPP — verify official current text and competent authority"
+      "citation": "LFPDPPP DOF 20/03/2025 (reforma 14/11/2025); Secretaría Anticorrupción y Buen Gobierno — verify DOF"
     },
     {
       "id": "ec-lopdp",
@@ -90,12 +90,12 @@
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/br-lgpd.json",
       "source_language": "pt",
-      "citation": "Lei nº 13.709/2018 (LGPD); normas ANPD — verify official current text"
+      "citation": "LGPD (Lei 13.709/2018); vigencia escalonada ANPD/main/sanciones — verify official text"
     },
     {
       "id": "cl-privacy",
       "kind": "jurisdiction",
-      "display_name": "Chile — Protección de datos (Ley 19.628 / 21.719)",
+      "display_name": "Chile — Protección de datos (19.628 vigente; 21.719 desde 2027-10-15)",
       "type": "binding",
       "jurisdiction": "CL",
       "canonical_url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
@@ -104,7 +104,7 @@
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/cl-privacy.json",
       "source_language": "es",
-      "citation": "Ley N° 19.628 reformada por Ley N° 21.719; APDP — verify official current text and entry into force"
+      "citation": "Dual-track: Ley 19.628 vigente hasta 14/10/2027; Ley 21.719 desde 15/10/2027 (Ley 21.855) — verify BCN"
     },
     {
       "id": "eu-gdpr",
@@ -118,7 +118,7 @@
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/eu-gdpr.json",
       "source_language": "en",
-      "citation": "Regulation (EU) 2016/679 (GDPR); EDPB guidelines — verify official current text"
+      "citation": "Regulation (EU) 2016/679 — applies from 2018-05-25 (Art. 99) — verify EUR-Lex"
     },
     {
       "id": "us-ccpa-cpra",
@@ -132,26 +132,26 @@
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/us-ccpa-cpra.json",
       "source_language": "en",
-      "citation": "Cal. Civ. Code Title 1.81.5 (CCPA/CPRA); CPPA regs — verify official current text"
+      "citation": "Cal. Civ. Code CCPA operative 2020-01-01; CPRA amendments operative 2023-01-01 — verify CPPA / Civil Code"
     },
     {
       "id": "uk-gdpr",
       "kind": "jurisdiction",
-      "display_name": "Reino Unido — UK GDPR + DPA 2018",
+      "display_name": "Reino Unido — UK GDPR + DPA 2018 (DUAA 2025)",
       "type": "binding",
       "jurisdiction": "GB",
-      "canonical_url": "https://www.legislation.gov.uk/eur/2016/679/contents",
+      "canonical_url": "https://www.legislation.gov.uk/ukpga/2025/18/contents",
       "review_status": "unverified",
       "redistribution": "link_only",
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/uk-gdpr.json",
       "source_language": "en",
-      "citation": "UK GDPR; DPA 2018; DUAA 2025; ICO — verify official current text"
+      "citation": "UK GDPR / DPA 2018 as amended by DUAA 2025 (main DP 2026-02-05; complaints 2026-06-19; SAR search s.78) — verify legislation.gov.uk"
     },
     {
       "id": "ar-pdpa",
       "kind": "jurisdiction",
-      "display_name": "Argentina — Ley 25.326 (PDPA)",
+      "display_name": "Argentina — Ley 25.326 y marco AAIP (catálogo técnico)",
       "type": "binding",
       "jurisdiction": "AR",
       "canonical_url": "https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion",
@@ -160,7 +160,7 @@
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/ar-pdpa.json",
       "source_language": "es",
-      "citation": "Ley N.º 25.326; Decreto 1558/01; normas AAIP — verify official current text"
+      "citation": "Ley 25.326; Decreto 1558/2001; Convenio 108 (Ley 27.483); Resoluciones AAIP 4/2019, 47/2018, 38/2024, 126/2024 y 188/2026; Disposiciones DNPDP 10/2015, 18/2015, 20/2015 y 60/2016; Ley 26.951 y Decreto 2501/2014."
     },
     {
       "id": "uy-privacy",
@@ -188,7 +188,7 @@
       "update_policy": "latest",
       "module_path": "registry/jurisdictions/ca-pipeda.json",
       "source_language": "en",
-      "citation": "PIPEDA (S.C. 2000, c. 5); OPC guidance — verify official current text"
+      "citation": "PIPEDA; Breach of Security Safeguards Regulations (in force 2018-11-01) — verify Justice Laws"
     },
     {
       "id": "iso27701",

@@ -1,0 +1,88 @@
+{
+  "framework_id": "iso27701",
+  "display_name": "ISO/IEC 27701",
+  "report_mode": "point_by_point",
+  "framework_report_mode": "touched",
+  "disclaimer": "This compliance report is an investigation artifact only. It is not a legal opinion, certification (ISO/SOC/STAR/etc.), or proof of compliance or non-compliance.",
+  "tech_scope": true,
+  "total_checks_in_module": 51,
+  "total_checks": 0,
+  "counts": {
+    "pass": 0,
+    "fail": 0,
+    "gap": 0,
+    "suggested": 0,
+    "not_evaluated": 0,
+    "needs_manual": 0,
+    "tooling_incomplete": 0,
+    "other": 0,
+    "omitted_untouched": 51
+  },
+  "checks": [],
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_cert_body",
+      "title_es": "Auditoría de certificación ante organismo acreditado",
+      "title_en": "Certification audit by an accredited body",
+      "summary_es": "Este informe punto a punto es readiness técnica — no sustituye auditoría ni certificado ISO emitido por un organismo de certificación.",
+      "summary_en": "This point-by-point report is technical readiness — it does not replace an audit or an ISO certificate issued by a certification body.",
+      "citation": "ISO/IEC 27701 certification process — external CB"
+    },
+    {
+      "id": "remind_soa",
+      "title_es": "Declaración de aplicabilidad (SoA) / alcance PIMS",
+      "title_en": "Statement of Applicability (SoA) / PIMS scope",
+      "summary_es": "Definir alcance documental del PIMS y SoA con exclusiones justificadas — gobernanza, no solo código.",
+      "summary_en": "Define documented PIMS scope and SoA with justified exclusions — governance, not code-only.",
+      "citation": "ISO/IEC 27701 / ISO/IEC 27001 SoA practices"
+    },
+    {
+      "id": "remind_isms_link",
+      "title_es": "PIMS apoyado en ISMS (ISO/IEC 27001)",
+      "title_en": "PIMS supported by an ISMS (ISO/IEC 27001)",
+      "summary_es": "27701 extiende un ISMS; conviene alinear también el módulo iso27001 y la gobernanza ISMS.",
+      "summary_en": "27701 extends an ISMS; also align the iso27001 module and ISMS governance.",
+      "citation": "ISO/IEC 27701 relationship to ISO/IEC 27001"
+    },
+    {
+      "id": "remind_policies",
+      "title_es": "Políticas, roles y revisión por la dirección",
+      "title_en": "Policies, roles and management review",
+      "summary_es": "Política de privacidad interna, roles PIMS y management review — fuera del escaneo técnico.",
+      "summary_en": "Internal privacy policy, PIMS roles and management review — outside the technical scan.",
+      "citation": "ISO/IEC 27701 management-system clauses — verify official text"
+    },
+    {
+      "id": "remind_dpi_process",
+      "title_es": "Evaluaciones de impacto / risk assessment documentales",
+      "title_en": "Documented impact / risk assessments",
+      "summary_es": "PIA/DPIA y risk assessments formales complementan los checks técnicos de riesgo.",
+      "summary_en": "Formal PIA/DPIA and risk assessments complement technical risk checks.",
+      "citation": "ISO/IEC 27701 / ISO/IEC 29134 guidance"
+    },
+    {
+      "id": "remind_training",
+      "title_es": "Capacitación y concienciación",
+      "title_en": "Training and awareness",
+      "summary_es": "Programa de training del personal con acceso a PII — organizativo.",
+      "summary_en": "Training program for staff with PII access — organizational.",
+      "citation": "ISO/IEC 27701 — verify official text"
+    },
+    {
+      "id": "remind_contracts",
+      "title_es": "Contratos controller–processor y transferencias",
+      "title_en": "Controller–processor contracts and transfers",
+      "summary_es": "Contratos, SCC/IDTA y evaluaciones de transferencia son legales; aquí solo se miraron señales técnicas.",
+      "summary_en": "Contracts, SCCs/IDTA and transfer assessments are legal; this run only reviewed technical signals.",
+      "citation": "ISO/IEC 27701 processor/transfer themes — verify official text"
+    },
+    {
+      "id": "remind_continual_improvement",
+      "title_es": "Mejora continua / no conformidades",
+      "title_en": "Continual improvement / nonconformities",
+      "summary_es": "Gestión de no conformidades, CAPA y auditorías internas del SG — no cubierto aquí.",
+      "summary_en": "Nonconformity management, CAPA and internal MS audits — not covered here.",
+      "citation": "ISO management-system practices"
+    }
+  ]
+}

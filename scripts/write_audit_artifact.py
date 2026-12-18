@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import subprocess
 import sys
 import uuid
 from datetime import datetime, timezone
@@ -583,6 +584,53 @@ def _priority_sorted_findings(findings: list[dict]) -> list[dict]:
     )
 
 
+def catalog_review_status_summary(
+    module_ids: list[str], framework_ids: list[str] | None = None
+) -> dict:
+    """Aggregate review_status for selected catalog entries (visible in reports)."""
+    catalog_path = ROOT / "registry" / "catalog.json"
+    by_id: dict[str, dict] = {}
+    if catalog_path.is_file():
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        for entry in catalog.get("entries") or []:
+            eid = entry.get("id")
+            if eid:
+                by_id[str(eid)] = entry
+    selected = list(module_ids or []) + list(framework_ids or [])
+    statuses: dict[str, int] = {}
+    details: list[dict] = []
+    for mid in selected:
+        entry = by_id.get(mid) or {}
+        st = str(entry.get("review_status") or "unknown")
+        statuses[st] = statuses.get(st, 0) + 1
+        details.append(
+            {
+                "id": mid,
+                "display_name": entry.get("display_name") or mid,
+                "review_status": st,
+                "kind": entry.get("kind"),
+            }
+        )
+    unverified = statuses.get("unverified", 0)
+    total = len(details)
+    return {
+        "selected_total": total,
+        "by_status": statuses,
+        "unverified_count": unverified,
+        "all_unverified": total > 0 and unverified == total,
+        "entries": details,
+        "disclaimer": (
+            "Catalog modules are research stubs (review_status=unverified unless marked otherwise). "
+            "Not legal advice. Verify cited articles against the official text before publication."
+        ),
+        "disclaimer_es": (
+            "Los módulos del catálogo son stubs de investigación (review_status=unverified salvo marca "
+            "en contrario). No es asesoría legal. Cotejar artículos citados con el texto oficial "
+            "antes de publicar."
+        ),
+    }
+
+
 def finalize_report(run_dir: Path) -> None:
     run_dir = Path(run_dir)
     manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
@@ -595,6 +643,9 @@ def finalize_report(run_dir: Path) -> None:
     counts = _count_findings(findings, len(changes_items))
     framework_ids = manifest.get("frameworks") or []
     fw_mode = manifest.get("framework_report_mode") or "touched"
+    catalog_status = catalog_review_status_summary(manifest.get("modules") or [], framework_ids)
+    manifest["catalog_review_status"] = catalog_status
+    write_json(run_dir / "manifest.json", manifest)
     reminders = load_out_of_scope_reminders(manifest.get("modules") or [], framework_ids)
     (run_dir / "frameworks").mkdir(parents=True, exist_ok=True)
     framework_reports = write_framework_point_by_point_reports(
@@ -613,6 +664,7 @@ def finalize_report(run_dir: Path) -> None:
         "framework_report_mode": fw_mode,
         "disclaimer": DISCLAIMER,
         "disclaimer_es": DISCLAIMER_ES,
+        "catalog_review_status": catalog_status,
         "report_locale": manifest.get("report_locale"),
         "user_facing_report": manifest.get("user_facing_report"),
         "findings": findings,
@@ -751,6 +803,10 @@ def finalize_report(run_dir: Path) -> None:
             )
             if len(tooling_findings) > 25:
                 tooling_section += f"\n- … y {len(tooling_findings) - 25} más (ver JSON / findings)"
+            cat_line = (
+                f"**Catálogo:** {catalog_status['unverified_count']}/{catalog_status['selected_total']} "
+                f"módulos seleccionados con `review_status: unverified` — {catalog_status['disclaimer_es']}"
+            )
             return f"""# Informe de cumplimiento
 
 **Run:** {manifest['run_id']}  
@@ -758,6 +814,8 @@ def finalize_report(run_dir: Path) -> None:
 **Frameworks report mode:** `{fw_mode}`
 
 > {disclaimer}
+
+> {cat_line}
 
 ## Resumen ejecutivo
 {_exec_summary('es')}
@@ -828,6 +886,10 @@ Solo módulos de **ley local** en este landing. Recordatorios de frameworks → 
         tooling_section = tooling_short or "- (no tooling / skip findings recorded)"
         if len(tooling_findings) > 25:
             tooling_section += f"\n- … and {len(tooling_findings) - 25} more (see JSON / findings)"
+        cat_line = (
+            f"**Catalog:** {catalog_status['unverified_count']}/{catalog_status['selected_total']} "
+            f"selected modules with `review_status: unverified` — {catalog_status['disclaimer']}"
+        )
         return f"""# Compliance report
 
 **Run:** {manifest['run_id']}  
@@ -835,6 +897,8 @@ Solo módulos de **ley local** en este landing. Recordatorios de frameworks → 
 **Frameworks report mode:** `{fw_mode}`
 
 > {disclaimer}
+
+> {cat_line}
 
 ## Executive summary
 {_exec_summary('en')}
@@ -901,6 +965,254 @@ These items are **not product gaps** ({len(tooling_findings)} total):
     (run_dir / "integrity" / "checksums.sha256").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def _privacy_inventory_script() -> Path:
+    primary = ROOT / "skills" / "global-privacy-compliance-auditor" / "scripts" / "privacy_inventory.py"
+    if primary.is_file():
+        return primary
+    alt = ROOT / "scripts" / "privacy_inventory.py"
+    return alt if alt.is_file() else primary
+
+
+def sample_fixture_root() -> Path:
+    """Synthetic fixture used by ``demo`` and the published example audit run."""
+    return ROOT / "tests" / "fixtures" / "sample_repo"
+
+
+def write_demo_platform_stub(run_dir: Path, *, platform_id: str = "cloudflare") -> None:
+    """Record platform evidence as not_collected — must never become a product gap."""
+    plat = run_dir / "platforms" / platform_id
+    plat.mkdir(parents=True, exist_ok=True)
+    write_json(
+        plat / "summary.json",
+        {
+            "platform": platform_id,
+            "collector_status": "not_collected",
+            "note": (
+                "Demo / sample run: no live CLI/MCP session. "
+                "Statuses not_collected / skipped_by_user are not product gaps."
+            ),
+            "statuses": {
+                "access-review": "not_collected",
+                "encryption-at-rest": "not_collected",
+            },
+            "checks": {
+                "access-review": {
+                    "status": "not_collected",
+                    "note": "CLI/MCP session not present in demo",
+                },
+                "encryption-at-rest": {
+                    "status": "not_collected",
+                    "note": "CLI/MCP session not present in demo",
+                },
+            },
+        },
+    )
+    write_json(
+        plat / "mcp-deepen.json",
+        {
+            "platform": platform_id,
+            "status": "connector_missing",
+            "reason": "demo_no_session",
+            "note": "Access OK is not coverage; deepen only when a session exists.",
+        },
+    )
+
+
+def run_demo(
+    *,
+    target: Path | None = None,
+    out: Path | None = None,
+    run_id: str | None = None,
+    code_root: Path | None = None,
+) -> Path:
+    """Build a didactic demo run from the synthetic sample fixture via the real pipeline.
+
+    Gaps (if any) come only from deterministic ``control_missing`` rules on fixture
+    signals — never from ``not_collected`` platform evidence.
+    """
+    fixture = (code_root or sample_fixture_root()).expanduser().resolve()
+    if not fixture.is_dir():
+        raise FileNotFoundError(f"Demo fixture not found: {fixture}")
+
+    if out is not None:
+        run_dir = Path(out).expanduser().resolve()
+        run_dir.mkdir(parents=True, exist_ok=True)
+        for sub in [
+            "intake",
+            "normative",
+            "code",
+            "code/evaluations",
+            "platforms",
+            "findings",
+            "remediations",
+            "changes",
+            "frameworks",
+            "integrity",
+        ]:
+            (run_dir / sub).mkdir(parents=True, exist_ok=True)
+        rid = run_id or run_dir.name
+        write_json(
+            run_dir / "manifest.json",
+            {
+                "run_id": rid,
+                "created_at": datetime.now(timezone.utc).isoformat(),
+                "mode": "combined",
+                "modules": ["eu-gdpr"],
+                "frameworks": ["iso27701", "iso27001", "nist-pf", "asvs"],
+                "framework_report_mode": "touched",
+                "work_scope": "read_audit",
+                "environment": "demo",
+                "disclaimer": DISCLAIMER,
+                "report_locale": "en",
+                "user_facing_report": None,
+                "demo": {
+                    "fixture": "tests/fixtures/sample_repo",
+                    "note": (
+                        "Synthetic identifiers only. Catalog modules are unverified "
+                        "research aids — not legal advice or official validation."
+                    ),
+                },
+            },
+        )
+        (run_dir / "scope.md").write_text(
+            (
+                "# Scope\n\n"
+                "- mode: combined\n"
+                "- modules: eu-gdpr (European Union — GDPR; catalog review_status=unverified)\n"
+                "- frameworks: iso27701, iso27001, nist-pf, asvs\n"
+                "- framework_report_mode: touched\n"
+                "- environment: demo\n"
+                "- code_root: tests/fixtures/sample_repo (synthetic)\n"
+                "- platform evidence: not_collected stubs (not product gaps)\n"
+            ),
+            encoding="utf-8",
+        )
+        write_json(
+            run_dir / "intake" / "module_selection.json",
+            {
+                "mode": "combined",
+                "modules": ["eu-gdpr"],
+                "frameworks": ["iso27701", "iso27001", "nist-pf", "asvs"],
+                "requested_missing_modules": [],
+                "optional_all": False,
+                "framework_report_mode": "touched",
+                "report_locale": "en",
+                "answers": {
+                    "processes_personal_data": "unknown",
+                    "retention_policy_documented": None,
+                    "rights_channel_exists": None,
+                    "marketing_tracking": True,
+                    "note": "Synthetic demo intake; unknown/None must not inflate product gaps alone.",
+                },
+            },
+        )
+        write_json(run_dir / "changes" / "index.json", {"items": []})
+        write_json(run_dir / "findings" / "index.json", {"items": []})
+        write_json(run_dir / "remediations" / "index.json", {"items": []})
+    else:
+        run_dir = init_run(
+            "combined",
+            ["eu-gdpr"],
+            ["iso27701", "iso27001", "nist-pf", "asvs"],
+            "read_audit",
+            "demo",
+            target=target,
+            out=None,
+            framework_report_mode="touched",
+            report_locale="en",
+        )
+        if run_id:
+            # init_run already chose an id; keep filesystem name as source of truth.
+            pass
+        manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+        manifest["demo"] = {
+            "fixture": "tests/fixtures/sample_repo",
+            "note": (
+                "Synthetic identifiers only. Catalog modules are unverified "
+                "research aids — not legal advice or official validation."
+            ),
+        }
+        write_json(run_dir / "manifest.json", manifest)
+        intake = json.loads((run_dir / "intake" / "module_selection.json").read_text(encoding="utf-8"))
+        intake["answers"] = {
+            "processes_personal_data": "unknown",
+            "retention_policy_documented": None,
+            "rights_channel_exists": None,
+            "marketing_tracking": True,
+            "note": "Synthetic demo intake; unknown/None must not inflate product gaps alone.",
+        }
+        write_json(run_dir / "intake" / "module_selection.json", intake)
+        (run_dir / "scope.md").write_text(
+            (
+                "# Scope\n\n"
+                "- mode: combined\n"
+                "- modules: eu-gdpr (European Union — GDPR; catalog review_status=unverified)\n"
+                "- frameworks: iso27701, iso27001, nist-pf, asvs\n"
+                "- framework_report_mode: touched\n"
+                "- environment: demo\n"
+                "- code_root: tests/fixtures/sample_repo (synthetic)\n"
+                "- platform evidence: not_collected stubs (not product gaps)\n"
+            ),
+            encoding="utf-8",
+        )
+
+    inv_script = _privacy_inventory_script()
+    inv_out = run_dir / "code" / "privacy_inventory.json"
+    if not inv_script.is_file():
+        raise FileNotFoundError(f"privacy_inventory.py not found at {inv_script}")
+    inv_proc = subprocess.run(
+        [sys.executable, str(inv_script), "--root", str(fixture), "--output", str(inv_out)],
+        capture_output=True,
+        text=True,
+        check=False,
+        cwd=str(ROOT),
+    )
+    if inv_proc.returncode != 0:
+        raise RuntimeError(f"privacy_inventory failed: {inv_proc.stderr or inv_proc.stdout}")
+
+    write_demo_platform_stub(run_dir)
+
+    eval_script = ROOT / "scripts" / "evaluate_obligations.py"
+    eval_proc = subprocess.run(
+        [
+            sys.executable,
+            str(eval_script),
+            "--run-dir",
+            str(run_dir),
+            "--inventory",
+            str(inv_out),
+            "--no-merge",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        cwd=str(ROOT),
+    )
+    if eval_proc.returncode != 0:
+        raise RuntimeError(f"evaluate_obligations failed: {eval_proc.stderr or eval_proc.stdout}")
+
+    # Guardrail: never promote not_collected platform stubs into product gaps.
+    findings = json.loads((run_dir / "findings" / "index.json").read_text(encoding="utf-8")).get(
+        "items"
+    ) or []
+    for finding in findings:
+        status = finding.get("status")
+        evid = " ".join(str(x) for x in (finding.get("evidence_refs") or []))
+        title = str(finding.get("title") or "")
+        summary = str(finding.get("summary") or "")
+        if status in PRODUCT_GAP_STATUSES and (
+            "not_collected" in evid.lower()
+            or "not_collected" in title.lower()
+            or "not collected" in summary.lower()
+        ):
+            raise RuntimeError(
+                f"Demo produced product {status} from not_collected evidence: {finding.get('id')}"
+            )
+
+    finalize_report(run_dir)
+    return run_dir
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=(
@@ -950,11 +1262,17 @@ def main() -> int:
     p_fin = sub.add_parser("finalize")
     p_fin.add_argument("--run-dir", required=True)
 
-    p_demo = sub.add_parser("demo")
+    p_demo = sub.add_parser(
+        "demo",
+        help=(
+            "Run the real inventory+evaluate pipeline on tests/fixtures/sample_repo. "
+            "Platform stubs stay not_collected (never promoted to product gap)."
+        ),
+    )
     p_demo.add_argument(
         "--target",
         default=None,
-        help="Where to write the demo run (default: cwd).",
+        help="Where to write the demo run (default: cwd/privacy-audit/<run_id>/).",
     )
     p_demo.add_argument("--out", default=None, help="Exact demo run directory.")
 
@@ -982,53 +1300,7 @@ def main() -> int:
     if args.cmd == "demo":
         target = Path(args.target) if args.target else None
         out = Path(args.out) if args.out else None
-        run_dir = init_run(
-            "combined",
-            ["eu-gdpr"],
-            ["iso27701", "iso27001", "nist-pf", "asvs"],
-            "read_audit",
-            "dev",
-            target=target,
-            out=out,
-            framework_report_mode="touched",
-        )
-        finding = {
-            "id": "finding-demo-1",
-            "status": "gap",
-            "priority": "P1",
-            "title": "Platform evidence not collected",
-            "summary": "Demo finding: infrastructure evidence marked not_collected.",
-            "functional": {
-                "implication": "Without platform evidence we cannot confirm how personal data is protected in infra.",
-                "why_it_matters": "Access and encryption posture remains unknown for users of the service.",
-                "risk": "Unknown residual risk until collectors run with user session access.",
-                "decision": "Renew CLI access and re-run collectors, or accept skipped_by_user for this block.",
-            },
-            "technical": {
-                "obligation_ids": ["security"],
-                "tech_check_ids": [],
-                "control_ids": ["iso27001:access-control"],
-                "evidence_refs": [],
-                "remediation": "Renew platform CLI/MCP session and re-run collectors",
-            },
-            "risk": "Unknown residual risk until collectors run with user session access.",
-            "jurisdiction_ids": ["eu-gdpr"],
-            "obligation_ids": ["security"],
-            "tech_check_ids": [],
-            "control_ids": ["iso27001:access-control"],
-            "evidence_refs": [],
-        }
-        write_json(run_dir / "findings" / "finding-demo-1.json", finding)
-        write_json(run_dir / "findings" / "index.json", {"items": [finding]})
-        rem = {
-            "id": "rem-demo-1",
-            "title": "Renew platform CLI/MCP session and re-run collectors",
-            "finding_id": "finding-demo-1",
-            "steps": ["User renews CLI/MCP session", "Re-run platform collectors", "Update artifacts"],
-        }
-        write_json(run_dir / "remediations" / "rem-demo-1.json", rem)
-        write_json(run_dir / "remediations" / "index.json", {"items": [rem]})
-        finalize_report(run_dir)
+        run_dir = run_demo(target=target, out=out)
         print(run_dir)
         return 0
     return 2

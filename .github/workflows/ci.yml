@@ -25,6 +25,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install catalog schema validator
+        run: python3 -m pip install 'jsonschema>=4.18'
+
       - name: Validate normative catalog
         run: python3 scripts/validate_normative_catalog.py
 

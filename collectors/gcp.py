@@ -109,6 +109,13 @@ def _network(profile: dict, access_ok: bool) -> CheckResult:
     instances = _json(["gcloud", "compute", "instances", "list", "--format=json"])
     open_rules = 0
     for r in rules or []:
+        if r.get("disabled") is True:
+            continue
+        # Deny rules are protective; only count ALLOW ingress.
+        if r.get("denied") and not r.get("allowed"):
+            continue
+        if not r.get("allowed"):
+            continue
         source = r.get("sourceRanges") or []
         if "0.0.0.0/0" in source and (r.get("direction") or "INGRESS") == "INGRESS":
             open_rules += 1
@@ -123,9 +130,9 @@ def _network(profile: dict, access_ok: bool) -> CheckResult:
         warn_signals={"external_ips_present": external > 0},
         fail_signals={"world_open_ingress": open_rules > 0},
         info={"open_firewall": open_rules, "external_ips": external},
-        summary_pass="No world-open ingress firewall rules detected.",
+        summary_pass="No world-open ALLOW ingress firewall rules detected.",
         summary_gap="Network signals partial — review firewall and external IPs.",
-        summary_fail="Ingress firewall rules allow 0.0.0.0/0.",
+        summary_fail="ALLOW ingress firewall rules allow 0.0.0.0/0.",
     )
 
 

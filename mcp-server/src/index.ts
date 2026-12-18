@@ -50,6 +50,28 @@ function resolveEngineRoot(): string {
 }
 
 const ENGINE_ROOT = resolveEngineRoot();
+const PLATFORM_ID_RE = /^[a-z][a-z0-9_-]{0,63}$/;
+
+function platformsDir(): string {
+  return path.resolve(ENGINE_ROOT, "registry", "platforms");
+}
+
+/** Validate platform id and confine to registry/platforms/<id>.json (no path traversal). */
+function resolvePlatformJson(id: string): { ok: true; abs: string; rel: string } | { ok: false; error: string } {
+  if (!PLATFORM_ID_RE.test(id)) {
+    return { ok: false, error: "invalid_platform_id" };
+  }
+  const dir = platformsDir();
+  const abs = path.resolve(dir, `${id}.json`);
+  const relDir = path.resolve(dir);
+  if (!(abs === relDir || abs.startsWith(relDir + path.sep))) {
+    return { ok: false, error: "platform_path_escape" };
+  }
+  if (!fs.existsSync(abs)) {
+    return { ok: false, error: "platform_not_found" };
+  }
+  return { ok: true, abs, rel: path.join("registry", "platforms", `${id}.json`) };
+}
 
 /** privacy_inventory.py lives beside the skill in installs, or under skills/ in monorepo/plugin. */
 function resolvePrivacyInventoryScript(): string {
@@ -190,15 +212,14 @@ server.tool(
   "retrieve_platform_checks",
   "Retrieve platform access profile and checks by platform id.",
   {
-    id: z.string(),
+    id: z.string().regex(PLATFORM_ID_RE),
   },
   async ({ id }) => {
-    const rel = path.join("registry", "platforms", `${id}.json`);
-    const full = path.join(ENGINE_ROOT, rel);
-    if (!fs.existsSync(full)) {
-      return textResult({ error: "platform_not_found", id }, true);
+    const resolved = resolvePlatformJson(id);
+    if (!resolved.ok) {
+      return textResult({ error: resolved.error, id }, true);
     }
-    return textResult(readJson(rel));
+    return textResult(readJson(resolved.rel));
   },
 );
 
@@ -268,7 +289,7 @@ server.tool(
   "run_platform_collector",
   "Run a mapped platform collector (read-only). Writes under the run's platforms/<id>/ directory.",
   {
-    platform: z.string(),
+    platform: z.string().regex(PLATFORM_ID_RE),
     out: z.string().describe("Output directory, usually <run>/platforms/<id>"),
     root: z.string().optional().describe("Audited repo root for env-usage name scan"),
     offline: z.boolean().optional().default(false),
@@ -278,9 +299,27 @@ server.tool(
       .optional()
       .default(false)
       .describe("Opt-in: child CLIs may inherit API tokens; Python never reads values"),
+    trust_repo_local_bin: z
+      .boolean()
+      .optional()
+      .default(false)
+      .describe("Opt-in: allow node_modules/.bin from the audited repo (off by default)"),
     inventory: z.string().optional(),
   },
-  async ({ platform, out, root, offline, user_decision, allow_api_token_reads, inventory }) => {
+  async ({
+    platform,
+    out,
+    root,
+    offline,
+    user_decision,
+    allow_api_token_reads,
+    trust_repo_local_bin,
+    inventory,
+  }) => {
+    const resolved = resolvePlatformJson(platform);
+    if (!resolved.ok) {
+      return textResult({ error: resolved.error, platform }, true);
+    }
     const script = engineScript("collectors", "runner.py");
     fs.mkdirSync(out, { recursive: true });
     const args = ["--platform", platform, "--out", out];
@@ -288,6 +327,7 @@ server.tool(
     if (offline) args.push("--offline");
     if (user_decision) args.push("--user-decision", user_decision);
     if (allow_api_token_reads) args.push("--allow-api-token-reads");
+    if (trust_repo_local_bin) args.push("--trust-repo-local-bin");
     if (inventory) args.push("--inventory", inventory);
     const result = runPython(script, args);
     return textResult(
@@ -324,7 +364,7 @@ server.tool(
   "write_audit_artifact",
   "Create or finalize audit artifacts under the audited repo (privacy-audit/<run_id>/). Landing compliance-report.* at run root; frameworks/ for detail. No secrets.",
   {
-    action: z.enum(["init", "finalize", "demo"]),
+    action: z.enum(["init", "finalize"]),
     mode: z.enum(["jurisdiction", "global_standards", "combined"]).optional(),
     modules: z.string().optional().describe("Comma-separated jurisdiction module ids"),
     frameworks: z.string().optional(),
@@ -359,9 +399,6 @@ server.tool(
       if (report_locale) args.push("--report-locale", report_locale);
       if (scope) args.push("--scope", scope);
       if (environment) args.push("--environment", environment);
-      if (out) args.push("--out", out);
-      else if (target) args.push("--target", target);
-    } else if (action === "demo") {
       if (out) args.push("--out", out);
       else if (target) args.push("--target", target);
     } else if (action === "finalize") {

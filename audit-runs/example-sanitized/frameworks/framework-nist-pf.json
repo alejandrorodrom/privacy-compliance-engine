@@ -1,0 +1,88 @@
+{
+  "framework_id": "nist-pf",
+  "display_name": "NIST Privacy Framework",
+  "report_mode": "point_by_point",
+  "framework_report_mode": "touched",
+  "disclaimer": "This compliance report is an investigation artifact only. It is not a legal opinion, certification (ISO/SOC/STAR/etc.), or proof of compliance or non-compliance.",
+  "tech_scope": true,
+  "total_checks_in_module": 100,
+  "total_checks": 0,
+  "counts": {
+    "pass": 0,
+    "fail": 0,
+    "gap": 0,
+    "suggested": 0,
+    "not_evaluated": 0,
+    "needs_manual": 0,
+    "tooling_incomplete": 0,
+    "other": 0,
+    "omitted_untouched": 100
+  },
+  "checks": [],
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_pf_profiles",
+      "title_es": "Perfiles Current / Target del Framework",
+      "title_en": "Framework Current / Target Profiles",
+      "summary_es": "Elaborar y mantener perfiles PF es gobernanza de riesgo — no sustituido por este informe técnico.",
+      "summary_en": "Building and maintaining PF profiles is risk governance — not replaced by this technical report.",
+      "citation": "NIST Privacy Framework — Profiles"
+    },
+    {
+      "id": "remind_pf_policies",
+      "title_es": "Políticas, valores y tolerancia al riesgo de privacidad",
+      "title_en": "Privacy policies, values and risk tolerance",
+      "summary_es": "Govern-P documental (políticas, estrategia, tolerancia) queda fuera del escaneo técnico.",
+      "summary_en": "Documentary Govern-P (policies, strategy, tolerance) remains outside the technical scan.",
+      "citation": "NIST PF Govern-P categories"
+    },
+    {
+      "id": "remind_pf_awareness",
+      "title_es": "Concienciación y formación en privacidad",
+      "title_en": "Privacy awareness and training",
+      "summary_es": "Programas de awareness/training de personal — no evaluados aquí.",
+      "summary_en": "Workforce awareness/training programs — not evaluated here.",
+      "citation": "NIST PF Govern-P Awareness and Training"
+    },
+    {
+      "id": "remind_pf_legal",
+      "title_es": "Requisitos legales / regulatorios aplicables",
+      "title_en": "Applicable legal / regulatory requirements",
+      "summary_es": "Inventario legal y obligaciones vinculantes se evalúan con módulos de jurisdicción, no con PF solo.",
+      "summary_en": "Legal inventory and binding duties are evaluated with jurisdiction modules, not PF alone.",
+      "citation": "NIST PF + binding law hierarchy"
+    },
+    {
+      "id": "remind_pf_risk_assessment_docs",
+      "title_es": "Evaluación documental de riesgos de privacidad",
+      "title_en": "Documented privacy risk assessment",
+      "summary_es": "DPIA/PIA y risk assessment formales complementan las señales de arquitectura.",
+      "summary_en": "Formal DPIA/PIA and risk assessments complement architecture signals.",
+      "citation": "NIST PF Identify-P Risk Assessment"
+    },
+    {
+      "id": "remind_pf_individual_engagement",
+      "title_es": "Diálogo organizacional con individuos",
+      "title_en": "Organizational dialogue with individuals",
+      "summary_es": "Comunicación humana y procesos de engagement van más allá de hooks técnicos de aviso/DSAR.",
+      "summary_en": "Human communication and engagement processes go beyond technical notice/DSAR hooks.",
+      "citation": "NIST PF Communicate-P"
+    },
+    {
+      "id": "remind_pf_not_cert",
+      "title_es": "NIST PF no es un esquema de certificación",
+      "title_en": "NIST PF is not a certification scheme",
+      "summary_es": "Este informe es readiness técnica — NIST no certifica cumplimiento del Privacy Framework.",
+      "summary_en": "This report is technical readiness — NIST does not certify Privacy Framework compliance.",
+      "citation": "NIST Privacy Framework — voluntary tool"
+    },
+    {
+      "id": "remind_pf_11_update",
+      "title_es": "Actualización a Privacy Framework 1.1",
+      "title_en": "Update to Privacy Framework 1.1",
+      "summary_es": "Verificar Core 1.1 publicado por NIST al planificar la próxima revisión del módulo.",
+      "summary_en": "Verify NIST-published Core 1.1 when planning the next module revision.",
+      "citation": "https://www.nist.gov/privacy-framework"
+    }
+  ]
+}

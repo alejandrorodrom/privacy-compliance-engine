@@ -1,0 +1,88 @@
+{
+  "framework_id": "iso27001",
+  "display_name": "ISO/IEC 27001",
+  "report_mode": "point_by_point",
+  "framework_report_mode": "touched",
+  "disclaimer": "This compliance report is an investigation artifact only. It is not a legal opinion, certification (ISO/SOC/STAR/etc.), or proof of compliance or non-compliance.",
+  "tech_scope": true,
+  "total_checks_in_module": 93,
+  "total_checks": 0,
+  "counts": {
+    "pass": 0,
+    "fail": 0,
+    "gap": 0,
+    "suggested": 0,
+    "not_evaluated": 0,
+    "needs_manual": 0,
+    "tooling_incomplete": 0,
+    "other": 0,
+    "omitted_untouched": 93
+  },
+  "checks": [],
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_cert_body_27001",
+      "title_es": "Auditoría de certificación ante organismo acreditado",
+      "title_en": "Certification audit by an accredited body",
+      "summary_es": "Este informe punto a punto es readiness técnica — no sustituye auditoría ni certificado ISO/IEC 27001.",
+      "summary_en": "This point-by-point report is technical readiness — it does not replace an ISO/IEC 27001 audit or certificate.",
+      "citation": "ISO/IEC 27001 certification process — external CB"
+    },
+    {
+      "id": "remind_soa_27001",
+      "title_es": "Declaración de aplicabilidad (SoA) y alcance ISMS",
+      "title_en": "Statement of Applicability (SoA) and ISMS scope",
+      "summary_es": "Definir alcance documental, SoA y exclusiones justificadas de Annex A — gobernanza.",
+      "summary_en": "Define documented scope, SoA and justified Annex A exclusions — governance.",
+      "citation": "ISO/IEC 27001 SoA — verify official text"
+    },
+    {
+      "id": "remind_risk_assessment",
+      "title_es": "Risk assessment / treatment plan documental",
+      "title_en": "Documented risk assessment / treatment plan",
+      "summary_es": "Evaluación y tratamiento de riesgos del ISMS son documentales; aquí solo señales técnicas.",
+      "summary_en": "ISMS risk assessment/treatment is documentary; this run only technical signals.",
+      "citation": "ISO/IEC 27001 risk process — verify official text"
+    },
+    {
+      "id": "remind_policies_isms",
+      "title_es": "Políticas, roles y revisión por la dirección",
+      "title_en": "Policies, roles and management review",
+      "summary_es": "Política de seguridad, roles y management review — fuera del escaneo técnico.",
+      "summary_en": "Security policy, roles and management review — outside the technical scan.",
+      "citation": "ISO/IEC 27001 management-system clauses"
+    },
+    {
+      "id": "remind_hr_physical",
+      "title_es": "Controles de personas y físicos",
+      "title_en": "People and physical controls",
+      "summary_es": "Screening, awareness y seguridad física de sitios — no cubiertos por este motor.",
+      "summary_en": "Screening, awareness and site physical security — not covered by this engine.",
+      "citation": "ISO/IEC 27001 Annex A people/physical themes"
+    },
+    {
+      "id": "remind_internal_audit",
+      "title_es": "Auditoría interna y no conformidades",
+      "title_en": "Internal audit and nonconformities",
+      "summary_es": "Programa de auditoría interna, CAPA y mejora continua — gestión del SG.",
+      "summary_en": "Internal audit program, CAPA and continual improvement — MS governance.",
+      "citation": "ISO management-system practices"
+    },
+    {
+      "id": "remind_legal_contracts",
+      "title_es": "Requisitos legales / contratos con proveedores",
+      "title_en": "Legal requirements / supplier contracts",
+      "summary_es": "Obligaciones legales y contratos de seguridad con suppliers — legal/procurement.",
+      "summary_en": "Legal obligations and supplier security contracts — legal/procurement.",
+      "citation": "ISO/IEC 27001 supplier themes — verify official text"
+    },
+    {
+      "id": "remind_business_continuity_docs",
+      "title_es": "BCP/DRP documentales",
+      "title_en": "Documented BCP/DRP",
+      "summary_es": "Planes de continuidad/DR formales complementan restore tests técnicos.",
+      "summary_en": "Formal continuity/DR plans complement technical restore tests.",
+      "citation": "ISO/IEC 27001 continuity themes — verify official text"
+    }
+  ]
+}

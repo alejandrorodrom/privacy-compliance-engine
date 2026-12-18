@@ -1,0 +1,23 @@
+{
+  "mode": "combined",
+  "modules": [
+    "eu-gdpr"
+  ],
+  "frameworks": [
+    "iso27701",
+    "iso27001",
+    "nist-pf",
+    "asvs"
+  ],
+  "requested_missing_modules": [],
+  "optional_all": false,
+  "framework_report_mode": "touched",
+  "report_locale": "en",
+  "answers": {
+    "processes_personal_data": "unknown",
+    "retention_policy_documented": null,
+    "rights_channel_exists": null,
+    "marketing_tracking": true,
+    "note": "Synthetic demo intake; unknown/None must not inflate product gaps alone."
+  }
+}

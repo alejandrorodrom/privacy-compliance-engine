@@ -1,7 +1,7 @@
 {
   "id": "finding-<slug>",
-  "status": "gap",
-  "priority": "P1",
+  "status": "needs_manual",
+  "priority": "P2",
   "title": "",
   "summary": "",
   "functional": {
@@ -23,5 +23,6 @@
   "tech_check_ids": [],
   "control_ids": [],
   "evidence_refs": [],
-  "evidence_status": "not_collected"
+  "evidence_status": "not_collected",
+  "_template_note": "Default needs_manual — never promote not_collected / tooling_incomplete to product gap without strong evidence."
 }

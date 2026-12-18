@@ -5,6 +5,9 @@
 # Runtime / local
 audit-runs/*
 !audit-runs/.gitkeep
+!audit-runs/README.md
+!audit-runs/example-sanitized/
+!audit-runs/example-sanitized/**
 privacy-audit/
 dist/
 .venv/
@@ -17,6 +20,7 @@ __pycache__/
 registry/sources/*
 !registry/sources/.gitkeep
 !registry/sources/manifest.json
+!registry/sources/legislative-watch.json
 
 # Node / MCP
 mcp-server/node_modules/

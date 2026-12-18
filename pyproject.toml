@@ -4,13 +4,13 @@ version = "1.0.0"
 description = "Portable privacy compliance audit scaffold (skill + registry + collectors). Not legal advice or certification."
 readme = "README.md"
 requires-python = ">=3.10"
-# Engine scripts and collectors use the Python standard library only.
+# Audit runtime and collectors stay on the Python standard library.
+# Catalog validation loads schemas/jurisdiction-module.schema.json via jsonschema.
 # MCP server dependencies live under mcp-server/package.json (Node.js >= 20).
 dependencies = []
 
 [project.optional-dependencies]
-# Reserved for future tooling; keep empty so installs stay stdlib-only.
-dev = []
+validate = ["jsonschema>=4.18"]
 
 [tool.unittest]
 # Run: python3 -m unittest discover -s tests -v

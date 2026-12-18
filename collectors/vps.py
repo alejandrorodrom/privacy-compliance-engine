@@ -5,7 +5,15 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from .base import CheckResult, evaluate_flags, gap, load_inventory_file, passed
+from .base import (
+    CheckResult,
+    evaluate_flags,
+    gap,
+    load_inventory_file,
+    not_collected,
+    passed,
+    tooling_incomplete,
+)
 
 
 def _inv() -> dict[str, Any]:
@@ -20,17 +28,33 @@ def _has(inv: dict[str, Any], *keys: str) -> bool:
     return False
 
 
-def _access_review(profile: dict, access_ok: bool) -> CheckResult:
-    cid = "vps-access-review"
+def _missing_inv(cid: str, *, required_evidence: list[str] | None = None) -> CheckResult | None:
+    """No inventory → not_collected (not a product gap). Unreadable → tooling_incomplete."""
     inv = _inv()
     if inv.get("_error"):
-        return gap(cid, "VPS inventory file unreadable.", inventory_error=inv.get("_error"))
+        return tooling_incomplete(
+            cid,
+            "VPS inventory file unreadable (tooling) — not a product gap.",
+            inventory_error=inv.get("_error"),
+        )
     if not inv:
-        return gap(
+        return not_collected(
             cid,
             "SSH skipped by default. Pass `--inventory path.json` to the runner or renew SSH access.",
-            required_evidence=["ssh_keys_only", "sudoers_policy", "shared_root_usage", "mfa_bastion"],
+            required_evidence=required_evidence or [],
         )
+    return None
+
+
+def _access_review(profile: dict, access_ok: bool) -> CheckResult:
+    cid = "vps-access-review"
+    missing = _missing_inv(
+        cid,
+        required_evidence=["ssh_keys_only", "sudoers_policy", "shared_root_usage", "mfa_bastion"],
+    )
+    if missing:
+        return missing
+    inv = _inv()
     return evaluate_flags(
         cid,
         ok_signals={
@@ -50,13 +74,12 @@ def _access_review(profile: dict, access_ok: bool) -> CheckResult:
 
 def _encryption(profile: dict, access_ok: bool) -> CheckResult:
     cid = "vps-encryption"
+    missing = _missing_inv(
+        cid, required_evidence=["disk_encryption_luks", "tls_certs", "cert_expiry"]
+    )
+    if missing:
+        return missing
     inv = _inv()
-    if not inv or inv.get("_error"):
-        return gap(
-            cid,
-            "Need inventory for disk/TLS encryption evidence.",
-            required_evidence=["disk_encryption_luks", "tls_certs", "cert_expiry"],
-        )
     return evaluate_flags(
         cid,
         ok_signals={"disk_encryption": bool(inv.get("disk_encryption")), "tls_certs": _has(inv, "tls_certs", "certificates")},
@@ -70,13 +93,12 @@ def _encryption(profile: dict, access_ok: bool) -> CheckResult:
 
 def _logging(profile: dict, access_ok: bool) -> CheckResult:
     cid = "vps-logging-audit"
+    missing = _missing_inv(
+        cid, required_evidence=["syslog_or_journald", "auditd", "remote_log_shipping"]
+    )
+    if missing:
+        return missing
     inv = _inv()
-    if not inv or inv.get("_error"):
-        return gap(
-            cid,
-            "Need inventory for logging/auditd evidence.",
-            required_evidence=["syslog_or_journald", "auditd", "remote_log_shipping"],
-        )
     return evaluate_flags(
         cid,
         ok_signals={"syslog": bool(inv.get("syslog") or inv.get("journald")), "auditd": bool(inv.get("auditd"))},
@@ -89,13 +111,12 @@ def _logging(profile: dict, access_ok: bool) -> CheckResult:
 
 def _network(profile: dict, access_ok: bool) -> CheckResult:
     cid = "vps-network-exposure"
+    missing = _missing_inv(
+        cid, required_evidence=["firewall", "listening_ports", "fail2ban"]
+    )
+    if missing:
+        return missing
     inv = _inv()
-    if not inv or inv.get("_error"):
-        return gap(
-            cid,
-            "Need inventory for firewall/listening ports.",
-            required_evidence=["firewall", "listening_ports", "fail2ban"],
-        )
     open_ports = inv.get("listening_ports") or []
     risky = []
     if isinstance(open_ports, list):
@@ -121,13 +142,10 @@ def _network(profile: dict, access_ok: bool) -> CheckResult:
 
 def _data_surfaces(profile: dict, access_ok: bool) -> CheckResult:
     cid = "vps-data-surfaces"
+    missing = _missing_inv(cid, required_evidence=["databases", "data_dirs", "mounts"])
+    if missing:
+        return missing
     inv = _inv()
-    if not inv or inv.get("_error"):
-        return gap(
-            cid,
-            "Need inventory for local data stores.",
-            required_evidence=["databases", "data_dirs", "mounts"],
-        )
     return passed(
         cid,
         "Local data-store leads from inventory.",
@@ -140,13 +158,10 @@ def _data_surfaces(profile: dict, access_ok: bool) -> CheckResult:
 
 def _residency(profile: dict, access_ok: bool) -> CheckResult:
     cid = "vps-residency-regions"
+    missing = _missing_inv(cid, required_evidence=["provider", "region", "country"])
+    if missing:
+        return missing
     inv = _inv()
-    if not inv or inv.get("_error"):
-        return gap(
-            cid,
-            "Need provider/region/country in inventory for transfer assessments.",
-            required_evidence=["provider", "region", "country"],
-        )
     if not _has(inv, "provider", "region", "country"):
         return gap(cid, "Inventory missing provider/region/country.", inventory_keys=sorted(inv.keys())[:30])
     return passed(
@@ -160,13 +175,10 @@ def _residency(profile: dict, access_ok: bool) -> CheckResult:
 
 def _backup(profile: dict, access_ok: bool) -> CheckResult:
     cid = "vps-backup-retention"
+    missing = _missing_inv(cid, required_evidence=["backups", "offsite", "retention_days"])
+    if missing:
+        return missing
     inv = _inv()
-    if not inv or inv.get("_error"):
-        return gap(
-            cid,
-            "Need backup inventory (jobs, offsite, retention_days).",
-            required_evidence=["backups", "offsite", "retention_days"],
-        )
     retention = inv.get("retention_days")
     return evaluate_flags(
         cid,
@@ -181,13 +193,12 @@ def _backup(profile: dict, access_ok: bool) -> CheckResult:
 
 def _patch(profile: dict, access_ok: bool) -> CheckResult:
     cid = "vps-patch-hardening"
+    missing = _missing_inv(
+        cid, required_evidence=["unattended_upgrades", "os_version", "hardening_baseline"]
+    )
+    if missing:
+        return missing
     inv = _inv()
-    if not inv or inv.get("_error"):
-        return gap(
-            cid,
-            "Need OS/patch/hardening inventory.",
-            required_evidence=["unattended_upgrades", "os_version", "hardening_baseline"],
-        )
     return evaluate_flags(
         cid,
         ok_signals={

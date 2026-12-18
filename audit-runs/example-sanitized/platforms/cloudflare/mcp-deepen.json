@@ -1,0 +1,6 @@
+{
+  "platform": "cloudflare",
+  "status": "connector_missing",
+  "reason": "demo_no_session",
+  "note": "Access OK is not coverage; deepen only when a session exists."
+}

@@ -228,8 +228,15 @@ ESSENTIAL_SCRIPTS = (
     "write_audit_artifact.py",
     "engine_paths.py",
     "evaluate_obligations.py",
+    "inspection_runtime.py",
     "suggest_platforms.py",
 )
+
+
+def engine_script_names() -> tuple[str, ...]:
+    """Essential scripts plus every executable-check detector lib the runtime may import."""
+    libs = sorted(p.name for p in (ROOT / "scripts").glob("*_inspection_fixture_lib.py"))
+    return ESSENTIAL_SCRIPTS + tuple(libs)
 
 # Files copied into every install's mcp-server/ (dist built when Node is available).
 MCP_SERVER_FILES = (
@@ -621,7 +628,7 @@ def _install_runtime(engine_dir: Path, *, skip_mcp_build: bool = False) -> None:
     _copy_tree(ROOT / "collectors", engine_dir / "collectors")
     scripts_dest = engine_dir / "scripts"
     scripts_dest.mkdir(parents=True, exist_ok=True)
-    for name in ESSENTIAL_SCRIPTS:
+    for name in engine_script_names():
         src = ROOT / "scripts" / name
         if not src.is_file():
             raise SystemExit(f"missing essential script: {src}")
@@ -722,7 +729,7 @@ def _install_plugin_bundle(
     _copy_tree(ROOT / "collectors", dest / "collectors")
     scripts_dest = dest / "scripts"
     scripts_dest.mkdir(parents=True, exist_ok=True)
-    for name in ESSENTIAL_SCRIPTS:
+    for name in engine_script_names():
         src = ROOT / "scripts" / name
         if not src.is_file():
             raise SystemExit(f"missing essential script: {src}")

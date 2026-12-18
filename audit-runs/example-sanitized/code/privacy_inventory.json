@@ -1,0 +1,185 @@
+{
+  "root": "/Users/alejandrorodriguezromero/Documents/Proyectos/privacy-compliance-engine/tests/fixtures/sample_repo",
+  "files_scanned": 1,
+  "skipped_derived": 0,
+  "signal_count": 7,
+  "by_category": {
+    "auth": {
+      "count": 1,
+      "unique_paths": 1,
+      "top_paths": [
+        {
+          "path": "app.py",
+          "count": 1
+        }
+      ]
+    },
+    "pii_field": {
+      "count": 2,
+      "unique_paths": 1,
+      "top_paths": [
+        {
+          "path": "app.py",
+          "count": 2
+        }
+      ]
+    },
+    "storage": {
+      "count": 2,
+      "unique_paths": 1,
+      "top_paths": [
+        {
+          "path": "app.py",
+          "count": 2
+        }
+      ]
+    },
+    "tracking": {
+      "count": 2,
+      "unique_paths": 1,
+      "top_paths": [
+        {
+          "path": "app.py",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "signals": [
+    {
+      "path": "app.py",
+      "line": 3,
+      "category": "pii_field",
+      "identifier": "user_email"
+    },
+    {
+      "path": "app.py",
+      "line": 4,
+      "category": "pii_field",
+      "identifier": "phone_number"
+    },
+    {
+      "path": "app.py",
+      "line": 5,
+      "category": "auth",
+      "identifier": "api_key",
+      "note": "assignment_site_identifier_only"
+    },
+    {
+      "path": "app.py",
+      "line": 10,
+      "category": "tracking",
+      "identifier": "mixpanel"
+    },
+    {
+      "path": "app.py",
+      "line": 11,
+      "category": "tracking",
+      "identifier": "mixpanel"
+    },
+    {
+      "path": "app.py",
+      "line": 15,
+      "category": "storage",
+      "identifier": "localStorage"
+    },
+    {
+      "path": "app.py",
+      "line": 16,
+      "category": "storage",
+      "identifier": "localStorage"
+    }
+  ],
+  "disclaimer": "Signals are heuristic leads for human investigation only. They are not proof of personal data processing or legal compliance. If owned contract or behavior exists only under skipped paths, do not treat an empty inventory as clean — see skill signal-categories policy.",
+  "exclusions": {
+    "dirs": [
+      ".agents",
+      ".cache",
+      ".cursor",
+      ".dart_tool",
+      ".git",
+      ".gradle",
+      ".idea",
+      ".next",
+      ".nuxt",
+      ".nyc_output",
+      ".output",
+      ".pub-cache",
+      ".svelte-kit",
+      ".tox",
+      ".turbo",
+      ".venv",
+      "Carthage",
+      "Pods",
+      "__generated__",
+      "__pycache__",
+      "audit-runs",
+      "backups",
+      "bower_components",
+      "build",
+      "coverage",
+      "dist",
+      "dumps",
+      "fixtures",
+      "gen",
+      "generated",
+      "node_modules",
+      "openapi-generator",
+      "out",
+      "privacy-audit",
+      "registry/sources",
+      "security-audit",
+      "target",
+      "temp",
+      "testdata",
+      "tmp",
+      "vendor",
+      "venv"
+    ],
+    "path_parts": [
+      ".agents",
+      ".cursor",
+      ".dart_tool",
+      ".git",
+      ".next",
+      ".nuxt",
+      ".svelte-kit",
+      "Pods",
+      "__generated__",
+      "backups",
+      "bower_components",
+      "dumps",
+      "fixtures",
+      "gen",
+      "generated",
+      "node_modules",
+      "privacy-audit",
+      "security-audit",
+      "temp",
+      "testdata",
+      "tmp",
+      "vendor"
+    ],
+    "generated_name_suffixes": [
+      ".gen.go",
+      ".generated.go",
+      ".pb.go",
+      "_generated.go",
+      ".generated.ts",
+      ".generated.js",
+      ".generated.tsx",
+      "_pb2.py",
+      "_pb2_grpc.py",
+      ".pb.java",
+      ".g.dart",
+      ".freezed.dart",
+      ".rs.bk"
+    ],
+    "sql_name_markers": [
+      "delta",
+      "backup",
+      "dump"
+    ],
+    "policy": "Skip third-party, build output, dumb generated stubs, and derived data (backups/dumps/fixtures/tmp) when owned code/spec covers the same contract; otherwise inspect or needs_manual."
+  }
+}

@@ -804,10 +804,16 @@ def list_env_pattern_catalog() -> list[dict[str, str]]:
 
 
 def _guess_names_from_line(line: str) -> list[str]:
-    """Pull quoted identifier-like tokens only (never RHS values after =)."""
-    left = line.split("=", 1)[0]
+    """Pull quoted identifier-like tokens from the LHS only (never RHS after =/:)."""
+    # Only the assignment target / property side — never scan values.
+    left = line
+    for sep in ("=", ":"):
+        if sep in left:
+            left = left.split(sep, 1)[0]
+            break
+    left = left[:120]
     guesses: list[str] = []
-    for match in _QUOTED_ENVISH_NAME.finditer(left + " " + line[:120]):
+    for match in _QUOTED_ENVISH_NAME.finditer(left):
         token = match.group(1)
         if token in _SHELL_NOISE:
             continue

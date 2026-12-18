@@ -1,0 +1,43 @@
+{
+  "id": "finding-auto-eu-gdpr-tech_rights_channel",
+  "status": "needs_manual",
+  "priority": "P1",
+  "title": "Medios electrónicos para ejercer derechos; facilitar el ejercicio (art. 12); autenticación razonable de identidad.",
+  "summary": "Obligation `tech_rights_channel` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
+  "functional": {
+    "implication": "Tech-scope obligation `tech_rights_channel` (GDPR Art. 12) has no matching inventory signal yet: Medios electrónicos para ejercer derechos; facilitar el ejercicio (art. 12); autenticación razonable de identidad. Confirm whether the control exists in code/platforms.",
+    "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
+    "risk": "Unknown until control presence is confirmed or ruled out.",
+    "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
+  },
+  "technical": {
+    "obligation_ids": [
+      "tech_rights_channel"
+    ],
+    "tech_check_ids": [],
+    "control_ids": [
+      "iso27701:privacy-management",
+      "asvs:v5-data-protection"
+    ],
+    "evidence_refs": [],
+    "citation": "GDPR Art. 12",
+    "remediation": "Confirm control evidence in code/platforms; update status after review.",
+    "rule_notes": []
+  },
+  "risk": "Unknown until control presence is confirmed or ruled out.",
+  "jurisdiction_ids": [
+    "eu-gdpr"
+  ],
+  "obligation_ids": [
+    "tech_rights_channel"
+  ],
+  "tech_check_ids": [],
+  "control_ids": [
+    "iso27701:privacy-management",
+    "asvs:v5-data-protection"
+  ],
+  "evidence_refs": [],
+  "evidence_status": "no_signal",
+  "source": "evaluate_obligations",
+  "draft_kind": "module_coverage"
+}

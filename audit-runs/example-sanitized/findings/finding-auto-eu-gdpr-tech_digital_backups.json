@@ -1,0 +1,47 @@
+{
+  "id": "finding-auto-eu-gdpr-tech_digital_backups",
+  "status": "needs_manual",
+  "priority": "P1",
+  "title": "Backups digitales con controles de acceso, cifrado y alineación a retención/supresión; restauración de disponibilidad.",
+  "summary": "Inventory signals (auth) map to obligation `tech_digital_backups` — needs_manual review (not a product gap yet).",
+  "functional": {
+    "implication": "Inventory signals (auth) relate to `tech_digital_backups` (GDPR Art. 32(1)(c)): Backups digitales con controles de acceso, cifrado y alineación a retención/supresión; restauración de disponibilidad. Confirm whether personal data is processed and this control is in place.",
+    "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+    "risk": "Residual uncertainty until evidence of the control is confirmed.",
+    "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+  },
+  "technical": {
+    "obligation_ids": [
+      "tech_digital_backups"
+    ],
+    "tech_check_ids": [],
+    "control_ids": [
+      "iso27001:access-control",
+      "nist-pf:protect"
+    ],
+    "evidence_refs": [
+      "app.py"
+    ],
+    "citation": "GDPR Art. 32(1)(c)",
+    "remediation": "Confirm control evidence in code/platforms; update status after review.",
+    "rule_notes": []
+  },
+  "risk": "Residual uncertainty until evidence of the control is confirmed.",
+  "jurisdiction_ids": [
+    "eu-gdpr"
+  ],
+  "obligation_ids": [
+    "tech_digital_backups"
+  ],
+  "tech_check_ids": [],
+  "control_ids": [
+    "iso27001:access-control",
+    "nist-pf:protect"
+  ],
+  "evidence_refs": [
+    "app.py"
+  ],
+  "evidence_status": "signal_found",
+  "source": "evaluate_obligations",
+  "draft_kind": "signal_lead"
+}

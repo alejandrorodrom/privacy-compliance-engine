@@ -12,11 +12,12 @@ Este repositorio es un andamiaje de ingeniería (skill + registro + collectors).
 ```bash
 git clone https://github.com/alejandrorodrom/privacy-compliance-engine.git
 cd privacy-compliance-engine
+python3 -m pip install 'jsonschema>=4.18'
 python3 -m unittest discover -s tests -v
 python3 scripts/validate_normative_catalog.py
 ```
 
-Requisitos: **Python ≥ 3.10** (el motor usa solo la stdlib). **Node.js ≥ 20**
+Requisitos: **Python ≥ 3.10** (el runtime de auditoría usa solo la stdlib; validar el catálogo pide `jsonschema`). **Node.js ≥ 20**
 solo si construyes el MCP opcional en `mcp-server/`.
 
 ```bash

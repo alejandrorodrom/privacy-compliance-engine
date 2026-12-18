@@ -6,8 +6,8 @@ Marketplace / plugin list icons for Cursor, Claude Code, Codex, and Agent Plugin
 |---|---|---|
 | `logo.svg` | 512×512 (1:1) | Cursor `logo`, Codex `logo` / `composerIcon`, Antigravity / Devin |
 | `logo.png` | 512×512 (1:1) | Claude Code `icon`, fallback PNG |
-| `screenshots/questionnaire.png` | 1280×720 | Codex listing — initial questionnaire mock |
-| `screenshots/compliance-report.png` | 1280×720 | Codex listing — report / `privacy-audit/` mock |
+| `screenshots/questionnaire.png` | 1280×720 | Codex listing — initial questionnaire (real prompt text) |
+| `screenshots/compliance-report.png` | 1280×720 | Codex listing — `audit-runs/example-sanitized` report excerpt |
 
 ## Replace the mark
 
@@ -18,6 +18,11 @@ Marketplace / plugin list icons for Cursor, Claude Code, Codex, and Agent Plugin
 
 ## Listing screenshots
 
-`screenshots/` holds **synthetic** UI mocks for store listings (questionnaire + report tree). Replace them with real captures from a sanitized demo run if you prefer; keep paths in `.codex-plugin/plugin.json` → `interface.screenshots` in sync.
+`screenshots/` are **1280×720** listing captures rebuilt from the sanitized sample run and the skill’s real mode-selection prompt (not product-dashboard mocks):
 
-Do not put secrets or screenshots of private data in this folder.
+```bash
+python3 scripts/rebuild_sample_audit_run.py --clean
+python3 scripts/render_listing_screenshots.py
+```
+
+Keep paths in `.codex-plugin/plugin.json` → `interface.screenshots` in sync. Do not put secrets or screenshots of private data in this folder.

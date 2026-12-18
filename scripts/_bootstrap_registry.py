@@ -773,7 +773,7 @@ def main() -> None:
         "version": "1.0.0",
         "disclaimer": DISCLAIMER,
         "contribution": {
-            "suggest_module_url": "https://github.com/OWNER/privacy-compliance-engine/issues/new?template=suggest-jurisdiction-module.yml"
+            "suggest_module_url": "https://github.com/alejandrorodrom/privacy-compliance-engine/issues/new?template=suggest-jurisdiction-module.yml"
         },
         "baseline_frameworks": ["iso27701", "iso27001", "nist-pf", "asvs"],
         "optional_frameworks": [

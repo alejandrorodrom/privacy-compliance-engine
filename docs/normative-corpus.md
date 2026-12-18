@@ -32,6 +32,7 @@ Conventions:
 - Optional `out_of_scope_reminders[]` lists organizational/physical/admin topics as follow-ups — not as findings. Jurisdiction reminders surface on the **run-root** report; framework reminders stay under `frameworks/framework-<id>.*`.
 - `scripts/write_audit_artifact.py finalize` merges those reminders into run-root `compliance-report.json` / `.md` (en) / `.es.md` (es). For other chat languages the agent adds `compliance-report.<locale>.md` per `plays/report-assembly.md`.
 - `scripts/_bootstrap_registry.py` **must not overwrite** curated modules (`CURATED_TECH_SCOPE_MODULES`).
+- Structural shape of these modules is [`schemas/jurisdiction-module.schema.json`](../schemas/jurisdiction-module.schema.json), documented in [`docs/jurisdiction-catalogue-standard.md`](jurisdiction-catalogue-standard.md). `scripts/validate_normative_catalog.py` loads that schema plus the cross-array invariants. It needs `jsonschema` (`pip install 'jsonschema>=4.18'`).
 
 ## Tech-scope framework modules (certification readiness)
 
@@ -74,7 +75,7 @@ python3 scripts/validate_normative_catalog.py
 
 | Layer | Check |
 |---|---|
-| Schema | Required fields present |
+| Schema | Jurisdiction modules: `schemas/jurisdiction-module.schema.json` plus cross-array invariants. Frameworks: operational field checks |
 | Source integrity | Canonical URL; mirror checksum or `skipped_link_only` |
 | Binding vs guidance | Frameworks not marked as binding law |
 | Disclaimer | `unverified` disclaimer present |

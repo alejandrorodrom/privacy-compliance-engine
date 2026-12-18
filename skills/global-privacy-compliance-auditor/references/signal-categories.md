@@ -10,6 +10,13 @@
 | `consent` | Consent/CMP related identifiers |
 | `logging` | Logging APIs that may leak data |
 | `crypto` | Cryptography-related identifiers |
+| `special_category` | Health/biometric/genetic/religion/ethnicity/union/criminal-record identifiers (e.g. GDPR art. 9/10). Bare `health` is excluded so health checks/probes do not match |
+| `automated_decision` | Scoring/auto-approve/eligibility/underwriting identifiers (e.g. GDPR art. 22). Bare `profiling` is excluded so performance profilers do not match |
+| `minor_age` | Age gate, parental/guardian consent and child-account identifiers |
+| `privacy_notice` | References to a privacy policy/notice/statement (EN/ES/PT) |
+| `incident` | Breach/incident register, notification and on-call tooling identifiers |
+
+The last five categories only hook obligations in `evaluate_obligations` as `signal_lead` drafts; they never create a gap on their own. A `special_category` hit raises the draft priority like `pii_field`.
 
 Never include source snippets or literal secret values in outputs.
 

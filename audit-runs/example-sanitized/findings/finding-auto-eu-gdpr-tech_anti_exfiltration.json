@@ -1,0 +1,47 @@
+{
+  "id": "finding-auto-eu-gdpr-tech_anti_exfiltration",
+  "status": "needs_manual",
+  "priority": "P1",
+  "title": "Controles técnicos contra acceso/revelación no autorizados (egress, secrets, least privilege en APIs y buckets).",
+  "summary": "Inventory signals (auth) map to obligation `tech_anti_exfiltration` — needs_manual review (not a product gap yet).",
+  "functional": {
+    "implication": "Inventory signals (auth) relate to `tech_anti_exfiltration` (GDPR Art. 32): Controles técnicos contra acceso/revelación no autorizados (egress, secrets, least privilege en APIs y buckets). Confirm whether personal data is processed and this control is in place.",
+    "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+    "risk": "Residual uncertainty until evidence of the control is confirmed.",
+    "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+  },
+  "technical": {
+    "obligation_ids": [
+      "tech_anti_exfiltration"
+    ],
+    "tech_check_ids": [],
+    "control_ids": [
+      "iso27001:access-control",
+      "asvs:v5-data-protection"
+    ],
+    "evidence_refs": [
+      "app.py"
+    ],
+    "citation": "GDPR Art. 32",
+    "remediation": "Confirm control evidence in code/platforms; update status after review.",
+    "rule_notes": []
+  },
+  "risk": "Residual uncertainty until evidence of the control is confirmed.",
+  "jurisdiction_ids": [
+    "eu-gdpr"
+  ],
+  "obligation_ids": [
+    "tech_anti_exfiltration"
+  ],
+  "tech_check_ids": [],
+  "control_ids": [
+    "iso27001:access-control",
+    "asvs:v5-data-protection"
+  ],
+  "evidence_refs": [
+    "app.py"
+  ],
+  "evidence_status": "signal_found",
+  "source": "evaluate_obligations",
+  "draft_kind": "signal_lead"
+}

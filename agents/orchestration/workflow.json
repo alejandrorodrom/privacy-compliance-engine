@@ -25,7 +25,7 @@
       "user_label": "initial questionnaire",
       "user_label_note": "Localize to chat language; never say Intake to the user",
       "loads": "intake_prompts from selected modules",
-      "persist": "audit-runs/<run_id>/intake/"
+      "persist": "privacy-audit/<run_id>/intake/"
     },
     {
       "id": "access_scope",
@@ -38,7 +38,7 @@
       "id": "inventory",
       "role": "inventory",
       "tools": ["scan_repository_privacy_signals"],
-      "persist": "audit-runs/<run_id>/code/"
+      "persist": "privacy-audit/<run_id>/code/"
     },
     {
       "id": "platform_collect",

@@ -165,7 +165,8 @@ SCAN_SUFFIXES = {
 
 # Identifier-oriented patterns only (no value capture groups used in output).
 PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("pii_field", re.compile(r"(?i)(?<![A-Za-z0-9])([A-Za-z0-9_]*(?:email|e_mail|phone|ssn|national_id|passport|date_of_birth|\bdob\b|address_line|postal_code|zip_code|credit_card|card_number|iban|tax_id|\bdni\b|curp|\bcpf\b|\brfc\b)[A-Za-z0-9_]*)")),
+    # ssn uses (?<![A-Za-z])ssn(?![A-Za-z]) so className does not match, but user_ssn does.
+    ("pii_field", re.compile(r"(?i)(?<![A-Za-z0-9])([A-Za-z0-9_]*(?:email|e_mail|phone|(?<![A-Za-z])ssn(?![A-Za-z])|national_id|passport|date_of_birth|\bdob\b|address_line|postal_code|zip_code|credit_card|card_number|iban|tax_id|\bdni\b|curp|\bcpf\b|\brfc\b)[A-Za-z0-9_]*)")),
     ("auth", re.compile(r"(?i)(?<![A-Za-z0-9])([A-Za-z0-9_]*(?:password|passwd|password_hash|api_key|apikey|access_token|refresh_token|client_secret|private_key|bearer|oauth|session_id)[A-Za-z0-9_]*)")),
     ("tracking", re.compile(r"\b(gtag|google_analytics|segment\.track|mixpanel|amplitude|facebook_pixel|hotjar|fullstory|analytics\.track)\b", re.I)),
     ("storage", re.compile(r"\b(localStorage|sessionStorage|cookie|Cookies\.set|document\.cookie|s3\.put|blob\.upload|firestore|mongodb|postgres|redis)\b", re.I)),
@@ -173,6 +174,13 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("consent", re.compile(r"\b(consent|cookie_banner|opt[_-]?in|opt[_-]?out|gdpr_consent|tcf_|cmp_)\b", re.I)),
     ("logging", re.compile(r"\b(console\.log|logger\.(info|debug|warn|error)|winston|pino|log4j)\b", re.I)),
     ("crypto", re.compile(r"\b(encrypt|decrypt|AES|RSA|bcrypt|argon2|pbkdf2|crypto\.subtle|kms)\b", re.I)),
+    # Bare "health" is excluded on purpose: health checks/probes are not health data.
+    ("special_category", re.compile(r"(?i)(?<![A-Za-z0-9])([A-Za-z0-9_]*(?:health_(?:data|record|condition|info)|medical|diagnos(?!tic)|patient|biometric|fingerprint|face_template|faceprint|genetic|religio|ethnic|racial_origin|sexual_orientation|trade_union|union_membership|political_(?:opinion|affiliation)|criminal_(?:record|conviction|history))[A-Za-z0-9_]*)")),
+    # Bare "profiling" is excluded on purpose: performance profilers are not ADM.
+    ("automated_decision", re.compile(r"(?i)(?<![A-Za-z0-9])([A-Za-z0-9_]*(?:credit_score|risk_score|fraud_score|scoring_model|auto_?reject|auto_?approve|automated_decision|decision_engine|eligibility_(?:check|score|decision)|underwriting)[A-Za-z0-9_]*)")),
+    ("minor_age", re.compile(r"(?i)(?<![A-Za-z0-9])([A-Za-z0-9_]*(?:age_gate|age_verif|verify_age|is_minor|minor_account|child_account|kids_mode|parental_(?:consent|control)|guardian_consent|legal_guardian|under_?1[3-8]|coppa)[A-Za-z0-9_]*)")),
+    ("privacy_notice", re.compile(r"(?i)(privacy[_-]?(?:policy|notice|statement)|aviso[_-]?(?:de[_-]?)?privacidad|pol[ií]tica[_-]?de[_-]?privacidad[e]?)")),
+    ("incident", re.compile(r"(?i)(?<![A-Za-z0-9])([A-Za-z0-9_]*(?:security_incident|incident_(?:report|register|log|response)|breach_(?:log|register|notification|report)|data_breach|pagerduty|opsgenie)[A-Za-z0-9_]*)")),
 ]
 
 TOP_PATHS_PER_CATEGORY = 5

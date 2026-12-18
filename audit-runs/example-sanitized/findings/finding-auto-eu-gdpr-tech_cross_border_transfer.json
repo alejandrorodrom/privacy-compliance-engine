@@ -1,0 +1,45 @@
+{
+  "id": "finding-auto-eu-gdpr-tech_cross_border_transfer",
+  "status": "needs_manual",
+  "priority": "P1",
+  "title": "Mapear transferencias fuera del EEE (regiones cloud, CDNs, vendors); señales de necesidad de mecanismo válido (adecuación, SCC, BCR, excepciones art. 49).",
+  "summary": "Obligation `tech_cross_border_transfer` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
+  "functional": {
+    "implication": "Tech-scope obligation `tech_cross_border_transfer` (GDPR Arts. 44–49) has no matching inventory signal yet: Mapear transferencias fuera del EEE (regiones cloud, CDNs, vendors); señales de necesidad de mecanismo válido (adecuación, SCC, BCR, excepciones art. 49). Confirm whether the control exists in code/platforms.",
+    "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
+    "risk": "Unknown until control presence is confirmed or ruled out.",
+    "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
+  },
+  "technical": {
+    "obligation_ids": [
+      "tech_cross_border_transfer"
+    ],
+    "tech_check_ids": [],
+    "control_ids": [
+      "iso27701:privacy-management",
+      "nist-pf:protect",
+      "asvs:v5-data-protection"
+    ],
+    "evidence_refs": [],
+    "citation": "GDPR Arts. 44–49",
+    "remediation": "Confirm control evidence in code/platforms; update status after review.",
+    "rule_notes": []
+  },
+  "risk": "Unknown until control presence is confirmed or ruled out.",
+  "jurisdiction_ids": [
+    "eu-gdpr"
+  ],
+  "obligation_ids": [
+    "tech_cross_border_transfer"
+  ],
+  "tech_check_ids": [],
+  "control_ids": [
+    "iso27701:privacy-management",
+    "nist-pf:protect",
+    "asvs:v5-data-protection"
+  ],
+  "evidence_refs": [],
+  "evidence_status": "no_signal",
+  "source": "evaluate_obligations",
+  "draft_kind": "module_coverage"
+}

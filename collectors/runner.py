@@ -79,7 +79,7 @@ def _handler_import_order(platform_id: str) -> list[str]:
 
 
 def _load_handlers(platform_id: str) -> tuple[dict[str, Handler], str | None]:
-    """Return (handlers, import_error_note)."""
+    """Return (handlers, import_error_note). Platform id must already be validated."""
     _ensure_collector_import_paths()
     errors: list[str] = []
     mod = None
@@ -106,6 +106,7 @@ def collect_platform(
     scan_root: Path | str | None = None,
     user_decision: str | None = None,
     allow_api_token_reads: bool = False,
+    trust_repo_local_bin: bool = False,
 ) -> dict[str, Any]:
     """Collect platform checks.
 
@@ -114,12 +115,44 @@ def collect_platform(
 
     ``allow_api_token_reads`` (default False): child CLIs may inherit API tokens from the
     user shell; Python never reads token values.
+
+    ``trust_repo_local_bin`` (default False): allow executing ``node_modules/.bin`` from
+    the audited repo. Off by default — untrusted audit targets must not supply CLIs.
     """
+    try:
+        from collectors.platform_ids import InvalidPlatformIdError, validate_platform_id
+    except ImportError:
+        from platform_ids import InvalidPlatformIdError, validate_platform_id
+
+    try:
+        platform_id = validate_platform_id(platform_id, ROOT)
+    except InvalidPlatformIdError as exc:
+        out_dir = Path(out_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        access = {
+            "platform_id": platform_id,
+            "access_available": False,
+            "note": str(exc),
+            "secret_material": "never_captured",
+            "env_values_read": False,
+        }
+        (out_dir / "access.json").write_text(json.dumps(access, indent=2) + "\n", encoding="utf-8")
+        summary = {
+            "platform_id": platform_id,
+            "access": access,
+            "checks": [],
+            "statuses": {},
+            "error": str(exc),
+        }
+        (out_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+        return summary
+
     set_collector_context(
         offline=offline,
         inventory_path=inventory_path,
         scan_root=scan_root,
         allow_api_token_reads=allow_api_token_reads,
+        trust_repo_local_bin=trust_repo_local_bin,
     )
     try:
         profile = load_platform(ROOT, platform_id)
@@ -238,6 +271,14 @@ def main() -> int:
             "for read-only API calls. Python never reads or echoes token values."
         ),
     )
+    parser.add_argument(
+        "--trust-repo-local-bin",
+        action="store_true",
+        help=(
+            "Opt-in: resolve wrangler/vercel/firebase/supabase from the audited repo's "
+            "node_modules/.bin. Default uses PATH only (never execute untrusted bins)."
+        ),
+    )
     args = parser.parse_args()
     summary = collect_platform(
         args.platform,
@@ -247,6 +288,7 @@ def main() -> int:
         scan_root=args.root,
         user_decision=args.user_decision,
         allow_api_token_reads=args.allow_api_token_reads,
+        trust_repo_local_bin=args.trust_repo_local_bin,
     )
     print(json.dumps(summary, indent=2))
     return 0

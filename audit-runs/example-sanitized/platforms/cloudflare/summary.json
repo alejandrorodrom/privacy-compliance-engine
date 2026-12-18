@@ -1,0 +1,19 @@
+{
+  "platform": "cloudflare",
+  "collector_status": "not_collected",
+  "note": "Demo / sample run: no live CLI/MCP session. Statuses not_collected / skipped_by_user are not product gaps.",
+  "statuses": {
+    "access-review": "not_collected",
+    "encryption-at-rest": "not_collected"
+  },
+  "checks": {
+    "access-review": {
+      "status": "not_collected",
+      "note": "CLI/MCP session not present in demo"
+    },
+    "encryption-at-rest": {
+      "status": "not_collected",
+      "note": "CLI/MCP session not present in demo"
+    }
+  }
+}

@@ -19,7 +19,7 @@ from .env_usage import audit_env_usage_hygiene
 
 
 def _json(args: list[str]) -> Any:
-    res = run_cmd(args, allow_npx=True, timeout=30)
+    res = run_cmd(args, timeout=30)
     if not res.ok:
         return None
     return parse_json(res.stdout)
@@ -28,7 +28,7 @@ def _json(args: list[str]) -> Any:
 def _access_review(profile: dict, access_ok: bool) -> CheckResult:
     del profile, access_ok
     cid = "vercel-access-review"
-    who = run_cmd(["vercel", "whoami"], allow_npx=True, timeout=30)
+    who = run_cmd(["vercel", "whoami"], timeout=30)
     return evaluate_flags(
         cid,
         ok_signals={"whoami": who.ok},

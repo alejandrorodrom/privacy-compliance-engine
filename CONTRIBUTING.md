@@ -12,11 +12,12 @@ legal advice or certification.
 ```bash
 git clone https://github.com/alejandrorodrom/privacy-compliance-engine.git
 cd privacy-compliance-engine
+python3 -m pip install 'jsonschema>=4.18'
 python3 -m unittest discover -s tests -v
 python3 scripts/validate_normative_catalog.py
 ```
 
-Requirements: **Python ≥ 3.10** (engine is stdlib-only). **Node.js ≥ 20** only if
+Requirements: **Python ≥ 3.10** (audit runtime is stdlib-only; catalog validation needs `jsonschema`). **Node.js ≥ 20** only if
 you build the optional MCP server under `mcp-server/`.
 
 ```bash

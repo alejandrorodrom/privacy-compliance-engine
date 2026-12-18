@@ -7,6 +7,7 @@ from typing import Any
 
 from .base import (
     CheckResult,
+    CmdResult,
     count_items,
     evaluate_flags,
     gap,
@@ -14,27 +15,60 @@ from .base import (
     passed,
     run_cmd,
     scan_root,
+    tooling_incomplete,
 )
 from .env_usage import audit_env_usage_hygiene
 
 SENSITIVE_PORTS = {22, 3389, 3306, 5432, 6379, 27017, 9200, 1433}
+_IAM_DENIED_MARKERS = (
+    "accessdenied",
+    "unauthorizedoperation",
+    "access denied",
+    "not authorized to perform",
+    "explicit deny",
+)
+
+
+def _is_iam_denied(res: CmdResult) -> bool:
+    blob = f"{res.stderr or ''} {res.stdout or ''}".lower()
+    return any(m in blob for m in _IAM_DENIED_MARKERS)
 
 
 def _json(args: list[str] | str) -> Any:
     res = run_cmd(args)
     if not res.ok:
+        if _is_iam_denied(res):
+            return {"__access_denied__": True, "note": (res.stderr or "")[:200]}
         return None
     return parse_json(res.stdout)
 
 
+def _denied(payload: Any) -> bool:
+    return isinstance(payload, dict) and payload.get("__access_denied__") is True
+
+
 def _access_review(profile: dict, access_ok: bool) -> CheckResult:
     cid = "aws-access-review"
-    summary = (_json(["aws", "iam", "get-account-summary", "--output", "json"]) or {}).get("SummaryMap") or {}
+    summary_raw = _json(["aws", "iam", "get-account-summary", "--output", "json"])
+    if _denied(summary_raw):
+        return tooling_incomplete(
+            cid,
+            "IAM AccessDenied / insufficient permissions — tooling incomplete, not a product gap.",
+            aws_error=summary_raw.get("note") if isinstance(summary_raw, dict) else None,
+        )
+    summary = (summary_raw or {}).get("SummaryMap") or {}
     pwd = _json(["aws", "iam", "get-account-password-policy", "--output", "json"])
+    if _denied(pwd):
+        pwd = None
     root_keys = int(summary.get("AccountAccessKeysPresent", 0) or 0) > 0
     no_account_mfa = int(summary.get("AccountMFAEnabled", 0) or 0) == 0
     users = int(summary.get("Users", 0) or 0)
     users_mfa = int(summary.get("UsersWithMFA", summary.get("MFADevicesInUse", 0)) or 0)
+    if not summary and not pwd:
+        return tooling_incomplete(
+            cid,
+            "IAM APIs returned no readable summary (permissions or offline) — not a product gap.",
+        )
     return evaluate_flags(
         cid,
         ok_signals={
@@ -58,7 +92,15 @@ def _access_review(profile: dict, access_ok: bool) -> CheckResult:
 def _encryption(profile: dict, access_ok: bool) -> CheckResult:
     cid = "aws-encryption"
     ebs = _json(["aws", "ec2", "get-ebs-encryption-by-default", "--output", "json"])
-    buckets = (_json(["aws", "s3api", "list-buckets", "--output", "json"]) or {}).get("Buckets") or []
+    buckets_raw = _json(["aws", "s3api", "list-buckets", "--output", "json"])
+    if _denied(ebs) and _denied(buckets_raw):
+        return tooling_incomplete(
+            cid,
+            "Encryption APIs AccessDenied — tooling incomplete, not a product gap.",
+        )
+    if _denied(ebs):
+        ebs = None
+    buckets = ({} if _denied(buckets_raw) else (buckets_raw or {})).get("Buckets") or []
     enc_ok = 0
     enc_missing = 0
     for b in buckets[:8]:
@@ -142,6 +184,11 @@ def _logging(profile: dict, access_ok: bool) -> CheckResult:
 def _network(profile: dict, access_ok: bool) -> CheckResult:
     cid = "aws-network-exposure"
     sgs = _json(["aws", "ec2", "describe-security-groups", "--output", "json"])
+    if _denied(sgs):
+        return tooling_incomplete(
+            cid,
+            "EC2 security-groups AccessDenied — tooling incomplete, not a product gap.",
+        )
     open_hits = []
     for sg in (sgs or {}).get("SecurityGroups") or []:
         for perm in sg.get("IpPermissions") or []:

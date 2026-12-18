@@ -2,88 +2,527 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://privacy-compliance-engine.local/schemas/jurisdiction-module.schema.json",
   "title": "JurisdictionModule",
+  "description": "Schema maestro de los módulos tech-scope en registry/jurisdictions/. La guía es docs/jurisdiction-catalogue-standard.md. No certifica derecho ni cobertura. type=binding es constraint de este schema, no una afirmación de que cada instrumento sea vinculante.",
   "type": "object",
+  "additionalProperties": false,
   "required": [
     "id",
     "display_name",
+    "jurisdiction",
     "type",
     "canonical_url",
     "citation",
+    "effective_dates",
+    "applicability",
     "review_status",
     "redistribution",
     "update_policy",
     "source_language",
-    "intake_prompts"
+    "version",
+    "version_check_url",
+    "requirements_status",
+    "requirements_status_note",
+    "normative_instruments",
+    "source_nature_taxonomy",
+    "obligations",
+    "inspection_checks",
+    "intake_prompts",
+    "framework_mappings",
+    "control_mappings",
+    "mapping_policy",
+    "out_of_scope_reminders",
+    "coverage_model",
+    "catalogue_changelog",
+    "disclaimer",
+    "validation"
   ],
   "properties": {
-    "id": { "type": "string" },
-    "display_name": { "type": "string" },
-    "jurisdiction": { "type": "string" },
-    "type": { "const": "binding" },
-    "canonical_url": { "type": "string" },
-    "citation": { "type": "string" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[a-z0-9]+)+$",
+      "description": "Id de módulo, p. ej. co-1581, us-ccpa-cpra."
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Nombre humano: país o región + ley."
+    },
+    "jurisdiction": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}(-[A-Z]{2})?$",
+      "description": "ISO 3166-1 alpha-2, EU, o subnacional US-CA."
+    },
+    "type": {
+      "const": "binding",
+      "description": "Requisito de este schema. La naturaleza real está en normative_instruments[].source_nature."
+    },
+    "canonical_url": {
+      "type": "string",
+      "format": "uri",
+      "minLength": 8
+    },
+    "citation": {
+      "type": "string",
+      "minLength": 3
+    },
     "effective_dates": {
       "type": "object",
-      "properties": {
-        "enacted": { "type": "string" },
-        "in_force": { "type": "string" }
+      "minProperties": 1,
+      "description": "Fechas ISO (YYYY-MM-DD), null si no están corroboradas, u objetos de calendario (plazos). No inventar vigencia.",
+      "additionalProperties": {
+        "anyOf": [
+          { "type": "string" },
+          { "type": "null" },
+          { "type": "object" }
+        ]
       }
     },
-    "applicability": { "type": "string" },
-    "review_status": { "type": "string", "enum": ["unverified", "verified", "backlog"] },
-    "redistribution": { "type": "string", "enum": ["mirror_ok", "link_only"] },
-    "update_policy": { "type": "string", "enum": ["latest", "pinned"] },
-    "source_language": { "type": "string" },
-    "version": { "type": "string" },
-    "version_check_url": { "type": "string" },
-    "requirements_status": { "type": "string", "enum": ["populated", "backlog"] },
+    "applicability": {
+      "type": "string",
+      "minLength": 40,
+      "description": "Alcance tech-scope del módulo y exclusiones. No es el universo jurídico del país."
+    },
+    "review_status": {
+      "type": "string",
+      "enum": ["unverified", "verified", "backlog"],
+      "description": "Una pasada estructural no cambia este valor. Promoción a verified es manual y aparte."
+    },
+    "redistribution": {
+      "type": "string",
+      "enum": ["mirror_ok", "link_only"]
+    },
+    "update_policy": {
+      "type": "string",
+      "enum": ["latest", "pinned"]
+    },
+    "source_language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version_check_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "requirements_status": {
+      "const": "populated",
+      "description": "El motor solo admite populated|backlog. La madurez parcial va en requirements_status_note y validation.catalogue_maturity."
+    },
+    "requirements_status_note": {
+      "type": "string",
+      "minLength": 10
+    },
+    "normative_instruments": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/instrument" }
+    },
+    "source_nature_taxonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed", "notes"],
+      "properties": {
+        "allowed": {
+          "type": "array",
+          "const": [
+            "binding",
+            "recommended",
+            "guidance",
+            "conditional",
+            "contractual_framework",
+            "not_in_force_internationally"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 10
+        },
+        "legacy_map": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
     "obligations": {
       "type": "array",
+      "minItems": 1,
       "items": { "$ref": "#/$defs/obligation" }
+    },
+    "inspection_checks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/inspection_check" },
+      "description": "Array vacío si todavía no hay especificación. No copiar checks de otro país."
     },
     "intake_prompts": {
       "type": "array",
-      "items": { "$ref": "#/$defs/intake_prompt" }
+      "minItems": 11,
+      "prefixItems": [
+        { "$ref": "#/$defs/intake_project_name" },
+        { "$ref": "#/$defs/intake_core_stack" },
+        { "$ref": "#/$defs/intake_core_infrastructure" },
+        { "$ref": "#/$defs/intake_core_data_stores" },
+        { "$ref": "#/$defs/intake_core_data_categories" },
+        { "$ref": "#/$defs/intake_core_data_subjects" },
+        { "$ref": "#/$defs/intake_core_integrations_egress" },
+        { "$ref": "#/$defs/intake_core_rights_tech_channel" },
+        { "$ref": "#/$defs/intake_core_retention_jobs" },
+        { "$ref": "#/$defs/intake_core_marketing_channels" },
+        { "$ref": "#/$defs/intake_core_security_observability" }
+      ],
+      "items": { "$ref": "#/$defs/intake_extra" }
+    },
+    "framework_mappings": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/mapping_row" },
+      "description": "Relación canónica con marcos ISO/NIST/ASVS. No es base jurídica local."
     },
     "control_mappings": {
       "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["obligation_id", "control_ids"],
-        "properties": {
-          "obligation_id": { "type": "string" },
-          "control_ids": { "type": "array", "items": { "type": "string" } }
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/mapping_row" },
+      "description": "Alias generado. Debe ser deep-equal a framework_mappings. El schema no compara los dos arrays; lo hace la revisión."
+    },
+    "mapping_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_relation",
+        "control_mappings",
+        "semantics",
+        "normative_basis",
+        "inspection_checks",
+        "module_type_field"
+      ],
+      "properties": {
+        "canonical_relation": { "const": "framework_mappings" },
+        "control_mappings": {
+          "const": "generated_alias_of_framework_mappings — do not edit independently"
+        },
+        "semantics": {
+          "type": "string",
+          "minLength": 20,
+          "description": "Marcos complementarios. Nombrar el país. Nunca presentar el mapeo como base jurídica local."
+        },
+        "normative_basis": {
+          "const": "obligations[].normative_evidence + normative_instruments"
+        },
+        "inspection_checks": {
+          "type": "string",
+          "minLength": 10
+        },
+        "module_type_field": {
+          "const": "schema requires type=binding; per-instrument nature is source_nature_taxonomy"
         }
       }
     },
     "out_of_scope_reminders": {
       "type": "array",
-      "description": "Topics intentionally not evaluated by this module (e.g. organizational/physical). Surface as end-of-report recommendations only — not findings.",
-      "items": {
-        "type": "object",
-        "required": ["id", "title_es", "summary_es", "citation"],
-        "properties": {
-          "id": { "type": "string" },
-          "title_es": { "type": "string" },
-          "title_en": { "type": "string" },
-          "summary_es": { "type": "string" },
-          "summary_en": { "type": "string" },
-          "citation": { "type": "string" }
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/reminder" }
+    },
+    "coverage_model": { "$ref": "#/$defs/coverage_model" },
+    "catalogue_changelog": { "$ref": "#/$defs/catalogue_changelog" },
+    "disclaimer": {
+      "type": "string",
+      "allOf": [
+        { "pattern": "[Uu]nverified" },
+        { "pattern": "[Ll]egal" }
+      ],
+      "description": "Debe decir unverified y que no es asesoría legal. Sin cobertura del 100 % ni certificación."
+    },
+    "validation": { "$ref": "#/$defs/validation" }
+  },
+  "$defs": {
+    "iso_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "iso_date_or_null": {
+      "anyOf": [
+        { "$ref": "#/$defs/iso_date" },
+        { "type": "null" }
+      ]
+    },
+    "source_nature": {
+      "type": "string",
+      "enum": [
+        "binding",
+        "recommended",
+        "guidance",
+        "conditional",
+        "contractual_framework",
+        "not_in_force_internationally"
+      ]
+    },
+    "requirement_nature": {
+      "type": "string",
+      "enum": [
+        "obligacion_expresa",
+        "requisito_condicionado",
+        "medida_recomendada",
+        "medida_tecnica_derivada",
+        "definicion_normativa",
+        "regla_de_ambito"
+      ]
+    },
+    "evidence_role": {
+      "type": "string",
+      "enum": ["primary", "shared", "context_only"]
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": ["verified", "partially_verified", "unsupported", "not_found", "pending"]
+    },
+    "runtime_state": {
+      "type": "string",
+      "enum": ["applicable", "not_applicable", "requires_review", "not_assessed"]
+    },
+    "tech_obligation_id": {
+      "type": "string",
+      "pattern": "^tech_[a-z0-9_]+$"
+    },
+    "instrument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "instrument_type",
+        "source_nature",
+        "official_url",
+        "effective_status",
+        "verified_at",
+        "notes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": { "type": "string", "minLength": 3 },
+        "instrument_type": {
+          "type": "string",
+          "enum": [
+            "law",
+            "regulation",
+            "decree",
+            "directive",
+            "statute",
+            "code",
+            "agency_resolution",
+            "agency_disposition",
+            "agency_guidance",
+            "implementing_decision",
+            "treaty",
+            "treaty_approval",
+            "ministerial_resolution",
+            "official_compendium"
+          ],
+          "description": "Si falta un tipo, ampliar este enum en el mismo cambio. No usar string libre. implementing_decision = actos de ejecución de la Comisión (p. ej. SCC 2021/914)."
+        },
+        "source_nature": { "$ref": "#/$defs/source_nature" },
+        "official_url": { "type": "string", "format": "uri" },
+        "official_text_url": { "type": "string", "format": "uri" },
+        "enacted_at": { "$ref": "#/$defs/iso_date_or_null" },
+        "published_at": { "$ref": "#/$defs/iso_date_or_null" },
+        "promulgated_at": { "$ref": "#/$defs/iso_date_or_null" },
+        "in_force_at": { "$ref": "#/$defs/iso_date_or_null" },
+        "in_force_note": { "type": "string", "minLength": 1 },
+        "ratified_at": { "$ref": "#/$defs/iso_date_or_null" },
+        "effective_status": {
+          "type": "string",
+          "enum": [
+            "in_force",
+            "not_in_force",
+            "ratified_pending_international_entry",
+            "repealed",
+            "partially_in_force",
+            "unknown"
+          ]
+        },
+        "in_force_scope": { "type": "string", "minLength": 1 },
+        "verified_at": { "$ref": "#/$defs/iso_date" },
+        "notes": { "type": "string", "minLength": 1 },
+        "annex_natures": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "$ref": "#/$defs/source_nature" }
+        },
+        "domestic_approval_instrument_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "source_nature": { "const": "not_in_force_internationally" } },
+            "required": ["source_nature"]
+          },
+          "then": {
+            "properties": {
+              "effective_status": { "not": { "const": "in_force" } }
+            }
+          }
+        }
+      ]
+    },
+    "runtime_applicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "condition",
+        "default_state",
+        "unknown_resolution",
+        "not_applicable_justification",
+        "runtime_states"
+      ],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": ["baseline", "conditional"]
+        },
+        "condition": { "type": "string", "minLength": 3 },
+        "default_state": { "$ref": "#/$defs/runtime_state" },
+        "unknown_resolution": {
+          "const": "requires_review",
+          "description": "Lo desconocido no se convierte en gap de producto."
+        },
+        "not_applicable_justification": { "type": "string", "minLength": 3 },
+        "runtime_states": {
+          "type": "array",
+          "const": ["applicable", "not_applicable", "requires_review", "not_assessed"]
         }
       }
     },
-    "disclaimer": { "type": "string" }
-  },
-  "anyOf": [
-    { "required": ["obligations"] },
-    { "required": ["requirements_status"], "properties": { "requirements_status": { "const": "backlog" } } }
-  ],
-  "$defs": {
+    "normative_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_id",
+        "instrument_id",
+        "instrument",
+        "article",
+        "numeral",
+        "official_source_url",
+        "official_page",
+        "official_excerpt",
+        "normative_requirement",
+        "technical_mapping",
+        "requirement_nature",
+        "applicability_conditions",
+        "verification_status",
+        "evidence_role"
+      ],
+      "properties": {
+        "reference_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "instrument_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "instrument": { "type": "string", "minLength": 1 },
+        "article": { "type": "string", "minLength": 1 },
+        "numeral": {
+          "anyOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ]
+        },
+        "official_source_url": { "type": "string", "format": "uri" },
+        "official_page": {
+          "anyOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "integer" },
+            { "type": "null" }
+          ]
+        },
+        "official_excerpt": {
+          "anyOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ]
+        },
+        "normative_requirement": { "type": "string", "minLength": 1 },
+        "technical_mapping": { "type": "string", "minLength": 1 },
+        "requirement_nature": { "$ref": "#/$defs/requirement_nature" },
+        "applicability_conditions": { "type": "string", "minLength": 1 },
+        "verification_status": { "$ref": "#/$defs/verification_status" },
+        "evidence_role": { "$ref": "#/$defs/evidence_role" },
+        "primary_control_id": { "$ref": "#/$defs/tech_obligation_id" },
+        "source_wording_note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Solo si ya existe una nota de transcripción. No parafrasear el texto oficial aquí."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "evidence_role": { "const": "shared" } },
+            "required": ["evidence_role"]
+          },
+          "then": { "required": ["primary_control_id"] }
+        },
+        {
+          "if": {
+            "properties": { "evidence_role": { "enum": ["primary", "context_only"] } },
+            "required": ["evidence_role"]
+          },
+          "then": { "not": { "required": ["primary_control_id"] } }
+        },
+        {
+          "if": {
+            "properties": { "verification_status": { "const": "verified" } },
+            "required": ["verification_status"]
+          },
+          "then": {
+            "properties": {
+              "official_excerpt": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "normative_validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_count",
+        "primary_reference_count",
+        "shared_reference_count",
+        "context_only_reference_count"
+      ],
+      "properties": {
+        "reference_count": { "type": "integer", "minimum": 0 },
+        "primary_reference_count": { "type": "integer", "minimum": 0 },
+        "shared_reference_count": { "type": "integer", "minimum": 0 },
+        "context_only_reference_count": { "type": "integer", "minimum": 0 }
+      }
+    },
     "obligation": {
       "type": "object",
-      "required": ["id", "topic", "summary", "citation", "evidence_kinds"],
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "topic",
+        "summary",
+        "citation",
+        "evidence_kinds",
+        "runtime_applicability",
+        "normative_evidence",
+        "normative_validation",
+        "technical_coverage_status"
+      ],
       "properties": {
-        "id": { "type": "string" },
+        "id": { "$ref": "#/$defs/tech_obligation_id" },
         "topic": {
           "type": "string",
           "enum": [
@@ -99,25 +538,640 @@
             "other"
           ]
         },
-        "summary": { "type": "string" },
-        "citation": { "type": "string" },
+        "summary": { "type": "string", "minLength": 10 },
+        "citation": { "type": "string", "minLength": 3 },
         "evidence_kinds": {
           "type": "array",
-          "items": { "type": "string", "enum": ["code", "application", "infrastructure", "process"] }
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["code", "application", "infrastructure", "process"]
+          },
+          "contains": {
+            "enum": ["code", "application", "infrastructure"]
+          },
+          "not": { "const": ["process"] }
+        },
+        "runtime_applicability": { "$ref": "#/$defs/runtime_applicability" },
+        "normative_evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/normative_evidence" }
+        },
+        "normative_validation": { "$ref": "#/$defs/normative_validation" },
+        "technical_coverage_status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "partially_verified",
+            "unsupported",
+            "not_found",
+            "pending",
+            "not_assessed"
+          ],
+          "description": "Cobertura del escáner. Distinto de normative_evidence[].verification_status."
+        },
+        "notes": { "type": "string", "minLength": 1 },
+        "regime": {
+          "type": "string",
+          "enum": ["ley_19628", "ley_21719", "both"],
+          "description": "Dual-track Chile. El evaluador filtra por este campo y por applies_from/applies_until. No sustituye runtime_applicability."
+        },
+        "applies_from": {
+          "$ref": "#/$defs/iso_date",
+          "description": "Primera fecha ISO en que la obligación entra al run, salvo preferencia de intake."
+        },
+        "applies_until": {
+          "$ref": "#/$defs/iso_date",
+          "description": "Última fecha ISO en que la obligación permanece en el run, salvo preferencia de intake."
         }
       }
     },
-    "intake_prompt": {
+    "fixture_plan": {
       "type": "object",
-      "required": ["id", "question_en", "question_es", "why_en", "why_es"],
+      "additionalProperties": false,
+      "required": ["status", "positive", "negative", "edge", "defined", "executed", "passed"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["defined_not_executed", "executed", "passed", "failed"]
+        },
+        "positive": { "type": "string", "minLength": 1 },
+        "negative": { "type": "string", "minLength": 1 },
+        "edge": { "type": "string", "minLength": 1 },
+        "defined": { "type": "boolean" },
+        "executed": { "type": "boolean" },
+        "passed": { "type": "boolean" }
+      }
+    },
+    "inspection_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "check_id",
+        "control_id",
+        "objective",
+        "applicability",
+        "inspection_method",
+        "evidence_sources",
+        "expected_result",
+        "failure_conditions",
+        "limitations",
+        "normative_references",
+        "normative_reference_ids",
+        "requirement_nature",
+        "automation_level",
+        "false_positive_risks",
+        "technical_dependencies",
+        "validation_status",
+        "fixture_plan"
+      ],
+      "properties": {
+        "check_id": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}(?:-[A-Z0-9]+)+-[0-9]{3}$",
+          "description": "Prefijo del país (US para US-CA) + dominio + nnn. Ej. CO-RETENTION-001."
+        },
+        "control_id": { "$ref": "#/$defs/tech_obligation_id" },
+        "objective": { "type": "string", "minLength": 10 },
+        "applicability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["classification", "condition", "runtime_states"],
+          "properties": {
+            "classification": {
+              "type": "string",
+              "enum": ["baseline", "conditional"]
+            },
+            "condition": { "type": "string", "minLength": 3 },
+            "runtime_states": {
+              "type": "array",
+              "const": ["applicable", "not_applicable", "requires_review", "not_assessed"]
+            }
+          }
+        },
+        "inspection_method": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "evidence_sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "expected_result": { "type": "string", "minLength": 10 },
+        "failure_conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "normative_references": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "normative_reference_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "requirement_nature": { "$ref": "#/$defs/requirement_nature" },
+        "automation_level": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "partially_automated",
+            "automated_with_controlled_tests",
+            "automated_with_manual_validation"
+          ]
+        },
+        "false_positive_risks": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "technical_dependencies": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "validation_status": {
+          "type": "string",
+          "enum": ["specification_only", "executable"]
+        },
+        "fixture_plan": { "$ref": "#/$defs/fixture_plan" },
+        "notes": { "type": "string", "minLength": 1 },
+        "finding_policy": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Regla anti-falso-gap. Solo cuando haga falta. No convierte una recomendación en infracción."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "validation_status": { "const": "specification_only" } },
+            "required": ["validation_status"]
+          },
+          "then": {
+            "properties": {
+              "fixture_plan": {
+                "properties": {
+                  "status": { "const": "defined_not_executed" },
+                  "executed": { "const": false },
+                  "passed": { "const": false }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "intake_fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "question_en", "question_es", "why_en", "why_es", "allow_unknown"],
       "properties": {
         "id": { "type": "string" },
-        "question_en": { "type": "string" },
-        "question_es": { "type": "string" },
-        "why_en": { "type": "string" },
-        "why_es": { "type": "string" },
-        "allow_unknown": { "type": "boolean", "default": true }
+        "question_en": { "type": "string", "minLength": 8 },
+        "question_es": { "type": "string", "minLength": 8 },
+        "why_en": { "type": "string", "minLength": 8 },
+        "why_es": { "type": "string", "minLength": 8 },
+        "allow_unknown": { "type": "boolean" }
       }
+    },
+    "intake_project_name": {
+      "allOf": [
+        { "$ref": "#/$defs/intake_fields" },
+        {
+          "properties": {
+            "id": { "const": "project_name" },
+            "allow_unknown": { "const": false }
+          }
+        }
+      ]
+    },
+    "intake_core_stack": {
+      "allOf": [
+        { "$ref": "#/$defs/intake_fields" },
+        {
+          "properties": {
+            "id": { "const": "stack" },
+            "allow_unknown": { "const": true }
+          }
+        }
+      ]
+    },
+    "intake_core_infrastructure": {
+      "allOf": [
+        { "$ref": "#/$defs/intake_fields" },
+        {
+          "properties": {
+            "id": { "const": "infrastructure" },
+            "allow_unknown": { "const": true }
+          }
+        }
+      ]
+    },
+    "intake_core_data_stores": {
+      "allOf": [
+        { "$ref": "#/$defs/intake_fields" },
+        {
+          "properties": {
+            "id": { "const": "data_stores" },
+            "allow_unknown": { "const": true }
+          }
+        }
+      ]
+    },
+    "intake_core_data_categories": {
+      "allOf": [
+        { "$ref": "#/$defs/intake_fields" },
+        {
+          "properties": {
+            "id": { "const": "data_categories" },
+            "allow_unknown": { "const": true }
+          }
+        }
+      ]
+    },
+    "intake_core_data_subjects": {
+      "allOf": [
+        { "$ref": "#/$defs/intake_fields" },
+        {
+          "properties": {
+            "id": { "const": "data_subjects" },
+            "allow_unknown": { "const": true }
+          }
+        }
+      ]
+    },
+    "intake_core_integrations_egress": {
+      "allOf": [
+        { "$ref": "#/$defs/intake_fields" },
+        {
+          "properties": {
+            "id": { "const": "integrations_egress" },
+            "allow_unknown": { "const": true }
+          }
+        }
+      ]
+    },
+    "intake_core_rights_tech_channel": {
+      "allOf": [
+        { "$ref": "#/$defs/intake_fields" },
+        {
+          "properties": {
+            "id": { "const": "rights_tech_channel" },
+            "allow_unknown": { "const": true }
+          }
+        }
+      ]
+    },
+    "intake_core_retention_jobs": {
+      "allOf": [
+        { "$ref": "#/$defs/intake_fields" },
+        {
+          "properties": {
+            "id": { "const": "retention_jobs" },
+            "allow_unknown": { "const": true }
+          }
+        }
+      ]
+    },
+    "intake_core_marketing_channels": {
+      "allOf": [
+        { "$ref": "#/$defs/intake_fields" },
+        {
+          "properties": {
+            "id": { "const": "marketing_channels" },
+            "allow_unknown": { "const": true }
+          }
+        }
+      ]
+    },
+    "intake_core_security_observability": {
+      "allOf": [
+        { "$ref": "#/$defs/intake_fields" },
+        {
+          "properties": {
+            "id": { "const": "security_observability" },
+            "allow_unknown": { "const": true }
+          }
+        }
+      ]
+    },
+    "intake_extra": {
+      "allOf": [
+        { "$ref": "#/$defs/intake_fields" },
+        {
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "not": {
+                "enum": [
+                  "project_name",
+                  "stack",
+                  "infrastructure",
+                  "data_stores",
+                  "data_categories",
+                  "data_subjects",
+                  "integrations_egress",
+                  "rights_tech_channel",
+                  "retention_jobs",
+                  "marketing_channels",
+                  "security_observability"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["obligation_id", "control_ids"],
+      "properties": {
+        "obligation_id": { "$ref": "#/$defs/tech_obligation_id" },
+        "control_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?::[a-z0-9]+(?:[.-][a-z0-9]+)*)+$",
+            "description": "Id de marco ya existente, p. ej. iso27701:privacy-management, nist-pf:protect, asvs:v5-data-protection."
+          }
+        }
+      }
+    },
+    "reminder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title_es", "title_en", "summary_es", "summary_en", "citation"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^remind_[a-z0-9_]+$"
+        },
+        "title_es": { "type": "string", "minLength": 3 },
+        "title_en": { "type": "string", "minLength": 3 },
+        "summary_es": { "type": "string", "minLength": 10 },
+        "summary_en": { "type": "string", "minLength": 10 },
+        "citation": { "type": "string", "minLength": 3 }
+      }
+    },
+    "article_tech_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["note"],
+      "properties": {
+        "in_scope": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "in_scope_partial": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "out_of_scope": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "note": { "type": "string", "minLength": 10 }
+      }
+    },
+    "coverage_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "covers",
+        "does_not_cover",
+        "claim_forbidden",
+        "modality_note",
+        "semantic_dimensions",
+        "gapfill_pass"
+      ],
+      "properties": {
+        "scope": { "const": "tech_only" },
+        "covers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "does_not_cover": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "claim_forbidden": {
+          "type": "string",
+          "minLength": 20,
+          "description": "Frase del propio país. No copiar la de otro módulo."
+        },
+        "modality_note": { "type": "string", "minLength": 20 },
+        "semantic_dimensions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "requirement_nature",
+            "applicability_conditions",
+            "verification_status",
+            "technical_coverage_status",
+            "technical_mapping",
+            "evidence_role",
+            "anti_pattern"
+          ],
+          "properties": {
+            "requirement_nature": { "type": "string", "minLength": 20 },
+            "applicability_conditions": { "type": "string", "minLength": 10 },
+            "verification_status": { "type": "string", "minLength": 20 },
+            "technical_coverage_status": { "type": "string", "minLength": 20 },
+            "technical_mapping": { "type": "string", "minLength": 10 },
+            "evidence_role": { "type": "string", "minLength": 10 },
+            "anti_pattern": { "type": "string", "minLength": 20 }
+          }
+        },
+        "obligation_ownership": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              { "type": "string", "minLength": 1 }
+            ]
+          }
+        },
+        "evidence_ownership": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "gapfill_pass": { "type": "string", "minLength": 3 }
+      },
+      "patternProperties": {
+        "^[a-z0-9_]+_tech_scope$": { "$ref": "#/$defs/article_tech_scope" }
+      }
+    },
+    "catalogue_changelog": {
+      "type": "object",
+      "required": [
+        "evaluated_at",
+        "decision",
+        "removed_obligation_ids",
+        "merged_into",
+        "split_from",
+        "added_obligation_ids",
+        "obligation_actions",
+        "priority_next"
+      ],
+      "properties": {
+        "evaluated_at": { "$ref": "#/$defs/iso_date" },
+        "decision": { "type": "string", "minLength": 3 },
+        "removed_obligation_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/tech_obligation_id" }
+        },
+        "merged_into": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/tech_obligation_id" }
+          }
+        },
+        "split_from": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/tech_obligation_id" }
+          }
+        },
+        "added_obligation_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/tech_obligation_id" }
+        },
+        "obligation_actions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["AGREGAR", "MODIFICAR", "DIVIDIR", "CONSERVAR"]
+          }
+        },
+        "priority_next": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "additionalProperties": true
+    },
+    "count_map": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "checked_at",
+        "dates_status",
+        "citation_spot_check",
+        "notes",
+        "stale_risk",
+        "catalogue_maturity",
+        "coverage_note",
+        "counts_from_technical_coverage_status",
+        "obligation_ids",
+        "normative_evidence_nature_counts",
+        "normative_evidence_verification_counts",
+        "runtime_applicability_defined_count",
+        "runtime_applicability_total_obligations",
+        "inspection_checks_count",
+        "inspection_checks_status",
+        "obligations_with_specified_checks",
+        "fixtures_status"
+      ],
+      "properties": {
+        "checked_at": { "$ref": "#/$defs/iso_date" },
+        "dates_status": { "type": "string", "minLength": 1 },
+        "citation_spot_check": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string", "minLength": 1 },
+        "stale_risk": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical"]
+        },
+        "catalogue_maturity": {
+          "type": "string",
+          "enum": ["partial_under_review", "structure_aligned", "tech_catalogue_closed"]
+        },
+        "coverage_note": { "type": "string", "minLength": 1 },
+        "counts_from_technical_coverage_status": { "$ref": "#/$defs/count_map" },
+        "obligation_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/tech_obligation_id" }
+        },
+        "normative_evidence_nature_counts": { "$ref": "#/$defs/count_map" },
+        "normative_evidence_verification_counts": { "$ref": "#/$defs/count_map" },
+        "runtime_applicability_defined_count": { "type": "integer", "minimum": 0 },
+        "runtime_applicability_total_obligations": { "type": "integer", "minimum": 1 },
+        "inspection_checks_count": { "type": "integer", "minimum": 0 },
+        "inspection_checks_status": {
+          "type": "string",
+          "enum": ["not_specified", "specification_only_not_executable", "executable"]
+        },
+        "obligations_with_specified_checks": { "type": "integer", "minimum": 0 },
+        "fixtures_status": {
+          "type": "string",
+          "enum": ["not_specified", "defined_not_executed", "executed", "passed", "failed"]
+        },
+        "technical_coverage_pass": {
+          "type": "object",
+          "required": ["version", "counts", "note"],
+          "properties": {
+            "version": { "type": "string", "minLength": 1 },
+            "counts": { "$ref": "#/$defs/count_map" },
+            "note": { "type": "string", "minLength": 1 },
+            "all_controls_fully_covered": { "type": "boolean" },
+            "pending_or_partial": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/tech_obligation_id" }
+            }
+          },
+          "additionalProperties": true
+        },
+        "normative_evidence_pass": {
+          "type": "object",
+          "required": ["version", "total_evidence_records", "nature_counts", "role_counts"],
+          "properties": {
+            "version": { "type": "string", "minLength": 1 },
+            "total_evidence_records": { "type": "integer", "minimum": 0 },
+            "nature_counts": { "$ref": "#/$defs/count_map" },
+            "role_counts": { "$ref": "#/$defs/count_map" },
+            "changes_applied": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
     }
   }
 }

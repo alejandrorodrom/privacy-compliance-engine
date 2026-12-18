@@ -1,0 +1,133 @@
+{
+  "note": "Pending legislative changes that could change module obligations once published officially. Not law until published; never model as current duties. Checked by scripts/check_legislative_watch.py against official sources (EU OEIL procedure files; Cámara de Diputados list of federal regulations; CPPA rulemaking pages). manual_check entries (Parlamento del Uruguay) are never fetched: the official site refuses automated clients, so a human re-checks them. deadline entries (e.g. Res. URCDP 24/026 adaptation term) are never fetched either: from due_date the check exits 3 until a human sets status=reviewed.",
+  "procedures": [
+    {
+      "id": "eu-digital-omnibus-2025-0360",
+      "procedure": "2025/0360(COD)",
+      "title": "Digital Omnibus Regulation — COM(2025) 837",
+      "watch_url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)",
+      "amends": [
+        "Regulation (EU) 2016/679 (GDPR)",
+        "Directive 2002/58/EC (ePrivacy)"
+      ],
+      "affects_modules": [
+        "eu-gdpr"
+      ],
+      "modelled_as": "eu-gdpr:out_of_scope_reminders/remind_digital_omnibus_not_law",
+      "last_checked": "2026-12-17",
+      "last_known_stage": "Awaiting committee decision",
+      "last_known_key_events": [
+        "19/11/2025 Legislative proposal published",
+        "19/01/2026 Committee referral announced in Parliament, 1st reading"
+      ],
+      "context_2026_12_17": "Council negotiating mandate agreed in Coreper on 21/10/2026 (ST 14756/26). Parliament: joint ITRE-LIBE, draft report PE786.818 (22/06/2026), JURI and IMCO opinions (11/2026); committee vote not held. No trilogues, no Official Journal text.",
+      "action_on_change": "Re-read the procedure file. Only after publication in the Official Journal: open a module pass for eu-gdpr (new instrument with in_force/application dates, affected obligations and reminders). Until then update the reminder wording only."
+    },
+    {
+      "id": "mx-reglamento-lfpdppp-2025",
+      "kind": "official_list_row",
+      "procedure": "Reglamento LFPDPPP (Diputados, Reglamentos de Leyes Federales Vigentes)",
+      "title": "Reglamento de la LFPDPPP armonizado con la ley DOF 20/03/2025 (transitorio Décimo Segundo, plazo vencido 19/06/2025)",
+      "watch_url": "https://www.diputados.gob.mx/LeyesBiblio/regla.htm",
+      "row_pattern": "Ley Federal de Protecci.?n de Datos Personales en Posesi.?n de los Particulares",
+      "baseline_dof": "21/12/2011",
+      "affects_modules": [
+        "mx-lfpdppp"
+      ],
+      "modelled_as": "mx-lfpdppp:normative_instruments (Reglamento 2011 = guidance) + out_of_scope_reminders/remind_reglamento_2011_numbering",
+      "last_checked": "2026-12-17",
+      "last_known_stage": "DOF 21/12/2011",
+      "last_known_key_events": [
+        "21/12/2011 DOF"
+      ],
+      "context_2026_12_17": "Diputados lista como vigente solo el Reglamento DOF 21/12/2011 (fila 73). El 'nuevo reglamento' del 20/11/2026 en esa página es el de la Ley Federal de Armas de Fuego y Explosivos. Sin reglamento armonizado de la LFPDPPP 2025.",
+      "action_on_change": "Leer el DOF del nuevo reglamento. Abrir una pasada de mx-lfpdppp: nuevo normative_instrument (binding, fechas de vigencia), cotejar extractos que hoy remiten al Reglamento 2011 (aviso art. 16/17, medidas compensatorias, ARCO, vulneraciones, nube) y reevaluar reminders. Hasta entonces solo actualizar fecha de verificación."
+    },
+    {
+      "id": "uy-crr-3580-2026-uaip-urcdp",
+      "kind": "manual_check",
+      "procedure": "Parlamento del Uruguay — asunto 176221 (CRR carpeta 3580/2026, repartido 806/0)",
+      "title": "Ley de Protección de Datos Personales — modificaciones a la Ley 18.381: unifica UAIP y URCDP en un órgano desconcentrado bajo Presidencia",
+      "watch_url": "https://parlamento.gub.uy/documentosyleyes/ficha-asunto/176221/tramite",
+      "amends": [
+        "Ley 18.381 (acceso a la información pública)",
+        "Ley 18.331 (protección de datos personales)"
+      ],
+      "affects_modules": [
+        "uy-privacy"
+      ],
+      "modelled_as": "not modelled: institutional change of the supervisory authority; no current duty",
+      "last_checked": "2026-12-17",
+      "last_known_stage": "En comisión (Cámara de Representantes, Lavado de Activos)",
+      "last_known_key_events": [
+        "11-11-2026 Entrada a Cámara de Representantes",
+        "11-11-2026 Pasa a comisión (Constitución; rectificado a Lavado de Activos)",
+        "11-11-2026 Se distribuye repartido 806/0",
+        "12-11-2026 En comisión: se pide opinión escrita al Dr. Gabriel Delpiazzo"
+      ],
+      "context_2026_12_17": "La ficha oficial rechaza clientes automatizados (HTTP 403), por eso es manual_check. Los proponentes afirman que no altera ámbitos, procedimientos ni garantías de la Ley 18.331.",
+      "action_on_change": "Si se sanciona y publica en el Diario Oficial: actualizar en uy-privacy el nombre de la autoridad (reminders remind_urcdp y similares) y los instrumentos afectados. Hasta entonces, solo fecha de verificación."
+    },
+    {
+      "id": "uy-css-729-2026-datos-publicos",
+      "kind": "manual_check",
+      "procedure": "Parlamento del Uruguay — asunto 176298 (CSS carpeta 729/2026, distribuido 1220/0)",
+      "title": "Datos públicos: apertura por defecto e inventario nacional de activos de datos del Estado",
+      "watch_url": "https://parlamento.gub.uy/documentosyleyes/ficha-asunto/176298/tramite",
+      "amends": [
+        "Ley 18.381 (acceso a la información pública)",
+        "Ley 18.331 (protección de datos personales)"
+      ],
+      "affects_modules": [
+        "uy-privacy"
+      ],
+      "modelled_as": "not modelled: public-sector open data; no current duty",
+      "last_checked": "2026-12-17",
+      "last_known_stage": "En comisión (Cámara de Senadores, Industria, Energía, Comercio, Turismo y Servicios)",
+      "last_known_key_events": [
+        "17-11-2026 Entrada a Cámara de Senadores",
+        "18-11-2026 Pasa a comisión; texto inicial y distribuido 1220/0",
+        "02-12-2026 Tratamiento en comisión: se invita a AGESIC (9 de diciembre)"
+      ],
+      "context_2026_12_17": "La ficha oficial rechaza clientes automatizados (HTTP 403), por eso es manual_check. Inventario de datos en seis meses y adecuación de publicación automatizada en doce, según la exposición del proyecto.",
+      "action_on_change": "Si se sanciona y publica: valorar en uy-privacy el reminder remind_public_sector_databases y la interacción con la Res. URCDP 23/026 num. 3. Hasta entonces, solo fecha de verificación."
+    },
+    {
+      "id": "us-cppa-oops-rulemaking-2026",
+      "kind": "dated_headings",
+      "procedure": "CPPA rulemaking — Opt-out Preference Signals (OOPS)",
+      "title": "Proposed amendments to the CCPA Regulations on opt-out preference signals (GPC recognition, pseudonymous profiles, cookie syncing, honoring signals before sale/sharing tracking)",
+      "watch_url": "https://cppa.ca.gov/regulations/oops.html",
+      "amends": [
+        "Cal. Code Regs. tit. 11, § 7000 et seq. (CCPA Regulations, §§ 7025–7026)"
+      ],
+      "affects_modules": [
+        "us-ccpa-cpra"
+      ],
+      "modelled_as": "us-ccpa-cpra:out_of_scope_reminders/remind_oops_rulemaking_not_law",
+      "last_checked": "2026-12-17",
+      "last_known_stage": "December 4, 2026 Public Notice of Rulemaking and Related Documents",
+      "last_known_key_events": [
+        "December 4, 2026 Public Notice of Rulemaking and Related Documents"
+      ],
+      "context_2026_12_17": "Notice of proposed rulemaking published 2026-12-04 (text, ISOR, STD 399). Current §§ 7025–7026 (effective 2026-01-01) already require processing conforming signals and displaying their status; the proposal is not law.",
+      "action_on_change": "Read the CPPA rulemaking page. Only after OAL approval and an effective date: open a us-ccpa-cpra pass (update us-ca-ccpa-regs instrument, tech_gpc_opt_out_signal evidence and the reminder). Until then update the verification date only."
+    },
+    {
+      "id": "uy-res-urcdp-24-2026-adaptation-deadline",
+      "kind": "deadline",
+      "procedure": "Res. URCDP 24/026 nums. 10–11 — plazo de adecuación de seis meses",
+      "title": "Fin del plazo para incorporar la información de IA a las políticas de privacidad (nums. 2–3) y realizar la EIPD de sistemas de IA (num. 7)",
+      "watch_url": "https://www.gub.uy/unidad-reguladora-control-datos-personales/institucional/normativa/resolucion-n-24026-sobre-transparencia-responsabilidad-proactiva",
+      "affects_modules": [
+        "uy-privacy"
+      ],
+      "modelled_as": "context_only rows uy-notice-res24-n10-context and uy-dpia-res24-n11-context; remind_ai_transparency_adaptation",
+      "due_date": "2027-05-18",
+      "due_date_basis": "Seis meses desde la publicación en gub.uy (2026-11-18). Si la publicación en el Diario Oficial tiene otra fecha, recalcular.",
+      "status": "open",
+      "last_checked": "2026-12-17",
+      "action_on_change": "Revisar si la URCDP prorrogó el plazo. Si no: en uy-privacy pasar los nums. 10–11 de context_only a fecha cumplida, actualizar remind_ai_transparency_adaptation y los textos «~2027-05-18» (UY-NOTICE-001, UY-ADM-001, UY-DPIA-001), y marcar esta entrada status=reviewed con reviewed_at."
+    }
+  ]
+}

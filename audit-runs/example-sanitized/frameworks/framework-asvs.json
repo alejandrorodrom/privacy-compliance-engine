@@ -1,0 +1,96 @@
+{
+  "framework_id": "asvs",
+  "display_name": "OWASP ASVS",
+  "report_mode": "point_by_point",
+  "framework_report_mode": "touched",
+  "disclaimer": "This compliance report is an investigation artifact only. It is not a legal opinion, certification (ISO/SOC/STAR/etc.), or proof of compliance or non-compliance.",
+  "tech_scope": true,
+  "total_checks_in_module": 345,
+  "total_checks": 0,
+  "counts": {
+    "pass": 0,
+    "fail": 0,
+    "gap": 0,
+    "suggested": 0,
+    "not_evaluated": 0,
+    "needs_manual": 0,
+    "tooling_incomplete": 0,
+    "other": 0,
+    "omitted_untouched": 345
+  },
+  "checks": [],
+  "out_of_scope_reminders": [
+    {
+      "id": "remind_asvs_not_cert",
+      "title_es": "ASVS no es un certificado emitido por este motor",
+      "title_en": "ASVS is not a certificate issued by this engine",
+      "summary_es": "El informe punto a punto es readiness/verificación técnica — no es certificación OWASP ni sello ASVS.",
+      "summary_en": "The point-by-point report is technical readiness/verification — not an OWASP certification or ASVS seal.",
+      "citation": "OWASP ASVS — Assessment and Certification chapter"
+    },
+    {
+      "id": "remind_level_selection",
+      "title_es": "Selección de nivel L1/L2/L3 y capítulos aplicables",
+      "title_en": "L1/L2/L3 level selection and applicable chapters",
+      "summary_es": "Definir nivel objetivo y excluir capítulos no aplicables (p. ej. WebRTC, frontend) con justificación.",
+      "summary_en": "Define target level and exclude non-applicable chapters (e.g. WebRTC, frontend) with justification.",
+      "citation": "OWASP ASVS 5.0 — What is the ASVS"
+    },
+    {
+      "id": "remind_full_req_coverage",
+      "title_es": "Cobertura completa de ~350 requisitos ASVS",
+      "title_en": "Full coverage of ~350 ASVS requirements",
+      "summary_es": "Este módulo densifica checks ingenieriles representativos; no sustituye el checklist oficial requisito por requisito.",
+      "summary_en": "This module densifies representative engineering checks; it does not replace the official requirement-by-requirement checklist.",
+      "citation": "OWASP ASVS 5.0 official requirements"
+    },
+    {
+      "id": "remind_manual_pentest",
+      "title_es": "Pruebas manuales / pentest",
+      "title_en": "Manual testing / pentest",
+      "summary_es": "Algunos requisitos ASVS requieren prueba manual o pentest; el escaneo de código no basta.",
+      "summary_en": "Some ASVS requirements need manual testing or pentest; code scan alone is insufficient.",
+      "citation": "OWASP ASVS assessment guidance"
+    },
+    {
+      "id": "remind_webrtc_oauth_chapters",
+      "title_es": "Capítulos condicionales (WebRTC / OAuth avanzado)",
+      "title_en": "Conditional chapters (WebRTC / advanced OAuth)",
+      "summary_es": "Si usas WebRTC u OAuth avanzado, ampliar verificación con el capítulo oficial completo.",
+      "summary_en": "If you use WebRTC or advanced OAuth, expand verification with the full official chapter.",
+      "citation": "OWASP ASVS 5.0 V10 / V17"
+    },
+    {
+      "id": "remind_secure_sdlc_process",
+      "title_es": "Proceso SDLC seguro (no solo CI)",
+      "title_en": "Secure SDLC process (not only CI)",
+      "summary_es": "Threat modeling, security champions y review de diseño son proceso — fuera de este informe técnico.",
+      "summary_en": "Threat modeling, security champions and design review are process — outside this technical report.",
+      "citation": "OWASP ASVS / SAMM complementary practices"
+    },
+    {
+      "id": "remind_third_party_components",
+      "title_es": "Componentes de terceros y SBOM",
+      "title_en": "Third-party components and SBOM",
+      "summary_es": "Inventario formal de componentes y respuesta a CVEs — gobernanza además del scan CI.",
+      "summary_en": "Formal component inventory and CVE response — governance beyond CI scanning.",
+      "citation": "OWASP ASVS V15 themes"
+    },
+    {
+      "id": "remind_evidence_pack",
+      "title_es": "Paquete de evidencia para evaluadores",
+      "title_en": "Evidence pack for assessors",
+      "summary_es": "Si vas a evaluación formal, preparar evidencias mapeadas al ID de requisito ASVS oficial.",
+      "summary_en": "For formal assessment, prepare evidence mapped to official ASVS requirement IDs.",
+      "citation": "OWASP ASVS assessment practices"
+    },
+    {
+      "id": "remind_asvs_level_selection",
+      "title_es": "Selección formal de nivel L1/L2/L3",
+      "title_en": "Formal L1/L2/L3 level selection",
+      "summary_es": "Cada requisito tiene nivel L; el engagement decide qué niveles aplicar — no es certificación ASVS.",
+      "summary_en": "Each requirement has a level L; the engagement chooses which levels apply — not an ASVS certification.",
+      "citation": "OWASP ASVS 5.0 levels"
+    }
+  ]
+}

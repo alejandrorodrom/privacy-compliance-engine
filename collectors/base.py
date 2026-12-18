@@ -22,6 +22,7 @@ _OFFLINE: bool = False
 _INVENTORY_PATH: Path | None = None
 _SCAN_ROOT: Path | None = None
 _ALLOW_API_TOKEN_READS: bool = False
+_TRUST_REPO_LOCAL_BIN: bool = False
 # When runner is imported as a script (`from base import …`) and handlers as
 # `collectors.<platform>`, Python loads two module objects. Mirror keeps flags aligned.
 _MIRRORING_CONTEXT: bool = False
@@ -68,11 +69,13 @@ def _apply_mirrored_context(
     inventory_path: Path | None,
     scan_root: Path | None,
     allow_api_token_reads: bool,
+    trust_repo_local_bin: bool = False,
 ) -> None:
     """Apply session flags locally without mirroring (used by sibling sync)."""
-    global _OFFLINE, _INVENTORY_PATH, _SCAN_ROOT, _ALLOW_API_TOKEN_READS
+    global _OFFLINE, _INVENTORY_PATH, _SCAN_ROOT, _ALLOW_API_TOKEN_READS, _TRUST_REPO_LOCAL_BIN
     _OFFLINE = bool(offline)
     _ALLOW_API_TOKEN_READS = bool(allow_api_token_reads)
+    _TRUST_REPO_LOCAL_BIN = bool(trust_repo_local_bin)
     _INVENTORY_PATH = inventory_path
     _SCAN_ROOT = scan_root
 
@@ -89,6 +92,7 @@ def _mirror_context_to_siblings() -> None:
         "inventory_path": _INVENTORY_PATH,
         "scan_root": _SCAN_ROOT,
         "allow_api_token_reads": _ALLOW_API_TOKEN_READS,
+        "trust_repo_local_bin": _TRUST_REPO_LOCAL_BIN,
     }
     this = sys.modules.get(__name__)
     _MIRRORING_CONTEXT = True
@@ -110,6 +114,7 @@ def set_collector_context(
     inventory_path: Path | str | None = None,
     scan_root: Path | str | None = None,
     allow_api_token_reads: bool = False,
+    trust_repo_local_bin: bool = False,
 ) -> None:
     """Configure collector session without reading the process environment."""
     inv: Path | None
@@ -127,6 +132,7 @@ def set_collector_context(
         inventory_path=inv,
         scan_root=root,
         allow_api_token_reads=bool(allow_api_token_reads),
+        trust_repo_local_bin=bool(trust_repo_local_bin),
     )
     _mirror_context_to_siblings()
 
@@ -137,6 +143,7 @@ def reset_collector_context() -> None:
         inventory_path=None,
         scan_root=None,
         allow_api_token_reads=False,
+        trust_repo_local_bin=False,
     )
     _mirror_context_to_siblings()
 
@@ -154,11 +161,15 @@ def api_token_reads_allowed() -> bool:
     return _ALLOW_API_TOKEN_READS
 
 
+def trust_repo_local_bin() -> bool:
+    """True only when the user opted into executing audited-repo ``node_modules/.bin``."""
+    return _TRUST_REPO_LOCAL_BIN
+
+
 def resolve_local_bin(name: str) -> str | None:
-    """Prefer ``scan_root``/ancestors ``node_modules/.bin/<name>``, then PATH."""
-    root = _SCAN_ROOT
-    if root is not None:
-        cur = root.resolve()
+    """Resolve CLI from PATH; optionally prefer audited-repo ``node_modules/.bin`` when trusted."""
+    if _TRUST_REPO_LOCAL_BIN and _SCAN_ROOT is not None:
+        cur = _SCAN_ROOT.resolve()
         for _ in range(10):
             candidate = cur / "node_modules" / ".bin" / name
             if candidate.is_file():
@@ -170,16 +181,17 @@ def resolve_local_bin(name: str) -> str | None:
 
 
 def _resolve_cli_parts(parts: list[str], *, allow_npx: bool) -> tuple[list[str], str | None]:
-    """Rewrite argv to local bin when possible. Returns (parts, binary_missing_note)."""
+    """Rewrite argv to trusted local bin when possible. Returns (parts, binary_missing_note)."""
     if not parts:
         return parts, "empty_command"
     binary = parts[0]
-    if binary == "npx" and len(parts) >= 2 and parts[1] in _LOCAL_BIN_NAMES:
-        local = resolve_local_bin(parts[1])
-        if local:
-            return [local, *parts[2:]], None
+    if binary == "npx":
         if not allow_npx:
-            return parts, f"binary_missing:{parts[1]}"
+            return parts, "npx_disabled"
+        if len(parts) >= 2 and parts[1] in _LOCAL_BIN_NAMES:
+            local = resolve_local_bin(parts[1])
+            if local:
+                return [local, *parts[2:]], None
         return parts, None
     if binary in _LOCAL_BIN_NAMES:
         local = resolve_local_bin(binary)
@@ -218,7 +230,8 @@ def probe_command(command: str) -> tuple[bool, str]:
     parts = shlex.split(command)
     if parts and parts[0] in {"ssh"}:
         return False, "ssh_probe_skipped_in_default_collector"
-    parts, missing = _resolve_cli_parts(parts, allow_npx=True)
+    # Probes never download via npx and never execute audited-repo bins unless opted in.
+    parts, missing = _resolve_cli_parts(parts, allow_npx=False)
     if missing:
         return False, missing
     binary = Path(parts[0]).name
@@ -248,7 +261,7 @@ def run_cmd(
     args: list[str] | str,
     *,
     timeout: int = 20,
-    allow_npx: bool = True,
+    allow_npx: bool = False,
 ) -> CmdResult:
     """Run a read-only CLI command; stdout/stderr are redacted."""
     if collector_offline():
@@ -339,7 +352,12 @@ def parse_json(text: str) -> Any | None:
 
 
 def load_platform(root: Path, platform_id: str) -> dict:
-    path = root / "registry" / "platforms" / f"{platform_id}.json"
+    try:
+        from collectors.platform_ids import platform_json_path
+    except ImportError:  # Script-style import of flat ``base``.
+        from platform_ids import platform_json_path
+
+    path = platform_json_path(Path(root), platform_id)
     return json.loads(path.read_text(encoding="utf-8"))
 
 

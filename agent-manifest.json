@@ -2,10 +2,22 @@
   "name": "global-privacy-compliance-auditor",
   "version": "1.0.0",
   "displayName": "Global Privacy Compliance Auditor",
-  "description": "Centralized, tool-bounded privacy audit agent scaffold. Investigation only — not legal advice or certification.",
-  "status": "draft",
-  "orchestration": "agents/orchestration/workflow.json",
-  "roles": "agents/roles/",
+  "description": "Portable skill + deterministic Python engine for privacy investigations. Investigation only — not legal advice or certification. agents/ is orchestration spec only (no autonomous runtime).",
+  "status": "stable",
+  "runtime": {
+    "skill": "skills/global-privacy-compliance-auditor",
+    "engine": "scripts/ + collectors/ + registry/",
+    "mcp": {
+      "transport": "stdio",
+      "entry": "mcp-server/dist/index.js"
+    }
+  },
+  "orchestration_spec": {
+    "status": "draft",
+    "note": "agents/ is specification only — not a shipped autonomous multi-agent runtime",
+    "workflow": "agents/orchestration/workflow.json",
+    "roles": "agents/roles/"
+  },
   "skill": "skills/global-privacy-compliance-auditor",
   "mcp": {
     "transport": "stdio",

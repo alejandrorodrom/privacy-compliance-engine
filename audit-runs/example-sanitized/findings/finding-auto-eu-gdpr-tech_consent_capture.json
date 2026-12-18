@@ -1,0 +1,49 @@
+{
+  "id": "finding-auto-eu-gdpr-tech_consent_capture",
+  "status": "gap",
+  "priority": "P1",
+  "title": "Cuando aplique consentimiento: libre, específico, informado e inequívoco; acción afirmativa clara; granularidad por finalidades; carga de la prueba del responsable; persistir prueba.",
+  "summary": "Obligation `tech_consent_capture` — deterministic control_missing (product gap).",
+  "functional": {
+    "implication": "Strong negative pattern for `tech_consent_capture` (GDPR Arts. 4(11), 7): Cuando aplique consentimiento: libre, específico, informado e inequívoco; acción afirmativa clara; granularidad por finalidades; carga de la prueba del responsable; persistir prueba. No adequate technical control evidence was found under deterministic rules.",
+    "why_it_matters": "Missing technical controls for this obligation can leave data subjects without operable protection (retention, rights, or consent) in the product stack.",
+    "risk": "Elevated residual risk until a control is implemented or evidenced.",
+    "decision": "Treat as product gap; implement or evidence the control, then re-run evaluation."
+  },
+  "technical": {
+    "obligation_ids": [
+      "tech_consent_capture"
+    ],
+    "tech_check_ids": [],
+    "control_ids": [
+      "iso27701:pii-controllers",
+      "asvs:v5-data-protection"
+    ],
+    "evidence_refs": [
+      "app.py"
+    ],
+    "citation": "GDPR Arts. 4(11), 7",
+    "remediation": "Implement or evidence the control in code/platforms; update status after review.",
+    "rule_notes": [
+      "rule:tracking_without_consent_signals"
+    ]
+  },
+  "risk": "Elevated residual risk until a control is implemented or evidenced.",
+  "jurisdiction_ids": [
+    "eu-gdpr"
+  ],
+  "obligation_ids": [
+    "tech_consent_capture"
+  ],
+  "tech_check_ids": [],
+  "control_ids": [
+    "iso27701:pii-controllers",
+    "asvs:v5-data-protection"
+  ],
+  "evidence_refs": [
+    "app.py"
+  ],
+  "evidence_status": "rule_consent",
+  "source": "evaluate_obligations",
+  "draft_kind": "control_missing"
+}

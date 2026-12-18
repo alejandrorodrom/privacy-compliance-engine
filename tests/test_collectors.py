@@ -56,6 +56,19 @@ class CollectorTests(unittest.TestCase):
             for check in profile["checks"]:
                 self.assertIn(check["id"], handlers, f"missing handler {check['id']}")
 
+    def test_vps_offline_without_inventory_is_not_product_gap(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            summary = collect_platform("vps", Path(tmp) / "vps", offline=True, scan_root=ROOT)
+            statuses = summary["statuses"]
+            self.assertTrue(statuses)
+            for cid, st in statuses.items():
+                self.assertNotIn(
+                    st,
+                    {"gap", "fail"},
+                    msg=f"{cid} should not be product gap without inventory (got {st})",
+                )
+                self.assertIn(st, {"not_collected", "tooling_incomplete", "skipped_by_user"})
+
     def test_vps_inventory_flag_not_env(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             inv = Path(tmp) / "inv.json"
@@ -415,7 +428,7 @@ class CollectorTests(unittest.TestCase):
         finally:
             reset_collector_context()
 
-    def test_resolve_local_bin_prefers_node_modules(self) -> None:
+    def test_resolve_local_bin_ignores_node_modules_by_default(self) -> None:
         from collectors.base import reset_collector_context, resolve_local_bin, set_collector_context
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -428,10 +441,50 @@ class CollectorTests(unittest.TestCase):
             set_collector_context(scan_root=root)
             try:
                 resolved = resolve_local_bin("wrangler")
+                if resolved is not None:
+                    self.assertNotEqual(Path(resolved).resolve(), fake.resolve())
+            finally:
+                reset_collector_context()
+
+    def test_resolve_local_bin_opt_in_trust_repo(self) -> None:
+        from collectors.base import reset_collector_context, resolve_local_bin, set_collector_context
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bin_dir = root / "node_modules" / ".bin"
+            bin_dir.mkdir(parents=True)
+            fake = bin_dir / "wrangler"
+            fake.write_text("#!/bin/sh\necho ok\n", encoding="utf-8")
+            fake.chmod(0o755)
+            set_collector_context(scan_root=root, trust_repo_local_bin=True)
+            try:
+                resolved = resolve_local_bin("wrangler")
                 self.assertIsNotNone(resolved)
                 self.assertEqual(Path(resolved).resolve(), fake.resolve())
             finally:
                 reset_collector_context()
+
+    def test_guess_names_never_includes_rhs_secret_values(self) -> None:
+        from collectors.env_usage import _guess_names_from_line
+
+        line = 'PASSWORD = "my_super_secret_value"\n'
+        guesses = _guess_names_from_line(line)
+        blob = " ".join(guesses).lower()
+        self.assertNotIn("my_super_secret_value", blob)
+        self.assertNotIn("super_secret", blob)
+
+    def test_platform_id_rejects_traversal(self) -> None:
+        from collectors.platform_ids import InvalidPlatformIdError, validate_platform_id
+        from collectors.runner import ROOT, collect_platform
+
+        with self.assertRaises(InvalidPlatformIdError):
+            validate_platform_id("../cloudflare", ROOT)
+        with self.assertRaises(InvalidPlatformIdError):
+            validate_platform_id("../../etc/passwd", ROOT)
+        with tempfile.TemporaryDirectory() as tmp:
+            summary = collect_platform("../cloudflare", Path(tmp) / "out", offline=True)
+            self.assertIn("error", summary)
+            self.assertEqual(summary["checks"], [])
 
 
 if __name__ == "__main__":

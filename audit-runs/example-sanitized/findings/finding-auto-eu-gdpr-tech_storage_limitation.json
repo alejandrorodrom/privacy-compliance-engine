@@ -2,10 +2,10 @@
   "id": "finding-auto-eu-gdpr-tech_storage_limitation",
   "status": "needs_manual",
   "priority": "P2",
-  "title": "Limitación del plazo de conservación; jobs de TTL/purga en stores, logs y backups digitales alineados a finalidad.",
+  "title": "Storage limitation; TTL/purge jobs on stores, logs, and digital backups aligned to the purpose.",
   "summary": "Inventory signals (storage) map to obligation `tech_storage_limitation` — needs_manual review (not a product gap yet).",
   "functional": {
-    "implication": "Inventory signals (storage) relate to `tech_storage_limitation` (GDPR Art. 5(1)(e)): Limitación del plazo de conservación; jobs de TTL/purga en stores, logs y backups digitales alineados a finalidad. Confirm whether personal data is processed and this control is in place.",
+    "implication": "Inventory signals (storage) relate to `tech_storage_limitation` (GDPR Art. 5(1)(e)): Storage limitation; TTL/purge jobs on stores, logs, and digital backups aligned to the purpose. Confirm whether personal data is processed and this control is in place.",
     "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
     "risk": "Residual uncertainty until evidence of the control is confirmed.",
     "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."

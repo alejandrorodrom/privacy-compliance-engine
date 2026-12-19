@@ -2,10 +2,10 @@
   "id": "finding-auto-eu-gdpr-tech_transparency_indirect_source",
   "status": "needs_manual",
   "priority": "P1",
-  "title": "Cuando los datos no se obtienen del interesado (art. 14): informar categorías, fuente (incluida pública), destinatarios, transferencias y derechos, en los plazos del art. 14(3). Excepciones (imposible",
+  "title": "When personal data are not obtained from the data subject (Art. 14): inform them of the categories, the source (including a public source), recipients, transfers, and rights, within the Art. 14(3) tim",
   "summary": "Inventory signals (pii_field) map to obligation `tech_transparency_indirect_source` — needs_manual review (not a product gap yet).",
   "functional": {
-    "implication": "Inventory signals (pii_field) relate to `tech_transparency_indirect_source` (GDPR Art. 14): Cuando los datos no se obtienen del interesado (art. 14): informar categorías, fuente (incluida pública), destinatarios, transferencias y derechos, en los plazos del art. 14(3). Excepciones (imposible / esfuerzo desproporcionado / secreto profesional) = revisión humana, no gap automático. Confirm whether personal data is processed and this control is in place.",
+    "implication": "Inventory signals (pii_field) relate to `tech_transparency_indirect_source` (GDPR Art. 14): When personal data are not obtained from the data subject (Art. 14): inform them of the categories, the source (including a public source), recipients, transfers, and rights, within the Art. 14(3) time limits. Exceptions (impossible, disproportionate effort, or professional secrecy) require human review and are not an automatic gap. Confirm whether personal data is processed and this control is in place.",
     "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
     "risk": "Residual uncertainty until evidence of the control is confirmed.",
     "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."

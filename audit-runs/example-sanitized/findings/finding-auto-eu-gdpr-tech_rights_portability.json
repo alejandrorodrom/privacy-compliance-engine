@@ -2,10 +2,10 @@
   "id": "finding-auto-eu-gdpr-tech_rights_portability",
   "status": "needs_manual",
   "priority": "P1",
-  "title": "Portabilidad en formato estructurado, de uso común y lectura mecánica; transmisión directa a otro responsable cuando sea técnicamente posible.",
+  "title": "Portability in a structured, commonly used, machine-readable format; direct transmission to another controller where technically feasible.",
   "summary": "Obligation `tech_rights_portability` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
   "functional": {
-    "implication": "Tech-scope obligation `tech_rights_portability` (GDPR Art. 20) has no matching inventory signal yet: Portabilidad en formato estructurado, de uso común y lectura mecánica; transmisión directa a otro responsable cuando sea técnicamente posible. Confirm whether the control exists in code/platforms.",
+    "implication": "Tech-scope obligation `tech_rights_portability` (GDPR Art. 20) has no matching inventory signal yet: Portability in a structured, commonly used, machine-readable format; direct transmission to another controller where technically feasible. Confirm whether the control exists in code/platforms.",
     "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
     "risk": "Unknown until control presence is confirmed or ruled out.",
     "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."

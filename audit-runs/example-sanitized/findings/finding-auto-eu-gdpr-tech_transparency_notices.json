@@ -2,10 +2,10 @@
   "id": "finding-auto-eu-gdpr-tech_transparency_notices",
   "status": "needs_manual",
   "priority": "P1",
-  "title": "Información clara y accesible cuando los datos se recogen del interesado (arts. 12–13): identidad del responsable, finalidades, bases, destinatarios, transferencias, plazos, derechos, contacto DPO si ",
+  "title": "Clear information when personal data are collected from the data subject (Arts. 12–13): controller identity, purposes, bases, recipients, transfers, time limits, rights, and DPO contact where it appli",
   "summary": "Inventory signals (pii_field) map to obligation `tech_transparency_notices` — needs_manual review (not a product gap yet).",
   "functional": {
-    "implication": "Inventory signals (pii_field) relate to `tech_transparency_notices` (GDPR Arts. 12–13): Información clara y accesible cuando los datos se recogen del interesado (arts. 12–13): identidad del responsable, finalidades, bases, destinatarios, transferencias, plazos, derechos, contacto DPO si aplica. El art. 14 (fuente de datos no obtenidos del interesado) vive en tech_transparency_indirect_source. Confirm whether personal data is processed and this control is in place.",
+    "implication": "Inventory signals (pii_field) relate to `tech_transparency_notices` (GDPR Arts. 12–13): Clear information when personal data are collected from the data subject (Arts. 12–13): controller identity, purposes, bases, recipients, transfers, time limits, rights, and DPO contact where it applies. Art. 14 (personal data not obtained from the data subject) lives in tech_transparency_indirect_source. Confirm whether personal data is processed and this control is in place.",
     "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
     "risk": "Residual uncertainty until evidence of the control is confirmed.",
     "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."

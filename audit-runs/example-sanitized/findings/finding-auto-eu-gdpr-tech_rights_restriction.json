@@ -2,10 +2,10 @@
   "id": "finding-auto-eu-gdpr-tech_rights_restriction",
   "status": "needs_manual",
   "priority": "P1",
-  "title": "Restricción del tratamiento (art. 18): marcar/bloquear procesamiento mientras se resuelve contestación o reclamación.",
+  "title": "Restriction of processing (Art. 18): mark or block processing while a challenge or claim is resolved.",
   "summary": "Obligation `tech_rights_restriction` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
   "functional": {
-    "implication": "Tech-scope obligation `tech_rights_restriction` (GDPR Art. 18) has no matching inventory signal yet: Restricción del tratamiento (art. 18): marcar/bloquear procesamiento mientras se resuelve contestación o reclamación. Confirm whether the control exists in code/platforms.",
+    "implication": "Tech-scope obligation `tech_rights_restriction` (GDPR Art. 18) has no matching inventory signal yet: Restriction of processing (Art. 18): mark or block processing while a challenge or claim is resolved. Confirm whether the control exists in code/platforms.",
     "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
     "risk": "Unknown until control presence is confirmed or ruled out.",
     "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."

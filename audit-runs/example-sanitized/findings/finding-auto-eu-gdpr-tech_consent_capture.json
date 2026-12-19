@@ -2,10 +2,10 @@
   "id": "finding-auto-eu-gdpr-tech_consent_capture",
   "status": "gap",
   "priority": "P1",
-  "title": "Cuando aplique consentimiento: libre, específico, informado e inequívoco; acción afirmativa clara; granularidad por finalidades; carga de la prueba; persistir prueba (arts. 4(11), 7). El acceso/almace",
+  "title": "Where consent applies: freely given, specific, informed, and unambiguous; a clear affirmative action; granularity by purpose; burden of proof; persist proof (Arts. 4(11), 7). Terminal access or storag",
   "summary": "Obligation `tech_consent_capture` — deterministic control_missing (product gap).",
   "functional": {
-    "implication": "Strong negative pattern for `tech_consent_capture` (GDPR Arts. 4(11), 7): Cuando aplique consentimiento: libre, específico, informado e inequívoco; acción afirmativa clara; granularidad por finalidades; carga de la prueba; persistir prueba (arts. 4(11), 7). El acceso/almacenamiento en el terminal (cookies) vive en tech_device_access_consent (ePrivacy). No adequate technical control evidence was found under deterministic rules.",
+    "implication": "Strong negative pattern for `tech_consent_capture` (GDPR Arts. 4(11), 7): Where consent applies: freely given, specific, informed, and unambiguous; a clear affirmative action; granularity by purpose; burden of proof; persist proof (Arts. 4(11), 7). Terminal access or storage (cookies) lives in tech_device_access_consent (ePrivacy). No adequate technical control evidence was found under deterministic rules.",
     "why_it_matters": "Missing technical controls for this obligation can leave data subjects without operable protection (retention, rights, or consent) in the product stack.",
     "risk": "Elevated residual risk until a control is implemented or evidenced.",
     "decision": "Treat as product gap; implement or evidence the control, then re-run evaluation."

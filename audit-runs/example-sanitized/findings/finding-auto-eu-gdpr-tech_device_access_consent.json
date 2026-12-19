@@ -2,10 +2,10 @@
   "id": "finding-auto-eu-gdpr-tech_device_access_consent",
   "status": "gap",
   "priority": "P1",
-  "title": "Si el producto almacena o accede a información en el equipo terminal del usuario (cookies, SDK, storage local): consentimiento previo con información clara, salvo transmisión de una comunicación o lo ",
+  "title": "If the product stores or accesses information on the user's terminal equipment (cookies, SDKs, local storage): prior consent with clear information, except for transmission of a communication or what ",
   "summary": "Obligation `tech_device_access_consent` — deterministic control_missing (product gap).",
   "functional": {
-    "implication": "Strong negative pattern for `tech_device_access_consent` (Directive 2002/58/EC Art. 5(3); GDPR Art. 7 (contexto)): Si el producto almacena o accede a información en el equipo terminal del usuario (cookies, SDK, storage local): consentimiento previo con información clara, salvo transmisión de una comunicación o lo estrictamente necesario para un servicio de la sociedad de la información solicitado (Dir. 2002/58 art. 5(3), vía ley nacional). El consentimiento GDPR no sustituye esta regla de dispositivo. No adequate technical control evidence was found under deterministic rules.",
+    "implication": "Strong negative pattern for `tech_device_access_consent` (Directive 2002/58/EC Art. 5(3); GDPR Art. 7 (context)): If the product stores or accesses information on the user's terminal equipment (cookies, SDKs, local storage): prior consent with clear information, except for transmission of a communication or what is strictly necessary for an information society service the user requested (Directive 2002/58 Art. 5(3), via national law). GDPR consent does not replace this device rule. No adequate technical control evidence was found under deterministic rules.",
     "why_it_matters": "Missing technical controls for this obligation can leave data subjects without operable protection (retention, rights, or consent) in the product stack.",
     "risk": "Elevated residual risk until a control is implemented or evidenced.",
     "decision": "Treat as product gap; implement or evidence the control, then re-run evaluation."
@@ -22,7 +22,7 @@
     "evidence_refs": [
       "app.py"
     ],
-    "citation": "Directive 2002/58/EC Art. 5(3); GDPR Art. 7 (contexto)",
+    "citation": "Directive 2002/58/EC Art. 5(3); GDPR Art. 7 (context)",
     "remediation": "Implement or evidence the control in code/platforms; update status after review.",
     "rule_notes": [
       "rule:tracking_without_consent_signals"

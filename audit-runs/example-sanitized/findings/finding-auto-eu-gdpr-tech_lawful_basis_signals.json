@@ -2,10 +2,10 @@
   "id": "finding-auto-eu-gdpr-tech_lawful_basis_signals",
   "status": "needs_manual",
   "priority": "P2",
-  "title": "Modelar en producto la base jurídica del tratamiento (art. 6: consentimiento, contrato, obligación legal, interés vital, interés público, interés legítimo) y no capturar sin base aplicable.",
+  "title": "Model the lawful basis for processing in the product (Art. 6(1): consent, contract, legal obligation, protecting life, a public task, or a legitimate aim of the controller) and do not collect data wit",
   "summary": "Inventory signals (tracking) map to obligation `tech_lawful_basis_signals` — needs_manual review (not a product gap yet).",
   "functional": {
-    "implication": "Inventory signals (tracking) relate to `tech_lawful_basis_signals` (GDPR Art. 6): Modelar en producto la base jurídica del tratamiento (art. 6: consentimiento, contrato, obligación legal, interés vital, interés público, interés legítimo) y no capturar sin base aplicable. Confirm whether personal data is processed and this control is in place.",
+    "implication": "Inventory signals (tracking) relate to `tech_lawful_basis_signals` (GDPR Art. 6): Model the lawful basis for processing in the product (Art. 6(1): consent, contract, legal obligation, protecting life, a public task, or a legitimate aim of the controller) and do not collect data without an applicable basis. Confirm whether personal data is processed and this control is in place.",
     "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
     "risk": "Residual uncertainty until evidence of the control is confirmed.",
     "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."

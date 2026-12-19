@@ -2,10 +2,10 @@
   "id": "finding-auto-eu-gdpr-tech_rights_channel",
   "status": "needs_manual",
   "priority": "P1",
-  "title": "Medios electrónicos para ejercer derechos; facilitar el ejercicio (art. 12); autenticación razonable de identidad.",
+  "title": "Electronic means to exercise rights; facilitate that exercise (Art. 12); reasonable verification of identity.",
   "summary": "Obligation `tech_rights_channel` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
   "functional": {
-    "implication": "Tech-scope obligation `tech_rights_channel` (GDPR Art. 12) has no matching inventory signal yet: Medios electrónicos para ejercer derechos; facilitar el ejercicio (art. 12); autenticación razonable de identidad. Confirm whether the control exists in code/platforms.",
+    "implication": "Tech-scope obligation `tech_rights_channel` (GDPR Art. 12) has no matching inventory signal yet: Electronic means to exercise rights; facilitate that exercise (Art. 12); reasonable verification of identity. Confirm whether the control exists in code/platforms.",
     "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
     "risk": "Unknown until control presence is confirmed or ruled out.",
     "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."

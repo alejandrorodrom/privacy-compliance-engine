@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `eu-gdpr` obligation summaries (the single `summary` field the English report uses as the finding title) are now in English. Out-of-scope reminders stay bilingual (`title_en` / `title_es`). The sanitized example run and `assets/screenshots/compliance-report.png` were regenerated.
+
 ## [1.1.0] — 2026-12-18
 
 Minor release: executable inspection checks for ten jurisdictions, a formal catalogue standard, legislative watch, a security-hardened collector/MCP layer, and a committed sanitized example run. No breaking changes to the skill, MCP tool names or report layout.

@@ -2,10 +2,10 @@
   "id": "finding-auto-eu-gdpr-tech_rights_erasure",
   "status": "needs_manual",
   "priority": "P1",
-  "title": "Supresión («derecho al olvido») cuando procedan las causales del art. 17; borrado en stores/backups/downstream según diseño.",
+  "title": "Supresión («derecho al olvido») cuando procedan las causales del art. 17; borrado en stores/backups/downstream según diseño. Propagación a destinatarios vía tech_recipient_notice.",
   "summary": "Obligation `tech_rights_erasure` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
   "functional": {
-    "implication": "Tech-scope obligation `tech_rights_erasure` (GDPR Art. 17) has no matching inventory signal yet: Supresión («derecho al olvido») cuando procedan las causales del art. 17; borrado en stores/backups/downstream según diseño. Confirm whether the control exists in code/platforms.",
+    "implication": "Tech-scope obligation `tech_rights_erasure` (GDPR Art. 17) has no matching inventory signal yet: Supresión («derecho al olvido») cuando procedan las causales del art. 17; borrado en stores/backups/downstream según diseño. Propagación a destinatarios vía tech_recipient_notice. Confirm whether the control exists in code/platforms.",
     "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
     "risk": "Unknown until control presence is confirmed or ruled out.",
     "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
@@ -16,7 +16,7 @@
     ],
     "tech_check_ids": [],
     "control_ids": [
-      "iso27701:pii-controllers",
+      "iso27701:controller",
       "asvs:v5-data-protection",
       "nist-pf:protect"
     ],
@@ -34,7 +34,7 @@
   ],
   "tech_check_ids": [],
   "control_ids": [
-    "iso27701:pii-controllers",
+    "iso27701:controller",
     "asvs:v5-data-protection",
     "nist-pf:protect"
   ],

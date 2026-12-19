@@ -16,7 +16,7 @@
     ],
     "tech_check_ids": [],
     "control_ids": [
-      "iso27701:privacy-management",
+      "iso27701:controller",
       "asvs:v5-data-protection"
     ],
     "evidence_refs": [],
@@ -33,7 +33,7 @@
   ],
   "tech_check_ids": [],
   "control_ids": [
-    "iso27701:privacy-management",
+    "iso27701:controller",
     "asvs:v5-data-protection"
   ],
   "evidence_refs": [],

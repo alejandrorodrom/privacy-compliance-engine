@@ -16,7 +16,7 @@
     ],
     "tech_check_ids": [],
     "control_ids": [
-      "iso27701:privacy-management",
+      "iso27701:controller",
       "iso27001:access-control",
       "nist-pf:protect"
     ],
@@ -36,7 +36,7 @@
   ],
   "tech_check_ids": [],
   "control_ids": [
-    "iso27701:privacy-management",
+    "iso27701:controller",
     "iso27001:access-control",
     "nist-pf:protect"
   ],

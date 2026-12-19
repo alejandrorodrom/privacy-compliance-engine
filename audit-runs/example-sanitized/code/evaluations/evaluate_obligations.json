@@ -6,17 +6,25 @@
     "storage",
     "tracking"
   ],
-  "drafts_proposed": 34,
-  "drafts_added": 34,
-  "findings_total": 34,
+  "drafts_proposed": 41,
+  "drafts_added": 41,
+  "findings_total": 41,
   "status_counts": {
-    "needs_manual": 32,
-    "gap": 2
+    "needs_manual": 38,
+    "gap": 3
   },
   "draft_kind_counts": {
-    "signal_lead": 22,
-    "control_missing": 2,
-    "module_coverage": 10
+    "signal_lead": 29,
+    "control_missing": 3,
+    "module_coverage": 9
   },
-  "platform_checks_seen": 0
+  "platform_checks_seen": 0,
+  "as_of": "2026-12-19",
+  "regime_preference": null,
+  "inspection_runtime": {
+    "code_root": null,
+    "modules_ran": [],
+    "file_count": 0,
+    "modules": {}
+  }
 }

@@ -3,9 +3,9 @@
   "status": "needs_manual",
   "priority": "P1",
   "title": "Detectar categorías especiales (art. 9) y datos relativos a condenas/infracciones (art. 10); restringir a excepciones aplicables; acceso/cifrado reforzados.",
-  "summary": "Inventory signals (pii_field, auth) map to obligation `tech_special_categories` — needs_manual review (not a product gap yet).",
+  "summary": "Inventory signals (auth, pii_field) map to obligation `tech_special_categories` — needs_manual review (not a product gap yet).",
   "functional": {
-    "implication": "Inventory signals (pii_field, auth) relate to `tech_special_categories` (GDPR Arts. 9–10): Detectar categorías especiales (art. 9) y datos relativos a condenas/infracciones (art. 10); restringir a excepciones aplicables; acceso/cifrado reforzados. Confirm whether personal data is processed and this control is in place.",
+    "implication": "Inventory signals (auth, pii_field) relate to `tech_special_categories` (GDPR Arts. 9–10): Detectar categorías especiales (art. 9) y datos relativos a condenas/infracciones (art. 10); restringir a excepciones aplicables; acceso/cifrado reforzados. Confirm whether personal data is processed and this control is in place.",
     "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
     "risk": "Residual uncertainty until evidence of the control is confirmed.",
     "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -18,7 +18,7 @@
     "control_ids": [
       "iso27001:access-control",
       "asvs:v5-data-protection",
-      "iso27701:privacy-management"
+      "iso27701:controller"
     ],
     "evidence_refs": [
       "app.py"
@@ -38,7 +38,7 @@
   "control_ids": [
     "iso27001:access-control",
     "asvs:v5-data-protection",
-    "iso27701:privacy-management"
+    "iso27701:controller"
   ],
   "evidence_refs": [
     "app.py"

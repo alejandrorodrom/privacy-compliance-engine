@@ -1,5 +1,5 @@
 {
-  "root": "/Users/alejandrorodriguezromero/Documents/Proyectos/privacy-compliance-engine/tests/fixtures/sample_repo",
+  "root": "tests/fixtures/sample_repo",
   "files_scanned": 1,
   "skipped_derived": 0,
   "signal_count": 7,

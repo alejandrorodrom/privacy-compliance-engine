@@ -1,0 +1,47 @@
+{
+  "id": "finding-auto-eu-gdpr-tech_identification_limits",
+  "status": "needs_manual",
+  "priority": "P1",
+  "title": "Si las finalidades no exigen identificar al interesado, no obligar a mantener, obtener o tratar información adicional solo para cumplir el GDPR (art. 11). Auth extra solo ante dudas razonables (art. 1",
+  "summary": "Inventory signals (auth) map to obligation `tech_identification_limits` — needs_manual review (not a product gap yet).",
+  "functional": {
+    "implication": "Inventory signals (auth) relate to `tech_identification_limits` (GDPR Arts. 11, 12(6)): Si las finalidades no exigen identificar al interesado, no obligar a mantener, obtener o tratar información adicional solo para cumplir el GDPR (art. 11). Auth extra solo ante dudas razonables (art. 12(6)). Confirm whether personal data is processed and this control is in place.",
+    "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+    "risk": "Residual uncertainty until evidence of the control is confirmed.",
+    "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+  },
+  "technical": {
+    "obligation_ids": [
+      "tech_identification_limits"
+    ],
+    "tech_check_ids": [],
+    "control_ids": [
+      "iso27701:controller",
+      "asvs:v5-auth"
+    ],
+    "evidence_refs": [
+      "app.py"
+    ],
+    "citation": "GDPR Arts. 11, 12(6)",
+    "remediation": "Confirm control evidence in code/platforms; update status after review.",
+    "rule_notes": []
+  },
+  "risk": "Residual uncertainty until evidence of the control is confirmed.",
+  "jurisdiction_ids": [
+    "eu-gdpr"
+  ],
+  "obligation_ids": [
+    "tech_identification_limits"
+  ],
+  "tech_check_ids": [],
+  "control_ids": [
+    "iso27701:controller",
+    "asvs:v5-auth"
+  ],
+  "evidence_refs": [
+    "app.py"
+  ],
+  "evidence_status": "signal_found",
+  "source": "evaluate_obligations",
+  "draft_kind": "signal_lead"
+}

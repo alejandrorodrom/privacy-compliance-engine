@@ -2,10 +2,10 @@
   "id": "finding-auto-eu-gdpr-tech_incident_detect_escalate",
   "status": "needs_manual",
   "priority": "P1",
-  "title": "Detección/escalamiento técnico de violaciones de seguridad para habilitar notificación a la autoridad (≤72 h cuando proceda) y al interesado si hay alto riesgo.",
-  "summary": "Inventory signals (auth) map to obligation `tech_incident_detect_escalate` — needs_manual review (not a product gap yet).",
+  "title": "Detección y escalamiento técnico de violaciones de seguridad (arts. 33–34) para habilitar notificación a la autoridad y al interesado. El registro documental de brechas (art. 33(5)) vive en tech_breac",
+  "summary": "Inventory signals (auth, pii_field) map to obligation `tech_incident_detect_escalate` — needs_manual review (not a product gap yet).",
   "functional": {
-    "implication": "Inventory signals (auth) relate to `tech_incident_detect_escalate` (GDPR Arts. 33–34): Detección/escalamiento técnico de violaciones de seguridad para habilitar notificación a la autoridad (≤72 h cuando proceda) y al interesado si hay alto riesgo. Confirm whether personal data is processed and this control is in place.",
+    "implication": "Inventory signals (auth, pii_field) relate to `tech_incident_detect_escalate` (GDPR Arts. 33(1)–(2), 34): Detección y escalamiento técnico de violaciones de seguridad (arts. 33–34) para habilitar notificación a la autoridad y al interesado. El registro documental de brechas (art. 33(5)) vive en tech_breach_recordkeeping_signals; el reloj de 72 h = reminder. Confirm whether personal data is processed and this control is in place.",
     "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
     "risk": "Residual uncertainty until evidence of the control is confirmed.",
     "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -22,7 +22,7 @@
     "evidence_refs": [
       "app.py"
     ],
-    "citation": "GDPR Arts. 33–34",
+    "citation": "GDPR Arts. 33(1)–(2), 34",
     "remediation": "Confirm control evidence in code/platforms; update status after review.",
     "rule_notes": []
   },

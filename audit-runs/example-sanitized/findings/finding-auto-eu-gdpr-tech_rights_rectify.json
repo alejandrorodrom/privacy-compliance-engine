@@ -2,13 +2,13 @@
   "id": "finding-auto-eu-gdpr-tech_rights_rectify",
   "status": "needs_manual",
   "priority": "P1",
-  "title": "API/UI de rectificación; propagar correcciones a destinatarios cuando proceda (art. 19).",
-  "summary": "Obligation `tech_rights_rectify` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
+  "title": "API/UI de rectificación de datos inexactos o incompletos (art. 16). La comunicación a destinatarios (art. 19) vive en tech_recipient_notice.",
+  "summary": "Inventory signals (pii_field) map to obligation `tech_rights_rectify` — needs_manual review (not a product gap yet).",
   "functional": {
-    "implication": "Tech-scope obligation `tech_rights_rectify` (GDPR Arts. 16, 19) has no matching inventory signal yet: API/UI de rectificación; propagar correcciones a destinatarios cuando proceda (art. 19). Confirm whether the control exists in code/platforms.",
-    "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
-    "risk": "Unknown until control presence is confirmed or ruled out.",
-    "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
+    "implication": "Inventory signals (pii_field) relate to `tech_rights_rectify` (GDPR Art. 16): API/UI de rectificación de datos inexactos o incompletos (art. 16). La comunicación a destinatarios (art. 19) vive en tech_recipient_notice. Confirm whether personal data is processed and this control is in place.",
+    "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+    "risk": "Residual uncertainty until evidence of the control is confirmed.",
+    "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
   },
   "technical": {
     "obligation_ids": [
@@ -16,15 +16,17 @@
     ],
     "tech_check_ids": [],
     "control_ids": [
-      "iso27701:pii-controllers",
+      "iso27701:controller",
       "asvs:v5-data-protection"
     ],
-    "evidence_refs": [],
-    "citation": "GDPR Arts. 16, 19",
+    "evidence_refs": [
+      "app.py"
+    ],
+    "citation": "GDPR Art. 16",
     "remediation": "Confirm control evidence in code/platforms; update status after review.",
     "rule_notes": []
   },
-  "risk": "Unknown until control presence is confirmed or ruled out.",
+  "risk": "Residual uncertainty until evidence of the control is confirmed.",
   "jurisdiction_ids": [
     "eu-gdpr"
   ],
@@ -33,11 +35,13 @@
   ],
   "tech_check_ids": [],
   "control_ids": [
-    "iso27701:pii-controllers",
+    "iso27701:controller",
     "asvs:v5-data-protection"
   ],
-  "evidence_refs": [],
-  "evidence_status": "no_signal",
+  "evidence_refs": [
+    "app.py"
+  ],
+  "evidence_status": "signal_found",
   "source": "evaluate_obligations",
-  "draft_kind": "module_coverage"
+  "draft_kind": "signal_lead"
 }

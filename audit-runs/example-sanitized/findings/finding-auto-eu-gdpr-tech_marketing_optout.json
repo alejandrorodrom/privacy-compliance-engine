@@ -1,0 +1,49 @@
+{
+  "id": "finding-auto-eu-gdpr-tech_marketing_optout",
+  "status": "needs_manual",
+  "priority": "P2",
+  "title": "Marketing directo: oposición absoluta (art. 21(2)–(3)) con efecto inmediato en flags/pipelines; medios automatizados art. 21(5) cuando proceda. Correo electrónico comercial: consentimiento previo ePri",
+  "summary": "Inventory signals (tracking) map to obligation `tech_marketing_optout` — needs_manual review (not a product gap yet).",
+  "functional": {
+    "implication": "Inventory signals (tracking) relate to `tech_marketing_optout` (GDPR Art. 21(2)–(5); Directive 2002/58/EC Art. 13): Marketing directo: oposición absoluta (art. 21(2)–(3)) con efecto inmediato en flags/pipelines; medios automatizados art. 21(5) cuando proceda. Correo electrónico comercial: consentimiento previo ePrivacy art. 13 (con excepción de cliente propio + opt-out fácil). Soft-opt-in y ley nacional = revisión humana. Confirm whether personal data is processed and this control is in place.",
+    "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+    "risk": "Residual uncertainty until evidence of the control is confirmed.",
+    "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+  },
+  "technical": {
+    "obligation_ids": [
+      "tech_marketing_optout"
+    ],
+    "tech_check_ids": [],
+    "control_ids": [
+      "iso27701:controller",
+      "asvs:v5-data-protection",
+      "nist-pf:protect"
+    ],
+    "evidence_refs": [
+      "app.py"
+    ],
+    "citation": "GDPR Art. 21(2)–(5); Directive 2002/58/EC Art. 13",
+    "remediation": "Confirm control evidence in code/platforms; update status after review.",
+    "rule_notes": []
+  },
+  "risk": "Residual uncertainty until evidence of the control is confirmed.",
+  "jurisdiction_ids": [
+    "eu-gdpr"
+  ],
+  "obligation_ids": [
+    "tech_marketing_optout"
+  ],
+  "tech_check_ids": [],
+  "control_ids": [
+    "iso27701:controller",
+    "asvs:v5-data-protection",
+    "nist-pf:protect"
+  ],
+  "evidence_refs": [
+    "app.py"
+  ],
+  "evidence_status": "signal_found",
+  "source": "evaluate_obligations",
+  "draft_kind": "signal_lead"
+}

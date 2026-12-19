@@ -1,0 +1,49 @@
+{
+  "id": "finding-auto-eu-gdpr-tech_breach_recordkeeping_signals",
+  "status": "needs_manual",
+  "priority": "P1",
+  "title": "Documentar las violaciones de seguridad de datos personales: hechos, efectos y medidas correctoras, de modo que la autoridad pueda verificar el art. 33 (art. 33(5)). Notificación formal ≤72 h y comuni",
+  "summary": "Inventory signals (auth, pii_field) map to obligation `tech_breach_recordkeeping_signals` — needs_manual review (not a product gap yet).",
+  "functional": {
+    "implication": "Inventory signals (auth, pii_field) relate to `tech_breach_recordkeeping_signals` (GDPR Art. 33(5)): Documentar las violaciones de seguridad de datos personales: hechos, efectos y medidas correctoras, de modo que la autoridad pueda verificar el art. 33 (art. 33(5)). Notificación formal ≤72 h y comunicación al interesado = reminders. Confirm whether personal data is processed and this control is in place.",
+    "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
+    "risk": "Residual uncertainty until evidence of the control is confirmed.",
+    "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
+  },
+  "technical": {
+    "obligation_ids": [
+      "tech_breach_recordkeeping_signals"
+    ],
+    "tech_check_ids": [],
+    "control_ids": [
+      "iso27001:logging",
+      "nist-pf:protect",
+      "iso27701:controller"
+    ],
+    "evidence_refs": [
+      "app.py"
+    ],
+    "citation": "GDPR Art. 33(5)",
+    "remediation": "Confirm control evidence in code/platforms; update status after review.",
+    "rule_notes": []
+  },
+  "risk": "Residual uncertainty until evidence of the control is confirmed.",
+  "jurisdiction_ids": [
+    "eu-gdpr"
+  ],
+  "obligation_ids": [
+    "tech_breach_recordkeeping_signals"
+  ],
+  "tech_check_ids": [],
+  "control_ids": [
+    "iso27001:logging",
+    "nist-pf:protect",
+    "iso27701:controller"
+  ],
+  "evidence_refs": [
+    "app.py"
+  ],
+  "evidence_status": "signal_found",
+  "source": "evaluate_obligations",
+  "draft_kind": "signal_lead"
+}

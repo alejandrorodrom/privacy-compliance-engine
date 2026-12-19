@@ -2,10 +2,10 @@
   "id": "finding-auto-eu-gdpr-tech_automated_decisions",
   "status": "needs_manual",
   "priority": "P1",
-  "title": "Si hay decisiones automatizadas/perfiles con efectos jurídicos o significativamente similares: salvaguardas, intervención humana, derecho a expresar punto de vista e impugnación.",
+  "title": "Where automated decisions or profiling produce legal or similarly significant effects: safeguards, human intervention, and the right to express a point of view and to contest the decision.",
   "summary": "Obligation `tech_automated_decisions` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
   "functional": {
-    "implication": "Tech-scope obligation `tech_automated_decisions` (GDPR Art. 22) has no matching inventory signal yet: Si hay decisiones automatizadas/perfiles con efectos jurídicos o significativamente similares: salvaguardas, intervención humana, derecho a expresar punto de vista e impugnación. Confirm whether the control exists in code/platforms.",
+    "implication": "Tech-scope obligation `tech_automated_decisions` (GDPR Art. 22) has no matching inventory signal yet: Where automated decisions or profiling produce legal or similarly significant effects: safeguards, human intervention, and the right to express a point of view and to contest the decision. Confirm whether the control exists in code/platforms.",
     "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
     "risk": "Unknown until control presence is confirmed or ruled out.",
     "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."

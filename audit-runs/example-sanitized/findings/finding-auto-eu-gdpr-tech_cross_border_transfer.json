@@ -2,10 +2,10 @@
   "id": "finding-auto-eu-gdpr-tech_cross_border_transfer",
   "status": "needs_manual",
   "priority": "P1",
-  "title": "Mapear transferencias fuera del EEE (regiones cloud, CDNs, vendors); señales de necesidad de mecanismo Capítulo V. Destino extranjero aislado nunca es gap. Adecuación, SCC 2021/914, BCR y TIA = remind",
+  "title": "Map transfers outside the EEA (cloud regions, CDNs, vendors); signals that a Chapter V mechanism is needed. A foreign destination alone is never a gap. Adequacy, 2021/914 SCCs, BCRs, and a TIA are rem",
   "summary": "Obligation `tech_cross_border_transfer` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
   "functional": {
-    "implication": "Tech-scope obligation `tech_cross_border_transfer` (GDPR Arts. 44–49; Decisión (UE) 2021/914 (contexto)) has no matching inventory signal yet: Mapear transferencias fuera del EEE (regiones cloud, CDNs, vendors); señales de necesidad de mecanismo Capítulo V. Destino extranjero aislado nunca es gap. Adecuación, SCC 2021/914, BCR y TIA = reminder/legal. Confirm whether the control exists in code/platforms.",
+    "implication": "Tech-scope obligation `tech_cross_border_transfer` (GDPR Arts. 44–49; Decision (EU) 2021/914 (context)) has no matching inventory signal yet: Map transfers outside the EEA (cloud regions, CDNs, vendors); signals that a Chapter V mechanism is needed. A foreign destination alone is never a gap. Adequacy, 2021/914 SCCs, BCRs, and a TIA are reminder/legal. Confirm whether the control exists in code/platforms.",
     "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
     "risk": "Unknown until control presence is confirmed or ruled out.",
     "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
@@ -21,7 +21,7 @@
       "asvs:v5-data-protection"
     ],
     "evidence_refs": [],
-    "citation": "GDPR Arts. 44–49; Decisión (UE) 2021/914 (contexto)",
+    "citation": "GDPR Arts. 44–49; Decision (EU) 2021/914 (context)",
     "remediation": "Confirm control evidence in code/platforms; update status after review.",
     "rule_notes": []
   },

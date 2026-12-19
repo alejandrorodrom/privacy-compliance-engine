@@ -4,10 +4,10 @@
       "id": "finding-auto-eu-gdpr-tech_pii_inventory",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Inventariar en código/esquemas/config dónde viven datos personales y categorías especiales (tablas, buckets, logs, colas, analytics, backups) y qué sistemas los tratan.",
+      "title": "Inventory in code, schemas, and config where personal data and special categories (sensitive data) live (tables, buckets, logs, queues, analytics, backups) and which systems process them.",
       "summary": "Inventory signals (pii_field, tracking) map to obligation `tech_pii_inventory` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (pii_field, tracking) relate to `tech_pii_inventory` (GDPR Arts. 4, 5, 30, 32): Inventariar en código/esquemas/config dónde viven datos personales y categorías especiales (tablas, buckets, logs, colas, analytics, backups) y qué sistemas los tratan. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (pii_field, tracking) relate to `tech_pii_inventory` (GDPR Arts. 4, 5, 30, 32): Inventory in code, schemas, and config where personal data and special categories (sensitive data) live (tables, buckets, logs, queues, analytics, backups) and which systems process them. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -51,10 +51,10 @@
       "id": "finding-auto-eu-gdpr-tech_lawful_basis_signals",
       "status": "needs_manual",
       "priority": "P2",
-      "title": "Modelar en producto la base jurídica del tratamiento (art. 6: consentimiento, contrato, obligación legal, interés vital, interés público, interés legítimo) y no capturar sin base aplicable.",
+      "title": "Model the lawful basis for processing in the product (Art. 6(1): consent, contract, legal obligation, protecting life, a public task, or a legitimate aim of the controller) and do not collect data wit",
       "summary": "Inventory signals (tracking) map to obligation `tech_lawful_basis_signals` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (tracking) relate to `tech_lawful_basis_signals` (GDPR Art. 6): Modelar en producto la base jurídica del tratamiento (art. 6: consentimiento, contrato, obligación legal, interés vital, interés público, interés legítimo) y no capturar sin base aplicable. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (tracking) relate to `tech_lawful_basis_signals` (GDPR Art. 6): Model the lawful basis for processing in the product (Art. 6(1): consent, contract, legal obligation, protecting life, a public task, or a legitimate aim of the controller) and do not collect data without an applicable basis. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -98,10 +98,10 @@
       "id": "finding-auto-eu-gdpr-tech_consent_capture",
       "status": "gap",
       "priority": "P1",
-      "title": "Cuando aplique consentimiento: libre, específico, informado e inequívoco; acción afirmativa clara; granularidad por finalidades; carga de la prueba; persistir prueba (arts. 4(11), 7). El acceso/almace",
+      "title": "Where consent applies: freely given, specific, informed, and unambiguous; a clear affirmative action; granularity by purpose; burden of proof; persist proof (Arts. 4(11), 7). Terminal access or storag",
       "summary": "Obligation `tech_consent_capture` — deterministic control_missing (product gap).",
       "functional": {
-        "implication": "Strong negative pattern for `tech_consent_capture` (GDPR Arts. 4(11), 7): Cuando aplique consentimiento: libre, específico, informado e inequívoco; acción afirmativa clara; granularidad por finalidades; carga de la prueba; persistir prueba (arts. 4(11), 7). El acceso/almacenamiento en el terminal (cookies) vive en tech_device_access_consent (ePrivacy). No adequate technical control evidence was found under deterministic rules.",
+        "implication": "Strong negative pattern for `tech_consent_capture` (GDPR Arts. 4(11), 7): Where consent applies: freely given, specific, informed, and unambiguous; a clear affirmative action; granularity by purpose; burden of proof; persist proof (Arts. 4(11), 7). Terminal access or storage (cookies) lives in tech_device_access_consent (ePrivacy). No adequate technical control evidence was found under deterministic rules.",
         "why_it_matters": "Missing technical controls for this obligation can leave data subjects without operable protection (retention, rights, or consent) in the product stack.",
         "risk": "Elevated residual risk until a control is implemented or evidenced.",
         "decision": "Treat as product gap; implement or evidence the control, then re-run evaluation."
@@ -147,10 +147,10 @@
       "id": "finding-auto-eu-gdpr-tech_consent_withdraw",
       "status": "gap",
       "priority": "P1",
-      "title": "Retirada del consentimiento tan fácil como darlo; efecto en flags/jobs/downstream; no condicionar el servicio a consentimiento innecesario.",
+      "title": "Withdrawal of consent as easy as giving it; effect on flags, jobs, and downstream systems; do not condition the service on unnecessary consent.",
       "summary": "Obligation `tech_consent_withdraw` — deterministic control_missing (product gap).",
       "functional": {
-        "implication": "Strong negative pattern for `tech_consent_withdraw` (GDPR Art. 7(3)–(4)): Retirada del consentimiento tan fácil como darlo; efecto en flags/jobs/downstream; no condicionar el servicio a consentimiento innecesario. No adequate technical control evidence was found under deterministic rules.",
+        "implication": "Strong negative pattern for `tech_consent_withdraw` (GDPR Art. 7(3)–(4)): Withdrawal of consent as easy as giving it; effect on flags, jobs, and downstream systems; do not condition the service on unnecessary consent. No adequate technical control evidence was found under deterministic rules.",
         "why_it_matters": "Missing technical controls for this obligation can leave data subjects without operable protection (retention, rights, or consent) in the product stack.",
         "risk": "Elevated residual risk until a control is implemented or evidenced.",
         "decision": "Treat as product gap; implement or evidence the control, then re-run evaluation."
@@ -196,10 +196,10 @@
       "id": "finding-auto-eu-gdpr-tech_special_categories",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Detectar categorías especiales (art. 9) y datos relativos a condenas/infracciones (art. 10); restringir a excepciones aplicables; acceso/cifrado reforzados.",
-      "summary": "Inventory signals (auth, pii_field) map to obligation `tech_special_categories` — needs_manual review (not a product gap yet).",
+      "title": "Detect special categories of personal data (Art. 9) and data relating to criminal convictions and offences (Art. 10); restrict processing to applicable exceptions; stronger access control and encrypti",
+      "summary": "Inventory signals (pii_field, auth) map to obligation `tech_special_categories` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (auth, pii_field) relate to `tech_special_categories` (GDPR Arts. 9–10): Detectar categorías especiales (art. 9) y datos relativos a condenas/infracciones (art. 10); restringir a excepciones aplicables; acceso/cifrado reforzados. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (pii_field, auth) relate to `tech_special_categories` (GDPR Arts. 9–10): Detect special categories of personal data (Art. 9) and data relating to criminal convictions and offences (Art. 10); restrict processing to applicable exceptions; stronger access control and encryption. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -245,10 +245,10 @@
       "id": "finding-auto-eu-gdpr-tech_purpose_limitation",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Finalidades determinadas, explícitas y legítimas en código; no tratar de forma incompatible; nueva base/información si cambia la finalidad.",
+      "title": "Specified, explicit, and legitimate purposes in code; no incompatible further processing; a new basis and fresh information if the purpose changes.",
       "summary": "Obligation `tech_purpose_limitation` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Tech-scope obligation `tech_purpose_limitation` (GDPR Arts. 5(1)(b), 6(4)) has no matching inventory signal yet: Finalidades determinadas, explícitas y legítimas en código; no tratar de forma incompatible; nueva base/información si cambia la finalidad. Confirm whether the control exists in code/platforms.",
+        "implication": "Tech-scope obligation `tech_purpose_limitation` (GDPR Arts. 5(1)(b), 6(4)) has no matching inventory signal yet: Specified, explicit, and legitimate purposes in code; no incompatible further processing; a new basis and fresh information if the purpose changes. Confirm whether the control exists in code/platforms.",
         "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
         "risk": "Unknown until control presence is confirmed or ruled out.",
         "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
@@ -288,10 +288,10 @@
       "id": "finding-auto-eu-gdpr-tech_data_minimization",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Adecuación, pertinencia y limitación a lo necesario; sin PII sobrante en logs/debug/telemetría.",
+      "title": "Adequate, relevant, and limited to what is necessary; no surplus personal data in logs, debug output, or telemetry.",
       "summary": "Inventory signals (pii_field) map to obligation `tech_data_minimization` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (pii_field) relate to `tech_data_minimization` (GDPR Art. 5(1)(c)): Adecuación, pertinencia y limitación a lo necesario; sin PII sobrante en logs/debug/telemetría. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (pii_field) relate to `tech_data_minimization` (GDPR Art. 5(1)(c)): Adequate, relevant, and limited to what is necessary; no surplus personal data in logs, debug output, or telemetry. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -335,10 +335,10 @@
       "id": "finding-auto-eu-gdpr-tech_accuracy",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Exactitud y actualización; soporte técnico de rectificación de datos inexactos.",
+      "title": "Accuracy and keeping personal data up to date; technical support for rectifying inaccurate data.",
       "summary": "Inventory signals (pii_field) map to obligation `tech_accuracy` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (pii_field) relate to `tech_accuracy` (GDPR Arts. 5(1)(d), 16): Exactitud y actualización; soporte técnico de rectificación de datos inexactos. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (pii_field) relate to `tech_accuracy` (GDPR Arts. 5(1)(d), 16): Accuracy and keeping personal data up to date; technical support for rectifying inaccurate data. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -382,10 +382,10 @@
       "id": "finding-auto-eu-gdpr-tech_transparency_notices",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Información clara y accesible cuando los datos se recogen del interesado (arts. 12–13): identidad del responsable, finalidades, bases, destinatarios, transferencias, plazos, derechos, contacto DPO si ",
+      "title": "Clear information when personal data are collected from the data subject (Arts. 12–13): controller identity, purposes, bases, recipients, transfers, time limits, rights, and DPO contact where it appli",
       "summary": "Inventory signals (pii_field) map to obligation `tech_transparency_notices` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (pii_field) relate to `tech_transparency_notices` (GDPR Arts. 12–13): Información clara y accesible cuando los datos se recogen del interesado (arts. 12–13): identidad del responsable, finalidades, bases, destinatarios, transferencias, plazos, derechos, contacto DPO si aplica. El art. 14 (fuente de datos no obtenidos del interesado) vive en tech_transparency_indirect_source. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (pii_field) relate to `tech_transparency_notices` (GDPR Arts. 12–13): Clear information when personal data are collected from the data subject (Arts. 12–13): controller identity, purposes, bases, recipients, transfers, time limits, rights, and DPO contact where it applies. Art. 14 (personal data not obtained from the data subject) lives in tech_transparency_indirect_source. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -429,10 +429,10 @@
       "id": "finding-auto-eu-gdpr-tech_rights_access",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Canal técnico para derecho de acceso (copia de datos y metadatos del art. 15).",
-      "summary": "Inventory signals (auth, pii_field) map to obligation `tech_rights_access` — needs_manual review (not a product gap yet).",
+      "title": "Technical channel for the right of access (a copy of the personal data and Art. 15 metadata).",
+      "summary": "Inventory signals (pii_field, auth) map to obligation `tech_rights_access` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (auth, pii_field) relate to `tech_rights_access` (GDPR Art. 15): Canal técnico para derecho de acceso (copia de datos y metadatos del art. 15). Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (pii_field, auth) relate to `tech_rights_access` (GDPR Art. 15): Technical channel for the right of access (a copy of the personal data and Art. 15 metadata). Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -476,10 +476,10 @@
       "id": "finding-auto-eu-gdpr-tech_rights_rectify",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "API/UI de rectificación de datos inexactos o incompletos (art. 16). La comunicación a destinatarios (art. 19) vive en tech_recipient_notice.",
+      "title": "API/UI to rectify inaccurate or incomplete personal data (Art. 16). Notice to recipients (Art. 19) lives in tech_recipient_notice.",
       "summary": "Inventory signals (pii_field) map to obligation `tech_rights_rectify` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (pii_field) relate to `tech_rights_rectify` (GDPR Art. 16): API/UI de rectificación de datos inexactos o incompletos (art. 16). La comunicación a destinatarios (art. 19) vive en tech_recipient_notice. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (pii_field) relate to `tech_rights_rectify` (GDPR Art. 16): API/UI to rectify inaccurate or incomplete personal data (Art. 16). Notice to recipients (Art. 19) lives in tech_recipient_notice. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -523,10 +523,10 @@
       "id": "finding-auto-eu-gdpr-tech_rights_erasure",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Supresión («derecho al olvido») cuando procedan las causales del art. 17; borrado en stores/backups/downstream según diseño. Propagación a destinatarios vía tech_recipient_notice.",
+      "title": "Erasure (right to be forgotten) where an Art. 17 ground applies; deletion in stores, backups, and downstream systems as designed. Propagation to recipients via tech_recipient_notice.",
       "summary": "Obligation `tech_rights_erasure` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Tech-scope obligation `tech_rights_erasure` (GDPR Art. 17) has no matching inventory signal yet: Supresión («derecho al olvido») cuando procedan las causales del art. 17; borrado en stores/backups/downstream según diseño. Propagación a destinatarios vía tech_recipient_notice. Confirm whether the control exists in code/platforms.",
+        "implication": "Tech-scope obligation `tech_rights_erasure` (GDPR Art. 17) has no matching inventory signal yet: Erasure (right to be forgotten) where an Art. 17 ground applies; deletion in stores, backups, and downstream systems as designed. Propagation to recipients via tech_recipient_notice. Confirm whether the control exists in code/platforms.",
         "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
         "risk": "Unknown until control presence is confirmed or ruled out.",
         "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
@@ -568,10 +568,10 @@
       "id": "finding-auto-eu-gdpr-tech_rights_restriction",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Restricción del tratamiento (art. 18): marcar/bloquear procesamiento mientras se resuelve contestación o reclamación.",
+      "title": "Restriction of processing (Art. 18): mark or block processing while a challenge or claim is resolved.",
       "summary": "Obligation `tech_rights_restriction` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Tech-scope obligation `tech_rights_restriction` (GDPR Art. 18) has no matching inventory signal yet: Restricción del tratamiento (art. 18): marcar/bloquear procesamiento mientras se resuelve contestación o reclamación. Confirm whether the control exists in code/platforms.",
+        "implication": "Tech-scope obligation `tech_rights_restriction` (GDPR Art. 18) has no matching inventory signal yet: Restriction of processing (Art. 18): mark or block processing while a challenge or claim is resolved. Confirm whether the control exists in code/platforms.",
         "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
         "risk": "Unknown until control presence is confirmed or ruled out.",
         "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
@@ -611,10 +611,10 @@
       "id": "finding-auto-eu-gdpr-tech_rights_portability",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Portabilidad en formato estructurado, de uso común y lectura mecánica; transmisión directa a otro responsable cuando sea técnicamente posible.",
+      "title": "Portability in a structured, commonly used, machine-readable format; direct transmission to another controller where technically feasible.",
       "summary": "Obligation `tech_rights_portability` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Tech-scope obligation `tech_rights_portability` (GDPR Art. 20) has no matching inventory signal yet: Portabilidad en formato estructurado, de uso común y lectura mecánica; transmisión directa a otro responsable cuando sea técnicamente posible. Confirm whether the control exists in code/platforms.",
+        "implication": "Tech-scope obligation `tech_rights_portability` (GDPR Art. 20) has no matching inventory signal yet: Portability in a structured, commonly used, machine-readable format; direct transmission to another controller where technically feasible. Confirm whether the control exists in code/platforms.",
         "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
         "risk": "Unknown until control presence is confirmed or ruled out.",
         "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
@@ -654,10 +654,10 @@
       "id": "finding-auto-eu-gdpr-tech_rights_object",
       "status": "needs_manual",
       "priority": "P2",
-      "title": "Oposición al tratamiento basado en interés legítimo/interés público (art. 21(1)), con efecto en flags/pipelines. La oposición absoluta a marketing directo (art. 21(2)–(3)) y el canal ePrivacy de corre",
+      "title": "Right to object to processing based on a public task or a legitimate aim of the controller (Art. 21(1)), with effect on flags and pipelines. The absolute objection to direct marketing (Art. 21(2)–(3))",
       "summary": "Inventory signals (tracking) map to obligation `tech_rights_object` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (tracking) relate to `tech_rights_object` (GDPR Art. 21(1)): Oposición al tratamiento basado en interés legítimo/interés público (art. 21(1)), con efecto en flags/pipelines. La oposición absoluta a marketing directo (art. 21(2)–(3)) y el canal ePrivacy de correo viven en tech_marketing_optout. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (tracking) relate to `tech_rights_object` (GDPR Art. 21(1)): Right to object to processing based on a public task or a legitimate aim of the controller (Art. 21(1)), with effect on flags and pipelines. The absolute objection to direct marketing (Art. 21(2)–(3)) and the ePrivacy email channel live in tech_marketing_optout. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -701,10 +701,10 @@
       "id": "finding-auto-eu-gdpr-tech_automated_decisions",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Si hay decisiones automatizadas/perfiles con efectos jurídicos o significativamente similares: salvaguardas, intervención humana, derecho a expresar punto de vista e impugnación.",
+      "title": "Where automated decisions or profiling produce legal or similarly significant effects: safeguards, human intervention, and the right to express a point of view and to contest the decision.",
       "summary": "Obligation `tech_automated_decisions` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Tech-scope obligation `tech_automated_decisions` (GDPR Art. 22) has no matching inventory signal yet: Si hay decisiones automatizadas/perfiles con efectos jurídicos o significativamente similares: salvaguardas, intervención humana, derecho a expresar punto de vista e impugnación. Confirm whether the control exists in code/platforms.",
+        "implication": "Tech-scope obligation `tech_automated_decisions` (GDPR Art. 22) has no matching inventory signal yet: Where automated decisions or profiling produce legal or similarly significant effects: safeguards, human intervention, and the right to express a point of view and to contest the decision. Confirm whether the control exists in code/platforms.",
         "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
         "risk": "Unknown until control presence is confirmed or ruled out.",
         "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
@@ -744,10 +744,10 @@
       "id": "finding-auto-eu-gdpr-tech_rights_channel",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Medios electrónicos para ejercer derechos; facilitar el ejercicio (art. 12); autenticación razonable de identidad.",
+      "title": "Electronic means to exercise rights; facilitate that exercise (Art. 12); reasonable verification of identity.",
       "summary": "Obligation `tech_rights_channel` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Tech-scope obligation `tech_rights_channel` (GDPR Art. 12) has no matching inventory signal yet: Medios electrónicos para ejercer derechos; facilitar el ejercicio (art. 12); autenticación razonable de identidad. Confirm whether the control exists in code/platforms.",
+        "implication": "Tech-scope obligation `tech_rights_channel` (GDPR Art. 12) has no matching inventory signal yet: Electronic means to exercise rights; facilitate that exercise (Art. 12); reasonable verification of identity. Confirm whether the control exists in code/platforms.",
         "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
         "risk": "Unknown until control presence is confirmed or ruled out.",
         "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
@@ -787,10 +787,10 @@
       "id": "finding-auto-eu-gdpr-tech_storage_limitation",
       "status": "needs_manual",
       "priority": "P2",
-      "title": "Limitación del plazo de conservación; jobs de TTL/purga en stores, logs y backups digitales alineados a finalidad.",
+      "title": "Storage limitation; TTL/purge jobs on stores, logs, and digital backups aligned to the purpose.",
       "summary": "Inventory signals (storage) map to obligation `tech_storage_limitation` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (storage) relate to `tech_storage_limitation` (GDPR Art. 5(1)(e)): Limitación del plazo de conservación; jobs de TTL/purga en stores, logs y backups digitales alineados a finalidad. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (storage) relate to `tech_storage_limitation` (GDPR Art. 5(1)(e)): Storage limitation; TTL/purge jobs on stores, logs, and digital backups aligned to the purpose. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -838,10 +838,10 @@
       "id": "finding-auto-eu-gdpr-tech_privacy_by_design_default",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Protección de datos desde el diseño y por defecto: medidas técnicas que implementen principios (minimización, seudonimización) por defecto.",
-      "summary": "Inventory signals (auth, pii_field) map to obligation `tech_privacy_by_design_default` — needs_manual review (not a product gap yet).",
+      "title": "Data protection by design and by default: technical measures that implement the principles (minimisation, pseudonymisation) for personal data by default.",
+      "summary": "Inventory signals (pii_field, auth) map to obligation `tech_privacy_by_design_default` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (auth, pii_field) relate to `tech_privacy_by_design_default` (GDPR Art. 25): Protección de datos desde el diseño y por defecto: medidas técnicas que implementen principios (minimización, seudonimización) por defecto. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (pii_field, auth) relate to `tech_privacy_by_design_default` (GDPR Art. 25): Data protection by design and by default: technical measures that implement the principles (minimisation, pseudonymisation) for personal data by default. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -887,10 +887,10 @@
       "id": "finding-auto-eu-gdpr-tech_iam_authn_authz",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Autenticación/autorización fuerte; control de acceso; separación de roles admin vs app.",
+      "title": "Strong authentication and authorization; access control; separation of admin roles from application roles.",
       "summary": "Inventory signals (auth) map to obligation `tech_iam_authn_authz` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (auth) relate to `tech_iam_authn_authz` (GDPR Art. 32): Autenticación/autorización fuerte; control de acceso; separación de roles admin vs app. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (auth) relate to `tech_iam_authn_authz` (GDPR Art. 32): Strong authentication and authorization; access control; separation of admin roles from application roles. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -936,10 +936,10 @@
       "id": "finding-auto-eu-gdpr-tech_security_of_processing",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Medidas técnicas adecuadas al riesgo: confidencialidad, integridad, disponibilidad y resiliencia; seudonimización/cifrado; capacidad de restauración; evaluación regular de eficacia.",
+      "title": "Technical measures appropriate to the risk: confidentiality, integrity, availability, and resilience; pseudonymisation and encryption; ability to restore availability; regular evaluation of effectiven",
       "summary": "Inventory signals (auth) map to obligation `tech_security_of_processing` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (auth) relate to `tech_security_of_processing` (GDPR Art. 32): Medidas técnicas adecuadas al riesgo: confidencialidad, integridad, disponibilidad y resiliencia; seudonimización/cifrado; capacidad de restauración; evaluación regular de eficacia. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (auth) relate to `tech_security_of_processing` (GDPR Art. 32): Technical measures appropriate to the risk: confidentiality, integrity, availability, and resilience; pseudonymisation and encryption; ability to restore availability; regular evaluation of effectiveness. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -983,10 +983,10 @@
       "id": "finding-auto-eu-gdpr-tech_audit_logs",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Logs de acceso/cambio a PII con retención controlada; sin volcar PII innecesaria; soporte a accountability y detección de incidentes.",
-      "summary": "Inventory signals (auth, pii_field) map to obligation `tech_audit_logs` — needs_manual review (not a product gap yet).",
+      "title": "Logs of access to and changes of personal data, kept for a controlled period; do not dump unnecessary personal data; support accountability and incident detection.",
+      "summary": "Inventory signals (pii_field, auth) map to obligation `tech_audit_logs` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (auth, pii_field) relate to `tech_audit_logs` (GDPR Arts. 5(2), 32): Logs de acceso/cambio a PII con retención controlada; sin volcar PII innecesaria; soporte a accountability y detección de incidentes. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (pii_field, auth) relate to `tech_audit_logs` (GDPR Arts. 5(2), 32): Logs of access to and changes of personal data, kept for a controlled period; do not dump unnecessary personal data; support accountability and incident detection. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -1030,10 +1030,10 @@
       "id": "finding-auto-eu-gdpr-tech_anti_exfiltration",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Controles técnicos contra acceso/revelación no autorizados (egress, secrets, least privilege en APIs y buckets).",
+      "title": "Technical controls against unauthorized access or disclosure (egress, secrets, least privilege on APIs and buckets).",
       "summary": "Inventory signals (auth) map to obligation `tech_anti_exfiltration` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (auth) relate to `tech_anti_exfiltration` (GDPR Art. 32): Controles técnicos contra acceso/revelación no autorizados (egress, secrets, least privilege en APIs y buckets). Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (auth) relate to `tech_anti_exfiltration` (GDPR Art. 32): Technical controls against unauthorized access or disclosure (egress, secrets, least privilege on APIs and buckets). Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -1077,10 +1077,10 @@
       "id": "finding-auto-eu-gdpr-tech_encryption_transit_rest",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Cifrado en tránsito y en reposo como medida técnica apropiada al riesgo (art. 32(1)(a) lo enumera como ejemplo, no mandato absoluto de at-rest para todo PII). Especialmente relevante con categorías es",
-      "summary": "Inventory signals (auth, pii_field) map to obligation `tech_encryption_transit_rest` — needs_manual review (not a product gap yet).",
+      "title": "Encryption in transit and at rest as a technical measure appropriate to the risk (Art. 32(1)(a) lists it as an example, not an absolute at-rest mandate for all personal data). Especially relevant for ",
+      "summary": "Inventory signals (pii_field, auth) map to obligation `tech_encryption_transit_rest` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (auth, pii_field) relate to `tech_encryption_transit_rest` (GDPR Art. 32(1)(a)): Cifrado en tránsito y en reposo como medida técnica apropiada al riesgo (art. 32(1)(a) lo enumera como ejemplo, no mandato absoluto de at-rest para todo PII). Especialmente relevante con categorías especiales. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (pii_field, auth) relate to `tech_encryption_transit_rest` (GDPR Art. 32(1)(a)): Encryption in transit and at rest as a technical measure appropriate to the risk (Art. 32(1)(a) lists it as an example, not an absolute at-rest mandate for all personal data). Especially relevant for special categories (sensitive data). Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -1124,10 +1124,10 @@
       "id": "finding-auto-eu-gdpr-tech_digital_backups",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Backups digitales con controles de acceso, cifrado y alineación a retención/supresión; restauración de disponibilidad.",
+      "title": "Digital backups with access controls, encryption, and alignment to how long data are kept and to erasure; restoration of availability.",
       "summary": "Inventory signals (auth) map to obligation `tech_digital_backups` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (auth) relate to `tech_digital_backups` (GDPR Art. 32(1)(c)): Backups digitales con controles de acceso, cifrado y alineación a retención/supresión; restauración de disponibilidad. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (auth) relate to `tech_digital_backups` (GDPR Art. 32(1)(c)): Digital backups with access controls, encryption, and alignment to how long data are kept and to erasure; restoration of availability. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -1171,10 +1171,10 @@
       "id": "finding-auto-eu-gdpr-tech_processor_bindings",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Encargados (processors) solo tratan bajo instrucciones documentadas; scope de integraciones SaaS/cloud; prohibir usos distintos; sub-encargados controlados.",
+      "title": "Processors process only on documented instructions; scope of SaaS/cloud integrations; prohibit other uses; controlled sub-processors.",
       "summary": "Obligation `tech_processor_bindings` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Tech-scope obligation `tech_processor_bindings` (GDPR Art. 28) has no matching inventory signal yet: Encargados (processors) solo tratan bajo instrucciones documentadas; scope de integraciones SaaS/cloud; prohibir usos distintos; sub-encargados controlados. Confirm whether the control exists in code/platforms.",
+        "implication": "Tech-scope obligation `tech_processor_bindings` (GDPR Art. 28) has no matching inventory signal yet: Processors process only on documented instructions; scope of SaaS/cloud integrations; prohibit other uses; controlled sub-processors. Confirm whether the control exists in code/platforms.",
         "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
         "risk": "Unknown until control presence is confirmed or ruled out.",
         "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
@@ -1214,10 +1214,10 @@
       "id": "finding-auto-eu-gdpr-tech_outsourced_platforms",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Inventariar plataformas externalizadas que tratan PII; bindings/permisos mínimos; señales de que el encargado ayuda en derechos e incidentes.",
+      "title": "Inventory outsourced platforms that process personal data; minimal bindings and permissions; signals that the processor assists with rights requests and incidents.",
       "summary": "Inventory signals (pii_field) map to obligation `tech_outsourced_platforms` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (pii_field) relate to `tech_outsourced_platforms` (GDPR Arts. 28, 32): Inventariar plataformas externalizadas que tratan PII; bindings/permisos mínimos; señales de que el encargado ayuda en derechos e incidentes. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (pii_field) relate to `tech_outsourced_platforms` (GDPR Arts. 28, 32): Inventory outsourced platforms that process personal data; minimal bindings and permissions; signals that the processor assists with rights requests and incidents. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -1263,10 +1263,10 @@
       "id": "finding-auto-eu-gdpr-tech_cross_border_transfer",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Mapear transferencias fuera del EEE (regiones cloud, CDNs, vendors); señales de necesidad de mecanismo Capítulo V. Destino extranjero aislado nunca es gap. Adecuación, SCC 2021/914, BCR y TIA = remind",
+      "title": "Map transfers outside the EEA (cloud regions, CDNs, vendors); signals that a Chapter V mechanism is needed. A foreign destination alone is never a gap. Adequacy, 2021/914 SCCs, BCRs, and a TIA are rem",
       "summary": "Obligation `tech_cross_border_transfer` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Tech-scope obligation `tech_cross_border_transfer` (GDPR Arts. 44–49; Decisión (UE) 2021/914 (contexto)) has no matching inventory signal yet: Mapear transferencias fuera del EEE (regiones cloud, CDNs, vendors); señales de necesidad de mecanismo Capítulo V. Destino extranjero aislado nunca es gap. Adecuación, SCC 2021/914, BCR y TIA = reminder/legal. Confirm whether the control exists in code/platforms.",
+        "implication": "Tech-scope obligation `tech_cross_border_transfer` (GDPR Arts. 44–49; Decision (EU) 2021/914 (context)) has no matching inventory signal yet: Map transfers outside the EEA (cloud regions, CDNs, vendors); signals that a Chapter V mechanism is needed. A foreign destination alone is never a gap. Adequacy, 2021/914 SCCs, BCRs, and a TIA are reminder/legal. Confirm whether the control exists in code/platforms.",
         "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
         "risk": "Unknown until control presence is confirmed or ruled out.",
         "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
@@ -1282,7 +1282,7 @@
           "asvs:v5-data-protection"
         ],
         "evidence_refs": [],
-        "citation": "GDPR Arts. 44–49; Decisión (UE) 2021/914 (contexto)",
+        "citation": "GDPR Arts. 44–49; Decision (EU) 2021/914 (context)",
         "remediation": "Confirm control evidence in code/platforms; update status after review.",
         "rule_notes": []
       },
@@ -1308,10 +1308,10 @@
       "id": "finding-auto-eu-gdpr-tech_children",
       "status": "needs_manual",
       "priority": "P2",
-      "title": "Si hay servicios de la sociedad de la información a menores: verificar edad; consentimiento parental cuando aplique (umbral art. 8 / derecho del Estado miembro, típicamente 13–16).",
+      "title": "Where information society services are offered to children: verify age; parental consent where it applies (Art. 8 threshold / Member State law, typically 13–16).",
       "summary": "Inventory signals (tracking) map to obligation `tech_children` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (tracking) relate to `tech_children` (GDPR Art. 8): Si hay servicios de la sociedad de la información a menores: verificar edad; consentimiento parental cuando aplique (umbral art. 8 / derecho del Estado miembro, típicamente 13–16). Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (tracking) relate to `tech_children` (GDPR Art. 8): Where information society services are offered to children: verify age; parental consent where it applies (Art. 8 threshold / Member State law, typically 13–16). Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -1355,10 +1355,10 @@
       "id": "finding-auto-eu-gdpr-tech_incident_detect_escalate",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Detección y escalamiento técnico de violaciones de seguridad (arts. 33–34) para habilitar notificación a la autoridad y al interesado. El registro documental de brechas (art. 33(5)) vive en tech_breac",
-      "summary": "Inventory signals (auth, pii_field) map to obligation `tech_incident_detect_escalate` — needs_manual review (not a product gap yet).",
+      "title": "Technical detection and escalation of personal data breaches (Arts. 33–34) so notice to the supervisory authority and to the data subject can be made. The documentary breach log (Art. 33(5)) lives in ",
+      "summary": "Inventory signals (pii_field, auth) map to obligation `tech_incident_detect_escalate` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (auth, pii_field) relate to `tech_incident_detect_escalate` (GDPR Arts. 33(1)–(2), 34): Detección y escalamiento técnico de violaciones de seguridad (arts. 33–34) para habilitar notificación a la autoridad y al interesado. El registro documental de brechas (art. 33(5)) vive en tech_breach_recordkeeping_signals; el reloj de 72 h = reminder. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (pii_field, auth) relate to `tech_incident_detect_escalate` (GDPR Arts. 33(1)–(2), 34): Technical detection and escalation of personal data breaches (Arts. 33–34) so notice to the supervisory authority and to the data subject can be made. The documentary breach log (Art. 33(5)) lives in tech_breach_recordkeeping_signals; the 72-hour clock is a reminder. Security handling stays with that record. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -1402,10 +1402,10 @@
       "id": "finding-auto-eu-gdpr-tech_db_storage_hardening",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Endurecer DB/object storage: acceso restringido, cifrado, sin exposición pública de PII, segregación de entornos.",
-      "summary": "Inventory signals (auth, pii_field, storage) map to obligation `tech_db_storage_hardening` — needs_manual review (not a product gap yet).",
+      "title": "Harden databases and object storage: restricted access, encryption, no public exposure of personal data, and segregation of environments.",
+      "summary": "Inventory signals (pii_field, storage, auth) map to obligation `tech_db_storage_hardening` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (auth, pii_field, storage) relate to `tech_db_storage_hardening` (GDPR Art. 32): Endurecer DB/object storage: acceso restringido, cifrado, sin exposición pública de PII, segregación de entornos. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (pii_field, storage, auth) relate to `tech_db_storage_hardening` (GDPR Art. 32): Harden databases and object storage: restricted access, encryption, no public exposure of personal data, and segregation of environments. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -1451,10 +1451,10 @@
       "id": "finding-auto-eu-gdpr-tech_secrets_and_admin_separation",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Secretos fuera del código; rotación; separación de privilegios admin; seudonimización donde reduzca riesgo de atribución.",
+      "title": "Secrets out of source code; rotation; separation of admin privileges; pseudonymisation where it reduces attribution risk.",
       "summary": "Inventory signals (auth) map to obligation `tech_secrets_and_admin_separation` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (auth) relate to `tech_secrets_and_admin_separation` (GDPR Arts. 4(5), 25, 32): Secretos fuera del código; rotación; separación de privilegios admin; seudonimización donde reduzca riesgo de atribución. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (auth) relate to `tech_secrets_and_admin_separation` (GDPR Arts. 4(5), 25, 32): Secrets out of source code; rotation; separation of admin privileges; pseudonymisation where it reduces attribution risk. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -1500,10 +1500,10 @@
       "id": "finding-auto-eu-gdpr-tech_least_privilege_ops",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Acceso operativo a PII con mínimo privilegio; just-in-time/admin break-glass documentado en config/IAM.",
-      "summary": "Inventory signals (auth, pii_field) map to obligation `tech_least_privilege_ops` — needs_manual review (not a product gap yet).",
+      "title": "Operational access to personal data on a least-privilege basis; just-in-time or admin break-glass documented in config/IAM.",
+      "summary": "Inventory signals (pii_field, auth) map to obligation `tech_least_privilege_ops` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (auth, pii_field) relate to `tech_least_privilege_ops` (GDPR Art. 32): Acceso operativo a PII con mínimo privilegio; just-in-time/admin break-glass documentado en config/IAM. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (pii_field, auth) relate to `tech_least_privilege_ops` (GDPR Art. 32): Operational access to personal data on a least-privilege basis; just-in-time or admin break-glass documented in config/IAM. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -1547,10 +1547,10 @@
       "id": "finding-auto-eu-gdpr-tech_integrity_confidentiality",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Integridad y confidencialidad en el ciclo de vida digital: controles contra alteración, pérdida y tratamiento no autorizado.",
+      "title": "Integrity and confidentiality through the digital lifecycle: controls against alteration, loss, and unlawful processing.",
       "summary": "Inventory signals (auth) map to obligation `tech_integrity_confidentiality` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (auth) relate to `tech_integrity_confidentiality` (GDPR Art. 5(1)(f)): Integridad y confidencialidad en el ciclo de vida digital: controles contra alteración, pérdida y tratamiento no autorizado. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (auth) relate to `tech_integrity_confidentiality` (GDPR Art. 5(1)(f)): Integrity and confidentiality through the digital lifecycle: controls against alteration, loss, and unlawful processing. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -1596,10 +1596,10 @@
       "id": "finding-auto-eu-gdpr-tech_device_access_consent",
       "status": "gap",
       "priority": "P1",
-      "title": "Si el producto almacena o accede a información en el equipo terminal del usuario (cookies, SDK, storage local): consentimiento previo con información clara, salvo transmisión de una comunicación o lo ",
+      "title": "If the product stores or accesses information on the user's terminal equipment (cookies, SDKs, local storage): prior consent with clear information, except for transmission of a communication or what ",
       "summary": "Obligation `tech_device_access_consent` — deterministic control_missing (product gap).",
       "functional": {
-        "implication": "Strong negative pattern for `tech_device_access_consent` (Directive 2002/58/EC Art. 5(3); GDPR Art. 7 (contexto)): Si el producto almacena o accede a información en el equipo terminal del usuario (cookies, SDK, storage local): consentimiento previo con información clara, salvo transmisión de una comunicación o lo estrictamente necesario para un servicio de la sociedad de la información solicitado (Dir. 2002/58 art. 5(3), vía ley nacional). El consentimiento GDPR no sustituye esta regla de dispositivo. No adequate technical control evidence was found under deterministic rules.",
+        "implication": "Strong negative pattern for `tech_device_access_consent` (Directive 2002/58/EC Art. 5(3); GDPR Art. 7 (context)): If the product stores or accesses information on the user's terminal equipment (cookies, SDKs, local storage): prior consent with clear information, except for transmission of a communication or what is strictly necessary for an information society service the user requested (Directive 2002/58 Art. 5(3), via national law). GDPR consent does not replace this device rule. No adequate technical control evidence was found under deterministic rules.",
         "why_it_matters": "Missing technical controls for this obligation can leave data subjects without operable protection (retention, rights, or consent) in the product stack.",
         "risk": "Elevated residual risk until a control is implemented or evidenced.",
         "decision": "Treat as product gap; implement or evidence the control, then re-run evaluation."
@@ -1616,7 +1616,7 @@
         "evidence_refs": [
           "app.py"
         ],
-        "citation": "Directive 2002/58/EC Art. 5(3); GDPR Art. 7 (contexto)",
+        "citation": "Directive 2002/58/EC Art. 5(3); GDPR Art. 7 (context)",
         "remediation": "Implement or evidence the control in code/platforms; update status after review.",
         "rule_notes": [
           "rule:tracking_without_consent_signals"
@@ -1645,10 +1645,10 @@
       "id": "finding-auto-eu-gdpr-tech_marketing_optout",
       "status": "needs_manual",
       "priority": "P2",
-      "title": "Marketing directo: oposición absoluta (art. 21(2)–(3)) con efecto inmediato en flags/pipelines; medios automatizados art. 21(5) cuando proceda. Correo electrónico comercial: consentimiento previo ePri",
+      "title": "Direct marketing: absolute right to object (Art. 21(2)–(3)) with immediate effect on flags and pipelines; automated means under Art. 21(5) where they apply. Commercial email: prior ePrivacy Art. 13 co",
       "summary": "Inventory signals (tracking) map to obligation `tech_marketing_optout` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (tracking) relate to `tech_marketing_optout` (GDPR Art. 21(2)–(5); Directive 2002/58/EC Art. 13): Marketing directo: oposición absoluta (art. 21(2)–(3)) con efecto inmediato en flags/pipelines; medios automatizados art. 21(5) cuando proceda. Correo electrónico comercial: consentimiento previo ePrivacy art. 13 (con excepción de cliente propio + opt-out fácil). Soft-opt-in y ley nacional = revisión humana. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (tracking) relate to `tech_marketing_optout` (GDPR Art. 21(2)–(5); Directive 2002/58/EC Art. 13): Direct marketing: absolute right to object (Art. 21(2)–(3)) with immediate effect on flags and pipelines; automated means under Art. 21(5) where they apply. Commercial email: prior ePrivacy Art. 13 consent (with the existing-customer exception and an easy opt-out). Soft opt-in and national law require human review. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -1694,10 +1694,10 @@
       "id": "finding-auto-eu-gdpr-tech_transparency_indirect_source",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Cuando los datos no se obtienen del interesado (art. 14): informar categorías, fuente (incluida pública), destinatarios, transferencias y derechos, en los plazos del art. 14(3). Excepciones (imposible",
+      "title": "When personal data are not obtained from the data subject (Art. 14): inform them of the categories, the source (including a public source), recipients, transfers, and rights, within the Art. 14(3) tim",
       "summary": "Inventory signals (pii_field) map to obligation `tech_transparency_indirect_source` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (pii_field) relate to `tech_transparency_indirect_source` (GDPR Art. 14): Cuando los datos no se obtienen del interesado (art. 14): informar categorías, fuente (incluida pública), destinatarios, transferencias y derechos, en los plazos del art. 14(3). Excepciones (imposible / esfuerzo desproporcionado / secreto profesional) = revisión humana, no gap automático. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (pii_field) relate to `tech_transparency_indirect_source` (GDPR Art. 14): When personal data are not obtained from the data subject (Art. 14): inform them of the categories, the source (including a public source), recipients, transfers, and rights, within the Art. 14(3) time limits. Exceptions (impossible, disproportionate effort, or professional secrecy) require human review and are not an automatic gap. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -1741,10 +1741,10 @@
       "id": "finding-auto-eu-gdpr-tech_recipient_notice",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Comunicar rectificación, supresión o limitación a cada destinatario al que se hayan comunicado los datos, salvo que sea imposible o exija un esfuerzo desproporcionado; informar al interesado de esos d",
+      "title": "Communicate rectification, erasure, or an Art. 18 block for personal data to each recipient to whom they were disclosed, unless impossible or disproportionate effort; inform the data subject of those ",
       "summary": "Inventory signals (pii_field) map to obligation `tech_recipient_notice` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (pii_field) relate to `tech_recipient_notice` (GDPR Art. 19): Comunicar rectificación, supresión o limitación a cada destinatario al que se hayan comunicado los datos, salvo que sea imposible o exija un esfuerzo desproporcionado; informar al interesado de esos destinatarios si lo pide (art. 19). Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (pii_field) relate to `tech_recipient_notice` (GDPR Art. 19): Communicate rectification, erasure, or an Art. 18 block for personal data to each recipient to whom they were disclosed, unless impossible or disproportionate effort; inform the data subject of those recipients on request (Art. 19). Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -1788,10 +1788,10 @@
       "id": "finding-auto-eu-gdpr-tech_identification_limits",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Si las finalidades no exigen identificar al interesado, no obligar a mantener, obtener o tratar información adicional solo para cumplir el GDPR (art. 11). Auth extra solo ante dudas razonables (art. 1",
+      "title": "If the purposes do not require identifying the data subject, do not require keeping, obtaining, or processing extra information solely to comply with the GDPR (Art. 11). Extra authentication only wher",
       "summary": "Inventory signals (auth) map to obligation `tech_identification_limits` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (auth) relate to `tech_identification_limits` (GDPR Arts. 11, 12(6)): Si las finalidades no exigen identificar al interesado, no obligar a mantener, obtener o tratar información adicional solo para cumplir el GDPR (art. 11). Auth extra solo ante dudas razonables (art. 12(6)). Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (auth) relate to `tech_identification_limits` (GDPR Arts. 11, 12(6)): If the purposes do not require identifying the data subject, do not require keeping, obtaining, or processing extra information solely to comply with the GDPR (Art. 11). Extra authentication only where there are reasonable doubts (Art. 12(6)). Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."
@@ -1835,10 +1835,10 @@
       "id": "finding-auto-eu-gdpr-tech_joint_controller_signals",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Si dos o más responsables determinan conjuntamente fines y medios (art. 26): señales técnicas de roles, punto de contacto y ejercicio de derechos frente a cada uno. El arreglo transparente entre respo",
+      "title": "Where two or more controllers jointly determine purposes and means (Art. 26): technical signals of roles, a contact point, and the exercise of rights against each of them. The transparent arrangement ",
       "summary": "Obligation `tech_joint_controller_signals` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Tech-scope obligation `tech_joint_controller_signals` (GDPR Art. 26) has no matching inventory signal yet: Si dos o más responsables determinan conjuntamente fines y medios (art. 26): señales técnicas de roles, punto de contacto y ejercicio de derechos frente a cada uno. El arreglo transparente entre responsables y su esencia al interesado = reminder/legal. Confirm whether the control exists in code/platforms.",
+        "implication": "Tech-scope obligation `tech_joint_controller_signals` (GDPR Art. 26) has no matching inventory signal yet: Where two or more controllers jointly determine purposes and means (Art. 26): technical signals of roles, a contact point, and the exercise of rights against each of them. The transparent arrangement between controllers, and making its essence available to the data subject, is reminder/legal. Confirm whether the control exists in code/platforms.",
         "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
         "risk": "Unknown until control presence is confirmed or ruled out.",
         "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
@@ -1878,10 +1878,10 @@
       "id": "finding-auto-eu-gdpr-tech_breach_recordkeeping_signals",
       "status": "needs_manual",
       "priority": "P1",
-      "title": "Documentar las violaciones de seguridad de datos personales: hechos, efectos y medidas correctoras, de modo que la autoridad pueda verificar el art. 33 (art. 33(5)). Notificación formal ≤72 h y comuni",
-      "summary": "Inventory signals (auth, pii_field) map to obligation `tech_breach_recordkeeping_signals` — needs_manual review (not a product gap yet).",
+      "title": "Document personal data security breaches: facts, effects, and remedial action, so the supervisory authority can verify Art. 33 (Art. 33(5)). Formal notification within 72 hours and communication to th",
+      "summary": "Inventory signals (pii_field, auth) map to obligation `tech_breach_recordkeeping_signals` — needs_manual review (not a product gap yet).",
       "functional": {
-        "implication": "Inventory signals (auth, pii_field) relate to `tech_breach_recordkeeping_signals` (GDPR Art. 33(5)): Documentar las violaciones de seguridad de datos personales: hechos, efectos y medidas correctoras, de modo que la autoridad pueda verificar el art. 33 (art. 33(5)). Notificación formal ≤72 h y comunicación al interesado = reminders. Confirm whether personal data is processed and this control is in place.",
+        "implication": "Inventory signals (pii_field, auth) relate to `tech_breach_recordkeeping_signals` (GDPR Art. 33(5)): Document personal data security breaches: facts, effects, and remedial action, so the supervisory authority can verify Art. 33 (Art. 33(5)). Formal notification within 72 hours and communication to the data subject are reminders. Confirm whether personal data is processed and this control is in place.",
         "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
         "risk": "Residual uncertainty until evidence of the control is confirmed.",
         "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."

@@ -12,9 +12,9 @@
 - Hallazgos de producto: pass=0, fail=0, gap=3
 - Limitaciones / no recolectado: 38 (not_collected=0, tooling_incomplete=0, needs_manual=38, skipped_by_user=0)
 - Prioridades:
-- **P1** [gap] Cuando aplique consentimiento: libre, específico, informado e inequívoco; acción afirmativa clara; granularidad por finalidades; carga de la prueba; persistir prueba (arts. 4(11), 7). El acceso/almace
-- **P1** [gap] Retirada del consentimiento tan fácil como darlo; efecto en flags/jobs/downstream; no condicionar el servicio a consentimiento innecesario.
-- **P1** [gap] Si el producto almacena o accede a información en el equipo terminal del usuario (cookies, SDK, storage local): consentimiento previo con información clara, salvo transmisión de una comunicación o lo 
+- **P1** [gap] Where consent applies: freely given, specific, informed, and unambiguous; a clear affirmative action; granularity by purpose; burden of proof; persist proof (Arts. 4(11), 7). Terminal access or storag
+- **P1** [gap] Withdrawal of consent as easy as giving it; effect on flags, jobs, and downstream systems; do not condition the service on unnecessary consent.
+- **P1** [gap] If the product stores or accesses information on the user's terminal equipment (cookies, SDKs, local storage): prior consent with clear information, except for transmission of a communication or what 
 
 ## Índice del run
 - [Hallazgos](findings/)
@@ -25,39 +25,39 @@
 - [Manifest](manifest.json) · [Alcance](scope.md)
 
 ## Hallazgos prioritarios (P0/P1)
-- **P1** [gap] Cuando aplique consentimiento: libre, específico, informado e inequívoco; acción afirmativa clara; granularidad por finalidades; carga de la prueba; persistir prueba (arts. 4(11), 7). El acceso/almace — Strong negative pattern for `tech_consent_capture` (GDPR Arts. 4(11), 7): Cuando aplique consentimiento: libre, específico, informado e inequívoco; acción afirmativa clara; gran… (`findings/` → `finding-auto-eu-gdpr-tech_consent_capture`)
-- **P1** [gap] Retirada del consentimiento tan fácil como darlo; efecto en flags/jobs/downstream; no condicionar el servicio a consentimiento innecesario. — Strong negative pattern for `tech_consent_withdraw` (GDPR Art. 7(3)–(4)): Retirada del consentimiento tan fácil como darlo; efecto en flags/jobs/downstream; no condicionar el se… (`findings/` → `finding-auto-eu-gdpr-tech_consent_withdraw`)
-- **P1** [gap] Si el producto almacena o accede a información en el equipo terminal del usuario (cookies, SDK, storage local): consentimiento previo con información clara, salvo transmisión de una comunicación o lo  — Strong negative pattern for `tech_device_access_consent` (Directive 2002/58/EC Art. 5(3); GDPR Art. 7 (contexto)): Si el producto almacena o accede a información en el equipo te… (`findings/` → `finding-auto-eu-gdpr-tech_device_access_consent`)
+- **P1** [gap] Where consent applies: freely given, specific, informed, and unambiguous; a clear affirmative action; granularity by purpose; burden of proof; persist proof (Arts. 4(11), 7). Terminal access or storag — Strong negative pattern for `tech_consent_capture` (GDPR Arts. 4(11), 7): Where consent applies: freely given, specific, informed, and unambiguous; a clear affirmative action; g… (`findings/` → `finding-auto-eu-gdpr-tech_consent_capture`)
+- **P1** [gap] Withdrawal of consent as easy as giving it; effect on flags, jobs, and downstream systems; do not condition the service on unnecessary consent. — Strong negative pattern for `tech_consent_withdraw` (GDPR Art. 7(3)–(4)): Withdrawal of consent as easy as giving it; effect on flags, jobs, and downstream systems; do not condi… (`findings/` → `finding-auto-eu-gdpr-tech_consent_withdraw`)
+- **P1** [gap] If the product stores or accesses information on the user's terminal equipment (cookies, SDKs, local storage): prior consent with clear information, except for transmission of a communication or what  — Strong negative pattern for `tech_device_access_consent` (Directive 2002/58/EC Art. 5(3); GDPR Art. 7 (context)): If the product stores or accesses information on the user's ter… (`findings/` → `finding-auto-eu-gdpr-tech_device_access_consent`)
 
 Detalle funcional/técnico de todos los hallazgos: carpeta `findings/` y `compliance-report.json`.
 
 ## Limitaciones del tooling / no recolectado
 Estos ítems **no son gaps de producto** (38 en total):
-- [needs_manual] Inventariar en código/esquemas/config dónde viven datos personales y categorías especiales (tablas, buckets, logs, colas, analytics, backups) y qué sistemas los tratan.
-- [needs_manual] Modelar en producto la base jurídica del tratamiento (art. 6: consentimiento, contrato, obligación legal, interés vital, interés público, interés legítimo) y no capturar sin base aplicable.
-- [needs_manual] Detectar categorías especiales (art. 9) y datos relativos a condenas/infracciones (art. 10); restringir a excepciones aplicables; acceso/cifrado reforzados.
-- [needs_manual] Finalidades determinadas, explícitas y legítimas en código; no tratar de forma incompatible; nueva base/información si cambia la finalidad.
-- [needs_manual] Adecuación, pertinencia y limitación a lo necesario; sin PII sobrante en logs/debug/telemetría.
-- [needs_manual] Exactitud y actualización; soporte técnico de rectificación de datos inexactos.
-- [needs_manual] Información clara y accesible cuando los datos se recogen del interesado (arts. 12–13): identidad del responsable, finalidades, bases, destinatarios, transferencias, plazos, derechos, contacto DPO si 
-- [needs_manual] Canal técnico para derecho de acceso (copia de datos y metadatos del art. 15).
-- [needs_manual] API/UI de rectificación de datos inexactos o incompletos (art. 16). La comunicación a destinatarios (art. 19) vive en tech_recipient_notice.
-- [needs_manual] Supresión («derecho al olvido») cuando procedan las causales del art. 17; borrado en stores/backups/downstream según diseño. Propagación a destinatarios vía tech_recipient_notice.
-- [needs_manual] Restricción del tratamiento (art. 18): marcar/bloquear procesamiento mientras se resuelve contestación o reclamación.
-- [needs_manual] Portabilidad en formato estructurado, de uso común y lectura mecánica; transmisión directa a otro responsable cuando sea técnicamente posible.
-- [needs_manual] Oposición al tratamiento basado en interés legítimo/interés público (art. 21(1)), con efecto en flags/pipelines. La oposición absoluta a marketing directo (art. 21(2)–(3)) y el canal ePrivacy de corre
-- [needs_manual] Si hay decisiones automatizadas/perfiles con efectos jurídicos o significativamente similares: salvaguardas, intervención humana, derecho a expresar punto de vista e impugnación.
-- [needs_manual] Medios electrónicos para ejercer derechos; facilitar el ejercicio (art. 12); autenticación razonable de identidad.
-- [needs_manual] Limitación del plazo de conservación; jobs de TTL/purga en stores, logs y backups digitales alineados a finalidad.
-- [needs_manual] Protección de datos desde el diseño y por defecto: medidas técnicas que implementen principios (minimización, seudonimización) por defecto.
-- [needs_manual] Autenticación/autorización fuerte; control de acceso; separación de roles admin vs app.
-- [needs_manual] Medidas técnicas adecuadas al riesgo: confidencialidad, integridad, disponibilidad y resiliencia; seudonimización/cifrado; capacidad de restauración; evaluación regular de eficacia.
-- [needs_manual] Logs de acceso/cambio a PII con retención controlada; sin volcar PII innecesaria; soporte a accountability y detección de incidentes.
-- [needs_manual] Controles técnicos contra acceso/revelación no autorizados (egress, secrets, least privilege en APIs y buckets).
-- [needs_manual] Cifrado en tránsito y en reposo como medida técnica apropiada al riesgo (art. 32(1)(a) lo enumera como ejemplo, no mandato absoluto de at-rest para todo PII). Especialmente relevante con categorías es
-- [needs_manual] Backups digitales con controles de acceso, cifrado y alineación a retención/supresión; restauración de disponibilidad.
-- [needs_manual] Encargados (processors) solo tratan bajo instrucciones documentadas; scope de integraciones SaaS/cloud; prohibir usos distintos; sub-encargados controlados.
-- [needs_manual] Inventariar plataformas externalizadas que tratan PII; bindings/permisos mínimos; señales de que el encargado ayuda en derechos e incidentes.
+- [needs_manual] Inventory in code, schemas, and config where personal data and special categories (sensitive data) live (tables, buckets, logs, queues, analytics, backups) and which systems process them.
+- [needs_manual] Model the lawful basis for processing in the product (Art. 6(1): consent, contract, legal obligation, protecting life, a public task, or a legitimate aim of the controller) and do not collect data wit
+- [needs_manual] Detect special categories of personal data (Art. 9) and data relating to criminal convictions and offences (Art. 10); restrict processing to applicable exceptions; stronger access control and encrypti
+- [needs_manual] Specified, explicit, and legitimate purposes in code; no incompatible further processing; a new basis and fresh information if the purpose changes.
+- [needs_manual] Adequate, relevant, and limited to what is necessary; no surplus personal data in logs, debug output, or telemetry.
+- [needs_manual] Accuracy and keeping personal data up to date; technical support for rectifying inaccurate data.
+- [needs_manual] Clear information when personal data are collected from the data subject (Arts. 12–13): controller identity, purposes, bases, recipients, transfers, time limits, rights, and DPO contact where it appli
+- [needs_manual] Technical channel for the right of access (a copy of the personal data and Art. 15 metadata).
+- [needs_manual] API/UI to rectify inaccurate or incomplete personal data (Art. 16). Notice to recipients (Art. 19) lives in tech_recipient_notice.
+- [needs_manual] Erasure (right to be forgotten) where an Art. 17 ground applies; deletion in stores, backups, and downstream systems as designed. Propagation to recipients via tech_recipient_notice.
+- [needs_manual] Restriction of processing (Art. 18): mark or block processing while a challenge or claim is resolved.
+- [needs_manual] Portability in a structured, commonly used, machine-readable format; direct transmission to another controller where technically feasible.
+- [needs_manual] Right to object to processing based on a public task or a legitimate aim of the controller (Art. 21(1)), with effect on flags and pipelines. The absolute objection to direct marketing (Art. 21(2)–(3))
+- [needs_manual] Where automated decisions or profiling produce legal or similarly significant effects: safeguards, human intervention, and the right to express a point of view and to contest the decision.
+- [needs_manual] Electronic means to exercise rights; facilitate that exercise (Art. 12); reasonable verification of identity.
+- [needs_manual] Storage limitation; TTL/purge jobs on stores, logs, and digital backups aligned to the purpose.
+- [needs_manual] Data protection by design and by default: technical measures that implement the principles (minimisation, pseudonymisation) for personal data by default.
+- [needs_manual] Strong authentication and authorization; access control; separation of admin roles from application roles.
+- [needs_manual] Technical measures appropriate to the risk: confidentiality, integrity, availability, and resilience; pseudonymisation and encryption; ability to restore availability; regular evaluation of effectiven
+- [needs_manual] Logs of access to and changes of personal data, kept for a controlled period; do not dump unnecessary personal data; support accountability and incident detection.
+- [needs_manual] Technical controls against unauthorized access or disclosure (egress, secrets, least privilege on APIs and buckets).
+- [needs_manual] Encryption in transit and at rest as a technical measure appropriate to the risk (Art. 32(1)(a) lists it as an example, not an absolute at-rest mandate for all personal data). Especially relevant for 
+- [needs_manual] Digital backups with access controls, encryption, and alignment to how long data are kept and to erasure; restoration of availability.
+- [needs_manual] Processors process only on documented instructions; scope of SaaS/cloud integrations; prohibit other uses; controlled sub-processors.
+- [needs_manual] Inventory outsourced platforms that process personal data; minimal bindings and permissions; signals that the processor assists with rights requests and incidents.
 - … y 13 más (ver JSON / findings)
 
 ## Evidencias

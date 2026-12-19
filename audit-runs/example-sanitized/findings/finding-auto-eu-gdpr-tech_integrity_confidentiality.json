@@ -2,10 +2,10 @@
   "id": "finding-auto-eu-gdpr-tech_integrity_confidentiality",
   "status": "needs_manual",
   "priority": "P1",
-  "title": "Integridad y confidencialidad en el ciclo de vida digital: controles contra alteración, pérdida y tratamiento no autorizado.",
+  "title": "Integrity and confidentiality through the digital lifecycle: controls against alteration, loss, and unlawful processing.",
   "summary": "Inventory signals (auth) map to obligation `tech_integrity_confidentiality` — needs_manual review (not a product gap yet).",
   "functional": {
-    "implication": "Inventory signals (auth) relate to `tech_integrity_confidentiality` (GDPR Art. 5(1)(f)): Integridad y confidencialidad en el ciclo de vida digital: controles contra alteración, pérdida y tratamiento no autorizado. Confirm whether personal data is processed and this control is in place.",
+    "implication": "Inventory signals (auth) relate to `tech_integrity_confidentiality` (GDPR Art. 5(1)(f)): Integrity and confidentiality through the digital lifecycle: controls against alteration, loss, and unlawful processing. Confirm whether personal data is processed and this control is in place.",
     "why_it_matters": "Unreviewed signal categories can hide retention, access, consent, or transfer risks for users.",
     "risk": "Residual uncertainty until evidence of the control is confirmed.",
     "decision": "Analyst/LLM must re-qualify to pass, gap, or fail after reviewing paths and platform evidence — do not treat this draft as a product gap."

@@ -2,10 +2,10 @@
   "id": "finding-auto-eu-gdpr-tech_joint_controller_signals",
   "status": "needs_manual",
   "priority": "P1",
-  "title": "Si dos o más responsables determinan conjuntamente fines y medios (art. 26): señales técnicas de roles, punto de contacto y ejercicio de derechos frente a cada uno. El arreglo transparente entre respo",
+  "title": "Where two or more controllers jointly determine purposes and means (Art. 26): technical signals of roles, a contact point, and the exercise of rights against each of them. The transparent arrangement ",
   "summary": "Obligation `tech_joint_controller_signals` — module_coverage draft (no inventory signal); needs_manual review (not a product gap yet).",
   "functional": {
-    "implication": "Tech-scope obligation `tech_joint_controller_signals` (GDPR Art. 26) has no matching inventory signal yet: Si dos o más responsables determinan conjuntamente fines y medios (art. 26): señales técnicas de roles, punto de contacto y ejercicio de derechos frente a cada uno. El arreglo transparente entre responsables y su esencia al interesado = reminder/legal. Confirm whether the control exists in code/platforms.",
+    "implication": "Tech-scope obligation `tech_joint_controller_signals` (GDPR Art. 26) has no matching inventory signal yet: Where two or more controllers jointly determine purposes and means (Art. 26): technical signals of roles, a contact point, and the exercise of rights against each of them. The transparent arrangement between controllers, and making its essence available to the data subject, is reminder/legal. Confirm whether the control exists in code/platforms.",
     "why_it_matters": "Auditors walk the full tech checklist; silence in inventory is not proof of compliance nor automatic non-compliance.",
     "risk": "Unknown until control presence is confirmed or ruled out.",
     "decision": "Analyst/LLM should re-qualify to pass, gap, or not_applicable after reviewing paths and platform evidence — do not treat this draft as a product gap yet."
